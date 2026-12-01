@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Extract U-Bahn and tram lines (Wiener Linien) from GTFS into work/lines/<line>.json.
+"""Extract U-Bahn lines, tram lines and the Badner Bahn (BB) from GTFS into work/lines/<line>.json.
 
 Usage (from the project folder):
   python3 -I scripts/extract_line.py U4        one or more lines, about 15 s in total
-  python3 -I scripts/extract_line.py trams     every tram line that runs on REF_DATE
+  python3 -I scripts/extract_line.py trams BB  every tram line that runs on REF_DATE, and the Badner Bahn
 
 For each direction it keeps the shape used by most trips, and the stops of one
 trip on that shape. U-Bahn lines use the whole feed. Trams use only the trips
@@ -42,6 +42,10 @@ def main():
     routes = {}
     for r in rows("routes.txt"):
         name, kind = r["route_short_name"], r["route_type"]
+        if r["agency_id"] == "03":  # Wiener Lokalbahnen
+            if name == "BB" and "BB" in wanted and kind == "0":
+                routes[r["route_id"]] = r
+            continue
         listed = name in wanted or ("trams" in wanted and kind == "0")
         if r["agency_id"] == "04" and listed and kind == ("1" if name.startswith("U") else "0"):
             routes[r["route_id"]] = r

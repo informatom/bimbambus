@@ -23,7 +23,8 @@ LAYERS = {
     "boundary": "rel(109166);out geom;",
     "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level=9];out geom;',
     "subway": AREA + 'way(area.a)[railway=subway][!service];out geom;',
-    "tram_tunnels": AREA + 'way(area.a)[railway=tram][tunnel][tunnel!=no];out geom;',
+    # All tram and Badner Bahn tracks, including the turning loops.
+    "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
     "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
     "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
