@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-Usage: python3 -I scripts/fetch_osm.py assets/osm/<YYYY-MM-DD>
+Usage: python3 -I scripts/fetch_osm.py assets/osm/<YYYY-MM-DD> [layer ...]
 
 Each layer becomes <dir>/<layer>.json. Layers already on disk are skipped, so
 reruns use the same data. Each download stops at MAX_MB.
@@ -23,6 +23,7 @@ LAYERS = {
     "boundary": "rel(109166);out geom;",
     "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level=9];out geom;',
     "subway": AREA + 'way(area.a)[railway=subway][!service];out geom;',
+    "tram_tunnels": AREA + 'way(area.a)[railway=tram][tunnel][tunnel!=no];out geom;',
     "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
     "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
@@ -53,7 +54,8 @@ def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     failed = []
-    for name, query in LAYERS.items():
+    for name in sys.argv[2:] or LAYERS:
+        query = LAYERS[name]
         path = out / f"{name}.json"
         if path.exists():
             print(f"{name}: already there")

@@ -4,11 +4,11 @@ Goal: find out whether a map of Vienna's public transport like the [Wikipedia ma
 
 This is a **geographic** map: lines follow their real routes on a real background. It isn't schematic. The schematic (octilinear) maps are in the separate project `../vienna`.
 
-**Status (2026-12-01):** phase 1 (U-Bahn only) is done. The finished map is `output/ubahn-wien.svg`, with all five lines. The user is happy with it ("regarding the metros it's fine"), and no next step is planned. The lines were added one at a time (U4, U6, U3, U1, U2). The user had the maps from each step deleted; they're still in the git history up to commit `2423877`.
+**Status (2026-12-01):** phase 1 (U-Bahn only) is done. The finished map is `output/ubahn-wien.svg`, with all five lines. The user is happy with it ("regarding the metros it's fine"), and it's finished. **Phase 2 adds trams in a separate file, `output/oeffis-wien.svg`:** it shows the U-Bahn and lines 1, 2, 71 and D. The user has confirmed its crossings and tunnel. **They're planning a bigger change soon** but haven't said what it is, so ask before fine-tuning labels or adding lines. `output/ubahn-wien.*` must stay as it is. The lines were added one at a time (U4, U6, U3, U1, U2). The user had the maps from each step deleted; they're still in the git history up to commit `2423877`.
 
 ## Decisions (user, 2026-12-01)
 
-- **Phase 1 is U-Bahn only.** Trams, Badner Bahn, S-Bahn and buses aren't part of it. **Don't add trams to this map:** the user said it would be too crowded.
+- **Phase 1 is U-Bahn only.** Trams, Badner Bahn, S-Bahn and buses aren't part of it. The user first said trams would make the map too crowded, but later asked to try line 1 (see Trams). **Keep `ubahn-wien` without trams** unless the user says otherwise.
 - **Area:** the city limits.
 - **Colours:** only the Vienna U-Bahn colours for now. The GTFS `route_color` values used are U1 `#E3000F`, U2 `#A862A4`, U3 `#EF7C00`, U4 `#319F49`, U6 `#9D6830`.
 - **Start with U4 only**, because it has the most complex shape. Measured on 2026-11-10's main routes, it's 1.7x as long as the straight line between its ends (U2: 1.6x) and has the most total turning. U4 alone doesn't test crossings, shared stations or parallel lines.
@@ -49,7 +49,7 @@ inkscape output/ubahn-wien.svg --export-type=png --export-filename=work/ubahn-wi
   - `reference/`: Commons data about the Stuttgart map (not in git). The user had the image deleted; the link at the top of this file still leads to it.
 - `scripts/`: all scripts
 - `work/`: temporary files, such as extracted lines, previews and crops (not in git)
-- `output/`: only the finished map, `ubahn-wien.svg`, and the same map as `ubahn-wien.png` (3947 × 3080 px). The user asked for the PNG to post on fosstodon.org, which doesn't accept SVGs. After every change to the SVG, export the PNG again: `inkscape output/ubahn-wien.svg --export-type=png --export-dpi=96 --export-filename=output/ubahn-wien.png`. On 2026-12-01, Fosstodon allowed images up to 33.2 megapixels and 16.8 MB. The user doesn't want any other SVGs or PNGs kept. The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
+- `output/`: the finished maps. `oeffis-wien.svg` has the U-Bahn and trams (see Trams). `ubahn-wien.svg` has only the U-Bahn, and there's the same map as `ubahn-wien.png` (3947 × 3080 px). The user asked for the PNG to post on fosstodon.org, which doesn't accept SVGs. After every change to the SVG, export the PNG again: `inkscape output/ubahn-wien.svg --export-type=png --export-dpi=96 --export-filename=output/ubahn-wien.png`. On 2026-12-01, Fosstodon allowed images up to 33.2 megapixels and 16.8 MB. The user doesn't want any other SVGs or PNGs kept. The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
 
 ## How the map is drawn
 
@@ -68,6 +68,36 @@ Settings are at the top of `build_map.py`.
 - **Labels:** tries eight positions with horizontal text at three distances (`LABEL_GAPS`) and uses the one with the lowest cost. Overlaps add to the cost, and so does being less than 12 px from another station (`OTHER_CLEAR`), because the label would seem to belong there. Once all labels are placed, those not at termini can move to better positions. Long names are split at a hyphen if there is one. To put a label to the left of its station, add it to `LABEL_LEFT` in `build_map.py`. These labels are placed right after the termini, so the others make room for them. After each change, check which other labels moved. Adding these two moved no others.
   - **No overlaps doesn't mean the labels are right.** The first U3 map had "Schweglerstr." under the Johnstraße dot and "Stubentor" under the Stephansplatz dot. Neither label touched a line, so only looking at the map showed the mistake. The distance rule fixed both and moved only five labels. Check each label's dot by eye for every new line, and look at both lists the script prints: `overlaps` and `labels close to another station`.
   - On the U3/U4/U6 map, no labels are close to another station. The only overlap is at Zieglergasse and rounds to 0 px². That label is a little further from its dot than the others.
+
+## Trams
+
+**Decisions (user):**
+- **Style:** all trams are red (`#C00808`, as in the feed) and thinner than the U-Bahn. They all have the same colour, so lines on the same track look like one line.
+- **Names:** the ends have a name and line numbers. Other stops are just dots, unless at least 3 lines cross there.
+- **Tram text:** stop names are in CAPITALS and smaller than U-Bahn names (ends 13 px bold, crossings 11 px; `ß` becomes `SS`). Line numbers are small (12 px) and **combined into one label**, such as `37 · 38 · 40`, in up to three rows. Sizes are in `TRAM_END_SIZE`, `TRAM_NAME_SIZE` and `TRAM_NUMBER_SIZE`.
+- **Shared ends:** the line numbers are grouped. **Never repeat a name that the U-Bahn already shows** (the first 29-line preview had "Schottentor" seven times).
+- **Line 1 at Karlsplatz:** showing both directions' routes is right.
+- **File:** the tram map is a separate file (`oeffis-wien.svg`), and `ubahn-wien` has no trams.
+- **Crossings:** the user knows them all by heart, so ask them whenever the data isn't clear.
+
+```sh
+python3 -I scripts/fetch_osm.py assets/osm/2026-12-01 tram_tunnels   # only this layer; already in assets/
+python3 -I scripts/extract_line.py trams   # all 29 lines; lines can also be listed, e.g. 1 2 D
+python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel 1,2,71,D   # about 25 s; writes output/oeffis-wien.svg
+```
+
+To add a line to the finished map, add it to `FINAL_TRAMS` and to this command. Any other selection is a test and goes to `work/`.
+
+- **The U-Bahn must not change:** without trams, the script must still produce exactly the same `ubahn-wien.svg`. Check this after every change. Trams are placed around the U-Bahn's lines, names and badges.
+- **Stops depend on the date:** trams use only the trips on `REF_DATE` (2026-11-10). On the dates checked, line 1 stopped at Parlament in March and June 2026, but not from mid-September on. The U-Bahn still uses the whole feed.
+- **Directions on different streets:** they're only averaged where they're at most 25 m apart. Elsewhere, the line follows direction 0. If direction 1 takes another route for at least 150 m, it's drawn as well.
+- **Beside the U-Bahn:** where a tram would cover a U-Bahn line for at least 300 m, only the tram is moved beside it.
+- **Shared track:** where a line's real route is within 25 m of an earlier line's for at least 100 m, `follow()` puts it exactly on the earlier line's path. Stops with the same name on this track share one dot.
+- **Names where lines cross:** `crossing_stops()` needs at least 3 **tram lines on the map** and at least 3 different neighbouring stops. Without the second condition, shared track on the Ring would add names where the routes don't split. U-Bahn lines don't count. With four lines, the only new names are Börse and Schwarzenbergplatz. With 29, there would be 20.
+- **Names the U-Bahn already shows:** the tram name, or a part of it separated by "/", must match a U-Bahn station within 300 m, as in Parlament/Volkstheater. "Hauptbahnhof" and "Südtiroler Pl. - Hbf." don't match, so both would be shown if enough lines are added.
+- **Above or below:** trams are above U-Bahn lines, unless OSM says the U-Bahn is on a bridge; then a piece of it is drawn again above the tram. Trams are always below U-Bahn stations and names. For lines 1, 2, 71 and D, U6 is above line 2 at Josefstädter Straße and above D near Spittelau. The U-Bahn is in a tunnel at all other crossings. The user confirmed both bridges. With 29 lines, OSM doesn't say bridge or tunnel at three crossings, but the user says the tram is on top at all of them, as the script already draws it: U4 is below the surface where 6 and 18 cross it near Margaretengürtel, and 25 is on a bridge above U2 near Aspern Nord.
+- **Tram tunnels** are lighter, like the U-Bahn's. They use OSM tram tracks with `tunnel=yes`, not `building_passage`. With these four lines, that's only line 1's tunnel near Matzleinsdorfer Platz (about 1.2 km). The user confirmed where it starts and ends. The download only has tunnels, so a tram on the street directly above one could wrongly be drawn as in a tunnel.
+- **29-line preview** (`work/tram-vorschau/`): the lines are readable and no names are repeated at shared ends. The smaller text lowered Schottentor's overlap score from 3401 to 745, and its label no longer covers "Michelbeuern-AKH", but still covers parts of lines. To fix before adding all lines: "ALSERBACHSTR." covers part of "FRANZ-JOSEFS-BAHNHOF", "BLINDENGASSE" and "ALBERTGASSE" are right above each other, and some crossing names still overlap lines.
 
 ## Reference map
 
@@ -139,10 +169,13 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 
 ## Open decisions
 
-Nothing is open for the U-Bahn map. If the project continues, ask the user about:
+Nothing is open for the U-Bahn map.
+- **Trams:** what's the bigger change the user is planning? "SCHWARZENBERGPLATZ" is right below "Stadtpark" and crosses U4; the user wants to leave it until then. Which lines come next? Is a PNG of `oeffis-wien` needed?
+
+If the project continues, also ask the user about:
 - **Background:** should it have more detail, such as built-up areas, railways and district names?
 - **Publishing:** where, and as what? If the repository is published too, it needs the OSM and font licence notices for the files in `assets/`.
-- **Other types of transport:** these would need a separate map or another approach (see Decisions). Ask which types and colours to use, and whether to use stripes for lines that share tracks.
+- **Other types of transport** besides trams: which ones, and in which colours?
 
 ## Working rules
 

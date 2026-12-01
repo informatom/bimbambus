@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Extract one U-Bahn line from GTFS into work/lines/<line>.json.
+"""Extract U-Bahn and tram lines (Wiener Linien) from GTFS into work/lines/<line>.json.
 
-Usage (from the project folder): python3 -I scripts/extract_line.py U4
+Usage (from the project folder):
+  python3 -I scripts/extract_line.py U4        one or more lines, about 15 s in total
+  python3 -I scripts/extract_line.py trams     every tram line that runs on REF_DATE
 
-For each direction it keeps the shape used by most trips in the whole feed,
-and the stops of one trip on that shape. Good enough for U4, which has a single
-shape per direction on 2026-11-10; lines with branches need a closer look.
+For each direction it keeps the shape used by most trips, and the stops of one
+trip on that shape. U-Bahn lines use the whole feed. Trams use only the trips
+on REF_DATE, because their stops change during the year: line 1 stopped at
+Parlament in March and June 2026, but not from mid-September.
+Lines with branches need a closer look.
 """
 import csv
+import datetime
 import json
 import sys
 from collections import Counter
 from pathlib import Path
 
 GTFS = Path("assets/gtfs")
+REF_DATE = "20261110"
 
 
 def rows(name):
@@ -21,47 +27,67 @@ def rows(name):
         yield from csv.DictReader(f)
 
 
+def active_services():
+    weekday = datetime.datetime.strptime(REF_DATE, "%Y%m%d").strftime("%A").lower()
+    active = {c["service_id"] for c in rows("calendar.txt")
+              if c[weekday] == "1" and c["start_date"] <= REF_DATE <= c["end_date"]}
+    for c in rows("calendar_dates.txt"):
+        if c["date"] == REF_DATE:
+            (active.add if c["exception_type"] == "1" else active.discard)(c["service_id"])
+    return active
+
+
 def main():
-    line = sys.argv[1]
-    routes = {r["route_id"]: r for r in rows("routes.txt")
-              if r["route_type"] == "1" and r["route_short_name"] == line}
-    if not routes:
-        sys.exit(f"No U-Bahn line {line}")
+    wanted = sys.argv[1:]
+    routes = {}
+    for r in rows("routes.txt"):
+        name, kind = r["route_short_name"], r["route_type"]
+        listed = name in wanted or ("trams" in wanted and kind == "0")
+        if r["agency_id"] == "04" and listed and kind == ("1" if name.startswith("U") else "0"):
+            routes[r["route_id"]] = r
+    active = active_services()
     count, example = Counter(), {}
     for t in rows("trips.txt"):
-        if t["route_id"] in routes:
-            key = (t["direction_id"], t["shape_id"])
+        route = routes.get(t["route_id"])
+        if route and (route["route_type"] == "1" or t["service_id"] in active):
+            key = (route["route_short_name"], t["direction_id"], t["shape_id"])
             count[key] += 1
             example.setdefault(key, t["trip_id"])
     best = {}
-    for (direction, shape), _ in count.most_common():
-        best.setdefault(direction, shape)
-    trip_dir = {example[d, s]: d for d, s in best.items()}
-    shape_dir = {s: d for d, s in best.items()}
+    for (line, direction, shape), _ in count.most_common():
+        best.setdefault((line, direction), shape)
+    missing = set(wanted) - {"trams"} - {line for line, _ in best}
+    if missing:
+        sys.exit(f"No trips found for: {', '.join(sorted(missing))}")
+    trip_key = {example[line, d, s]: (line, d) for (line, d), s in best.items()}
+    shapes = set(best.values())
 
-    points = {d: [] for d in best}
+    points = {s: [] for s in shapes}
     for s in rows("shapes.txt"):
-        if s["shape_id"] in shape_dir:
-            points[shape_dir[s["shape_id"]]].append(
+        if s["shape_id"] in shapes:
+            points[s["shape_id"]].append(
                 (int(s["shape_pt_sequence"]), float(s["shape_pt_lon"]), float(s["shape_pt_lat"])))
-    seq = {d: [] for d in best}
+    seq = {k: [] for k in best}
     for r in rows("stop_times.txt"):
-        if r["trip_id"] in trip_dir:
-            seq[trip_dir[r["trip_id"]]].append((int(r["stop_sequence"]), r["stop_id"]))
+        if r["trip_id"] in trip_key:
+            seq[trip_key[r["trip_id"]]].append((int(r["stop_sequence"]), r["stop_id"]))
     stops = {s["stop_id"]: s for s in rows("stops.txt")}
 
-    result = {"line": line, "color": "#" + next(iter(routes.values()))["route_color"], "directions": {}}
-    for d in sorted(best):
-        result["directions"][d] = {
-            "shape_id": best[d],
-            "shape": [p[1:] for p in sorted(points[d])],
-            "stops": [{"name": stops[i]["stop_name"], "lon": float(stops[i]["stop_lon"]),
-                       "lat": float(stops[i]["stop_lat"])} for _, i in sorted(seq[d])],
-        }
-        print(d, best[d], len(points[d]), "points,", len(seq[d]), "stops")
-    out = Path("work/lines") / f"{line}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, ensure_ascii=False))
+    color = {r["route_short_name"]: r["route_color"] for r in reversed(list(routes.values()))}
+    out = Path("work/lines")
+    out.mkdir(parents=True, exist_ok=True)
+    for line in sorted({line for line, _ in best}):
+        result = {"line": line, "color": "#" + color[line], "directions": {}}
+        for d in sorted(d for l, d in best if l == line):
+            shape = best[line, d]
+            result["directions"][d] = {
+                "shape_id": shape,
+                "shape": [p[1:] for p in sorted(points[shape])],
+                "stops": [{"name": stops[i]["stop_name"], "lon": float(stops[i]["stop_lon"]),
+                           "lat": float(stops[i]["stop_lat"])} for _, i in sorted(seq[line, d])],
+            }
+            print(line, d, shape, len(points[shape]), "points,", len(seq[line, d]), "stops")
+        (out / f"{line}.json").write_text(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

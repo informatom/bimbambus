@@ -1,0 +1,7603 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-01T22:28:00Z",
+    "timestamp_areas_base": "2026-12-01T16:17:45Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 12998873,
+  "bounds": {
+    "minlat": 48.1860020,
+    "minlon": 16.3741448,
+    "maxlat": 48.1860322,
+    "maxlon": 16.3742405
+  },
+  "nodes": [
+    4267782990,
+    1921934727
+  ],
+  "geometry": [
+    { "lat": 48.1860020, "lon": 16.3741448 },
+    { "lat": 48.1860322, "lon": 16.3742405 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156879,
+  "bounds": {
+    "minlat": 48.1805818,
+    "minlon": 16.3491172,
+    "maxlat": 48.1807182,
+    "maxlon": 16.3494234
+  },
+  "nodes": [
+    2374034845,
+    11143217805,
+    2565364169,
+    2440404975,
+    274242675
+  ],
+  "geometry": [
+    { "lat": 48.1805818, "lon": 16.3494234 },
+    { "lat": 48.1806095, "lon": 16.3493514 },
+    { "lat": 48.1806433, "lon": 16.3492687 },
+    { "lat": 48.1806833, "lon": 16.3491846 },
+    { "lat": 48.1807182, "lon": 16.3491172 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1;-2",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156880,
+  "bounds": {
+    "minlat": 48.1805338,
+    "minlon": 16.3591896,
+    "maxlat": 48.1808076,
+    "maxlon": 16.3593269
+  },
+  "nodes": [
+    4698908754,
+    2565364157,
+    2565364159,
+    2565364165,
+    2565364182,
+    2565364188,
+    310649386,
+    2565364203,
+    2565364206,
+    2565364208,
+    2206791900,
+    2565364211,
+    2565364214,
+    2440385560,
+    2565364217,
+    2565364219,
+    2565364220,
+    4698908751
+  ],
+  "geometry": [
+    { "lat": 48.1805338, "lon": 16.3592380 },
+    { "lat": 48.1805586, "lon": 16.3592191 },
+    { "lat": 48.1805767, "lon": 16.3592080 },
+    { "lat": 48.1805957, "lon": 16.3591991 },
+    { "lat": 48.1806139, "lon": 16.3591928 },
+    { "lat": 48.1806324, "lon": 16.3591897 },
+    { "lat": 48.1806503, "lon": 16.3591896 },
+    { "lat": 48.1806693, "lon": 16.3591922 },
+    { "lat": 48.1806885, "lon": 16.3591975 },
+    { "lat": 48.1807053, "lon": 16.3592051 },
+    { "lat": 48.1807192, "lon": 16.3592129 },
+    { "lat": 48.1807333, "lon": 16.3592225 },
+    { "lat": 48.1807464, "lon": 16.3592336 },
+    { "lat": 48.1807591, "lon": 16.3592478 },
+    { "lat": 48.1807721, "lon": 16.3592646 },
+    { "lat": 48.1807836, "lon": 16.3592818 },
+    { "lat": 48.1807949, "lon": 16.3593014 },
+    { "lat": 48.1808076, "lon": 16.3593269 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "yes",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156881,
+  "bounds": {
+    "minlat": 48.1795007,
+    "minlon": 16.3593483,
+    "maxlat": 48.1798617,
+    "maxlon": 16.3595053
+  },
+  "nodes": [
+    139140173,
+    2565364076,
+    2565364078,
+    2565364080,
+    274242690,
+    2565364085,
+    1375278293
+  ],
+  "geometry": [
+    { "lat": 48.1795007, "lon": 16.3593483 },
+    { "lat": 48.1796340, "lon": 16.3594188 },
+    { "lat": 48.1796888, "lon": 16.3594460 },
+    { "lat": 48.1797305, "lon": 16.3594654 },
+    { "lat": 48.1797750, "lon": 16.3594823 },
+    { "lat": 48.1798152, "lon": 16.3594949 },
+    { "lat": 48.1798617, "lon": 16.3595053 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156882,
+  "bounds": {
+    "minlat": 48.1805338,
+    "minlon": 16.3587628,
+    "maxlat": 48.1806592,
+    "maxlon": 16.3592380
+  },
+  "nodes": [
+    4698908754,
+    2565364162,
+    2565364166,
+    2565364174,
+    2206791982,
+    2565364185,
+    2565364186,
+    2565364191,
+    2565364194,
+    2206792027,
+    2565364199,
+    2565364202,
+    2565364200,
+    2206791817,
+    2440385559,
+    2440385558,
+    2565364197,
+    2565364196,
+    2565364189,
+    4698908749
+  ],
+  "geometry": [
+    { "lat": 48.1805338, "lon": 16.3592380 },
+    { "lat": 48.1805597, "lon": 16.3592152 },
+    { "lat": 48.1805757, "lon": 16.3591971 },
+    { "lat": 48.1805900, "lon": 16.3591773 },
+    { "lat": 48.1806055, "lon": 16.3591522 },
+    { "lat": 48.1806165, "lon": 16.3591301 },
+    { "lat": 48.1806254, "lon": 16.3591091 },
+    { "lat": 48.1806337, "lon": 16.3590869 },
+    { "lat": 48.1806412, "lon": 16.3590622 },
+    { "lat": 48.1806477, "lon": 16.3590343 },
+    { "lat": 48.1806527, "lon": 16.3590053 },
+    { "lat": 48.1806568, "lon": 16.3589763 },
+    { "lat": 48.1806591, "lon": 16.3589484 },
+    { "lat": 48.1806592, "lon": 16.3589208 },
+    { "lat": 48.1806583, "lon": 16.3588928 },
+    { "lat": 48.1806560, "lon": 16.3588669 },
+    { "lat": 48.1806527, "lon": 16.3588432 },
+    { "lat": 48.1806489, "lon": 16.3588196 },
+    { "lat": 48.1806424, "lon": 16.3587943 },
+    { "lat": 48.1806328, "lon": 16.3587628 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "yes",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156883,
+  "bounds": {
+    "minlat": 48.1806328,
+    "minlon": 16.3587628,
+    "maxlat": 48.1808384,
+    "maxlon": 16.3593258
+  },
+  "nodes": [
+    4698908753,
+    4698908749
+  ],
+  "geometry": [
+    { "lat": 48.1808384, "lon": 16.3593258 },
+    { "lat": 48.1806328, "lon": 16.3587628 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "yes",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156884,
+  "bounds": {
+    "minlat": 48.1808384,
+    "minlon": 16.3593258,
+    "maxlat": 48.1811425,
+    "maxlon": 16.3601629
+  },
+  "nodes": [
+    2206822913,
+    2565364229,
+    1630528127,
+    4698908753
+  ],
+  "geometry": [
+    { "lat": 48.1811425, "lon": 16.3601629 },
+    { "lat": 48.1810335, "lon": 16.3598677 },
+    { "lat": 48.1808827, "lon": 16.3594497 },
+    { "lat": 48.1808384, "lon": 16.3593258 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 25156886,
+  "bounds": {
+    "minlat": 48.1832272,
+    "minlon": 16.3655172,
+    "maxlat": 48.1854431,
+    "maxlon": 16.3722728
+  },
+  "nodes": [
+    2206791879,
+    2554607880,
+    2554607878,
+    2554607876,
+    2206792116,
+    2554607874,
+    2554607872,
+    2554607868,
+    1630527822,
+    2513259126,
+    274242684
+  ],
+  "geometry": [
+    { "lat": 48.1854431, "lon": 16.3722728 },
+    { "lat": 48.1852171, "lon": 16.3715341 },
+    { "lat": 48.1851086, "lon": 16.3711651 },
+    { "lat": 48.1850095, "lon": 16.3707905 },
+    { "lat": 48.1849159, "lon": 16.3704314 },
+    { "lat": 48.1848013, "lon": 16.3700275 },
+    { "lat": 48.1847114, "lon": 16.3697356 },
+    { "lat": 48.1846192, "lon": 16.3694513 },
+    { "lat": 48.1843111, "lon": 16.3685804 },
+    { "lat": 48.1839458, "lon": 16.3675481 },
+    { "lat": 48.1832272, "lon": 16.3655172 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 28288404,
+  "bounds": {
+    "minlat": 48.1873418,
+    "minlon": 16.3641319,
+    "maxlat": 48.1877681,
+    "maxlon": 16.3643870
+  },
+  "nodes": [
+    310649395,
+    2514338250,
+    9791285835
+  ],
+  "geometry": [
+    { "lat": 48.1877681, "lon": 16.3643870 },
+    { "lat": 48.1875301, "lon": 16.3642488 },
+    { "lat": 48.1873418, "lon": 16.3641319 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 38028791,
+  "bounds": {
+    "minlat": 48.2365548,
+    "minlon": 16.3667489,
+    "maxlat": 48.2373681,
+    "maxlon": 16.3668714
+  },
+  "nodes": [
+    4728479081,
+    1525320860
+  ],
+  "geometry": [
+    { "lat": 48.2373681, "lon": 16.3668714 },
+    { "lat": 48.2365548, "lon": 16.3667489 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 38028792,
+  "bounds": {
+    "minlat": 48.2365316,
+    "minlon": 16.3670658,
+    "maxlat": 48.2373452,
+    "maxlon": 16.3671834
+  },
+  "nodes": [
+    4728479074,
+    1525320848
+  ],
+  "geometry": [
+    { "lat": 48.2373452, "lon": 16.3671834 },
+    { "lat": 48.2365316, "lon": 16.3670658 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 139176989,
+  "bounds": {
+    "minlat": 48.2365353,
+    "minlon": 16.3670151,
+    "maxlat": 48.2373494,
+    "maxlon": 16.3671393
+  },
+  "nodes": [
+    4728479075,
+    1525320879
+  ],
+  "geometry": [
+    { "lat": 48.2373494, "lon": 16.3671393 },
+    { "lat": 48.2365353, "lon": 16.3670151 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 139176997,
+  "bounds": {
+    "minlat": 48.2365774,
+    "minlon": 16.3664411,
+    "maxlat": 48.2373884,
+    "maxlon": 16.3665671
+  },
+  "nodes": [
+    4728479206,
+    1525320882
+  ],
+  "geometry": [
+    { "lat": 48.2373884, "lon": 16.3665671 },
+    { "lat": 48.2365774, "lon": 16.3664411 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "12",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 139176999,
+  "bounds": {
+    "minlat": 48.2365416,
+    "minlon": 16.3669291,
+    "maxlat": 48.2373540,
+    "maxlon": 16.3670507
+  },
+  "nodes": [
+    4728479077,
+    1525320855
+  ],
+  "geometry": [
+    { "lat": 48.2373540, "lon": 16.3670507 },
+    { "lat": 48.2365416, "lon": 16.3669291 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 139177006,
+  "bounds": {
+    "minlat": 48.2366040,
+    "minlon": 16.3660785,
+    "maxlat": 48.2373737,
+    "maxlon": 16.3662126
+  },
+  "nodes": [
+    4728479214,
+    1525320856
+  ],
+  "geometry": [
+    { "lat": 48.2373737, "lon": 16.3662126 },
+    { "lat": 48.2366040, "lon": 16.3660785 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 141251805,
+  "bounds": {
+    "minlat": 48.2139645,
+    "minlon": 16.3617101,
+    "maxlat": 48.2146804,
+    "maxlon": 16.3620448
+  },
+  "nodes": [
+    291169172,
+    2458044258,
+    2212955810,
+    66274435,
+    2212955809,
+    66274434,
+    66274433,
+    66274431,
+    66274429,
+    66271172
+  ],
+  "geometry": [
+    { "lat": 48.2139645, "lon": 16.3619651 },
+    { "lat": 48.2140100, "lon": 16.3620137 },
+    { "lat": 48.2140537, "lon": 16.3620374 },
+    { "lat": 48.2140810, "lon": 16.3620435 },
+    { "lat": 48.2141267, "lon": 16.3620448 },
+    { "lat": 48.2142084, "lon": 16.3620209 },
+    { "lat": 48.2142973, "lon": 16.3619822 },
+    { "lat": 48.2143701, "lon": 16.3619446 },
+    { "lat": 48.2145024, "lon": 16.3618534 },
+    { "lat": 48.2146804, "lon": 16.3617101 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "indoor": "yes",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "name": "Jonasreindl",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600",
+    "wikidata": "Q38173758"
+  }
+},
+{
+  "type": "way",
+  "id": 146320549,
+  "bounds": {
+    "minlat": 48.2293793,
+    "minlon": 16.4523600,
+    "maxlat": 48.2299605,
+    "maxlon": 16.4537933
+  },
+  "nodes": [
+    1595857076,
+    12911928127,
+    12911928128,
+    1595857080,
+    12911928129,
+    12911928130,
+    12911928131,
+    12911928132,
+    12911928133,
+    1618210422,
+    12911928134,
+    12911928135,
+    4246341990,
+    12911928136,
+    12911928137,
+    1595857075,
+    1595857983
+  ],
+  "geometry": [
+    { "lat": 48.2293793, "lon": 16.4537933 },
+    { "lat": 48.2294148, "lon": 16.4536920 },
+    { "lat": 48.2294447, "lon": 16.4536085 },
+    { "lat": 48.2294782, "lon": 16.4535167 },
+    { "lat": 48.2295089, "lon": 16.4534344 },
+    { "lat": 48.2295385, "lon": 16.4533560 },
+    { "lat": 48.2295732, "lon": 16.4532659 },
+    { "lat": 48.2296040, "lon": 16.4531872 },
+    { "lat": 48.2296341, "lon": 16.4531117 },
+    { "lat": 48.2296807, "lon": 16.4529970 },
+    { "lat": 48.2297203, "lon": 16.4529014 },
+    { "lat": 48.2297470, "lon": 16.4528382 },
+    { "lat": 48.2297769, "lon": 16.4527683 },
+    { "lat": 48.2298154, "lon": 16.4526798 },
+    { "lat": 48.2298563, "lon": 16.4525875 },
+    { "lat": 48.2299038, "lon": 16.4524824 },
+    { "lat": 48.2299605, "lon": 16.4523600 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "25",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 146320551,
+  "bounds": {
+    "minlat": 48.2293531,
+    "minlon": 16.4523476,
+    "maxlat": 48.2299300,
+    "maxlon": 16.4537716
+  },
+  "nodes": [
+    1595857078,
+    1595857074,
+    12911928116,
+    12911928117,
+    4246254364,
+    12911928118,
+    12911928119,
+    1595857081,
+    12911928120,
+    12911928121,
+    12911928122,
+    12911928123,
+    12911928124,
+    1595857077,
+    12911928125,
+    12911928126,
+    1595857073
+  ],
+  "geometry": [
+    { "lat": 48.2299300, "lon": 16.4523476 },
+    { "lat": 48.2298759, "lon": 16.4524646 },
+    { "lat": 48.2298268, "lon": 16.4525730 },
+    { "lat": 48.2297849, "lon": 16.4526678 },
+    { "lat": 48.2297475, "lon": 16.4527538 },
+    { "lat": 48.2297146, "lon": 16.4528309 },
+    { "lat": 48.2296886, "lon": 16.4528928 },
+    { "lat": 48.2296598, "lon": 16.4529622 },
+    { "lat": 48.2296169, "lon": 16.4530673 },
+    { "lat": 48.2295779, "lon": 16.4531651 },
+    { "lat": 48.2295441, "lon": 16.4532512 },
+    { "lat": 48.2295120, "lon": 16.4533350 },
+    { "lat": 48.2294806, "lon": 16.4534181 },
+    { "lat": 48.2294542, "lon": 16.4534892 },
+    { "lat": 48.2294207, "lon": 16.4535809 },
+    { "lat": 48.2293916, "lon": 16.4536619 },
+    { "lat": 48.2293531, "lon": 16.4537716 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "25",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 181756181,
+  "bounds": {
+    "minlat": 48.1854431,
+    "minlon": 16.3722728,
+    "maxlat": 48.1860567,
+    "maxlon": 16.3742236
+  },
+  "nodes": [
+    119538831,
+    4267773192,
+    4267782890,
+    2206792110,
+    4267773191,
+    3983674264,
+    2206791879
+  ],
+  "geometry": [
+    { "lat": 48.1860567, "lon": 16.3742236 },
+    { "lat": 48.1860241, "lon": 16.3741196 },
+    { "lat": 48.1859920, "lon": 16.3740173 },
+    { "lat": 48.1859426, "lon": 16.3738604 },
+    { "lat": 48.1857711, "lon": 16.3733150 },
+    { "lat": 48.1856333, "lon": 16.3728786 },
+    { "lat": 48.1854431, "lon": 16.3722728 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599944,
+  "bounds": {
+    "minlat": 48.1823792,
+    "minlon": 16.3632372,
+    "maxlat": 48.1827189,
+    "maxlon": 16.3641878
+  },
+  "nodes": [
+    2206792114,
+    2206792132,
+    4698908755
+  ],
+  "geometry": [
+    { "lat": 48.1823792, "lon": 16.3632372 },
+    { "lat": 48.1826733, "lon": 16.3640567 },
+    { "lat": 48.1827189, "lon": 16.3641878 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599945,
+  "bounds": {
+    "minlat": 48.1807202,
+    "minlon": 16.3488259,
+    "maxlat": 48.1808488,
+    "maxlon": 16.3490362
+  },
+  "nodes": [
+    2206792189,
+    2374034850,
+    2206791941
+  ],
+  "geometry": [
+    { "lat": 48.1808488, "lon": 16.3488259 },
+    { "lat": 48.1807785, "lon": 16.3489326 },
+    { "lat": 48.1807202, "lon": 16.3490362 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1;-2",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599947,
+  "bounds": {
+    "minlat": 48.1827484,
+    "minlon": 16.3641643,
+    "maxlat": 48.1832272,
+    "maxlon": 16.3655172
+  },
+  "nodes": [
+    274242684,
+    2206791983,
+    2206791892,
+    4698908756
+  ],
+  "geometry": [
+    { "lat": 48.1832272, "lon": 16.3655172 },
+    { "lat": 48.1829124, "lon": 16.3646276 },
+    { "lat": 48.1827939, "lon": 16.3642853 },
+    { "lat": 48.1827484, "lon": 16.3641643 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599952,
+  "bounds": {
+    "minlat": 48.1827189,
+    "minlon": 16.3641878,
+    "maxlat": 48.1854169,
+    "maxlon": 16.3722906
+  },
+  "nodes": [
+    4698908755,
+    2206841021,
+    2206792161,
+    2208508755,
+    2206792029,
+    2206791953,
+    2554607867,
+    2554607871,
+    2554607873,
+    2206792006,
+    2554607875,
+    2554607877,
+    2554607879,
+    2206792123
+  ],
+  "geometry": [
+    { "lat": 48.1827189, "lon": 16.3641878 },
+    { "lat": 48.1828818, "lon": 16.3646479 },
+    { "lat": 48.1831965, "lon": 16.3655368 },
+    { "lat": 48.1836627, "lon": 16.3668537 },
+    { "lat": 48.1839167, "lon": 16.3675711 },
+    { "lat": 48.1841995, "lon": 16.3683700 },
+    { "lat": 48.1845904, "lon": 16.3694742 },
+    { "lat": 48.1846832, "lon": 16.3697566 },
+    { "lat": 48.1847715, "lon": 16.3700401 },
+    { "lat": 48.1848877, "lon": 16.3704522 },
+    { "lat": 48.1849774, "lon": 16.3707937 },
+    { "lat": 48.1850811, "lon": 16.3711883 },
+    { "lat": 48.1851929, "lon": 16.3715620 },
+    { "lat": 48.1854169, "lon": 16.3722906 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599955,
+  "bounds": {
+    "minlat": 48.1854169,
+    "minlon": 16.3722906,
+    "maxlat": 48.1860020,
+    "maxlon": 16.3741448
+  },
+  "nodes": [
+    2206792123,
+    3983674263,
+    4267773190,
+    1625876777,
+    4267782990
+  ],
+  "geometry": [
+    { "lat": 48.1854169, "lon": 16.3722906 },
+    { "lat": 48.1856066, "lon": 16.3728972 },
+    { "lat": 48.1857674, "lon": 16.3734008 },
+    { "lat": 48.1859161, "lon": 16.3738722 },
+    { "lat": 48.1860020, "lon": 16.3741448 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599959,
+  "bounds": {
+    "minlat": 48.1798646,
+    "minlon": 16.3592017,
+    "maxlat": 48.1805220,
+    "maxlon": 16.3594735
+  },
+  "nodes": [
+    4698908750,
+    2206791919,
+    2565364148,
+    2565364145,
+    2206791809,
+    2565364128,
+    2565364126,
+    2565364125,
+    2206792044,
+    2565364119,
+    13103774600,
+    2206791874,
+    2565364099
+  ],
+  "geometry": [
+    { "lat": 48.1805220, "lon": 16.3592017 },
+    { "lat": 48.1804200, "lon": 16.3592811 },
+    { "lat": 48.1803040, "lon": 16.3593676 },
+    { "lat": 48.1802666, "lon": 16.3593903 },
+    { "lat": 48.1802307, "lon": 16.3594076 },
+    { "lat": 48.1801928, "lon": 16.3594241 },
+    { "lat": 48.1801551, "lon": 16.3594378 },
+    { "lat": 48.1801170, "lon": 16.3594511 },
+    { "lat": 48.1800665, "lon": 16.3594627 },
+    { "lat": 48.1800161, "lon": 16.3594698 },
+    { "lat": 48.1799662, "lon": 16.3594735 },
+    { "lat": 48.1799137, "lon": 16.3594703 },
+    { "lat": 48.1798646, "lon": 16.3594629 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599963,
+  "bounds": {
+    "minlat": 48.1808076,
+    "minlon": 16.3593269,
+    "maxlat": 48.1811201,
+    "maxlon": 16.3601863
+  },
+  "nodes": [
+    4698908751,
+    2206792192,
+    2565364231,
+    2565364232
+  ],
+  "geometry": [
+    { "lat": 48.1808076, "lon": 16.3593269 },
+    { "lat": 48.1808604, "lon": 16.3594707 },
+    { "lat": 48.1810095, "lon": 16.3598849 },
+    { "lat": 48.1811201, "lon": 16.3601863 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599973,
+  "bounds": {
+    "minlat": 48.1805220,
+    "minlon": 16.3587803,
+    "maxlat": 48.1806315,
+    "maxlon": 16.3592017
+  },
+  "nodes": [
+    4698908752,
+    2565364171,
+    2565364176,
+    2565364177,
+    2565364179,
+    2565364180,
+    2565364183,
+    2440385557,
+    2206792071,
+    2565364173,
+    2565364163,
+    2206792080,
+    2565364154,
+    4698908750
+  ],
+  "geometry": [
+    { "lat": 48.1806078, "lon": 16.3587803 },
+    { "lat": 48.1806185, "lon": 16.3588199 },
+    { "lat": 48.1806261, "lon": 16.3588586 },
+    { "lat": 48.1806304, "lon": 16.3588960 },
+    { "lat": 48.1806315, "lon": 16.3589325 },
+    { "lat": 48.1806300, "lon": 16.3589695 },
+    { "lat": 48.1806260, "lon": 16.3590008 },
+    { "lat": 48.1806196, "lon": 16.3590340 },
+    { "lat": 48.1806121, "lon": 16.3590603 },
+    { "lat": 48.1806006, "lon": 16.3590922 },
+    { "lat": 48.1805843, "lon": 16.3591245 },
+    { "lat": 48.1805666, "lon": 16.3591523 },
+    { "lat": 48.1805470, "lon": 16.3591765 },
+    { "lat": 48.1805220, "lon": 16.3592017 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "yes",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210599982,
+  "bounds": {
+    "minlat": 48.1827189,
+    "minlon": 16.3637029,
+    "maxlat": 48.1836180,
+    "maxlon": 16.3643224
+  },
+  "nodes": [
+    4698908755,
+    2513259069,
+    2513259072,
+    2513259077,
+    2513259080,
+    2513259084,
+    2206791892,
+    2513259093,
+    2513269481,
+    2513259102,
+    2513259109,
+    2513269486,
+    2513259112,
+    2513259113,
+    2513259117,
+    2206791964
+  ],
+  "geometry": [
+    { "lat": 48.1827189, "lon": 16.3641878 },
+    { "lat": 48.1827321, "lon": 16.3642202 },
+    { "lat": 48.1827396, "lon": 16.3642344 },
+    { "lat": 48.1827532, "lon": 16.3642514 },
+    { "lat": 48.1827661, "lon": 16.3642640 },
+    { "lat": 48.1827769, "lon": 16.3642760 },
+    { "lat": 48.1827939, "lon": 16.3642853 },
+    { "lat": 48.1828188, "lon": 16.3643023 },
+    { "lat": 48.1828516, "lon": 16.3643159 },
+    { "lat": 48.1828860, "lon": 16.3643216 },
+    { "lat": 48.1829174, "lon": 16.3643224 },
+    { "lat": 48.1829429, "lon": 16.3643192 },
+    { "lat": 48.1829649, "lon": 16.3643133 },
+    { "lat": 48.1829859, "lon": 16.3643050 },
+    { "lat": 48.1830160, "lon": 16.3642869 },
+    { "lat": 48.1836180, "lon": 16.3637029 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210835062,
+  "bounds": {
+    "minlat": 48.1806078,
+    "minlon": 16.3587803,
+    "maxlat": 48.1808076,
+    "maxlon": 16.3593269
+  },
+  "nodes": [
+    4698908752,
+    2206791817,
+    2206791812,
+    4698908751
+  ],
+  "geometry": [
+    { "lat": 48.1806078, "lon": 16.3587803 },
+    { "lat": 48.1806592, "lon": 16.3589208 },
+    { "lat": 48.1807601, "lon": 16.3591970 },
+    { "lat": 48.1808076, "lon": 16.3593269 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "yes",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 210835063,
+  "bounds": {
+    "minlat": 48.1805220,
+    "minlon": 16.3591487,
+    "maxlat": 48.1808384,
+    "maxlon": 16.3593258
+  },
+  "nodes": [
+    4698908753,
+    2565364228,
+    2565364225,
+    2565364223,
+    2565364222,
+    2440385561,
+    2565364216,
+    2206791812,
+    2206791855,
+    2565364209,
+    2565364205,
+    2206791932,
+    2565364193,
+    2206791982,
+    2565364168,
+    2565364160,
+    2565364156,
+    4698908750
+  ],
+  "geometry": [
+    { "lat": 48.1808384, "lon": 16.3593258 },
+    { "lat": 48.1808264, "lon": 16.3592973 },
+    { "lat": 48.1808177, "lon": 16.3592794 },
+    { "lat": 48.1808077, "lon": 16.3592611 },
+    { "lat": 48.1807976, "lon": 16.3592445 },
+    { "lat": 48.1807872, "lon": 16.3592291 },
+    { "lat": 48.1807764, "lon": 16.3592157 },
+    { "lat": 48.1807601, "lon": 16.3591970 },
+    { "lat": 48.1807318, "lon": 16.3591746 },
+    { "lat": 48.1807062, "lon": 16.3591615 },
+    { "lat": 48.1806774, "lon": 16.3591513 },
+    { "lat": 48.1806556, "lon": 16.3591493 },
+    { "lat": 48.1806315, "lon": 16.3591487 },
+    { "lat": 48.1806055, "lon": 16.3591522 },
+    { "lat": 48.1805881, "lon": 16.3591591 },
+    { "lat": 48.1805736, "lon": 16.3591663 },
+    { "lat": 48.1805537, "lon": 16.3591785 },
+    { "lat": 48.1805220, "lon": 16.3592017 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "yes",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 211323091,
+  "bounds": {
+    "minlat": 48.1827484,
+    "minlon": 16.3636670,
+    "maxlat": 48.1835968,
+    "maxlon": 16.3642683
+  },
+  "nodes": [
+    2213363759,
+    274242683,
+    1523541390,
+    2513259111,
+    2513208749,
+    2513269484,
+    2513259106,
+    2513259103,
+    2513259095,
+    2513259088,
+    2513259085,
+    2440383009,
+    2513259082,
+    2565364239,
+    2513208741,
+    2513259074,
+    4698908756
+  ],
+  "geometry": [
+    { "lat": 48.1835968, "lon": 16.3636670 },
+    { "lat": 48.1832187, "lon": 16.3640313 },
+    { "lat": 48.1830055, "lon": 16.3642385 },
+    { "lat": 48.1829844, "lon": 16.3642498 },
+    { "lat": 48.1829654, "lon": 16.3642588 },
+    { "lat": 48.1829486, "lon": 16.3642639 },
+    { "lat": 48.1829338, "lon": 16.3642676 },
+    { "lat": 48.1829108, "lon": 16.3642683 },
+    { "lat": 48.1828860, "lon": 16.3642650 },
+    { "lat": 48.1828588, "lon": 16.3642593 },
+    { "lat": 48.1828354, "lon": 16.3642503 },
+    { "lat": 48.1828156, "lon": 16.3642388 },
+    { "lat": 48.1827992, "lon": 16.3642278 },
+    { "lat": 48.1827910, "lon": 16.3642203 },
+    { "lat": 48.1827799, "lon": 16.3642079 },
+    { "lat": 48.1827682, "lon": 16.3641914 },
+    { "lat": 48.1827484, "lon": 16.3641643 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 211323092,
+  "bounds": {
+    "minlat": 48.1835968,
+    "minlon": 16.3624704,
+    "maxlat": 48.1873418,
+    "maxlon": 16.3641319
+  },
+  "nodes": [
+    9791285835,
+    2213363758,
+    2513310823,
+    2213363749,
+    2513310821,
+    2213363752,
+    2213363748,
+    2293821135,
+    2513287086,
+    2513287079,
+    2513287064,
+    2513287057,
+    2513287050,
+    2513287048,
+    2513287045,
+    1523542074,
+    2513287040,
+    2213363746,
+    2513287038,
+    2513287033,
+    2513287029,
+    2513287025,
+    2513287024,
+    2513287020,
+    2213363755,
+    2213363744,
+    2213363759
+  ],
+  "geometry": [
+    { "lat": 48.1873418, "lon": 16.3641319 },
+    { "lat": 48.1871182, "lon": 16.3639829 },
+    { "lat": 48.1869025, "lon": 16.3638335 },
+    { "lat": 48.1866991, "lon": 16.3636806 },
+    { "lat": 48.1864975, "lon": 16.3635158 },
+    { "lat": 48.1863149, "lon": 16.3633589 },
+    { "lat": 48.1861030, "lon": 16.3631734 },
+    { "lat": 48.1858766, "lon": 16.3629680 },
+    { "lat": 48.1855116, "lon": 16.3626506 },
+    { "lat": 48.1854494, "lon": 16.3626031 },
+    { "lat": 48.1853906, "lon": 16.3625647 },
+    { "lat": 48.1853309, "lon": 16.3625341 },
+    { "lat": 48.1852686, "lon": 16.3625111 },
+    { "lat": 48.1852045, "lon": 16.3624912 },
+    { "lat": 48.1851464, "lon": 16.3624780 },
+    { "lat": 48.1850921, "lon": 16.3624729 },
+    { "lat": 48.1850225, "lon": 16.3624704 },
+    { "lat": 48.1849602, "lon": 16.3624759 },
+    { "lat": 48.1848937, "lon": 16.3624908 },
+    { "lat": 48.1848383, "lon": 16.3625091 },
+    { "lat": 48.1847748, "lon": 16.3625365 },
+    { "lat": 48.1847146, "lon": 16.3625708 },
+    { "lat": 48.1846536, "lon": 16.3626116 },
+    { "lat": 48.1846125, "lon": 16.3626445 },
+    { "lat": 48.1845680, "lon": 16.3626820 },
+    { "lat": 48.1845215, "lon": 16.3627251 },
+    { "lat": 48.1835968, "lon": 16.3636670 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-2",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 215635706,
+  "bounds": {
+    "minlat": 48.2138749,
+    "minlon": 16.3611194,
+    "maxlat": 48.2146642,
+    "maxlon": 16.3617488
+  },
+  "nodes": [
+    2251114780,
+    2458036855,
+    2251114775,
+    14084283428,
+    413745254,
+    14084283427,
+    14084283429,
+    2212955799,
+    2212955798,
+    66274447,
+    2523264165,
+    2523264173,
+    66274446,
+    2458044278,
+    4698994106,
+    2458044273,
+    66274444,
+    2458044263,
+    2212955807,
+    2458044249,
+    277838166,
+    2458044246,
+    14084250172,
+    14084250173,
+    14084250174,
+    14084250175,
+    14084283405
+  ],
+  "geometry": [
+    { "lat": 48.2146642, "lon": 16.3616748 },
+    { "lat": 48.2146410, "lon": 16.3616947 },
+    { "lat": 48.2146125, "lon": 16.3617145 },
+    { "lat": 48.2145826, "lon": 16.3617298 },
+    { "lat": 48.2145514, "lon": 16.3617416 },
+    { "lat": 48.2145152, "lon": 16.3617488 },
+    { "lat": 48.2144832, "lon": 16.3617486 },
+    { "lat": 48.2144535, "lon": 16.3617424 },
+    { "lat": 48.2144183, "lon": 16.3617293 },
+    { "lat": 48.2143885, "lon": 16.3617136 },
+    { "lat": 48.2143534, "lon": 16.3616881 },
+    { "lat": 48.2143238, "lon": 16.3616579 },
+    { "lat": 48.2142935, "lon": 16.3616184 },
+    { "lat": 48.2142698, "lon": 16.3615759 },
+    { "lat": 48.2141337, "lon": 16.3612896 },
+    { "lat": 48.2141061, "lon": 16.3612302 },
+    { "lat": 48.2140904, "lon": 16.3612044 },
+    { "lat": 48.2140729, "lon": 16.3611815 },
+    { "lat": 48.2140537, "lon": 16.3611618 },
+    { "lat": 48.2140331, "lon": 16.3611456 },
+    { "lat": 48.2140114, "lon": 16.3611331 },
+    { "lat": 48.2139889, "lon": 16.3611246 },
+    { "lat": 48.2139659, "lon": 16.3611200 },
+    { "lat": 48.2139426, "lon": 16.3611194 },
+    { "lat": 48.2139195, "lon": 16.3611230 },
+    { "lat": 48.2138968, "lon": 16.3611305 },
+    { "lat": 48.2138749, "lon": 16.3611420 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "indoor": "yes",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "15",
+    "name": "Jonasreindl",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600",
+    "wikidata": "Q38173758"
+  }
+},
+{
+  "type": "way",
+  "id": 235963678,
+  "bounds": {
+    "minlat": 48.1798706,
+    "minlon": 16.3502983,
+    "maxlat": 48.1802852,
+    "maxlon": 16.3576831
+  },
+  "nodes": [
+    2440399111,
+    2206792089,
+    2565364123,
+    2565364122,
+    2440399107,
+    2440399105,
+    2565364106,
+    2565364105,
+    292669297,
+    2565364103,
+    2565364104,
+    274242677,
+    2565364108,
+    2565364111,
+    2565364113,
+    2565364114,
+    2440399109,
+    2565364130,
+    2206792037,
+    2565364136,
+    2565364138,
+    2565364139,
+    11143217810,
+    2565364141,
+    11143217809,
+    274242676
+  ],
+  "geometry": [
+    { "lat": 48.1802730, "lon": 16.3576831 },
+    { "lat": 48.1801540, "lon": 16.3572543 },
+    { "lat": 48.1800919, "lon": 16.3570138 },
+    { "lat": 48.1800456, "lon": 16.3568188 },
+    { "lat": 48.1800023, "lon": 16.3566140 },
+    { "lat": 48.1799625, "lon": 16.3563946 },
+    { "lat": 48.1799275, "lon": 16.3561701 },
+    { "lat": 48.1799030, "lon": 16.3559694 },
+    { "lat": 48.1798903, "lon": 16.3558413 },
+    { "lat": 48.1798823, "lon": 16.3557155 },
+    { "lat": 48.1798764, "lon": 16.3555868 },
+    { "lat": 48.1798718, "lon": 16.3554531 },
+    { "lat": 48.1798706, "lon": 16.3553104 },
+    { "lat": 48.1798755, "lon": 16.3551407 },
+    { "lat": 48.1798838, "lon": 16.3549713 },
+    { "lat": 48.1798937, "lon": 16.3548019 },
+    { "lat": 48.1801658, "lon": 16.3509890 },
+    { "lat": 48.1801735, "lon": 16.3508868 },
+    { "lat": 48.1801812, "lon": 16.3507998 },
+    { "lat": 48.1801899, "lon": 16.3507231 },
+    { "lat": 48.1801993, "lon": 16.3506519 },
+    { "lat": 48.1802083, "lon": 16.3505932 },
+    { "lat": 48.1802206, "lon": 16.3505278 },
+    { "lat": 48.1802378, "lon": 16.3504575 },
+    { "lat": 48.1802613, "lon": 16.3503714 },
+    { "lat": 48.1802852, "lon": 16.3502983 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 235963679,
+  "bounds": {
+    "minlat": 48.1798355,
+    "minlon": 16.3502747,
+    "maxlat": 48.1802534,
+    "maxlon": 16.3577051
+  },
+  "nodes": [
+    2206791823,
+    11143143091,
+    11143217808,
+    11143217807,
+    2565364132,
+    2565364131,
+    2206791984,
+    2206792164,
+    2565364101,
+    2565364097,
+    2565364096,
+    2565364094,
+    2565364093,
+    2565364090,
+    2565364088,
+    2565364091,
+    2206791938,
+    2565364102,
+    2565364107,
+    2440399106,
+    2565364118,
+    2565364121,
+    2206791994,
+    2565364137
+  ],
+  "geometry": [
+    { "lat": 48.1802534, "lon": 16.3502747 },
+    { "lat": 48.1802295, "lon": 16.3503496 },
+    { "lat": 48.1802059, "lon": 16.3504288 },
+    { "lat": 48.1801871, "lon": 16.3505064 },
+    { "lat": 48.1801704, "lon": 16.3505915 },
+    { "lat": 48.1801555, "lon": 16.3506958 },
+    { "lat": 48.1801436, "lon": 16.3507999 },
+    { "lat": 48.1801381, "lon": 16.3508767 },
+    { "lat": 48.1798591, "lon": 16.3548019 },
+    { "lat": 48.1798505, "lon": 16.3549612 },
+    { "lat": 48.1798404, "lon": 16.3551344 },
+    { "lat": 48.1798355, "lon": 16.3553146 },
+    { "lat": 48.1798367, "lon": 16.3554674 },
+    { "lat": 48.1798405, "lon": 16.3555940 },
+    { "lat": 48.1798444, "lon": 16.3557091 },
+    { "lat": 48.1798537, "lon": 16.3558408 },
+    { "lat": 48.1798676, "lon": 16.3559794 },
+    { "lat": 48.1798925, "lon": 16.3561807 },
+    { "lat": 48.1799276, "lon": 16.3564091 },
+    { "lat": 48.1799672, "lon": 16.3566273 },
+    { "lat": 48.1800107, "lon": 16.3568328 },
+    { "lat": 48.1800569, "lon": 16.3570293 },
+    { "lat": 48.1801210, "lon": 16.3572763 },
+    { "lat": 48.1802457, "lon": 16.3577051 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 235963680,
+  "bounds": {
+    "minlat": 48.1802852,
+    "minlon": 16.3494234,
+    "maxlat": 48.1805818,
+    "maxlon": 16.3502983
+  },
+  "nodes": [
+    274242676,
+    1606447017,
+    2374034845
+  ],
+  "geometry": [
+    { "lat": 48.1802852, "lon": 16.3502983 },
+    { "lat": 48.1804849, "lon": 16.3497092 },
+    { "lat": 48.1805818, "lon": 16.3494234 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-2",
+    "level": "-2",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 235963682,
+  "bounds": {
+    "minlat": 48.1802534,
+    "minlon": 16.3494133,
+    "maxlat": 48.1805516,
+    "maxlon": 16.3502747
+  },
+  "nodes": [
+    2374034843,
+    2206792167,
+    2206791823
+  ],
+  "geometry": [
+    { "lat": 48.1805516, "lon": 16.3494133 },
+    { "lat": 48.1804786, "lon": 16.3496240 },
+    { "lat": 48.1802534, "lon": 16.3502747 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-2",
+    "level": "-2",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 245538046,
+  "bounds": {
+    "minlat": 48.1854982,
+    "minlon": 16.3626921,
+    "maxlat": 48.1877582,
+    "maxlon": 16.3644248
+  },
+  "nodes": [
+    2513287082,
+    2213363753,
+    2206807353,
+    2206807361,
+    2513310820,
+    2513310822,
+    2206807352,
+    2513310824,
+    2206807357,
+    2213363750,
+    2206807356,
+    2206807360
+  ],
+  "geometry": [
+    { "lat": 48.1854982, "lon": 16.3626921 },
+    { "lat": 48.1858612, "lon": 16.3630063 },
+    { "lat": 48.1860859, "lon": 16.3632116 },
+    { "lat": 48.1862975, "lon": 16.3633965 },
+    { "lat": 48.1864777, "lon": 16.3635566 },
+    { "lat": 48.1866624, "lon": 16.3637069 },
+    { "lat": 48.1868267, "lon": 16.3638309 },
+    { "lat": 48.1870099, "lon": 16.3639610 },
+    { "lat": 48.1871675, "lon": 16.3640657 },
+    { "lat": 48.1873291, "lon": 16.3641712 },
+    { "lat": 48.1875150, "lon": 16.3642851 },
+    { "lat": 48.1877582, "lon": 16.3644248 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-2",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 248710590,
+  "bounds": {
+    "minlat": 48.1840186,
+    "minlon": 16.3804226,
+    "maxlat": 48.1850572,
+    "maxlon": 16.3807595
+  },
+  "nodes": [
+    3780704696,
+    2969670952,
+    3124681408,
+    1921462767
+  ],
+  "geometry": [
+    { "lat": 48.1840186, "lon": 16.3804226 },
+    { "lat": 48.1844980, "lon": 16.3805781 },
+    { "lat": 48.1845992, "lon": 16.3806109 },
+    { "lat": 48.1850572, "lon": 16.3807595 }
+  ],
+  "tags": {
+    "access": "official",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "level": "0",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "psv": "yes",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 248710593,
+  "bounds": {
+    "minlat": 48.1840268,
+    "minlon": 16.3803788,
+    "maxlat": 48.1850655,
+    "maxlon": 16.3807168
+  },
+  "nodes": [
+    1921462763,
+    2969670953,
+    3124681381,
+    1921462773
+  ],
+  "geometry": [
+    { "lat": 48.1850655, "lon": 16.3807168 },
+    { "lat": 48.1847025, "lon": 16.3805987 },
+    { "lat": 48.1846059, "lon": 16.3805672 },
+    { "lat": 48.1840268, "lon": 16.3803788 }
+  ],
+  "tags": {
+    "access": "official",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "level": "0",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "psv": "yes",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965107,
+  "bounds": {
+    "minlat": 48.2365810,
+    "minlon": 16.3663925,
+    "maxlat": 48.2373918,
+    "maxlon": 16.3665218
+  },
+  "nodes": [
+    4728479207,
+    2589660529
+  ],
+  "geometry": [
+    { "lat": 48.2373918, "lon": 16.3665218 },
+    { "lat": 48.2365810, "lon": 16.3663925 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "11",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965109,
+  "bounds": {
+    "minlat": 48.2365744,
+    "minlon": 16.3664817,
+    "maxlat": 48.2373856,
+    "maxlon": 16.3666063
+  },
+  "nodes": [
+    4728479205,
+    2589660528
+  ],
+  "geometry": [
+    { "lat": 48.2373856, "lon": 16.3666063 },
+    { "lat": 48.2365744, "lon": 16.3664817 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "13",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965112,
+  "bounds": {
+    "minlat": 48.2365880,
+    "minlon": 16.3662970,
+    "maxlat": 48.2373995,
+    "maxlon": 16.3664300
+  },
+  "nodes": [
+    4728479209,
+    2589660530
+  ],
+  "geometry": [
+    { "lat": 48.2373995, "lon": 16.3664300 },
+    { "lat": 48.2365880, "lon": 16.3662970 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965114,
+  "bounds": {
+    "minlat": 48.2365941,
+    "minlon": 16.3662141,
+    "maxlat": 48.2374031,
+    "maxlon": 16.3663454
+  },
+  "nodes": [
+    4728479211,
+    2589660531
+  ],
+  "geometry": [
+    { "lat": 48.2374031, "lon": 16.3663454 },
+    { "lat": 48.2365941, "lon": 16.3662141 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965115,
+  "bounds": {
+    "minlat": 48.2365711,
+    "minlon": 16.3665276,
+    "maxlat": 48.2373826,
+    "maxlon": 16.3666509
+  },
+  "nodes": [
+    4728479204,
+    2589660527
+  ],
+  "geometry": [
+    { "lat": 48.2373826, "lon": 16.3666509 },
+    { "lat": 48.2365711, "lon": 16.3665276 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "14",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965117,
+  "bounds": {
+    "minlat": 48.2365286,
+    "minlon": 16.3671057,
+    "maxlat": 48.2373432,
+    "maxlon": 16.3672311
+  },
+  "nodes": [
+    4728479073,
+    2589660519
+  ],
+  "geometry": [
+    { "lat": 48.2373432, "lon": 16.3672311 },
+    { "lat": 48.2365286, "lon": 16.3671057 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965119,
+  "bounds": {
+    "minlat": 48.2366010,
+    "minlon": 16.3661197,
+    "maxlat": 48.2374068,
+    "maxlon": 16.3662636
+  },
+  "nodes": [
+    4728479213,
+    2589660533
+  ],
+  "geometry": [
+    { "lat": 48.2374068, "lon": 16.3662636 },
+    { "lat": 48.2366010, "lon": 16.3661197 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965120,
+  "bounds": {
+    "minlat": 48.2365384,
+    "minlon": 16.3669727,
+    "maxlat": 48.2373505,
+    "maxlon": 16.3670973
+  },
+  "nodes": [
+    4728479076,
+    2589660521
+  ],
+  "geometry": [
+    { "lat": 48.2373505, "lon": 16.3670973 },
+    { "lat": 48.2365384, "lon": 16.3669727 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965121,
+  "bounds": {
+    "minlat": 48.2365447,
+    "minlon": 16.3668870,
+    "maxlat": 48.2373569,
+    "maxlon": 16.3670046
+  },
+  "nodes": [
+    4728479078,
+    2589660523
+  ],
+  "geometry": [
+    { "lat": 48.2373569, "lon": 16.3670046 },
+    { "lat": 48.2365447, "lon": 16.3668870 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965124,
+  "bounds": {
+    "minlat": 48.2366108,
+    "minlon": 16.3659868,
+    "maxlat": 48.2373130,
+    "maxlon": 16.3661116
+  },
+  "nodes": [
+    4728479216,
+    2589660535
+  ],
+  "geometry": [
+    { "lat": 48.2373130, "lon": 16.3661116 },
+    { "lat": 48.2366108, "lon": 16.3659868 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965127,
+  "bounds": {
+    "minlat": 48.2365516,
+    "minlon": 16.3667924,
+    "maxlat": 48.2373651,
+    "maxlon": 16.3669132
+  },
+  "nodes": [
+    4728479080,
+    4728479086,
+    4728479084,
+    2589660525
+  ],
+  "geometry": [
+    { "lat": 48.2373651, "lon": 16.3669132 },
+    { "lat": 48.2372469, "lon": 16.3668963 },
+    { "lat": 48.2372328, "lon": 16.3668943 },
+    { "lat": 48.2365516, "lon": 16.3667924 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965128,
+  "bounds": {
+    "minlat": 48.2365978,
+    "minlon": 16.3661625,
+    "maxlat": 48.2374053,
+    "maxlon": 16.3663032
+  },
+  "nodes": [
+    4728479212,
+    2589660532
+  ],
+  "geometry": [
+    { "lat": 48.2374053, "lon": 16.3663032 },
+    { "lat": 48.2365978, "lon": 16.3661625 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 252965129,
+  "bounds": {
+    "minlat": 48.2365253,
+    "minlon": 16.3671511,
+    "maxlat": 48.2373398,
+    "maxlon": 16.3672749
+  },
+  "nodes": [
+    4728479072,
+    2589660518
+  ],
+  "geometry": [
+    { "lat": 48.2373398, "lon": 16.3672749 },
+    { "lat": 48.2365253, "lon": 16.3671511 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "10",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 380112744,
+  "bounds": {
+    "minlat": 48.2137525,
+    "minlon": 16.3611420,
+    "maxlat": 48.2139645,
+    "maxlon": 16.3619651
+  },
+  "nodes": [
+    14084283405,
+    2458044245,
+    2458044244,
+    66274442,
+    2458044243,
+    2523264178,
+    2458044242,
+    277838167,
+    14084283406,
+    14084283407,
+    14084283408,
+    14084283409,
+    2458044241,
+    66274441,
+    2523264195,
+    2523264205,
+    66274438,
+    4698994107,
+    2523264193,
+    291169172
+  ],
+  "geometry": [
+    { "lat": 48.2138749, "lon": 16.3611420 },
+    { "lat": 48.2138549, "lon": 16.3611565 },
+    { "lat": 48.2138361, "lon": 16.3611742 },
+    { "lat": 48.2138188, "lon": 16.3611950 },
+    { "lat": 48.2138030, "lon": 16.3612185 },
+    { "lat": 48.2137892, "lon": 16.3612445 },
+    { "lat": 48.2137773, "lon": 16.3612726 },
+    { "lat": 48.2137676, "lon": 16.3613026 },
+    { "lat": 48.2137602, "lon": 16.3613340 },
+    { "lat": 48.2137552, "lon": 16.3613664 },
+    { "lat": 48.2137526, "lon": 16.3613995 },
+    { "lat": 48.2137525, "lon": 16.3614327 },
+    { "lat": 48.2137548, "lon": 16.3614659 },
+    { "lat": 48.2137596, "lon": 16.3614984 },
+    { "lat": 48.2137668, "lon": 16.3615299 },
+    { "lat": 48.2137762, "lon": 16.3615600 },
+    { "lat": 48.2137879, "lon": 16.3615883 },
+    { "lat": 48.2138152, "lon": 16.3616487 },
+    { "lat": 48.2139313, "lon": 16.3619052 },
+    { "lat": 48.2139645, "lon": 16.3619651 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "indoor": "yes",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "name": "Jonasreindl",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600",
+    "wikidata": "Q38173758"
+  }
+},
+{
+  "type": "way",
+  "id": 383483150,
+  "bounds": {
+    "minlat": 48.1776531,
+    "minlon": 16.3724901,
+    "maxlat": 48.1781583,
+    "maxlon": 16.3725604
+  },
+  "nodes": [
+    11753806010,
+    928623299
+  ],
+  "geometry": [
+    { "lat": 48.1776531, "lon": 16.3724901 },
+    { "lat": 48.1781583, "lon": 16.3725604 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483153,
+  "bounds": {
+    "minlat": 48.1776496,
+    "minlon": 16.3725548,
+    "maxlat": 48.1781545,
+    "maxlon": 16.3726194
+  },
+  "nodes": [
+    11753806011,
+    928623304
+  ],
+  "geometry": [
+    { "lat": 48.1776496, "lon": 16.3725548 },
+    { "lat": 48.1781545, "lon": 16.3726194 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483155,
+  "bounds": {
+    "minlat": 48.1776469,
+    "minlon": 16.3726054,
+    "maxlat": 48.1780677,
+    "maxlon": 16.3726607
+  },
+  "nodes": [
+    11753806012,
+    928623323
+  ],
+  "geometry": [
+    { "lat": 48.1776469, "lon": 16.3726054 },
+    { "lat": 48.1780677, "lon": 16.3726607 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483157,
+  "bounds": {
+    "minlat": 48.1776445,
+    "minlon": 16.3726494,
+    "maxlat": 48.1780656,
+    "maxlon": 16.3727039
+  },
+  "nodes": [
+    11753806013,
+    1611035444
+  ],
+  "geometry": [
+    { "lat": 48.1776445, "lon": 16.3726494 },
+    { "lat": 48.1780656, "lon": 16.3727039 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483159,
+  "bounds": {
+    "minlat": 48.1776423,
+    "minlon": 16.3726906,
+    "maxlat": 48.1780625,
+    "maxlon": 16.3727469
+  },
+  "nodes": [
+    11753806014,
+    1611012949
+  ],
+  "geometry": [
+    { "lat": 48.1776423, "lon": 16.3726906 },
+    { "lat": 48.1780625, "lon": 16.3727469 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483161,
+  "bounds": {
+    "minlat": 48.1776393,
+    "minlon": 16.3727458,
+    "maxlat": 48.1780595,
+    "maxlon": 16.3728010
+  },
+  "nodes": [
+    11753806015,
+    928623317
+  ],
+  "geometry": [
+    { "lat": 48.1776393, "lon": 16.3727458 },
+    { "lat": 48.1780595, "lon": 16.3728010 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483163,
+  "bounds": {
+    "minlat": 48.1776370,
+    "minlon": 16.3727873,
+    "maxlat": 48.1780569,
+    "maxlon": 16.3728415
+  },
+  "nodes": [
+    11753806016,
+    1611012939
+  ],
+  "geometry": [
+    { "lat": 48.1776370, "lon": 16.3727873 },
+    { "lat": 48.1780569, "lon": 16.3728415 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483165,
+  "bounds": {
+    "minlat": 48.1776347,
+    "minlon": 16.3728302,
+    "maxlat": 48.1780541,
+    "maxlon": 16.3728832
+  },
+  "nodes": [
+    11753806017,
+    928623327
+  ],
+  "geometry": [
+    { "lat": 48.1776347, "lon": 16.3728302 },
+    { "lat": 48.1780541, "lon": 16.3728832 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483178,
+  "bounds": {
+    "minlat": 48.1774847,
+    "minlon": 16.3704536,
+    "maxlat": 48.1775716,
+    "maxlon": 16.3718778
+  },
+  "nodes": [
+    123721810,
+    928623337
+  ],
+  "geometry": [
+    { "lat": 48.1774847, "lon": 16.3718778 },
+    { "lat": 48.1775716, "lon": 16.3704536 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483179,
+  "bounds": {
+    "minlat": 48.1775124,
+    "minlon": 16.3704580,
+    "maxlat": 48.1775983,
+    "maxlon": 16.3718817
+  },
+  "nodes": [
+    930758559,
+    930758569
+  ],
+  "geometry": [
+    { "lat": 48.1775124, "lon": 16.3718817 },
+    { "lat": 48.1775983, "lon": 16.3704580 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483180,
+  "bounds": {
+    "minlat": 48.1775762,
+    "minlon": 16.3704678,
+    "maxlat": 48.1776608,
+    "maxlon": 16.3718908
+  },
+  "nodes": [
+    848380848,
+    928623338
+  ],
+  "geometry": [
+    { "lat": 48.1775762, "lon": 16.3718908 },
+    { "lat": 48.1776608, "lon": 16.3704678 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483181,
+  "bounds": {
+    "minlat": 48.1776043,
+    "minlon": 16.3704730,
+    "maxlat": 48.1776931,
+    "maxlon": 16.3718948
+  },
+  "nodes": [
+    3867573765,
+    930758500
+  ],
+  "geometry": [
+    { "lat": 48.1776043, "lon": 16.3718948 },
+    { "lat": 48.1776931, "lon": 16.3704730 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483182,
+  "bounds": {
+    "minlat": 48.1776342,
+    "minlon": 16.3704768,
+    "maxlat": 48.1777202,
+    "maxlon": 16.3718990
+  },
+  "nodes": [
+    1611012898,
+    1611012905
+  ],
+  "geometry": [
+    { "lat": 48.1776342, "lon": 16.3718990 },
+    { "lat": 48.1777202, "lon": 16.3704768 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483183,
+  "bounds": {
+    "minlat": 48.1776679,
+    "minlon": 16.3704819,
+    "maxlat": 48.1777531,
+    "maxlon": 16.3719038
+  },
+  "nodes": [
+    3867573766,
+    123723476
+  ],
+  "geometry": [
+    { "lat": 48.1776679, "lon": 16.3719038 },
+    { "lat": 48.1777531, "lon": 16.3704819 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483184,
+  "bounds": {
+    "minlat": 48.1776949,
+    "minlon": 16.3704866,
+    "maxlat": 48.1777809,
+    "maxlon": 16.3719076
+  },
+  "nodes": [
+    3867573767,
+    930758439
+  ],
+  "geometry": [
+    { "lat": 48.1776949, "lon": 16.3719076 },
+    { "lat": 48.1777809, "lon": 16.3704866 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483185,
+  "bounds": {
+    "minlat": 48.1777252,
+    "minlon": 16.3704905,
+    "maxlat": 48.1778096,
+    "maxlon": 16.3719119
+  },
+  "nodes": [
+    3867573768,
+    928623339
+  ],
+  "geometry": [
+    { "lat": 48.1777252, "lon": 16.3719119 },
+    { "lat": 48.1778096, "lon": 16.3704905 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483189,
+  "bounds": {
+    "minlat": 48.1778014,
+    "minlon": 16.3705025,
+    "maxlat": 48.1778846,
+    "maxlon": 16.3719228
+  },
+  "nodes": [
+    3867573770,
+    1770714693
+  ],
+  "geometry": [
+    { "lat": 48.1778014, "lon": 16.3719228 },
+    { "lat": 48.1778846, "lon": 16.3705025 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483190,
+  "bounds": {
+    "minlat": 48.1778316,
+    "minlon": 16.3705069,
+    "maxlat": 48.1779133,
+    "maxlon": 16.3719271
+  },
+  "nodes": [
+    3867573771,
+    1611035425
+  ],
+  "geometry": [
+    { "lat": 48.1778316, "lon": 16.3719271 },
+    { "lat": 48.1779133, "lon": 16.3705069 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483191,
+  "bounds": {
+    "minlat": 48.1778661,
+    "minlon": 16.3705120,
+    "maxlat": 48.1779444,
+    "maxlon": 16.3719320
+  },
+  "nodes": [
+    123723178,
+    928623340
+  ],
+  "geometry": [
+    { "lat": 48.1778661, "lon": 16.3719320 },
+    { "lat": 48.1779444, "lon": 16.3705120 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483192,
+  "bounds": {
+    "minlat": 48.1778937,
+    "minlon": 16.3705169,
+    "maxlat": 48.1779755,
+    "maxlon": 16.3719359
+  },
+  "nodes": [
+    3867573772,
+    930758302
+  ],
+  "geometry": [
+    { "lat": 48.1778937, "lon": 16.3719359 },
+    { "lat": 48.1779755, "lon": 16.3705169 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483193,
+  "bounds": {
+    "minlat": 48.1779212,
+    "minlon": 16.3705212,
+    "maxlat": 48.1780029,
+    "maxlon": 16.3719398
+  },
+  "nodes": [
+    1770714702,
+    1770714710
+  ],
+  "geometry": [
+    { "lat": 48.1779212, "lon": 16.3719398 },
+    { "lat": 48.1780029, "lon": 16.3705212 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483194,
+  "bounds": {
+    "minlat": 48.1779570,
+    "minlon": 16.3705259,
+    "maxlat": 48.1780350,
+    "maxlon": 16.3719449
+  },
+  "nodes": [
+    3867573773,
+    930758121
+  ],
+  "geometry": [
+    { "lat": 48.1779570, "lon": 16.3719449 },
+    { "lat": 48.1780350, "lon": 16.3705259 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483195,
+  "bounds": {
+    "minlat": 48.1779854,
+    "minlon": 16.3705302,
+    "maxlat": 48.1780617,
+    "maxlon": 16.3719489
+  },
+  "nodes": [
+    1770714711,
+    1770714715
+  ],
+  "geometry": [
+    { "lat": 48.1779854, "lon": 16.3719489 },
+    { "lat": 48.1780617, "lon": 16.3705302 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483196,
+  "bounds": {
+    "minlat": 48.1780118,
+    "minlon": 16.3705347,
+    "maxlat": 48.1780900,
+    "maxlon": 16.3719526
+  },
+  "nodes": [
+    930758225,
+    930758241
+  ],
+  "geometry": [
+    { "lat": 48.1780118, "lon": 16.3719526 },
+    { "lat": 48.1780900, "lon": 16.3705347 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "10",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483197,
+  "bounds": {
+    "minlat": 48.1777723,
+    "minlon": 16.3704985,
+    "maxlat": 48.1778565,
+    "maxlon": 16.3719186
+  },
+  "nodes": [
+    3867573769,
+    1611012927
+  ],
+  "geometry": [
+    { "lat": 48.1777723, "lon": 16.3719186 },
+    { "lat": 48.1778565, "lon": 16.3704985 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483198,
+  "bounds": {
+    "minlat": 48.1782941,
+    "minlon": 16.3705757,
+    "maxlat": 48.1783531,
+    "maxlon": 16.3717321
+  },
+  "nodes": [
+    3867573774,
+    1611035507
+  ],
+  "geometry": [
+    { "lat": 48.1782941, "lon": 16.3717321 },
+    { "lat": 48.1783531, "lon": 16.3705757 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483199,
+  "bounds": {
+    "minlat": 48.1782652,
+    "minlon": 16.3705709,
+    "maxlat": 48.1783223,
+    "maxlon": 16.3717282
+  },
+  "nodes": [
+    3867573775,
+    930758759
+  ],
+  "geometry": [
+    { "lat": 48.1782652, "lon": 16.3717282 },
+    { "lat": 48.1783223, "lon": 16.3705709 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483200,
+  "bounds": {
+    "minlat": 48.1782280,
+    "minlon": 16.3705651,
+    "maxlat": 48.1782867,
+    "maxlon": 16.3717232
+  },
+  "nodes": [
+    3867573776,
+    930758933
+  ],
+  "geometry": [
+    { "lat": 48.1782280, "lon": 16.3717232 },
+    { "lat": 48.1782867, "lon": 16.3705651 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483201,
+  "bounds": {
+    "minlat": 48.1781989,
+    "minlon": 16.3705604,
+    "maxlat": 48.1782562,
+    "maxlon": 16.3717192
+  },
+  "nodes": [
+    1611012963,
+    1611012965
+  ],
+  "geometry": [
+    { "lat": 48.1781989, "lon": 16.3717192 },
+    { "lat": 48.1782562, "lon": 16.3705604 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483202,
+  "bounds": {
+    "minlat": 48.1781688,
+    "minlon": 16.3705557,
+    "maxlat": 48.1782267,
+    "maxlon": 16.3717152
+  },
+  "nodes": [
+    930758891,
+    930758901
+  ],
+  "geometry": [
+    { "lat": 48.1781688, "lon": 16.3717152 },
+    { "lat": 48.1782267, "lon": 16.3705557 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483203,
+  "bounds": {
+    "minlat": 48.1781351,
+    "minlon": 16.3705510,
+    "maxlat": 48.1781956,
+    "maxlon": 16.3717106
+  },
+  "nodes": [
+    3867573777,
+    930758878
+  ],
+  "geometry": [
+    { "lat": 48.1781351, "lon": 16.3717106 },
+    { "lat": 48.1781956, "lon": 16.3705510 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483204,
+  "bounds": {
+    "minlat": 48.1781059,
+    "minlon": 16.3705474,
+    "maxlat": 48.1781700,
+    "maxlon": 16.3717067
+  },
+  "nodes": [
+    1611012955,
+    930758824
+  ],
+  "geometry": [
+    { "lat": 48.1781059, "lon": 16.3717067 },
+    { "lat": 48.1781700, "lon": 16.3705474 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483205,
+  "bounds": {
+    "minlat": 48.1780789,
+    "minlon": 16.3705429,
+    "maxlat": 48.1781426,
+    "maxlon": 16.3717031
+  },
+  "nodes": [
+    3867573778,
+    930758775
+  ],
+  "geometry": [
+    { "lat": 48.1780789, "lon": 16.3717031 },
+    { "lat": 48.1781426, "lon": 16.3705429 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 383483206,
+  "bounds": {
+    "minlat": 48.1775429,
+    "minlon": 16.3704629,
+    "maxlat": 48.1776290,
+    "maxlon": 16.3718861
+  },
+  "nodes": [
+    1611035299,
+    1611035322
+  ],
+  "geometry": [
+    { "lat": 48.1775429, "lon": 16.3718861 },
+    { "lat": 48.1776290, "lon": 16.3704629 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 476289921,
+  "bounds": {
+    "minlat": 48.2137801,
+    "minlon": 16.3611795,
+    "maxlat": 48.2141337,
+    "maxlon": 16.3616487
+  },
+  "nodes": [
+    4698994106,
+    14084283410,
+    14084283411,
+    14084283412,
+    4698994097,
+    14084283413,
+    4698994098,
+    14084283414,
+    4698994099,
+    14084283415,
+    4698994100,
+    14084283416,
+    4698994101,
+    14084283417,
+    4698994102,
+    14084283418,
+    4698994103,
+    14084283419,
+    4698994104,
+    14084283420,
+    4698994105,
+    14084283421,
+    14084283422,
+    14084283423,
+    14084283424,
+    14084283425,
+    14084283426,
+    4698994107
+  ],
+  "geometry": [
+    { "lat": 48.2141337, "lon": 16.3612896 },
+    { "lat": 48.2141181, "lon": 16.3612644 },
+    { "lat": 48.2141005, "lon": 16.3612415 },
+    { "lat": 48.2140813, "lon": 16.3612219 },
+    { "lat": 48.2140607, "lon": 16.3612057 },
+    { "lat": 48.2140390, "lon": 16.3611932 },
+    { "lat": 48.2140165, "lon": 16.3611846 },
+    { "lat": 48.2139935, "lon": 16.3611800 },
+    { "lat": 48.2139702, "lon": 16.3611795 },
+    { "lat": 48.2139471, "lon": 16.3611831 },
+    { "lat": 48.2139244, "lon": 16.3611906 },
+    { "lat": 48.2139025, "lon": 16.3612021 },
+    { "lat": 48.2138825, "lon": 16.3612166 },
+    { "lat": 48.2138637, "lon": 16.3612343 },
+    { "lat": 48.2138464, "lon": 16.3612550 },
+    { "lat": 48.2138307, "lon": 16.3612786 },
+    { "lat": 48.2138168, "lon": 16.3613046 },
+    { "lat": 48.2138049, "lon": 16.3613327 },
+    { "lat": 48.2137953, "lon": 16.3613627 },
+    { "lat": 48.2137879, "lon": 16.3613940 },
+    { "lat": 48.2137828, "lon": 16.3614265 },
+    { "lat": 48.2137802, "lon": 16.3614595 },
+    { "lat": 48.2137801, "lon": 16.3614928 },
+    { "lat": 48.2137824, "lon": 16.3615259 },
+    { "lat": 48.2137872, "lon": 16.3615584 },
+    { "lat": 48.2137944, "lon": 16.3615900 },
+    { "lat": 48.2138038, "lon": 16.3616201 },
+    { "lat": 48.2138152, "lon": 16.3616487 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "indoor": "yes",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "name": "Jonasreindl",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600",
+    "wikidata": "Q38173758"
+  }
+},
+{
+  "type": "way",
+  "id": 479804528,
+  "bounds": {
+    "minlat": 48.2365482,
+    "minlon": 16.3668390,
+    "maxlat": 48.2373613,
+    "maxlon": 16.3669576
+  },
+  "nodes": [
+    2589660524,
+    4728479085,
+    4728479079
+  ],
+  "geometry": [
+    { "lat": 48.2365482, "lon": 16.3668390 },
+    { "lat": 48.2372367, "lon": 16.3669402 },
+    { "lat": 48.2373613, "lon": 16.3669576 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 479804544,
+  "bounds": {
+    "minlat": 48.2365914,
+    "minlon": 16.3662510,
+    "maxlat": 48.2374012,
+    "maxlon": 16.3663857
+  },
+  "nodes": [
+    1525320871,
+    4728479210
+  ],
+  "geometry": [
+    { "lat": 48.2365914, "lon": 16.3662510 },
+    { "lat": 48.2374012, "lon": 16.3663857 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 479804551,
+  "bounds": {
+    "minlat": 48.2365682,
+    "minlon": 16.3665672,
+    "maxlat": 48.2373806,
+    "maxlon": 16.3666971
+  },
+  "nodes": [
+    1525320872,
+    4728479203
+  ],
+  "geometry": [
+    { "lat": 48.2365682, "lon": 16.3665672 },
+    { "lat": 48.2373806, "lon": 16.3666971 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "15",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 498110269,
+  "bounds": {
+    "minlat": 48.1811201,
+    "minlon": 16.3601863,
+    "maxlat": 48.1823792,
+    "maxlon": 16.3632372
+  },
+  "nodes": [
+    2565364232,
+    2565364234,
+    2206791960,
+    2206791915,
+    2565364236,
+    2565364237,
+    2206792004,
+    2206792114
+  ],
+  "geometry": [
+    { "lat": 48.1811201, "lon": 16.3601863 },
+    { "lat": 48.1812992, "lon": 16.3606218 },
+    { "lat": 48.1814996, "lon": 16.3610753 },
+    { "lat": 48.1817388, "lon": 16.3616008 },
+    { "lat": 48.1818730, "lon": 16.3619150 },
+    { "lat": 48.1820170, "lon": 16.3622724 },
+    { "lat": 48.1821487, "lon": 16.3626241 },
+    { "lat": 48.1823792, "lon": 16.3632372 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 498110270,
+  "bounds": {
+    "minlat": 48.1811425,
+    "minlon": 16.3601629,
+    "maxlat": 48.1827484,
+    "maxlon": 16.3641643
+  },
+  "nodes": [
+    4698908756,
+    2513259052,
+    2513259050,
+    2513259049,
+    2559915717,
+    942074776,
+    2206822913
+  ],
+  "geometry": [
+    { "lat": 48.1827484, "lon": 16.3641643 },
+    { "lat": 48.1820416, "lon": 16.3622395 },
+    { "lat": 48.1819030, "lon": 16.3618933 },
+    { "lat": 48.1817646, "lon": 16.3615699 },
+    { "lat": 48.1815276, "lon": 16.3610513 },
+    { "lat": 48.1813282, "lon": 16.3605996 },
+    { "lat": 48.1811425, "lon": 16.3601629 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 498110271,
+  "bounds": {
+    "minlat": 48.1798617,
+    "minlon": 16.3592380,
+    "maxlat": 48.1805338,
+    "maxlon": 16.3595146
+  },
+  "nodes": [
+    1375278293,
+    2565364110,
+    2565364116,
+    2565364124,
+    310649384,
+    2565364127,
+    2565364129,
+    2565364134,
+    2565364140,
+    2565364142,
+    2565364146,
+    1375278301,
+    2206792153,
+    4698908754
+  ],
+  "geometry": [
+    { "lat": 48.1798617, "lon": 16.3595053 },
+    { "lat": 48.1799124, "lon": 16.3595121 },
+    { "lat": 48.1799668, "lon": 16.3595146 },
+    { "lat": 48.1800196, "lon": 16.3595103 },
+    { "lat": 48.1800710, "lon": 16.3595026 },
+    { "lat": 48.1801051, "lon": 16.3594954 },
+    { "lat": 48.1801406, "lon": 16.3594859 },
+    { "lat": 48.1801730, "lon": 16.3594749 },
+    { "lat": 48.1802068, "lon": 16.3594624 },
+    { "lat": 48.1802408, "lon": 16.3594473 },
+    { "lat": 48.1802773, "lon": 16.3594283 },
+    { "lat": 48.1803168, "lon": 16.3594049 },
+    { "lat": 48.1804324, "lon": 16.3593173 },
+    { "lat": 48.1805338, "lon": 16.3592380 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 498110272,
+  "bounds": {
+    "minlat": 48.1795085,
+    "minlon": 16.3593066,
+    "maxlat": 48.1798646,
+    "maxlon": 16.3594629
+  },
+  "nodes": [
+    2565364099,
+    2565364086,
+    2565364083,
+    2565364081,
+    2206792057,
+    2206792039
+  ],
+  "geometry": [
+    { "lat": 48.1798646, "lon": 16.3594629 },
+    { "lat": 48.1798214, "lon": 16.3594523 },
+    { "lat": 48.1797763, "lon": 16.3594390 },
+    { "lat": 48.1797408, "lon": 16.3594252 },
+    { "lat": 48.1796956, "lon": 16.3594041 },
+    { "lat": 48.1795085, "lon": 16.3593066 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 498110273,
+  "bounds": {
+    "minlat": 48.1802457,
+    "minlon": 16.3577051,
+    "maxlat": 48.1806078,
+    "maxlon": 16.3587803
+  },
+  "nodes": [
+    2565364137,
+    2206791977,
+    2206792118,
+    4698908752
+  ],
+  "geometry": [
+    { "lat": 48.1802457, "lon": 16.3577051 },
+    { "lat": 48.1804219, "lon": 16.3582568 },
+    { "lat": 48.1805420, "lon": 16.3585969 },
+    { "lat": 48.1806078, "lon": 16.3587803 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 498110274,
+  "bounds": {
+    "minlat": 48.1802730,
+    "minlon": 16.3576831,
+    "maxlat": 48.1806328,
+    "maxlon": 16.3587628
+  },
+  "nodes": [
+    4698908749,
+    1375278306,
+    2440399111
+  ],
+  "geometry": [
+    { "lat": 48.1806328, "lon": 16.3587628 },
+    { "lat": 48.1804457, "lon": 16.3582388 },
+    { "lat": 48.1802730, "lon": 16.3576831 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 684222665,
+  "bounds": {
+    "minlat": 48.2554987,
+    "minlon": 16.3420111,
+    "maxlat": 48.2555962,
+    "maxlon": 16.3420497
+  },
+  "nodes": [
+    4759822875,
+    279014555,
+    6409976029
+  ],
+  "geometry": [
+    { "lat": 48.2555962, "lon": 16.3420497 },
+    { "lat": 48.2555626, "lon": 16.3420336 },
+    { "lat": 48.2554987, "lon": 16.3420111 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029976,
+  "bounds": {
+    "minlat": 48.2092023,
+    "minlon": 16.3042311,
+    "maxlat": 48.2103133,
+    "maxlon": 16.3046260
+  },
+  "nodes": [
+    8882389106,
+    8882389027
+  ],
+  "geometry": [
+    { "lat": 48.2092023, "lon": 16.3042311 },
+    { "lat": 48.2103133, "lon": 16.3046260 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029977,
+  "bounds": {
+    "minlat": 48.2092188,
+    "minlon": 16.3047704,
+    "maxlat": 48.2102287,
+    "maxlon": 16.3051600
+  },
+  "nodes": [
+    8882389095,
+    8882389030,
+    8882389032,
+    8882389034,
+    8882389035,
+    8882389036,
+    8882389037,
+    8882389017
+  ],
+  "geometry": [
+    { "lat": 48.2092188, "lon": 16.3047704 },
+    { "lat": 48.2092296, "lon": 16.3047885 },
+    { "lat": 48.2092416, "lon": 16.3048039 },
+    { "lat": 48.2092555, "lon": 16.3048153 },
+    { "lat": 48.2092787, "lon": 16.3048294 },
+    { "lat": 48.2093171, "lon": 16.3048462 },
+    { "lat": 48.2093898, "lon": 16.3048725 },
+    { "lat": 48.2102287, "lon": 16.3051600 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "11",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029978,
+  "bounds": {
+    "minlat": 48.2091955,
+    "minlon": 16.3046631,
+    "maxlat": 48.2102217,
+    "maxlon": 16.3052046
+  },
+  "nodes": [
+    8882389096,
+    8882389042,
+    8882389041,
+    8882389095,
+    8882389031,
+    8882389033,
+    8882389038,
+    8882389040,
+    8882389039,
+    8882240316
+  ],
+  "geometry": [
+    { "lat": 48.2091955, "lon": 16.3046631 },
+    { "lat": 48.2092005, "lon": 16.3046987 },
+    { "lat": 48.2092112, "lon": 16.3047429 },
+    { "lat": 48.2092188, "lon": 16.3047704 },
+    { "lat": 48.2092336, "lon": 16.3048100 },
+    { "lat": 48.2092474, "lon": 16.3048348 },
+    { "lat": 48.2092693, "lon": 16.3048616 },
+    { "lat": 48.2092966, "lon": 16.3048804 },
+    { "lat": 48.2093270, "lon": 16.3048945 },
+    { "lat": 48.2102217, "lon": 16.3052046 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "12",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029979,
+  "bounds": {
+    "minlat": 48.2093042,
+    "minlon": 16.3046914,
+    "maxlat": 48.2102437,
+    "maxlon": 16.3050655
+  },
+  "nodes": [
+    8882389098,
+    8882389053,
+    8882389052,
+    8882389051,
+    8882389050,
+    8882389097,
+    8882389019
+  ],
+  "geometry": [
+    { "lat": 48.2093042, "lon": 16.3046914 },
+    { "lat": 48.2093332, "lon": 16.3047114 },
+    { "lat": 48.2093547, "lon": 16.3047349 },
+    { "lat": 48.2093721, "lon": 16.3047530 },
+    { "lat": 48.2093953, "lon": 16.3047704 },
+    { "lat": 48.2094253, "lon": 16.3047865 },
+    { "lat": 48.2102437, "lon": 16.3050655 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029980,
+  "bounds": {
+    "minlat": 48.2092072,
+    "minlon": 16.3046242,
+    "maxlat": 48.2102360,
+    "maxlon": 16.3051139
+  },
+  "nodes": [
+    8882389100,
+    8882389044,
+    8882389043,
+    8882389057,
+    8882389058,
+    8882389099,
+    8882389018
+  ],
+  "geometry": [
+    { "lat": 48.2092072, "lon": 16.3046242 },
+    { "lat": 48.2092291, "lon": 16.3046759 },
+    { "lat": 48.2092488, "lon": 16.3047094 },
+    { "lat": 48.2092872, "lon": 16.3047744 },
+    { "lat": 48.2093055, "lon": 16.3047925 },
+    { "lat": 48.2093234, "lon": 16.3048039 },
+    { "lat": 48.2102360, "lon": 16.3051139 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "10",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029981,
+  "bounds": {
+    "minlat": 48.2091902,
+    "minlon": 16.3045330,
+    "maxlat": 48.2102514,
+    "maxlon": 16.3050169
+  },
+  "nodes": [
+    8882389110,
+    8882389060,
+    8882389059,
+    8882389100,
+    8882389054,
+    8882389056,
+    8882389055,
+    8882389098,
+    8882389020
+  ],
+  "geometry": [
+    { "lat": 48.2091902, "lon": 16.3045330 },
+    { "lat": 48.2091952, "lon": 16.3045733 },
+    { "lat": 48.2091996, "lon": 16.3045974 },
+    { "lat": 48.2092072, "lon": 16.3046242 },
+    { "lat": 48.2092229, "lon": 16.3046470 },
+    { "lat": 48.2092389, "lon": 16.3046625 },
+    { "lat": 48.2092613, "lon": 16.3046745 },
+    { "lat": 48.2093042, "lon": 16.3046914 },
+    { "lat": 48.2102514, "lon": 16.3050169 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029982,
+  "bounds": {
+    "minlat": 48.2092352,
+    "minlon": 16.3045228,
+    "maxlat": 48.2102682,
+    "maxlon": 16.3049110
+  },
+  "nodes": [
+    8882389102,
+    8882389070,
+    8882389064,
+    8882389071,
+    8882389101,
+    8882389022
+  ],
+  "geometry": [
+    { "lat": 48.2092352, "lon": 16.3045228 },
+    { "lat": 48.2092506, "lon": 16.3045431 },
+    { "lat": 48.2092698, "lon": 16.3045565 },
+    { "lat": 48.2092952, "lon": 16.3045679 },
+    { "lat": 48.2093352, "lon": 16.3045823 },
+    { "lat": 48.2102682, "lon": 16.3049110 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029983,
+  "bounds": {
+    "minlat": 48.2092047,
+    "minlon": 16.3044475,
+    "maxlat": 48.2102768,
+    "maxlon": 16.3048564
+  },
+  "nodes": [
+    8882389103,
+    8882389072,
+    8882389073,
+    8882389069,
+    8882389074,
+    8882389023
+  ],
+  "geometry": [
+    { "lat": 48.2092047, "lon": 16.3044475 },
+    { "lat": 48.2092148, "lon": 16.3044626 },
+    { "lat": 48.2092255, "lon": 16.3044734 },
+    { "lat": 48.2092392, "lon": 16.3044827 },
+    { "lat": 48.2093127, "lon": 16.3045106 },
+    { "lat": 48.2102768, "lon": 16.3048564 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029984,
+  "bounds": {
+    "minlat": 48.2092023,
+    "minlon": 16.3042311,
+    "maxlat": 48.2103041,
+    "maxlon": 16.3046844
+  },
+  "nodes": [
+    8882389106,
+    8882389086,
+    8882389105,
+    8882389076,
+    8882389075,
+    8882389085,
+    8882389084,
+    8882389104,
+    8882389090,
+    8882389026
+  ],
+  "geometry": [
+    { "lat": 48.2092023, "lon": 16.3042311 },
+    { "lat": 48.2092217, "lon": 16.3042450 },
+    { "lat": 48.2092374, "lon": 16.3042591 },
+    { "lat": 48.2092595, "lon": 16.3042822 },
+    { "lat": 48.2092749, "lon": 16.3042963 },
+    { "lat": 48.2092912, "lon": 16.3043091 },
+    { "lat": 48.2093129, "lon": 16.3043238 },
+    { "lat": 48.2093314, "lon": 16.3043332 },
+    { "lat": 48.2093558, "lon": 16.3043432 },
+    { "lat": 48.2103041, "lon": 16.3046844 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029985,
+  "bounds": {
+    "minlat": 48.2092019,
+    "minlon": 16.3043292,
+    "maxlat": 48.2102949,
+    "maxlon": 16.3047424
+  },
+  "nodes": [
+    8882389115,
+    8882389088,
+    8882389087,
+    8882389078,
+    8882389079,
+    8882389089,
+    8882389091,
+    8882389025
+  ],
+  "geometry": [
+    { "lat": 48.2092019, "lon": 16.3043292 },
+    { "lat": 48.2092112, "lon": 16.3043396 },
+    { "lat": 48.2092213, "lon": 16.3043480 },
+    { "lat": 48.2092275, "lon": 16.3043520 },
+    { "lat": 48.2092367, "lon": 16.3043570 },
+    { "lat": 48.2092555, "lon": 16.3043654 },
+    { "lat": 48.2093481, "lon": 16.3043993 },
+    { "lat": 48.2102949, "lon": 16.3047424 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029986,
+  "bounds": {
+    "minlat": 48.2091395,
+    "minlon": 16.3041672,
+    "maxlat": 48.2092023,
+    "maxlon": 16.3042311
+  },
+  "nodes": [
+    8882389116,
+    8882389094,
+    8882389107,
+    8882389093,
+    8882389106
+  ],
+  "geometry": [
+    { "lat": 48.2091395, "lon": 16.3041672 },
+    { "lat": 48.2091552, "lon": 16.3041927 },
+    { "lat": 48.2091686, "lon": 16.3042082 },
+    { "lat": 48.2091853, "lon": 16.3042216 },
+    { "lat": 48.2092023, "lon": 16.3042311 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029987,
+  "bounds": {
+    "minlat": 48.2091688,
+    "minlon": 16.3043543,
+    "maxlat": 48.2102154,
+    "maxlon": 16.3052445
+  },
+  "nodes": [
+    8882389113,
+    8882389063,
+    8882389062,
+    8882389061,
+    8882389110,
+    8882389096,
+    8882389046,
+    8882389109,
+    8882389047,
+    8882389048,
+    8882389049,
+    8882389045,
+    8882389108,
+    8882240315
+  ],
+  "geometry": [
+    { "lat": 48.2091688, "lon": 16.3043543 },
+    { "lat": 48.2091777, "lon": 16.3043915 },
+    { "lat": 48.2091840, "lon": 16.3044365 },
+    { "lat": 48.2091884, "lon": 16.3044928 },
+    { "lat": 48.2091902, "lon": 16.3045330 },
+    { "lat": 48.2091955, "lon": 16.3046631 },
+    { "lat": 48.2092050, "lon": 16.3047751 },
+    { "lat": 48.2092135, "lon": 16.3048173 },
+    { "lat": 48.2092282, "lon": 16.3048542 },
+    { "lat": 48.2092452, "lon": 16.3048817 },
+    { "lat": 48.2092658, "lon": 16.3049052 },
+    { "lat": 48.2092859, "lon": 16.3049220 },
+    { "lat": 48.2093113, "lon": 16.3049347 },
+    { "lat": 48.2102154, "lon": 16.3052445 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "13",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029988,
+  "bounds": {
+    "minlat": 48.2091020,
+    "minlon": 16.3040698,
+    "maxlat": 48.2102859,
+    "maxlon": 16.3047993
+  },
+  "nodes": [
+    8882389024,
+    8882389114,
+    8882389082,
+    8882389092,
+    8882389081,
+    8882389083,
+    8882389077,
+    8882389080,
+    8882389115,
+    8882389116,
+    1339075493
+  ],
+  "geometry": [
+    { "lat": 48.2102859, "lon": 16.3047993 },
+    { "lat": 48.2093395, "lon": 16.3044593 },
+    { "lat": 48.2093140, "lon": 16.3044492 },
+    { "lat": 48.2092888, "lon": 16.3044375 },
+    { "lat": 48.2092691, "lon": 16.3044234 },
+    { "lat": 48.2092488, "lon": 16.3044050 },
+    { "lat": 48.2092287, "lon": 16.3043818 },
+    { "lat": 48.2092150, "lon": 16.3043604 },
+    { "lat": 48.2092019, "lon": 16.3043292 },
+    { "lat": 48.2091395, "lon": 16.3041672 },
+    { "lat": 48.2091020, "lon": 16.3040698 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960029989,
+  "bounds": {
+    "minlat": 48.2090712,
+    "minlon": 16.3040943,
+    "maxlat": 48.2102597,
+    "maxlon": 16.3049648
+  },
+  "nodes": [
+    8882389021,
+    8882389111,
+    8882389065,
+    8882389068,
+    8882389067,
+    8882389066,
+    8882389112,
+    8882389102,
+    8882389103,
+    8882389113,
+    1339075552
+  ],
+  "geometry": [
+    { "lat": 48.2102597, "lon": 16.3049648 },
+    { "lat": 48.2093297, "lon": 16.3046427 },
+    { "lat": 48.2093109, "lon": 16.3046333 },
+    { "lat": 48.2092910, "lon": 16.3046199 },
+    { "lat": 48.2092738, "lon": 16.3046031 },
+    { "lat": 48.2092611, "lon": 16.3045827 },
+    { "lat": 48.2092501, "lon": 16.3045605 },
+    { "lat": 48.2092352, "lon": 16.3045228 },
+    { "lat": 48.2092047, "lon": 16.3044475 },
+    { "lat": 48.2091688, "lon": 16.3043543 },
+    { "lat": 48.2090712, "lon": 16.3040943 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050097,
+  "bounds": {
+    "minlat": 48.1711678,
+    "minlon": 16.2900000,
+    "maxlat": 48.1714475,
+    "maxlon": 16.2914574
+  },
+  "nodes": [
+    8882570801,
+    1387232484
+  ],
+  "geometry": [
+    { "lat": 48.1711678, "lon": 16.2914574 },
+    { "lat": 48.1714475, "lon": 16.2900000 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "24",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050098,
+  "bounds": {
+    "minlat": 48.1711900,
+    "minlon": 16.2900119,
+    "maxlat": 48.1714754,
+    "maxlon": 16.2914623
+  },
+  "nodes": [
+    8882570802,
+    1387232496
+  ],
+  "geometry": [
+    { "lat": 48.1711900, "lon": 16.2914623 },
+    { "lat": 48.1714754, "lon": 16.2900119 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "23",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050100,
+  "bounds": {
+    "minlat": 48.1712540,
+    "minlon": 16.2900354,
+    "maxlat": 48.1715305,
+    "maxlon": 16.2914893
+  },
+  "nodes": [
+    8882570804,
+    8882570900
+  ],
+  "geometry": [
+    { "lat": 48.1712540, "lon": 16.2914893 },
+    { "lat": 48.1715305, "lon": 16.2900354 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "21",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050102,
+  "bounds": {
+    "minlat": 48.1713104,
+    "minlon": 16.2900610,
+    "maxlat": 48.1715904,
+    "maxlon": 16.2915133
+  },
+  "nodes": [
+    8882570806,
+    1387232545
+  ],
+  "geometry": [
+    { "lat": 48.1713104, "lon": 16.2915133 },
+    { "lat": 48.1715904, "lon": 16.2900610 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "19",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050103,
+  "bounds": {
+    "minlat": 48.1713435,
+    "minlon": 16.2900728,
+    "maxlat": 48.1716182,
+    "maxlon": 16.2915273
+  },
+  "nodes": [
+    8882570807,
+    1387232560
+  ],
+  "geometry": [
+    { "lat": 48.1713435, "lon": 16.2915273 },
+    { "lat": 48.1716182, "lon": 16.2900728 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "18",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050104,
+  "bounds": {
+    "minlat": 48.1713728,
+    "minlon": 16.2900847,
+    "maxlat": 48.1716463,
+    "maxlon": 16.2915397
+  },
+  "nodes": [
+    8882570808,
+    1387232572
+  ],
+  "geometry": [
+    { "lat": 48.1713728, "lon": 16.2915397 },
+    { "lat": 48.1716463, "lon": 16.2900847 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "17",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050105,
+  "bounds": {
+    "minlat": 48.1714045,
+    "minlon": 16.2900985,
+    "maxlat": 48.1716785,
+    "maxlon": 16.2915531
+  },
+  "nodes": [
+    8882570809,
+    1387232587
+  ],
+  "geometry": [
+    { "lat": 48.1714045, "lon": 16.2915531 },
+    { "lat": 48.1716785, "lon": 16.2900985 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "16",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050106,
+  "bounds": {
+    "minlat": 48.1714335,
+    "minlon": 16.2901101,
+    "maxlat": 48.1717058,
+    "maxlon": 16.2915653
+  },
+  "nodes": [
+    8882570810,
+    1387232601
+  ],
+  "geometry": [
+    { "lat": 48.1714335, "lon": 16.2915653 },
+    { "lat": 48.1717058, "lon": 16.2901101 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "15",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050107,
+  "bounds": {
+    "minlat": 48.1714603,
+    "minlon": 16.2901224,
+    "maxlat": 48.1717345,
+    "maxlon": 16.2915767
+  },
+  "nodes": [
+    8882570811,
+    1387232606
+  ],
+  "geometry": [
+    { "lat": 48.1714603, "lon": 16.2915767 },
+    { "lat": 48.1717345, "lon": 16.2901224 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "14",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050108,
+  "bounds": {
+    "minlat": 48.1714875,
+    "minlon": 16.2901345,
+    "maxlat": 48.1717631,
+    "maxlon": 16.2915882
+  },
+  "nodes": [
+    8882570812,
+    1387232619
+  ],
+  "geometry": [
+    { "lat": 48.1714875, "lon": 16.2915882 },
+    { "lat": 48.1717631, "lon": 16.2901345 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "13",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050109,
+  "bounds": {
+    "minlat": 48.1715392,
+    "minlon": 16.2901517,
+    "maxlat": 48.1718033,
+    "maxlon": 16.2915791
+  },
+  "nodes": [
+    8882570817,
+    1387232633
+  ],
+  "geometry": [
+    { "lat": 48.1715392, "lon": 16.2915791 },
+    { "lat": 48.1718033, "lon": 16.2901517 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "12",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050110,
+  "bounds": {
+    "minlat": 48.1715875,
+    "minlon": 16.2901635,
+    "maxlat": 48.1718310,
+    "maxlon": 16.2914546
+  },
+  "nodes": [
+    8882570818,
+    1387232639
+  ],
+  "geometry": [
+    { "lat": 48.1715875, "lon": 16.2914546 },
+    { "lat": 48.1718310, "lon": 16.2901635 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "11",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050111,
+  "bounds": {
+    "minlat": 48.1716448,
+    "minlon": 16.2901871,
+    "maxlat": 48.1718864,
+    "maxlon": 16.2914787
+  },
+  "nodes": [
+    8882570819,
+    1387232664
+  ],
+  "geometry": [
+    { "lat": 48.1716448, "lon": 16.2914787 },
+    { "lat": 48.1718864, "lon": 16.2901871 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "9",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050112,
+  "bounds": {
+    "minlat": 48.1717010,
+    "minlon": 16.2902012,
+    "maxlat": 48.1719196,
+    "maxlon": 16.2913841
+  },
+  "nodes": [
+    8917175843,
+    1387232678
+  ],
+  "geometry": [
+    { "lat": 48.1717010, "lon": 16.2913841 },
+    { "lat": 48.1719196, "lon": 16.2902012 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "8",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050113,
+  "bounds": {
+    "minlat": 48.1717299,
+    "minlon": 16.2902130,
+    "maxlat": 48.1719471,
+    "maxlon": 16.2913957
+  },
+  "nodes": [
+    8917175842,
+    1387232689
+  ],
+  "geometry": [
+    { "lat": 48.1717299, "lon": 16.2913957 },
+    { "lat": 48.1719471, "lon": 16.2902130 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "7",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050115,
+  "bounds": {
+    "minlat": 48.1717625,
+    "minlon": 16.2902503,
+    "maxlat": 48.1720347,
+    "maxlon": 16.2917047
+  },
+  "nodes": [
+    8882570814,
+    1387232706
+  ],
+  "geometry": [
+    { "lat": 48.1717625, "lon": 16.2917047 },
+    { "lat": 48.1720347, "lon": 16.2902503 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "4",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050116,
+  "bounds": {
+    "minlat": 48.1717904,
+    "minlon": 16.2902622,
+    "maxlat": 48.1720626,
+    "maxlon": 16.2917165
+  },
+  "nodes": [
+    8882570815,
+    319644024
+  ],
+  "geometry": [
+    { "lat": 48.1717904, "lon": 16.2917165 },
+    { "lat": 48.1720626, "lon": 16.2902622 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "3",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050117,
+  "bounds": {
+    "minlat": 48.1718170,
+    "minlon": 16.2902741,
+    "maxlat": 48.1720904,
+    "maxlon": 16.2917277
+  },
+  "nodes": [
+    8882570816,
+    1387232716
+  ],
+  "geometry": [
+    { "lat": 48.1718170, "lon": 16.2917277 },
+    { "lat": 48.1720904, "lon": 16.2902741 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "2",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050118,
+  "bounds": {
+    "minlat": 48.1718418,
+    "minlon": 16.2902859,
+    "maxlat": 48.1721182,
+    "maxlon": 16.2917382
+  },
+  "nodes": [
+    8882570822,
+    1387232721
+  ],
+  "geometry": [
+    { "lat": 48.1718418, "lon": 16.2917382 },
+    { "lat": 48.1721182, "lon": 16.2902859 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "1",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050119,
+  "bounds": {
+    "minlat": 48.1715221,
+    "minlon": 16.2901753,
+    "maxlat": 48.1718588,
+    "maxlon": 16.2916451
+  },
+  "nodes": [
+    1387232525,
+    8882570836,
+    8882570835,
+    8882570834,
+    8882570832,
+    8882570831,
+    8882570833,
+    1387232651
+  ],
+  "geometry": [
+    { "lat": 48.1715221, "lon": 16.2916451 },
+    { "lat": 48.1715471, "lon": 16.2916192 },
+    { "lat": 48.1715640, "lon": 16.2915964 },
+    { "lat": 48.1715770, "lon": 16.2915739 },
+    { "lat": 48.1715902, "lon": 16.2915468 },
+    { "lat": 48.1716023, "lon": 16.2915092 },
+    { "lat": 48.1716126, "lon": 16.2914656 },
+    { "lat": 48.1718588, "lon": 16.2901753 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "10",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 960050120,
+  "bounds": {
+    "minlat": 48.1716375,
+    "minlon": 16.2902250,
+    "maxlat": 48.1719754,
+    "maxlon": 16.2916943
+  },
+  "nodes": [
+    3320464607,
+    8882570830,
+    8882570829,
+    8882570828,
+    8882570827,
+    8882570826,
+    8882570825,
+    1387232695
+  ],
+  "geometry": [
+    { "lat": 48.1716375, "lon": 16.2916943 },
+    { "lat": 48.1716642, "lon": 16.2916678 },
+    { "lat": 48.1716810, "lon": 16.2916474 },
+    { "lat": 48.1716973, "lon": 16.2916212 },
+    { "lat": 48.1717098, "lon": 16.2915924 },
+    { "lat": 48.1717221, "lon": 16.2915565 },
+    { "lat": 48.1717322, "lon": 16.2915156 },
+    { "lat": 48.1719754, "lon": 16.2902250 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "6",
+    "service": "yard",
+    "tracks": "1",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278524,
+  "bounds": {
+    "minlat": 48.1907681,
+    "minlon": 16.3211520,
+    "maxlat": 48.1908877,
+    "maxlon": 16.3222848
+  },
+  "nodes": [
+    8892246768,
+    323203152
+  ],
+  "geometry": [
+    { "lat": 48.1907681, "lon": 16.3211520 },
+    { "lat": 48.1908877, "lon": 16.3222848 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278525,
+  "bounds": {
+    "minlat": 48.1908020,
+    "minlon": 16.3210248,
+    "maxlat": 48.1909384,
+    "maxlon": 16.3222723
+  },
+  "nodes": [
+    8892246769,
+    2424124689
+  ],
+  "geometry": [
+    { "lat": 48.1908020, "lon": 16.3210248 },
+    { "lat": 48.1909384, "lon": 16.3222723 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278527,
+  "bounds": {
+    "minlat": 48.1908240,
+    "minlon": 16.3207650,
+    "maxlat": 48.1909959,
+    "maxlon": 16.3222582
+  },
+  "nodes": [
+    323202471,
+    8906524931,
+    8906524930,
+    8892246771,
+    1476950251
+  ],
+  "geometry": [
+    { "lat": 48.1908240, "lon": 16.3207650 },
+    { "lat": 48.1908322, "lon": 16.3207936 },
+    { "lat": 48.1908377, "lon": 16.3208213 },
+    { "lat": 48.1908417, "lon": 16.3208491 },
+    { "lat": 48.1909959, "lon": 16.3222582 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278529,
+  "bounds": {
+    "minlat": 48.1909480,
+    "minlon": 16.3207340,
+    "maxlat": 48.1911059,
+    "maxlon": 16.3222312
+  },
+  "nodes": [
+    323202381,
+    8906524928,
+    8906524927,
+    8892246766,
+    8906524921,
+    8906524920,
+    8906524919,
+    8906524922,
+    8892246772,
+    323202996
+  ],
+  "geometry": [
+    { "lat": 48.1909480, "lon": 16.3207340 },
+    { "lat": 48.1909545, "lon": 16.3207597 },
+    { "lat": 48.1909594, "lon": 16.3207879 },
+    { "lat": 48.1910291, "lon": 16.3214467 },
+    { "lat": 48.1910309, "lon": 16.3214685 },
+    { "lat": 48.1910314, "lon": 16.3215154 },
+    { "lat": 48.1910340, "lon": 16.3215630 },
+    { "lat": 48.1910376, "lon": 16.3216107 },
+    { "lat": 48.1910394, "lon": 16.3216483 },
+    { "lat": 48.1911059, "lon": 16.3222312 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278530,
+  "bounds": {
+    "minlat": 48.1910291,
+    "minlon": 16.3214467,
+    "maxlat": 48.1911452,
+    "maxlon": 16.3222215
+  },
+  "nodes": [
+    8892246766,
+    8906524926,
+    8906524925,
+    8906524924,
+    8906524923,
+    8892246767,
+    323202956
+  ],
+  "geometry": [
+    { "lat": 48.1910291, "lon": 16.3214467 },
+    { "lat": 48.1910334, "lon": 16.3214719 },
+    { "lat": 48.1910436, "lon": 16.3215181 },
+    { "lat": 48.1910564, "lon": 16.3215651 },
+    { "lat": 48.1910702, "lon": 16.3216160 },
+    { "lat": 48.1910801, "lon": 16.3216617 },
+    { "lat": 48.1911452, "lon": 16.3222215 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278531,
+  "bounds": {
+    "minlat": 48.1910604,
+    "minlon": 16.3210460,
+    "maxlat": 48.1911900,
+    "maxlon": 16.3222105
+  },
+  "nodes": [
+    8892246773,
+    323202884
+  ],
+  "geometry": [
+    { "lat": 48.1910604, "lon": 16.3210460 },
+    { "lat": 48.1911900, "lon": 16.3222105 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 961278532,
+  "bounds": {
+    "minlat": 48.1911588,
+    "minlon": 16.3214187,
+    "maxlat": 48.1912438,
+    "maxlon": 16.3221973
+  },
+  "nodes": [
+    9201834585,
+    323202878
+  ],
+  "geometry": [
+    { "lat": 48.1911588, "lon": 16.3214187 },
+    { "lat": 48.1912438, "lon": 16.3221973 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962838803,
+  "bounds": {
+    "minlat": 48.1908829,
+    "minlon": 16.3207925,
+    "maxlat": 48.1910388,
+    "maxlon": 16.3222477
+  },
+  "nodes": [
+    8892246763,
+    323203060
+  ],
+  "geometry": [
+    { "lat": 48.1908829, "lon": 16.3207925 },
+    { "lat": 48.1910388, "lon": 16.3222477 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854209,
+  "bounds": {
+    "minlat": 48.1890200,
+    "minlon": 16.3221625,
+    "maxlat": 48.1896558,
+    "maxlon": 16.3222570
+  },
+  "nodes": [
+    8906704841,
+    323204759
+  ],
+  "geometry": [
+    { "lat": 48.1890200, "lon": 16.3222570 },
+    { "lat": 48.1896558, "lon": 16.3221625 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854210,
+  "bounds": {
+    "minlat": 48.1890171,
+    "minlon": 16.3221147,
+    "maxlat": 48.1896528,
+    "maxlon": 16.3222086
+  },
+  "nodes": [
+    8906704842,
+    1857718722
+  ],
+  "geometry": [
+    { "lat": 48.1890171, "lon": 16.3222086 },
+    { "lat": 48.1896528, "lon": 16.3221147 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854211,
+  "bounds": {
+    "minlat": 48.1890144,
+    "minlon": 16.3220704,
+    "maxlat": 48.1896501,
+    "maxlon": 16.3221640
+  },
+  "nodes": [
+    8906704843,
+    323204760
+  ],
+  "geometry": [
+    { "lat": 48.1890144, "lon": 16.3221640 },
+    { "lat": 48.1896501, "lon": 16.3220704 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854212,
+  "bounds": {
+    "minlat": 48.1890114,
+    "minlon": 16.3220231,
+    "maxlat": 48.1896471,
+    "maxlon": 16.3221148
+  },
+  "nodes": [
+    8906704844,
+    323204761
+  ],
+  "geometry": [
+    { "lat": 48.1890114, "lon": 16.3221148 },
+    { "lat": 48.1896471, "lon": 16.3220231 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854213,
+  "bounds": {
+    "minlat": 48.1890083,
+    "minlon": 16.3219742,
+    "maxlat": 48.1896441,
+    "maxlon": 16.3220634
+  },
+  "nodes": [
+    8906704845,
+    323204762
+  ],
+  "geometry": [
+    { "lat": 48.1890083, "lon": 16.3220634 },
+    { "lat": 48.1896441, "lon": 16.3219742 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854214,
+  "bounds": {
+    "minlat": 48.1890049,
+    "minlon": 16.3219284,
+    "maxlat": 48.1896412,
+    "maxlon": 16.3220183
+  },
+  "nodes": [
+    8906704846,
+    1857718710
+  ],
+  "geometry": [
+    { "lat": 48.1890049, "lon": 16.3220183 },
+    { "lat": 48.1896412, "lon": 16.3219284 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854215,
+  "bounds": {
+    "minlat": 48.1890031,
+    "minlon": 16.3218887,
+    "maxlat": 48.1896388,
+    "maxlon": 16.3219784
+  },
+  "nodes": [
+    8906704847,
+    1857718705
+  ],
+  "geometry": [
+    { "lat": 48.1890031, "lon": 16.3219784 },
+    { "lat": 48.1896388, "lon": 16.3218887 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854218,
+  "bounds": {
+    "minlat": 48.1889516,
+    "minlon": 16.3226921,
+    "maxlat": 48.1895835,
+    "maxlon": 16.3227787
+  },
+  "nodes": [
+    8906704870,
+    323205309
+  ],
+  "geometry": [
+    { "lat": 48.1889516, "lon": 16.3227787 },
+    { "lat": 48.1895835, "lon": 16.3226921 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854219,
+  "bounds": {
+    "minlat": 48.1889495,
+    "minlon": 16.3226493,
+    "maxlat": 48.1895809,
+    "maxlon": 16.3227438
+  },
+  "nodes": [
+    8906704871,
+    323205310
+  ],
+  "geometry": [
+    { "lat": 48.1889495, "lon": 16.3227438 },
+    { "lat": 48.1895809, "lon": 16.3226493 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854220,
+  "bounds": {
+    "minlat": 48.1889465,
+    "minlon": 16.3225971,
+    "maxlat": 48.1895776,
+    "maxlon": 16.3226925
+  },
+  "nodes": [
+    8906704872,
+    1857718662
+  ],
+  "geometry": [
+    { "lat": 48.1889465, "lon": 16.3226925 },
+    { "lat": 48.1895776, "lon": 16.3225971 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854221,
+  "bounds": {
+    "minlat": 48.1889438,
+    "minlon": 16.3225538,
+    "maxlat": 48.1895750,
+    "maxlon": 16.3226481
+  },
+  "nodes": [
+    8906704873,
+    323205311
+  ],
+  "geometry": [
+    { "lat": 48.1889438, "lon": 16.3226481 },
+    { "lat": 48.1895750, "lon": 16.3225538 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854222,
+  "bounds": {
+    "minlat": 48.1889409,
+    "minlon": 16.3225022,
+    "maxlat": 48.1895718,
+    "maxlon": 16.3225989
+  },
+  "nodes": [
+    8906704874,
+    1857718660
+  ],
+  "geometry": [
+    { "lat": 48.1889409, "lon": 16.3225989 },
+    { "lat": 48.1895718, "lon": 16.3225022 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854223,
+  "bounds": {
+    "minlat": 48.1889382,
+    "minlon": 16.3224618,
+    "maxlat": 48.1895694,
+    "maxlon": 16.3225542
+  },
+  "nodes": [
+    8906704875,
+    1857718657
+  ],
+  "geometry": [
+    { "lat": 48.1889382, "lon": 16.3225542 },
+    { "lat": 48.1895694, "lon": 16.3224618 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 962854224,
+  "bounds": {
+    "minlat": 48.1890005,
+    "minlon": 16.3218435,
+    "maxlat": 48.1896359,
+    "maxlon": 16.3219348
+  },
+  "nodes": [
+    8906704848,
+    1857718699
+  ],
+  "geometry": [
+    { "lat": 48.1890005, "lon": 16.3219348 },
+    { "lat": 48.1896359, "lon": 16.3218435 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575404,
+  "bounds": {
+    "minlat": 48.2225913,
+    "minlon": 16.3218433,
+    "maxlat": 48.2234931,
+    "maxlon": 16.3222686
+  },
+  "nodes": [
+    9201998476,
+    2515078923
+  ],
+  "geometry": [
+    { "lat": 48.2234931, "lon": 16.3222686 },
+    { "lat": 48.2225913, "lon": 16.3218433 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "24",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575405,
+  "bounds": {
+    "minlat": 48.2226003,
+    "minlon": 16.3218020,
+    "maxlat": 48.2235024,
+    "maxlon": 16.3222256
+  },
+  "nodes": [
+    9201998477,
+    2515078925
+  ],
+  "geometry": [
+    { "lat": 48.2235024, "lon": 16.3222256 },
+    { "lat": 48.2226003, "lon": 16.3218020 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "23",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575406,
+  "bounds": {
+    "minlat": 48.2226093,
+    "minlon": 16.3217608,
+    "maxlat": 48.2235121,
+    "maxlon": 16.3221815
+  },
+  "nodes": [
+    9201998478,
+    323209986
+  ],
+  "geometry": [
+    { "lat": 48.2235121, "lon": 16.3221815 },
+    { "lat": 48.2226093, "lon": 16.3217608 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "22",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575407,
+  "bounds": {
+    "minlat": 48.2226202,
+    "minlon": 16.3217102,
+    "maxlat": 48.2235232,
+    "maxlon": 16.3221304
+  },
+  "nodes": [
+    9201998479,
+    2515078936
+  ],
+  "geometry": [
+    { "lat": 48.2235232, "lon": 16.3221304 },
+    { "lat": 48.2226202, "lon": 16.3217102 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "21",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575408,
+  "bounds": {
+    "minlat": 48.2226295,
+    "minlon": 16.3216678,
+    "maxlat": 48.2235325,
+    "maxlon": 16.3220877
+  },
+  "nodes": [
+    9201998480,
+    323210466
+  ],
+  "geometry": [
+    { "lat": 48.2235325, "lon": 16.3220877 },
+    { "lat": 48.2226295, "lon": 16.3216678 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "20",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575409,
+  "bounds": {
+    "minlat": 48.2226382,
+    "minlon": 16.3216278,
+    "maxlat": 48.2235413,
+    "maxlon": 16.3220476
+  },
+  "nodes": [
+    9201998481,
+    2515078944
+  ],
+  "geometry": [
+    { "lat": 48.2235413, "lon": 16.3220476 },
+    { "lat": 48.2226382, "lon": 16.3216278 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "19",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575410,
+  "bounds": {
+    "minlat": 48.2226490,
+    "minlon": 16.3215781,
+    "maxlat": 48.2235516,
+    "maxlon": 16.3220000
+  },
+  "nodes": [
+    9201998482,
+    323211127
+  ],
+  "geometry": [
+    { "lat": 48.2235516, "lon": 16.3220000 },
+    { "lat": 48.2226490, "lon": 16.3215781 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "18",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575411,
+  "bounds": {
+    "minlat": 48.2226578,
+    "minlon": 16.3215376,
+    "maxlat": 48.2235603,
+    "maxlon": 16.3219601
+  },
+  "nodes": [
+    9201998483,
+    2515078950
+  ],
+  "geometry": [
+    { "lat": 48.2235603, "lon": 16.3219601 },
+    { "lat": 48.2226578, "lon": 16.3215376 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "17",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575412,
+  "bounds": {
+    "minlat": 48.2226673,
+    "minlon": 16.3214941,
+    "maxlat": 48.2235693,
+    "maxlon": 16.3219189
+  },
+  "nodes": [
+    9201998484,
+    323210430
+  ],
+  "geometry": [
+    { "lat": 48.2235693, "lon": 16.3219189 },
+    { "lat": 48.2226673, "lon": 16.3214941 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "16",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575413,
+  "bounds": {
+    "minlat": 48.2226777,
+    "minlon": 16.3214461,
+    "maxlat": 48.2235796,
+    "maxlon": 16.3218717
+  },
+  "nodes": [
+    9201998485,
+    323210514
+  ],
+  "geometry": [
+    { "lat": 48.2235796, "lon": 16.3218717 },
+    { "lat": 48.2226777, "lon": 16.3214461 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "15",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575414,
+  "bounds": {
+    "minlat": 48.2226867,
+    "minlon": 16.3214046,
+    "maxlat": 48.2235881,
+    "maxlon": 16.3218327
+  },
+  "nodes": [
+    9201998486,
+    2515078954
+  ],
+  "geometry": [
+    { "lat": 48.2235881, "lon": 16.3218327 },
+    { "lat": 48.2226867, "lon": 16.3214046 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "14",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575415,
+  "bounds": {
+    "minlat": 48.2226965,
+    "minlon": 16.3213599,
+    "maxlat": 48.2235966,
+    "maxlon": 16.3217937
+  },
+  "nodes": [
+    9201998487,
+    323211276
+  ],
+  "geometry": [
+    { "lat": 48.2235966, "lon": 16.3217937 },
+    { "lat": 48.2226965, "lon": 16.3213599 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "13",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575416,
+  "bounds": {
+    "minlat": 48.2227105,
+    "minlon": 16.3212955,
+    "maxlat": 48.2236099,
+    "maxlon": 16.3217326
+  },
+  "nodes": [
+    9201998488,
+    323210339
+  ],
+  "geometry": [
+    { "lat": 48.2236099, "lon": 16.3217326 },
+    { "lat": 48.2227105, "lon": 16.3212955 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "12",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575417,
+  "bounds": {
+    "minlat": 48.2227247,
+    "minlon": 16.3212303,
+    "maxlat": 48.2236237,
+    "maxlon": 16.3216696
+  },
+  "nodes": [
+    9201998489,
+    2515078960
+  ],
+  "geometry": [
+    { "lat": 48.2236237, "lon": 16.3216696 },
+    { "lat": 48.2227247, "lon": 16.3212303 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "11",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575418,
+  "bounds": {
+    "minlat": 48.2227418,
+    "minlon": 16.3211518,
+    "maxlat": 48.2236436,
+    "maxlon": 16.3215781
+  },
+  "nodes": [
+    9201998490,
+    323210621
+  ],
+  "geometry": [
+    { "lat": 48.2236436, "lon": 16.3215781 },
+    { "lat": 48.2227418, "lon": 16.3211518 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575419,
+  "bounds": {
+    "minlat": 48.2227505,
+    "minlon": 16.3211114,
+    "maxlat": 48.2236537,
+    "maxlon": 16.3215317
+  },
+  "nodes": [
+    9201998491,
+    2326802443
+  ],
+  "geometry": [
+    { "lat": 48.2236537, "lon": 16.3215317 },
+    { "lat": 48.2227505, "lon": 16.3211114 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575420,
+  "bounds": {
+    "minlat": 48.2227595,
+    "minlon": 16.3210703,
+    "maxlat": 48.2236635,
+    "maxlon": 16.3214869
+  },
+  "nodes": [
+    9201998492,
+    2326802442
+  ],
+  "geometry": [
+    { "lat": 48.2236635, "lon": 16.3214869 },
+    { "lat": 48.2227595, "lon": 16.3210703 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575421,
+  "bounds": {
+    "minlat": 48.2227699,
+    "minlon": 16.3210224,
+    "maxlat": 48.2236730,
+    "maxlon": 16.3214432
+  },
+  "nodes": [
+    9201998493,
+    323210949
+  ],
+  "geometry": [
+    { "lat": 48.2236730, "lon": 16.3214432 },
+    { "lat": 48.2227699, "lon": 16.3210224 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575422,
+  "bounds": {
+    "minlat": 48.2227790,
+    "minlon": 16.3209808,
+    "maxlat": 48.2236825,
+    "maxlon": 16.3213996
+  },
+  "nodes": [
+    9201998494,
+    323210154
+  ],
+  "geometry": [
+    { "lat": 48.2236825, "lon": 16.3213996 },
+    { "lat": 48.2227790, "lon": 16.3209808 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575423,
+  "bounds": {
+    "minlat": 48.2227878,
+    "minlon": 16.3209406,
+    "maxlat": 48.2236907,
+    "maxlon": 16.3213621
+  },
+  "nodes": [
+    9201998495,
+    323210968
+  ],
+  "geometry": [
+    { "lat": 48.2236907, "lon": 16.3213621 },
+    { "lat": 48.2227878, "lon": 16.3209406 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575424,
+  "bounds": {
+    "minlat": 48.2228006,
+    "minlon": 16.3208814,
+    "maxlat": 48.2237005,
+    "maxlon": 16.3213171
+  },
+  "nodes": [
+    9201998496,
+    323210664
+  ],
+  "geometry": [
+    { "lat": 48.2237005, "lon": 16.3213171 },
+    { "lat": 48.2228006, "lon": 16.3208814 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575425,
+  "bounds": {
+    "minlat": 48.2228078,
+    "minlon": 16.3208487,
+    "maxlat": 48.2237087,
+    "maxlon": 16.3212794
+  },
+  "nodes": [
+    9201998497,
+    2326802447
+  ],
+  "geometry": [
+    { "lat": 48.2237087, "lon": 16.3212794 },
+    { "lat": 48.2228078, "lon": 16.3208487 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996575426,
+  "bounds": {
+    "minlat": 48.2228149,
+    "minlon": 16.3208158,
+    "maxlat": 48.2237166,
+    "maxlon": 16.3212433
+  },
+  "nodes": [
+    9201998498,
+    2326802446
+  ],
+  "geometry": [
+    { "lat": 48.2237166, "lon": 16.3212433 },
+    { "lat": 48.2228149, "lon": 16.3208158 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:track_ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820167,
+  "bounds": {
+    "minlat": 48.2633473,
+    "minlon": 16.3971705,
+    "maxlat": 48.2637457,
+    "maxlon": 16.3986657
+  },
+  "nodes": [
+    9204276225,
+    2328076247
+  ],
+  "geometry": [
+    { "lat": 48.2637457, "lon": 16.3971705 },
+    { "lat": 48.2633473, "lon": 16.3986657 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "5",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820168,
+  "bounds": {
+    "minlat": 48.2633733,
+    "minlon": 16.3971852,
+    "maxlat": 48.2637720,
+    "maxlon": 16.3986812
+  },
+  "nodes": [
+    9204276226,
+    2328076295
+  ],
+  "geometry": [
+    { "lat": 48.2637720, "lon": 16.3971852 },
+    { "lat": 48.2633733, "lon": 16.3986812 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "6",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820169,
+  "bounds": {
+    "minlat": 48.2634006,
+    "minlon": 16.3971987,
+    "maxlat": 48.2637970,
+    "maxlon": 16.3986975
+  },
+  "nodes": [
+    9204276227,
+    2328076307
+  ],
+  "geometry": [
+    { "lat": 48.2637970, "lon": 16.3971987 },
+    { "lat": 48.2634006, "lon": 16.3986975 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "7",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820170,
+  "bounds": {
+    "minlat": 48.2634270,
+    "minlon": 16.3972159,
+    "maxlat": 48.2638273,
+    "maxlon": 16.3987131
+  },
+  "nodes": [
+    11235318362,
+    2328076321
+  ],
+  "geometry": [
+    { "lat": 48.2638273, "lon": 16.3972159 },
+    { "lat": 48.2634270, "lon": 16.3987131 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "8",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820171,
+  "bounds": {
+    "minlat": 48.2635355,
+    "minlon": 16.3964912,
+    "maxlat": 48.2641666,
+    "maxlon": 16.3987777
+  },
+  "nodes": [
+    9204276229,
+    2328076372
+  ],
+  "geometry": [
+    { "lat": 48.2641666, "lon": 16.3964912 },
+    { "lat": 48.2635355, "lon": 16.3987777 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "10",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820172,
+  "bounds": {
+    "minlat": 48.2635621,
+    "minlon": 16.3965013,
+    "maxlat": 48.2641938,
+    "maxlon": 16.3987935
+  },
+  "nodes": [
+    9204276230,
+    2328076380
+  ],
+  "geometry": [
+    { "lat": 48.2641938, "lon": 16.3965013 },
+    { "lat": 48.2635621, "lon": 16.3987935 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "11",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820173,
+  "bounds": {
+    "minlat": 48.2635945,
+    "minlon": 16.3965113,
+    "maxlat": 48.2642197,
+    "maxlon": 16.3988128
+  },
+  "nodes": [
+    9204276231,
+    2328076397
+  ],
+  "geometry": [
+    { "lat": 48.2642197, "lon": 16.3965113 },
+    { "lat": 48.2635945, "lon": 16.3988128 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "12",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820174,
+  "bounds": {
+    "minlat": 48.2635094,
+    "minlon": 16.3963728,
+    "maxlat": 48.2641479,
+    "maxlon": 16.3987622
+  },
+  "nodes": [
+    323747581,
+    9204276234,
+    9204276233,
+    9204276232,
+    1598086861
+  ],
+  "geometry": [
+    { "lat": 48.2635094, "lon": 16.3987622 },
+    { "lat": 48.2641430, "lon": 16.3964617 },
+    { "lat": 48.2641474, "lon": 16.3964255 },
+    { "lat": 48.2641479, "lon": 16.3963967 },
+    { "lat": 48.2641447, "lon": 16.3963728 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "9",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820175,
+  "bounds": {
+    "minlat": 48.2636468,
+    "minlon": 16.3965315,
+    "maxlat": 48.2642706,
+    "maxlon": 16.3988439
+  },
+  "nodes": [
+    9204276235,
+    2328076405
+  ],
+  "geometry": [
+    { "lat": 48.2642706, "lon": 16.3965315 },
+    { "lat": 48.2636468, "lon": 16.3988439 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "14",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820176,
+  "bounds": {
+    "minlat": 48.2636214,
+    "minlon": 16.3964132,
+    "maxlat": 48.2642500,
+    "maxlon": 16.3988288
+  },
+  "nodes": [
+    2328076400,
+    9204276238,
+    9204276236,
+    9204276237,
+    1598084279
+  ],
+  "geometry": [
+    { "lat": 48.2636214, "lon": 16.3988288 },
+    { "lat": 48.2642432, "lon": 16.3965197 },
+    { "lat": 48.2642483, "lon": 16.3964849 },
+    { "lat": 48.2642500, "lon": 16.3964476 },
+    { "lat": 48.2642486, "lon": 16.3964132 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "13",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820177,
+  "bounds": {
+    "minlat": 48.2633154,
+    "minlon": 16.3967636,
+    "maxlat": 48.2638081,
+    "maxlon": 16.3986468
+  },
+  "nodes": [
+    1598071335,
+    2328076218
+  ],
+  "geometry": [
+    { "lat": 48.2638081, "lon": 16.3967636 },
+    { "lat": 48.2633154, "lon": 16.3986468 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "4",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820178,
+  "bounds": {
+    "minlat": 48.2632882,
+    "minlon": 16.3971283,
+    "maxlat": 48.2636814,
+    "maxlon": 16.3986306
+  },
+  "nodes": [
+    9204276239,
+    2328076193
+  ],
+  "geometry": [
+    { "lat": 48.2636814, "lon": 16.3971283 },
+    { "lat": 48.2632882, "lon": 16.3986306 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "3",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820179,
+  "bounds": {
+    "minlat": 48.2632613,
+    "minlon": 16.3971101,
+    "maxlat": 48.2636546,
+    "maxlon": 16.3986146
+  },
+  "nodes": [
+    9204276240,
+    2328076131
+  ],
+  "geometry": [
+    { "lat": 48.2636546, "lon": 16.3971101 },
+    { "lat": 48.2632613, "lon": 16.3986146 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "2",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 996820180,
+  "bounds": {
+    "minlat": 48.2632345,
+    "minlon": 16.3970947,
+    "maxlat": 48.2636287,
+    "maxlon": 16.3985986
+  },
+  "nodes": [
+    9204276241,
+    2328076110
+  ],
+  "geometry": [
+    { "lat": 48.2636287, "lon": 16.3970947 },
+    { "lat": 48.2632345, "lon": 16.3985986 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "ref": "1",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1429856037,
+  "bounds": {
+    "minlat": 48.1807182,
+    "minlon": 16.3488768,
+    "maxlat": 48.1808698,
+    "maxlon": 16.3491172
+  },
+  "nodes": [
+    274242675,
+    2565364212,
+    2374034852,
+    4698908747
+  ],
+  "geometry": [
+    { "lat": 48.1807182, "lon": 16.3491172 },
+    { "lat": 48.1807608, "lon": 16.3490430 },
+    { "lat": 48.1808061, "lon": 16.3489689 },
+    { "lat": 48.1808698, "lon": 16.3488768 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1;-2",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1429856038,
+  "bounds": {
+    "minlat": 48.1805516,
+    "minlon": 16.3490362,
+    "maxlat": 48.1807202,
+    "maxlon": 16.3494133
+  },
+  "nodes": [
+    2206791941,
+    2440404973,
+    2374034847,
+    2374034843
+  ],
+  "geometry": [
+    { "lat": 48.1807202, "lon": 16.3490362 },
+    { "lat": 48.1806610, "lon": 16.3491465 },
+    { "lat": 48.1806108, "lon": 16.3492548 },
+    { "lat": 48.1805516, "lon": 16.3494133 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "level": "-1;-2",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1430030698,
+  "bounds": {
+    "minlat": 48.1836180,
+    "minlon": 16.3625188,
+    "maxlat": 48.1854982,
+    "maxlon": 16.3637029
+  },
+  "nodes": [
+    2206791964,
+    2206807358,
+    2206807367,
+    2513287022,
+    2513287027,
+    2513291003,
+    2513287031,
+    2513287034,
+    2513287036,
+    2513287041,
+    2513287043,
+    2206807363,
+    2513287046,
+    2206807355,
+    2513287059,
+    2513287063,
+    2513287066,
+    2513287074,
+    2513287077,
+    2513287082
+  ],
+  "geometry": [
+    { "lat": 48.1836180, "lon": 16.3637029 },
+    { "lat": 48.1845362, "lon": 16.3627677 },
+    { "lat": 48.1845836, "lon": 16.3627245 },
+    { "lat": 48.1846251, "lon": 16.3626877 },
+    { "lat": 48.1846662, "lon": 16.3626548 },
+    { "lat": 48.1847092, "lon": 16.3626249 },
+    { "lat": 48.1847465, "lon": 16.3626039 },
+    { "lat": 48.1847945, "lon": 16.3625792 },
+    { "lat": 48.1848618, "lon": 16.3625519 },
+    { "lat": 48.1849229, "lon": 16.3625330 },
+    { "lat": 48.1849795, "lon": 16.3625225 },
+    { "lat": 48.1850328, "lon": 16.3625188 },
+    { "lat": 48.1851030, "lon": 16.3625213 },
+    { "lat": 48.1851578, "lon": 16.3625290 },
+    { "lat": 48.1852102, "lon": 16.3625413 },
+    { "lat": 48.1852666, "lon": 16.3625584 },
+    { "lat": 48.1853255, "lon": 16.3625830 },
+    { "lat": 48.1853834, "lon": 16.3626139 },
+    { "lat": 48.1854384, "lon": 16.3626488 },
+    { "lat": 48.1854982, "lon": 16.3626921 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "embedded": "no",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-2",
+    "level": "-1",
+    "maxspeed": "25",
+    "oneway": "yes",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "railway:preferred_direction": "forward",
+    "railway:train_protection": "yes",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1465965664,
+  "bounds": {
+    "minlat": 48.1655193,
+    "minlon": 16.4219751,
+    "maxlat": 48.1655573,
+    "maxlon": 16.4219803
+  },
+  "nodes": [
+    12309738232,
+    12309738247
+  ],
+  "geometry": [
+    { "lat": 48.1655193, "lon": 16.4219803 },
+    { "lat": 48.1655573, "lon": 16.4219751 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "service": "yard",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1465965666,
+  "bounds": {
+    "minlat": 48.1653013,
+    "minlon": 16.4221280,
+    "maxlat": 48.1653520,
+    "maxlon": 16.4221841
+  },
+  "nodes": [
+    13445815930,
+    13445815929
+  ],
+  "geometry": [
+    { "lat": 48.1653013, "lon": 16.4221841 },
+    { "lat": 48.1653520, "lon": 16.4221280 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "service": "yard",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1465965668,
+  "bounds": {
+    "minlat": 48.1649362,
+    "minlon": 16.4225319,
+    "maxlat": 48.1649870,
+    "maxlon": 16.4225880
+  },
+  "nodes": [
+    13445815932,
+    13445815931
+  ],
+  "geometry": [
+    { "lat": 48.1649362, "lon": 16.4225880 },
+    { "lat": 48.1649870, "lon": 16.4225319 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "service": "yard",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+},
+{
+  "type": "way",
+  "id": 1465965669,
+  "bounds": {
+    "minlat": 48.1647480,
+    "minlon": 16.4227403,
+    "maxlat": 48.1647987,
+    "maxlon": 16.4227964
+  },
+  "nodes": [
+    13445815935,
+    13445815934
+  ],
+  "geometry": [
+    { "lat": 48.1647480, "lon": 16.4227964 },
+    { "lat": 48.1647987, "lon": 16.4227403 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "10",
+    "operator": "Wiener Linien",
+    "operator:wikidata": "Q668849",
+    "railway": "tram",
+    "service": "yard",
+    "tunnel": "yes",
+    "voltage": "600"
+  }
+}
+
+  ]
+}
