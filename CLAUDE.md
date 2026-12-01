@@ -4,20 +4,21 @@ Goal: find out whether a map of Vienna's public transport like the [Wikipedia ma
 
 This is a **geographic** map: lines follow their real routes on a real background. It isn't schematic. The schematic (octilinear) maps are in the separate project `../vienna`.
 
-**Status (2026-12-01):** phase 1 (U-Bahn only) has started. The user liked the first U4 draft, `output/u4.svg` ("Stunning!"), and chose U6 as the next line. The user chose the parallel U4/U6 map, `output/u4-u6-parallel.svg`, and then asked for U3. `output/u3-u4-u6-parallel.svg` shows all three lines; the user called it beautiful and chose U1 as the next line. `output/u1-u3-u4-u6-parallel.svg` adds U1. The user has approved its labels where they cross lines (see Decisions). U2 is next, and it's the last line. They haven't answered the questions about the U4 draft under Open decisions yet.
+**Status (2026-12-01):** phase 1 (U-Bahn only) is done. The finished map is `output/u1-u2-u3-u4-u6-parallel.svg`. The user liked the first U4 draft, `output/u4.svg` ("Stunning!"), and chose U6 as the next line. The user chose the parallel U4/U6 map, `output/u4-u6-parallel.svg`, and then asked for U3. `output/u3-u4-u6-parallel.svg` shows all three lines; the user called it beautiful and chose U1 as the next line. `output/u1-u3-u4-u6-parallel.svg` adds U1. The user has approved its labels where they cross lines (see Decisions). Adding U2 completed the map. After two label corrections, the user is happy with it ("regarding the metros it's fine"). No next step is planned. They haven't answered the questions about the U4 draft under Open decisions yet.
 
 ## Decisions (user, 2026-12-01)
 
-- **Phase 1 is U-Bahn only.** Trams, Badner Bahn, S-Bahn and buses aren't part of it.
+- **Phase 1 is U-Bahn only.** Trams, Badner Bahn, S-Bahn and buses aren't part of it. **Don't add trams to this map:** the user said it would be too crowded.
 - **Area:** the city limits.
 - **Colours:** only the Vienna U-Bahn colours for now. The GTFS `route_color` values used are U1 `#E3000F`, U2 `#A862A4`, U3 `#EF7C00`, U4 `#319F49`, U6 `#9D6830`.
 - **Start with U4 only**, because it has the most complex shape. Measured on 2026-11-10's main routes, it's 1.7x as long as the straight line between its ends (U2: 1.6x) and has the most total turning. U4 alone doesn't test crossings, shared stations or parallel lines.
 - **U-Bahn lines that run together are drawn in parallel, not striped.** They don't share tracks: at Längenfeldgasse, U4 and U6 run next to each other on separate tracks. The user decided this for the metro only, so ask again for types of transport that do share tracks, such as trams.
-- **Which line is on top (from the user):** U6 is above U4. U3 is below U6 at Westbahnhof and below U4 at Landstraße. Later lines are drawn on top, so keep the order `U1,U3,U4,U6`. U1 is below U3 (at Stephansplatz) and below U4 both times (at Karlsplatz and Schwedenplatz). **U2 needs a different order at different crossings:** it's above U1 and beside U4 at Karlsplatz, below U1 at Praterstern, above U3 at Volkstheater and below U4 at Schottenring.
+- **Which line is on top (from the user):** U6 is above U4. U3 is below U6 at Westbahnhof and below U4 at Landstraße. Later lines are drawn on top, so keep the order `U1,U3,U2,U4,U6`. That order is right at every crossing except Praterstern, which is in `ON_TOP`. The legend and file name list the lines in number order. U1 is below U3 (at Stephansplatz) and below U4 both times (at Karlsplatz and Schwedenplatz). **U2 needs a different order at different crossings:** it's above U1 and beside U4 at Karlsplatz, below U1 at Praterstern, above U3 at Volkstheater and below U4 at Schottenring.
 - **No badge at Alaudagasse**, even though nearly half of U1's trains start or end there. It's drawn as a normal stop.
 - **"Mitte-Landstr."** is fine as the label for the U3/U4 station.
-- **The tunnels on U1, U3, U4 and U6 are right**, according to the user (they confirmed U1's separately): "100% accurate" when asked about U6, then "yes" when asked about U3 with a note that U4 was still unconfirmed. Don't remove or merge their tunnel sections, even the short ones.
+- **The tunnels on all five lines are right**, according to the user. They confirmed U1's separately. For U2, they only answered "1" to the numbered question, then said the metros are fine. For the others: "100% accurate" when asked about U6, then "yes" when asked about U3 with a note that U4 was still unconfirmed. Don't remove or merge their tunnel sections, even the short ones.
 - **Labels may cross lines if they're easy to read.** On the map with U1, "Kettenbrückengasse" and "Stephansplatz" cross U1, and "Schwedenplatz" touches it. Claude wanted to split the names over two lines and add more label positions, but the user said no: "Let it as it is." Don't change how labels are placed or split just because the script lists an overlap. A label that seems to belong to another station is still a mistake.
+- **Two labels are always to the left of their station**, at the user's request: "Museumsquartier" and "Burggasse-Stadthalle", which makes room for it. They're in `LABEL_LEFT`. "Museumsquartier" isn't shortened to "MQ". It crosses U3, but is easy to read.
 - **Commit directly to `main`** ("everything on main"), even if default instructions say to create a branch first. Still only commit when the user asks.
 - **Keep everything inside the project folder** (see Files). Don't put files in temp folders outside it, even if default instructions say to, and don't let scripts read from `../vienna` or system folders.
 
@@ -31,9 +32,10 @@ python3 -I scripts/extract_line.py U4                     # about 15 s; writes w
 python3 -I scripts/extract_line.py U6
 python3 -I scripts/extract_line.py U3
 python3 -I scripts/extract_line.py U1
+python3 -I scripts/extract_line.py U2
 python3 -I scripts/build_map.py U4 assets/osm/2026-12-01  # about 6 s; writes output/u4.svg
-python3 -I scripts/build_map.py U1,U3,U4,U6 assets/osm/2026-12-01 parallel  # writes output/u1-u3-u4-u6-parallel.svg
-inkscape output/u1-u3-u4-u6-parallel.svg --export-type=png --export-filename=work/u1-u3-u4-u6-parallel.png  # to check it by eye
+python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel  # writes output/u1-u2-u3-u4-u6-parallel.svg
+inkscape output/u1-u2-u3-u4-u6-parallel.svg --export-type=png --export-filename=work/u1-u2-u3-u4-u6-parallel.png  # to check it by eye
 ```
 
 `scripts/check_subway_shapes.py` compares the lines' shapes and checks U4's stops.
@@ -55,12 +57,15 @@ Settings are at the top of `build_map.py`.
 - **Line:** averages the GTFS shapes of both directions (usually 3–4 m apart on U4 and U6, 30 m at most; usually 10–11 m on U1 and U3, up to 40 m on U1 and 67 m on U3), then smooths the result. Smoothing moves it by up to 3.3 m. Coordinates are in EPSG:31256 (metres).
 - **Lines that run together:** `join_shared()` looks for stretches of at least 200 m where two lines are no more than 25 m apart. It puts both lines on one path (`stripes`) or side by side (`parallel`, so each moves about 40 m from the shared path). They return to their own routes over 250 m. Tunnels and stations are matched to the real routes first, then moved with the lines.
   - U4 and U6 run together for about 600 m at Längenfeldgasse. Before they're moved, their GTFS shapes come as close as 0.3 m. In the parallel version, U6 starts on the right (seen towards Margaretengürtel) and crosses over U4 after that section.
+  - **Exceptions at single stations** are set at the top of `build_map.py`. Use them instead of changing the limits for the whole map:
+    - `BESIDE`: U2 and U4 at Karlsplatz. They're 57–92 m apart there, too far for the 25 m limit, but each line is drawn 92 m wide, so U4 would partly cover U2.
+    - `ON_TOP`: U1 over U2 at Praterstern. A piece of U1 (about 260 m) is drawn again on top of U2. Its dark outline is slightly shorter than its colour, which almost hides the seam.
   - `stripes` is still in the script, but isn't used for the U-Bahn. It looked busy there, because the section is short and mixes normal and tunnel colours.
   - Sections where three or more lines run together aren't supported, and each new line needs an outline colour in `CASING`.
-- **Stations:** average of both directions' stops, moved onto the line (by less than 1 m on U4, up to 3.3 m on U3 and U6). Stations with the same name share one marker and label. If the lines' stops are at least 3 px apart on the map, the marker is stretched to reach them all (all seven shared stations except Schwedenplatz, which has a normal dot). This relies on the names matching exactly, so check it for each new line.
-- **Tunnels:** drawn in a lighter tint where the line's nearest OSM track (up to 40 m away) has `tunnel=yes`. The limit used to be 30 m, but U3's averaged line is up to 32 m from the tracks where its directions are far apart. Sections under 100 m take on the style next to them. The user has confirmed them for U1, U3, U4 and U6 (see Decisions), including the short sections on U4.
+- **Stations:** average of both directions' stops, moved onto the line (by less than 1 m on U4, up to 3.3 m on U3 and U6). Stations with the same name share one marker and label. If the lines' stops are at least 3 px apart on the map, the marker is stretched to reach them all (all ten shared stations except Schwedenplatz, which has a normal dot). With three or more stops, the marker is a straight line between the two furthest apart if it also reaches the others (Karlsplatz). Karlsplatz has a larger marker, a bold label and a U2 badge because U2 ends there. This relies on the names matching exactly, so check it for each new line.
+- **Tunnels:** drawn in a lighter tint where the line's nearest OSM track (up to 40 m away) has `tunnel=yes`. The limit used to be 30 m, but U3's averaged line is up to 32 m from the tracks where its directions are far apart. Sections under 100 m take on the style next to them. The user has confirmed them for all five lines (see Decisions), including the short sections on U4.
 - **Background:** OSM water, woods, parks and main roads (secondary and above, without tunnels), cut off at the city limits. Built-up areas, industry, railways and area names are still missing.
-- **Labels:** tries eight positions with horizontal text at three distances (`LABEL_GAPS`) and uses the one with the lowest cost. Overlaps add to the cost, and so does being less than 12 px from another station (`OTHER_CLEAR`), because the label would seem to belong there. Once all labels are placed, those not at termini can move to better positions. Long names are split at a hyphen if there is one. There's no way to correct positions by hand yet.
+- **Labels:** tries eight positions with horizontal text at three distances (`LABEL_GAPS`) and uses the one with the lowest cost. Overlaps add to the cost, and so does being less than 12 px from another station (`OTHER_CLEAR`), because the label would seem to belong there. Once all labels are placed, those not at termini can move to better positions. Long names are split at a hyphen if there is one. To put a label to the left of its station, add it to `LABEL_LEFT` in `build_map.py`. These labels are placed right after the termini, so the others make room for them. After each change, check which other labels moved. Adding these two moved no others.
   - **No overlaps doesn't mean the labels are right.** The first U3 map had "Schweglerstr." under the Johnstraße dot and "Stubentor" under the Stephansplatz dot. Neither label touched a line, so only looking at the map showed the mistake. The distance rule fixed both and moved only five labels. Check each label's dot by eye for every new line, and look at both lists the script prints: `overlaps` and `labels close to another station`.
   - On the U3/U4/U6 map, no labels are close to another station. The only overlap is at Zieglergasse and rounds to 0 px². That label is a little further from its dot than the others.
 
@@ -102,7 +107,7 @@ The background and the line routes come from data. The difficult parts are the c
 
 **GTFS (Wiener Linien and Wiener Lokalbahnen):** the copy in `assets/gtfs/` (about 800 MB, files dated 2026-09-28) is identical to the one in `../vienna` on 2026-12-01 (source: [data.gv.at](https://www.data.gv.at/datasets/ab4a73b6-1c2d-42e1-b4d9-049e04889cf0?locale=de)). Don't change it or add it to git. Checked on 2026-12-01:
 - It has U1–U4 and U6 (`route_type` 1), 30 tram lines and the Badner Bahn `BB` (both `route_type` 0), and buses (`route_type` 3). The tram lines include `E3`; check what that is before drawing it.
-- Every U-Bahn, tram and Badner Bahn trip has a shape that exists in `shapes.txt`. There are 3,484 of them. For U1, U3, U4 and U6, we use the most common shape in each direction. For U1, that's the full line from Oberlaa to Leopoldau, but only just: in the whole feed, 565 trips towards Oberlaa use it, and 497 use the most common shape to Alaudagasse. Nearly half of U1's trains start or end at Alaudagasse, so check this again with a new feed. These are identical to the main shapes on 2026-11-10, except U6 towards Floridsdorf, where 2 of 574 points differ but the routes are at most 0.14 m apart. Every stop is within 5 m of its shape. U1, U3 and U6 also have short trips, which aren't used. U2 hasn't been checked in this way and also has short trips.
+- Every U-Bahn, tram and Badner Bahn trip has a shape that exists in `shapes.txt`. There are 3,484 of them. For all five lines, we use the most common shape in each direction (the full line from Seestadt to Karlsplatz for U2). For U1, that's the full line from Oberlaa to Leopoldau, but only just: in the whole feed, 565 trips towards Oberlaa use it, and 497 use the most common shape to Alaudagasse. Nearly half of U1's trains start or end at Alaudagasse, so check this again with a new feed. These are identical to the main shapes on 2026-11-10, except U6 towards Floridsdorf, where 2 of 574 points differ but the routes are at most 0.14 m apart. Every stop is within 5 m of its shape. U1, U2, U3 and U6 also have short trips, which aren't used.
 - All these routes have a `route_color`. Only the U-Bahn values have been looked at (see Decisions); they haven't been compared with an official source.
 - The station where U4 meets U3 is called `Mitte-Landstraße`, and the draft shows it as "Mitte-Landstr."
 - **There's no S-Bahn.** Its lines and stations need another source, such as OSM or ÖBB.
@@ -132,13 +137,11 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 
 ## Open decisions
 
-Ask the user before settling these:
-- **Background:** how much detail should it have?
-- **Size:** showing the whole city makes U4 small: 3947 × 3080 px at 130 px per km, close to Stuttgart's scale.
-- **Output:** the draft is an SVG with a vector background. Is a PNG needed too?
-- **U2:** are its tunnel sections right?
-- **Next step:** what comes after U2, the last line?
-- **Later phases:** which other types of transport, and which colours for them?
+Nothing is open for the U-Bahn map. If the project continues, ask the user about:
+- **Background:** should it have more detail, such as built-up areas, railways and district names?
+- **Output:** is a PNG needed as well as the SVG?
+- **Publishing:** check the GTFS licence and its required credit first (see Licences).
+- **Other types of transport:** these would need a separate map or another approach (see Decisions). Ask which types and colours to use, and whether to use stripes for lines that share tracks.
 
 ## Working rules
 
