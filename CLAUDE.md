@@ -4,7 +4,7 @@ Goal: find out whether a map of Vienna's public transport like the [Wikipedia ma
 
 This is a **geographic** map: lines follow their real routes on a real background. It isn't schematic. The schematic (octilinear) maps are in the separate project `../vienna`.
 
-**Status (2026-12-01):** phase 1 (U-Bahn only) is done. The finished map is `output/u1-u2-u3-u4-u6-parallel.svg`. The user liked the first U4 draft, `output/u4.svg` ("Stunning!"), and chose U6 as the next line. The user chose the parallel U4/U6 map, `output/u4-u6-parallel.svg`, and then asked for U3. `output/u3-u4-u6-parallel.svg` shows all three lines; the user called it beautiful and chose U1 as the next line. `output/u1-u3-u4-u6-parallel.svg` adds U1. The user has approved its labels where they cross lines (see Decisions). Adding U2 completed the map. After two label corrections, the user is happy with it ("regarding the metros it's fine"). No next step is planned. They haven't answered the questions about the U4 draft under Open decisions yet.
+**Status (2026-12-01):** phase 1 (U-Bahn only) is done. The finished map is `output/ubahn-wien.svg`, with all five lines. The user is happy with it ("regarding the metros it's fine"), and no next step is planned. The lines were added one at a time (U4, U6, U3, U1, U2). The user had the maps from each step deleted; they're still in the git history up to commit `2423877`.
 
 ## Decisions (user, 2026-12-01)
 
@@ -33,9 +33,9 @@ python3 -I scripts/extract_line.py U6
 python3 -I scripts/extract_line.py U3
 python3 -I scripts/extract_line.py U1
 python3 -I scripts/extract_line.py U2
-python3 -I scripts/build_map.py U4 assets/osm/2026-12-01  # about 6 s; writes output/u4.svg
-python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel  # writes output/u1-u2-u3-u4-u6-parallel.svg
-inkscape output/u1-u2-u3-u4-u6-parallel.svg --export-type=png --export-filename=work/u1-u2-u3-u4-u6-parallel.png  # to check it by eye
+python3 -I scripts/build_map.py U4 assets/osm/2026-12-01  # test map of one line; writes work/u4.svg
+python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel  # writes output/ubahn-wien.svg
+inkscape output/ubahn-wien.svg --export-type=png --export-filename=work/ubahn-wien.png  # to check it by eye; delete the PNG afterwards
 ```
 
 `scripts/check_subway_shapes.py` compares the lines' shapes and checks U4's stops.
@@ -46,10 +46,10 @@ inkscape output/u1-u2-u3-u4-u6-parallel.svg --export-type=png --export-filename=
   - `gtfs/`: copy of the feed (about 800 MB, not in git)
   - `osm/<date>/`: OSM layers (about 18 MB)
   - `fonts/`: Ubuntu Sans, used to measure labels, and its package's copyright file. The SVG refers to the font by name, so it must be installed wherever the map is viewed.
-  - `reference/`: the Stuttgart map and its Commons data (not in git)
+  - `reference/`: Commons data about the Stuttgart map (not in git). The user had the image deleted; the link at the top of this file still leads to it.
 - `scripts/`: all scripts
 - `work/`: temporary files, such as extracted lines, previews and crops (not in git)
-- `output/`: generated maps
+- `output/`: only the finished map, `ubahn-wien.svg`. The user wants just this one SVG and no PNGs. The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
 
 ## How the map is drawn
 
@@ -123,7 +123,9 @@ The background and the line routes come from data. The difficult parts are the c
 
 - OSM data is under the ODbL. Any map that uses it must visibly credit "© OpenStreetMap contributors".
 - Commons lists the Stuttgart map as CC BY-SA 2.0. It's our style reference: **don't trace it or copy parts of it.** If we ever use any of it, we have to credit the author and follow the licence.
-- Check the GTFS licence and its required credit on data.gv.at before publishing a map.
+- **GTFS data: CC BY 4.0** (checked on 2026-12-01). Commercial use is allowed. Maps must use the credit text from the dataset record, "Datenquelle: Stadt Wien - https://data.wien.gv.at", name and link the licence, and say that the data was changed ("bearbeitet"). `build_map.py` puts all of this in the credit line, so don't shorten it. The older maps in the git history have the old, incomplete credit, so don't publish those.
+  - Source: the [dataset record](https://www.data.gv.at/api/hub/repo/datasets/ab4a73b6-1c2d-42e1-b4d9-049e04889cf0.jsonld) (last changed on 2025-11-20) lists this licence and credit text for each of the 9 files. The normal dataset page only loads its content with JavaScript, so a simple download shows nothing.
+  - The user found an [article from 2017](https://www.data.gv.at/news/daten-der-wiener-linien-nun-auch-im-format-gtfs-verfuegbar?locale=de) that confirms CC BY and commercial use, but links to version 3.0 AT. We use the dataset record because it's the current entry for this dataset. Check it again when using a new feed.
 
 ## Useful lessons from `../vienna`
 
@@ -140,7 +142,7 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 Nothing is open for the U-Bahn map. If the project continues, ask the user about:
 - **Background:** should it have more detail, such as built-up areas, railways and district names?
 - **Output:** is a PNG needed as well as the SVG?
-- **Publishing:** check the GTFS licence and its required credit first (see Licences).
+- **Publishing:** where, and as what? If the repository is published too, it needs the OSM and font licence notices for the files in `assets/`.
 - **Other types of transport:** these would need a separate map or another approach (see Decisions). Ask which types and colours to use, and whether to use stripes for lines that share tracks.
 
 ## Working rules

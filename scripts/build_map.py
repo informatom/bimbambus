@@ -5,8 +5,11 @@ Usage (from the project folder):
   python3 -I scripts/build_map.py U4 assets/osm/<YYYY-MM-DD>
   python3 -I scripts/build_map.py U4,U6 assets/osm/<YYYY-MM-DD> stripes|parallel
 
+The parallel map of all five lines is written to output/ubahn-wien.svg. Any
+other map is a test and goes to work/, named after its lines.
+
 Needs work/lines/<line>.json from extract_line.py. The last argument says how
-to draw stretches where two lines run together; it is added to the file name.
+to draw stretches where two lines run together.
 Use parallel for the U-Bahn, whose lines run on separate tracks there. Stretches
 with three or more lines are not supported. Later lines are drawn on top,
 except at the stations in ON_TOP.
@@ -545,11 +548,16 @@ def main():
     svg.append(f'<text x="{sx:.1f}" y="{sy - 10}">0</text><text x="{sx + 2.5 * km:.1f}" y="{sy - 10}">Kilometer</text>'
                f'<text x="{sx + 5 * km:.1f}" y="{sy - 10}">5</text></g>')
     svg.append(f'<text id="credits" x="50" y="{height - 25}" font-size="20" fill="#333">'
-               'Hintergrund und Tunnel: © OpenStreetMap contributors (ODbL) · '
-               'Linie und Stationen: Wiener Linien (GTFS, data.gv.at)</text></svg>')
+               'Hintergrund und Tunnel: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright · '
+               'Linien und Stationen: Datenquelle: Stadt Wien - https://data.wien.gv.at '
+               '(Wiener Linien – Fahrplandaten GTFS Wien), bearbeitet, '
+               'CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.de</text></svg>')
 
-    suffix = f"-{mode}" if len(names) > 1 else ""
-    out = Path("output") / ("-".join(listed).lower() + suffix + ".svg")
+    if listed == sorted(CASING) and mode == "parallel":
+        out = Path("output/ubahn-wien.svg")
+    else:
+        suffix = f"-{mode}" if len(names) > 1 else ""
+        out = Path("work") / ("-".join(listed).lower() + suffix + ".svg")
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(svg))
     print(f"{out}: {width} x {height} px, {out.stat().st_size / 1e6:.1f} MB")

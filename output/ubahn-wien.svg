@@ -86,4 +86,4 @@
 <rect x="3627.0" y="3010" width="130.0" height="12" fill="#fff" stroke="#000"/>
 <rect x="3757.0" y="3010" width="130.0" height="12" fill="#000" stroke="#000"/>
 <text x="3237.0" y="3000">0</text><text x="3562.0" y="3000">Kilometer</text><text x="3887.0" y="3000">5</text></g>
-<text id="credits" x="50" y="3055" font-size="20" fill="#333">Hintergrund und Tunnel: © OpenStreetMap contributors (ODbL) · Linie und Stationen: Wiener Linien (GTFS, data.gv.at)</text></svg>
+<text id="credits" x="50" y="3055" font-size="20" fill="#333">Hintergrund und Tunnel: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright · Linien und Stationen: Datenquelle: Stadt Wien - https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), bearbeitet, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.de</text></svg>
