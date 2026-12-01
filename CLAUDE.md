@@ -49,7 +49,7 @@ inkscape output/ubahn-wien.svg --export-type=png --export-filename=work/ubahn-wi
   - `reference/`: Commons data about the Stuttgart map (not in git). The user had the image deleted; the link at the top of this file still leads to it.
 - `scripts/`: all scripts
 - `work/`: temporary files, such as extracted lines, previews and crops (not in git)
-- `output/`: only the finished map, `ubahn-wien.svg`. The user wants just this one SVG and no PNGs. The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
+- `output/`: only the finished map, `ubahn-wien.svg`, and the same map as `ubahn-wien.png` (3947 × 3080 px). The user asked for the PNG to post on fosstodon.org, which doesn't accept SVGs. After every change to the SVG, export the PNG again: `inkscape output/ubahn-wien.svg --export-type=png --export-dpi=96 --export-filename=output/ubahn-wien.png`. On 2026-12-01, Fosstodon allowed images up to 33.2 megapixels and 16.8 MB. The user doesn't want any other SVGs or PNGs kept. The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
 
 ## How the map is drawn
 
@@ -141,7 +141,6 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 
 Nothing is open for the U-Bahn map. If the project continues, ask the user about:
 - **Background:** should it have more detail, such as built-up areas, railways and district names?
-- **Output:** is a PNG needed as well as the SVG?
 - **Publishing:** where, and as what? If the repository is published too, it needs the OSM and font licence notices for the files in `assets/`.
 - **Other types of transport:** these would need a separate map or another approach (see Decisions). Ask which types and colours to use, and whether to use stripes for lines that share tracks.
 
