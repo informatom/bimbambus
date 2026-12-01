@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Draw output/<line>.svg on an OSM background clipped to the city limits.
+"""Draw one or more U-Bahn lines on an OSM background clipped to the city limits.
 
 Usage (from the project folder):
   python3 -I scripts/build_map.py U4 assets/osm/<YYYY-MM-DD>
+  python3 -I scripts/build_map.py U4,U6 assets/osm/<YYYY-MM-DD> stripes|parallel
 
-Needs work/lines/<line>.json from extract_line.py.
+Needs work/lines/<line>.json from extract_line.py. The last argument says how
+to draw stretches where two lines run together; it is added to the file name.
+Use parallel for the U-Bahn, whose lines run on separate tracks there. Stretches
+with three or more lines are not supported. Later lines are drawn on top.
 """
 import json
 import math
 import sys
 from html import escape
+from itertools import combinations
 from pathlib import Path
 
+import numpy as np
 from PIL import ImageFont
 from pyproj import Transformer
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
@@ -26,6 +32,12 @@ MIN_RUN = 100            # m, shorter tunnel or open sections are absorbed
 FONT = "Ubuntu Sans"
 FONT_FILE = "assets/fonts/UbuntuSans[wdth,wght].ttf"
 LINE_W, CASING_W = 9, 12
+CASING = {"U4": "#1d3d26", "U6": "#3b2813"}
+SHARED_DIST = 25         # m, lines closer than this count as running together ...
+SHARED_MIN = 200         # m, ... if it goes on for at least this long
+SHARED_FADE = 250        # m, over which lines return to their own route
+PARALLEL_GAP = 10.5      # px between the middles of parallel lines
+DASH = 9                 # px, length of each stripe
 BASE, OUTSIDE, GREEN, WATER = "#f2efe9", "#fafafa", "#d5e5cc", "#a9c8d6"
 ROADS = [("secondary", 2.2), ("primary", 3.2), ("trunk", 4.2), ("motorway", 4.2)]
 
@@ -67,6 +79,90 @@ def background_area(osm, name, city, min_area, tolerance):
     return unary_union(parts).simplify(tolerance)
 
 
+def smooth(pts):
+    r = round(3 * SMOOTH / STEP)
+    out = []
+    for i in range(len(pts)):
+        k = min(r, i, len(pts) - 1 - i)  # symmetric window, so ends don't move
+        w = [math.exp(-0.5 * (j * STEP / SMOOTH) ** 2) for j in range(-k, k + 1)]
+        out.append(tuple(sum(a * pts[i + j][c] for a, j in zip(w, range(-k, k + 1))) / sum(w) for c in (0, 1)))
+    return LineString(out)
+
+
+def cumulative(line):
+    xy = np.array(line.coords)
+    return np.concatenate([[0], np.cumsum(np.hypot(*np.diff(xy, axis=0).T))])
+
+
+def left_normal(line, s):
+    a, b = line.interpolate(max(s - STEP, 0)), line.interpolate(min(s + STEP, line.length))
+    d = math.hypot(b.x - a.x, b.y - a.y)
+    return np.array([-(b.y - a.y) / d, (b.x - a.x) / d])
+
+
+def shared_runs(a, b):
+    """Stretches (start, end) along a that run close to b."""
+    runs, start = [], None
+    n = int(a.length // STEP)
+    for i in range(n + 2):
+        near = i <= n and a.interpolate(i * STEP).distance(b) <= SHARED_DIST
+        if near and start is None:
+            start = i * STEP
+        elif not near and start is not None:
+            if (i - 1) * STEP - start >= SHARED_MIN:
+                runs.append((start, (i - 1) * STEP))
+            start = None
+    return runs
+
+
+def join_shared(lines, mode):
+    """Move lines that run together onto one path (stripes) or side by side (parallel).
+
+    Returns the new lines, a function that converts positions from the old to
+    the new lines, and the shared sections as {line: (start, end)} (new positions).
+    """
+    half = PARALLEL_GAP / 2 / PX_PER_M if mode == "parallel" else 0
+    cum = {k: cumulative(g) for k, g in lines.items()}
+    move = {k: np.zeros((len(g.coords), 2)) for k, g in lines.items()}
+    found = []
+    for na, nb in combinations(lines, 2):
+        a, b = lines[na], lines[nb]
+        for sa, ea in shared_runs(a, b):
+            ta, tb = b.project(a.interpolate(sa)), b.project(a.interpolate(ea))
+            # Which side of a is b on, just before the shared section? Keep it
+            # there; if b leaves on the other side, they cross after the section.
+            before = min(max(ta + (150 if ta > tb else -150), 0), b.length)
+            s0 = max(sa - 150, 0)
+            pa, pb = a.interpolate(s0), b.interpolate(before)
+            side = 1 if np.dot([pb.x - pa.x, pb.y - pa.y], left_normal(a, s0)) >= 0 else -1
+
+            def target(point, other, sign):
+                q = other.interpolate(other.project(point))
+                mid = np.array([(point.x + q.x) / 2, (point.y + q.y) / 2])
+                return mid + sign * half * left_normal(a, a.project(point)) - [point.x, point.y]
+
+            ranges = {na: (sa, ea), nb: (min(ta, tb), max(ta, tb))}
+            for name, other, sign in ((na, b, -side), (nb, a, side)):
+                g, (s, e) = lines[name], ranges[name]
+                first, last = (target(g.interpolate(x), other, sign) for x in (s, e))
+                for i, pos in enumerate(cum[name]):
+                    if s <= pos <= e:
+                        move[name][i] += target(Point(g.coords[i]), other, sign)
+                    else:
+                        gap, edge = (s - pos, first) if pos < s else (pos - e, last)
+                        if gap < SHARED_FADE:
+                            move[name][i] += edge * (1 + math.cos(math.pi * gap / SHARED_FADE)) / 2
+            found.append(ranges)
+    new = {k: smooth([tuple(q) for q in np.array(g.coords) + move[k]]) if move[k].any() else g
+           for k, g in lines.items()}
+    new_cum = {k: cumulative(g) for k, g in new.items()}
+
+    def convert(name, pos):
+        return float(np.interp(pos, cum[name], new_cum[name]))
+
+    return new, convert, [{k: (convert(k, s), convert(k, e)) for k, (s, e) in r.items()} for r in found]
+
+
 def centreline(data):
     """Average both directions, then smooth. Both ends stay where they are."""
     d0, d1 = (LineString(metres(data["directions"][d]["shape"])) for d in ("0", "1"))
@@ -76,13 +172,8 @@ def centreline(data):
         p = d0.interpolate(i / n, normalized=True)
         q = d1.interpolate(d1.project(p))
         pts.append(((p.x + q.x) / 2, (p.y + q.y) / 2))
-    r = round(3 * SMOOTH / STEP)
-    out = []
-    for i in range(len(pts)):
-        k = min(r, i, len(pts) - 1 - i)  # symmetric window, so ends don't move
-        w = [math.exp(-0.5 * (j * STEP / SMOOTH) ** 2) for j in range(-k, k + 1)]
-        out.append(tuple(sum(a * pts[i + j][c] for a, j in zip(w, range(-k, k + 1))) / sum(w) for c in (0, 1)))
-    return LineString(out), max(Point(p).distance(LineString(out)) for p in pts)
+    line = smooth(pts)
+    return line, max(Point(p).distance(line) for p in pts)
 
 
 def stations(data, line):
@@ -140,38 +231,46 @@ def split_name(name):
     name = name.replace("straße", "str.").replace("Straße", "Str.")
     if len(name) <= 13:
         return [name]
-    cuts = [i + 1 for i, c in enumerate(name) if c in " -"]
+    cuts = [i + 1 for i, c in enumerate(name) if c == "-"] or [i + 1 for i, c in enumerate(name) if c == " "]
     if not cuts:
         return [name]
     cut = min(cuts, key=lambda c: abs(c - len(name) / 2))
     return [name[:cut].strip(), name[cut:].strip()]
 
 
-def place_label(x, y, lines, size, bold, radius, route, taken, frame):
-    """Try eight positions around the dot; return the one with the least overlap."""
+def place_label(marker, lines, size, bold, route, taken, frame):
+    """Try eight positions around the marker, then the same ones further away."""
     f = font(size, bold)
-    w = max(f.getlength(t) for t in lines) / 10 + 4
+    w = max(f.getlength(s) for s in lines) / 10 + 4
     h = len(lines) * size * 1.1
-    g, c = radius + 5, (radius + 5) * 0.75
-    options = [("start", x + g, y - h / 2), ("end", x - g, y - h / 2),
-               ("start", x + c, y - c - h), ("start", x + c, y + c),
-               ("end", x - c, y - c - h), ("end", x - c, y + c),
-               ("middle", x, y - g - h), ("middle", x, y + g)]
+    mx0, my0, mx1, my1 = marker.bounds
+    x, y, hw, hh = (mx0 + mx1) / 2, (my0 + my1) / 2, (mx1 - mx0) / 2, (my1 - my0) / 2
     best = None
-    for rank, (anchor, ax, top) in enumerate(options):
-        left = {"start": ax, "end": ax - w, "middle": ax - w / 2}[anchor]
-        b = box(left, top, left + w, top + h)
-        cost = b.intersection(route).area + sum(b.intersection(t).area for t in taken) + b.difference(frame).area
-        if best is None or cost < best[0] - 0.01:
-            best = (cost, rank, anchor, ax, top, b)
+    for gap in (5, 10):
+        g, v, c, d = hw + gap, hh + gap, (hw + gap) * 0.75, (hh + gap) * 0.75
+        for anchor, ax, top in (("start", x + g, y - h / 2), ("end", x - g, y - h / 2),
+                                ("start", x + c, y - d - h), ("start", x + c, y + d),
+                                ("end", x - c, y - d - h), ("end", x - c, y + d),
+                                ("middle", x, y - v - h), ("middle", x, y + v)):
+            left = {"start": ax, "end": ax - w, "middle": ax - w / 2}[anchor]
+            b = box(left, top, left + w, top + h)
+            cost = b.intersection(route).area + sum(b.intersection(o).area for o in taken) + b.difference(frame).area
+            if best is None or cost < best[0] - 0.01:
+                best = (cost, anchor, ax, top, b)
+        if best[0] <= 0.01:
+            break
     return best
 
 
 def main():
-    name, osm = sys.argv[1], Path(sys.argv[2])
-    data = json.loads(Path(f"work/lines/{name}.json").read_text())
-    color = data["color"]
-    tint = "#" + "".join(f"{round(int(color[i:i + 2], 16) * .5 + 255 * .5):02x}" for i in (1, 3, 5))
+    names, osm = sys.argv[1].split(","), Path(sys.argv[2])
+    mode = sys.argv[3] if len(sys.argv) > 3 else None
+    if len(names) > 1 and mode not in ("stripes", "parallel"):
+        sys.exit("Several lines need a last argument: stripes or parallel")
+    data = {n: json.loads(Path(f"work/lines/{n}.json").read_text()) for n in names}
+    color = {n: data[n]["color"] for n in names}
+    tint = {n: "#" + "".join(f"{round(int(c[i:i + 2], 16) * .5 + 255 * .5):02x}" for i in (1, 3, 5))
+            for n, c in color.items()}
 
     city = area(load(osm, "boundary")[0])
     if city.is_empty:
@@ -215,63 +314,121 @@ def main():
         svg.append(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="{w}"/>')
     svg.append(f'<path d="{path(city.simplify(5))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/></g>')
 
-    line, shift = centreline(data)
-    stops = stations(data, line)
-    runs, unmatched = tunnel_runs(osm, name, line)
-    svg.append(f'<g id="{name}" fill="none" stroke-linejoin="round">')
-    svg.append(f'<path d="{path(line)}" stroke="#1d3d26" stroke-width="{CASING_W}" stroke-linecap="round"/>')
-    svg.append(f'<path d="{path(line)}" stroke="{color}" stroke-width="{LINE_W}" stroke-linecap="round"/>')
-    for a, b, tunnel in runs:
-        if tunnel:
-            svg.append(f'<path d="{path(substring(line, a, b))}" stroke="{tint}" stroke-width="{LINE_W}"/>')
-    svg.append("</g>")
+    # Tunnels and stations are matched to the real routes, then moved along
+    # with the lines where those are shifted.
+    real, report = {}, []
+    for n in names:
+        real[n], shift = centreline(data[n])
+        report.append(f"{n}: {real[n].length:.0f} m, smoothing moved it by up to {shift:.1f} m")
+    lines, convert, shared = join_shared(real, mode)
+    tunnels, stops = {}, {}
+    for n in names:
+        runs, unmatched = tunnel_runs(osm, n, real[n])
+        tunnels[n] = [(convert(n, a), convert(n, b)) for a, b, tunnel in runs if tunnel]
+        found = stations(data[n], real[n])
+        stops[n] = [(convert(n, pos), stop) for pos, stop, _ in found]
+        report += [f"{n}: {len(found)} stations, up to {max(s[2] for s in found):.1f} m from the line; "
+                   f"{unmatched:.0f} m without an OSM track",
+                   "  " + " – ".join(s[1] for s in found),
+                   f"  tunnels: {[(round(a), round(b)) for a, b in tunnels[n]]}"]
 
-    # Labels. Termini are placed first because they are larger.
-    route = LineString([px(p) for p in line.coords]).buffer(CASING_W / 2 + 1)
+    for n in names:
+        line = lines[n]
+        # With stripes, later lines appear as dashes on top of the earlier line.
+        gaps = sorted(r[n] for r in shared if n in r and n != next(iter(r))) if mode == "stripes" else []
+        edges = [0, *(v for g in gaps for v in g), line.length]
+        cap = "butt" if gaps else "round"
+        svg.append(f'<g id="{n}" fill="none" stroke-linejoin="round">')
+        for a, b in zip(edges[::2], edges[1::2]):
+            part = path(substring(line, a, b))
+            svg.append(f'<path d="{part}" stroke="{CASING[n]}" stroke-width="{CASING_W}" stroke-linecap="{cap}"/>')
+            svg.append(f'<path d="{part}" stroke="{color[n]}" stroke-width="{LINE_W}" stroke-linecap="{cap}"/>')
+            for c, d in tunnels[n]:
+                if min(b, d) > max(a, c):
+                    svg.append(f'<path d="{path(substring(line, max(a, c), min(b, d)))}" '
+                               f'stroke="{tint[n]}" stroke-width="{LINE_W}"/>')
+        for a, b in gaps:
+            count = 2 * max(1, round((b - a) * PX_PER_M / DASH / 2)) + 1
+            dash = (b - a) / count
+            for j in range(1, count, 2):
+                s, e = a + j * dash, a + (j + 1) * dash
+                stroke = tint[n] if any(c <= (s + e) / 2 <= d for c, d in tunnels[n]) else color[n]
+                svg.append(f'<path d="{path(substring(line, s, e))}" stroke="{stroke}" stroke-width="{LINE_W}"/>')
+        svg.append("</g>")
+
+    # One marker per station name. Lines that stop at different points there
+    # share a long marker.
+    places = {}
+    for n in names:
+        for i, (pos, stop) in enumerate(stops[n]):
+            place = places.setdefault(stop, {"points": [], "lines": [], "ends": []})
+            place["points"].append(px(lines[n].interpolate(pos).coords[0]))
+            place["lines"].append(n)
+            if i in (0, len(stops[n]) - 1):
+                place["ends"].append(n)
+    for place in places.values():
+        place["r"] = r = 8.5 if place["ends"] else 4.8
+        pts = place["points"]
+        if len(pts) > 1 and max(math.dist(p, q) for p, q in combinations(pts, 2)) < 3:
+            pts = place["points"] = [tuple(np.mean(pts, axis=0))]
+        place["marker"] = (LineString(pts) if len(pts) > 1 else Point(pts[0])).buffer(r)
+
+    route = unary_union([LineString([px(q) for q in g.coords]).buffer(CASING_W / 2 + 1) for g in lines.values()])
     frame = box(0, 0, width, height)
-    info = []
-    for i, (pos, stop, off) in enumerate(stops):
-        end = i in (0, len(stops) - 1)
-        x, y = px(line.interpolate(pos).coords[0])
-        info.append((x, y, stop, end, 8.5 if end else 4.8))
-    taken = [Point(x, y).buffer(r + 2) for x, y, _, _, r in info]
+    taken = [place["marker"].buffer(2) for place in places.values()]
     dots, labels, problems = [], [], []
-    for x, y, stop, end, r in sorted(info, key=lambda s: not s[3]):
-        size = 25 if end else 17
-        lines = split_name(stop)
-        cost, rank, anchor, ax, top, b = place_label(x, y, lines, size, end, r, route, taken, frame)
+
+    def free(b):
+        return b.intersection(route).area + sum(b.intersection(o).area for o in taken) <= 0.01
+
+    # Termini first, then stations with several lines.
+    for stop, place in sorted(places.items(), key=lambda kv: (not kv[1]["ends"], -len(kv[1]["lines"]))):
+        end, r, pts = bool(place["ends"]), place["r"], place["points"]
+        size, outline = (25, 3) if end else (17, 2)
+        text = split_name(stop)
+        cost, anchor, ax, top, b = place_label(place["marker"], text, size, end, route, taken, frame)
         if cost > 0.01:
             problems.append(f"{stop} ({cost:.0f} px²)")
         taken.append(b)
-        spans = "".join(f'<tspan x="{ax:.1f}" y="{top + size * (0.86 + 1.1 * k):.1f}">{escape(t)}</tspan>'
-                        for k, t in enumerate(lines))
+        spans = "".join(f'<tspan x="{ax:.1f}" y="{top + size * (0.86 + 1.1 * k):.1f}">{escape(s)}</tspan>'
+                        for k, s in enumerate(text))
         labels.append(f'<text font-size="{size}" font-weight="{700 if end else 400}" '
                       f'text-anchor="{anchor}">{spans}</text>')
-        dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" stroke-width="{3 if end else 2}"/>')
-        if end:
-            bx, by = b.centroid.x - 22, b.bounds[1] - 34
-            badge = box(bx, by, bx + 44, by + 30)
-            if badge.intersection(route).area + sum(badge.intersection(t).area for t in taken) > 0.01:
-                by = b.bounds[3] + 4
-                badge = box(bx, by, bx + 44, by + 30)
-                if badge.intersection(route).area + sum(badge.intersection(t).area for t in taken) > 0.01:
-                    problems.append(f"badge at {stop}")
+        if len(pts) == 1:
+            dots.append(f'<circle cx="{pts[0][0]:.1f}" cy="{pts[0][1]:.1f}" r="{r}" stroke-width="{outline}"/>')
+        else:
+            d = "M" + " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+            for stroke, w in (("#000", 2 * r + outline), ("#fff", 2 * r - outline)):
+                dots.append(f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{w:.1f}" '
+                            'stroke-linecap="round" stroke-linejoin="round"/>')
+        for j, n in enumerate(place["ends"]):
+            bx = b.centroid.x - 22 + 50 * j
+            options = [(by, box(bx, by, bx + 44, by + 30)) for by in (b.bounds[1] - 34, b.bounds[3] + 4)]
+            by, badge = next((o for o in options if free(o[1])), options[0])
+            if not free(badge):
+                problems.append(f"badge {n} at {stop}")
             taken.append(badge)
-            labels.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="44" height="30" fill="{color}" stroke="none"/>'
+            labels.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="44" height="30" fill="{color[n]}" stroke="none"/>'
                           f'<text x="{bx + 22:.1f}" y="{by + 22.5:.1f}" font-size="22" font-weight="700" '
-                          f'text-anchor="middle" fill="#fff" stroke="none">{name}</text>')
+                          f'text-anchor="middle" fill="#fff" stroke="none">{n}</text>')
     svg.append('<g id="stations" fill="#fff" stroke="#000">' + "".join(dots) + "</g>")
     svg.append('<g id="labels" fill="#000" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" '
                'paint-order="stroke">' + "".join(labels) + "</g>")
 
-    svg.append(f'<g id="legend"><rect x="50" y="50" width="640" height="330" rx="24" fill="#fff"/>'
+    title = f"U-Bahn-Linie {names[0]}" if len(names) == 1 else \
+        "U-Bahn-Linien " + ", ".join(names[:-1]) + " und " + names[-1]
+    rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in names]
+    rows.append(([tint[n] for n in names], [CASING[n] for n in names], "im Tunnel"))
+    svg.append(f'<g id="legend"><rect x="50" y="50" width="640" height="{230 + 50 * len(rows)}" rx="24" fill="#fff"/>'
                '<text x="370" y="150" font-size="90" font-weight="700" text-anchor="middle">Wien</text>'
-               f'<text x="370" y="205" font-size="36" text-anchor="middle">U-Bahn-Linie {name}</text>'
+               f'<text x="370" y="205" font-size="36" text-anchor="middle">{title}</text>'
                '<path d="M90 232H650" stroke="#000" stroke-width="1.5"/>')
-    for yy, c, text in ((280, color, "oberirdisch oder im Einschnitt"), (330, tint, "im Tunnel")):
-        svg.append(f'<path d="M95 {yy}h70" stroke="#1d3d26" stroke-width="{CASING_W}"/>'
-                   f'<path d="M95 {yy}h70" stroke="{c}" stroke-width="{LINE_W}"/>'
-                   f'<text x="185" y="{yy + 9}" font-size="26">{text}</text>')
+    for k, (fills, casings, text) in enumerate(rows):
+        yy, w = 280 + 50 * k, 70 / len(fills)
+        for j, (fill, casing) in enumerate(zip(fills, casings)):
+            svg.append(f'<path d="M{95 + j * w:.1f} {yy}h{w:.1f}" stroke="{casing}" stroke-width="{CASING_W}"/>'
+                       f'<path d="M{95 + j * w:.1f} {yy}h{w:.1f}" stroke="{fill}" stroke-width="{LINE_W}"/>')
+        svg.append(f'<text x="185" y="{yy + 9}" font-size="26">{escape(text)}</text>')
     svg.append("</g>")
     km = 1000 * PX_PER_M
     sx, sy = width - 60 - 5 * km, height - 70
@@ -285,14 +442,14 @@ def main():
                'Hintergrund und Tunnel: © OpenStreetMap contributors (ODbL) · '
                'Linie und Stationen: Wiener Linien (GTFS, data.gv.at)</text></svg>')
 
-    out = Path("output") / f"{name.lower()}.svg"
+    suffix = f"-{mode}" if len(names) > 1 else ""
+    out = Path("output") / ("-".join(names).lower() + suffix + ".svg")
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(svg))
     print(f"{out}: {width} x {height} px, {out.stat().st_size / 1e6:.1f} MB")
-    print(f"line {line.length:.0f} m, smoothing moved it by up to {shift:.1f} m")
-    print(f"{len(stops)} stations, up to {max(s[2] for s in stops):.1f} m from the line")
-    print("order:", " – ".join(s[1] for s in stops))
-    print("tunnels:", [(round(a), round(b)) for a, b, t in runs if t], f"unmatched {unmatched:.0f} m")
+    print("\n".join(report))
+    print("shared:", [{k: (round(s), round(e)) for k, (s, e) in r.items()} for r in shared] or "none")
+    print("several lines:", {s: v["lines"] for s, v in places.items() if len(v["lines"]) > 1} or "none")
     print("overlaps:", problems or "none")
 
 
