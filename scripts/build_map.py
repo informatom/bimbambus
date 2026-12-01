@@ -27,12 +27,15 @@ PX_PER_M = 0.13          # 130 px per km; the Stuttgart map has roughly 125
 MARGIN = 60              # px around the city
 STEP = 10                # m between samples of the line
 SMOOTH = 30              # m, sigma of the smoothing along the line
-TUNNEL_MATCH = 30        # m, how close an OSM track must be
+TUNNEL_MATCH = 40        # m, how close an OSM track must be
 MIN_RUN = 100            # m, shorter tunnel or open sections are absorbed
+LABEL_GAPS = (5, 10, 16)  # px from the marker, tried in this order
+OTHER_CLEAR = 12         # px, a label closer than this to another station is misleading
+OTHER_COST = 15          # px² of overlap that each px too close counts as
 FONT = "Ubuntu Sans"
 FONT_FILE = "assets/fonts/UbuntuSans[wdth,wght].ttf"
 LINE_W, CASING_W = 9, 12
-CASING = {"U4": "#1d3d26", "U6": "#3b2813"}
+CASING = {"U3": "#5c3000", "U4": "#1d3d26", "U6": "#3b2813"}
 SHARED_DIST = 25         # m, lines closer than this count as running together ...
 SHARED_MIN = 200         # m, ... if it goes on for at least this long
 SHARED_FADE = 250        # m, over which lines return to their own route
@@ -238,15 +241,20 @@ def split_name(name):
     return [name[:cut].strip(), name[cut:].strip()]
 
 
-def place_label(marker, lines, size, bold, route, taken, frame):
-    """Try eight positions around the marker, then the same ones further away."""
+def place_label(marker, lines, size, bold, route, taken, frame, others):
+    """Try eight positions around the marker, then the same ones further away.
+
+    Besides overlaps, being close to another station's marker (others) counts
+    against a position, because the label would seem to belong there.
+    Returns (cost, overlap, anchor, x, top, box).
+    """
     f = font(size, bold)
     w = max(f.getlength(s) for s in lines) / 10 + 4
     h = len(lines) * size * 1.1
     mx0, my0, mx1, my1 = marker.bounds
     x, y, hw, hh = (mx0 + mx1) / 2, (my0 + my1) / 2, (mx1 - mx0) / 2, (my1 - my0) / 2
     best = None
-    for gap in (5, 10):
+    for gap in LABEL_GAPS:
         g, v, c, d = hw + gap, hh + gap, (hw + gap) * 0.75, (hh + gap) * 0.75
         for anchor, ax, top in (("start", x + g, y - h / 2), ("end", x - g, y - h / 2),
                                 ("start", x + c, y - d - h), ("start", x + c, y + d),
@@ -254,9 +262,10 @@ def place_label(marker, lines, size, bold, route, taken, frame):
                                 ("middle", x, y - v - h), ("middle", x, y + v)):
             left = {"start": ax, "end": ax - w, "middle": ax - w / 2}[anchor]
             b = box(left, top, left + w, top + h)
-            cost = b.intersection(route).area + sum(b.intersection(o).area for o in taken) + b.difference(frame).area
+            overlap = b.intersection(route).area + sum(b.intersection(o).area for o in taken) + b.difference(frame).area
+            cost = overlap + OTHER_COST * sum(max(0, OTHER_CLEAR - b.distance(o)) for o in others)
             if best is None or cost < best[0] - 0.01:
-                best = (cost, anchor, ax, top, b)
+                best = (cost, overlap, anchor, ax, top, b)
         if best[0] <= 0.01:
             break
     return best
@@ -376,22 +385,71 @@ def main():
     route = unary_union([LineString([px(q) for q in g.coords]).buffer(CASING_W / 2 + 1) for g in lines.values()])
     frame = box(0, 0, width, height)
     taken = [place["marker"].buffer(2) for place in places.values()]
-    dots, labels, problems = [], [], []
+    dots, labels, problems, close = [], [], [], []
 
     def free(b):
         return b.intersection(route).area + sum(b.intersection(o).area for o in taken) <= 0.01
 
-    # Termini first, then stations with several lines.
-    for stop, place in sorted(places.items(), key=lambda kv: (not kv[1]["ends"], -len(kv[1]["lines"]))):
+    def place_one(stop):
+        place = places[stop]
+        others = [v["marker"] for s, v in places.items() if s != stop]
+        placed = [v["label"][-1] for s, v in places.items() if s != stop and "label" in v]
+        return place_label(place["marker"], split_name(stop), 25 if place["ends"] else 17, bool(place["ends"]),
+                           route, taken + placed, frame, others)
+
+    # Termini and their badges first, then stations with several lines.
+    order = sorted(places, key=lambda s: (not places[s]["ends"], -len(places[s]["lines"])))
+    for stop in order:
+        place = places[stop]
+        place["label"] = place_one(stop)
+        b = place["label"][-1]
+        for j, n in enumerate(place["ends"]):
+            bx = b.centroid.x - 22 + 50 * j
+            options = [(by, box(bx, by, bx + 44, by + 30)) for by in (b.bounds[1] - 34, b.bounds[3] + 4)]
+            by, badge = next((o for o in options if free(o[1]) and not o[1].intersects(b)), options[0])
+            if not free(badge):
+                problems.append(f"badge {n} at {stop}")
+            taken.append(badge)
+            labels.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="44" height="30" fill="{color[n]}" stroke="none"/>'
+                          f'<text x="{bx + 22:.1f}" y="{by + 22.5:.1f}" font-size="22" font-weight="700" '
+                          f'text-anchor="middle" fill="#fff" stroke="none">{n}</text>')
+
+    # Then let each label (except at termini, because of the badges) move to a
+    # better position now that all the others are known.
+    for _ in range(10):
+        moved = False
+        for stop in order:
+            if places[stop]["ends"]:
+                continue
+            new = place_one(stop)
+            old_box = places[stop]["label"][-1]
+            others = [v["marker"] for s, v in places.items() if s != stop]
+            placed = [v["label"][-1] for s, v in places.items() if s != stop]
+            old_cost = (old_box.intersection(route).area + old_box.difference(frame).area
+                        + sum(old_box.intersection(o).area for o in taken + placed)
+                        + OTHER_COST * sum(max(0, OTHER_CLEAR - old_box.distance(o)) for o in others))
+            if new[0] < old_cost - 0.01:
+                places[stop]["label"] = new
+                moved = True
+        if not moved:
+            break
+
+    for stop in order:
+        place = places[stop]
         end, r, pts = bool(place["ends"]), place["r"], place["points"]
         size, outline = (25, 3) if end else (17, 2)
-        text = split_name(stop)
-        cost, anchor, ax, top, b = place_label(place["marker"], text, size, end, route, taken, frame)
-        if cost > 0.01:
-            problems.append(f"{stop} ({cost:.0f} px²)")
-        taken.append(b)
+        _, _, anchor, ax, top, b = place["label"]
+        placed = [v["label"][-1] for s, v in places.items() if s != stop]
+        overlap = (b.intersection(route).area + b.difference(frame).area
+                   + sum(b.intersection(o).area for o in taken + placed))
+        if overlap > 0.01:
+            problems.append(f"{stop} ({overlap:.0f} px²)")
+        for s, v in places.items():
+            if s != stop and b.distance(v["marker"]) < OTHER_CLEAR:
+                close.append(f"{stop}: {b.distance(v['marker']):.1f} px from {s} "
+                             f"({b.distance(place['marker']):.1f} px from its own)")
         spans = "".join(f'<tspan x="{ax:.1f}" y="{top + size * (0.86 + 1.1 * k):.1f}">{escape(s)}</tspan>'
-                        for k, s in enumerate(text))
+                        for k, s in enumerate(split_name(stop)))
         labels.append(f'<text font-size="{size}" font-weight="{700 if end else 400}" '
                       f'text-anchor="{anchor}">{spans}</text>')
         if len(pts) == 1:
@@ -401,16 +459,6 @@ def main():
             for stroke, w in (("#000", 2 * r + outline), ("#fff", 2 * r - outline)):
                 dots.append(f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{w:.1f}" '
                             'stroke-linecap="round" stroke-linejoin="round"/>')
-        for j, n in enumerate(place["ends"]):
-            bx = b.centroid.x - 22 + 50 * j
-            options = [(by, box(bx, by, bx + 44, by + 30)) for by in (b.bounds[1] - 34, b.bounds[3] + 4)]
-            by, badge = next((o for o in options if free(o[1])), options[0])
-            if not free(badge):
-                problems.append(f"badge {n} at {stop}")
-            taken.append(badge)
-            labels.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="44" height="30" fill="{color[n]}" stroke="none"/>'
-                          f'<text x="{bx + 22:.1f}" y="{by + 22.5:.1f}" font-size="22" font-weight="700" '
-                          f'text-anchor="middle" fill="#fff" stroke="none">{n}</text>')
     svg.append('<g id="stations" fill="#fff" stroke="#000">' + "".join(dots) + "</g>")
     svg.append('<g id="labels" fill="#000" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" '
                'paint-order="stroke">' + "".join(labels) + "</g>")
@@ -451,6 +499,7 @@ def main():
     print("shared:", [{k: (round(s), round(e)) for k, (s, e) in r.items()} for r in shared] or "none")
     print("several lines:", {s: v["lines"] for s, v in places.items() if len(v["lines"]) > 1} or "none")
     print("overlaps:", problems or "none")
+    print("labels close to another station:", close or "none")
 
 
 if __name__ == "__main__":
