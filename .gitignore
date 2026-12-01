@@ -1,0 +1,10 @@
+# Copy of the GTFS feed (about 800 MB)
+/assets/gtfs/
+
+# Stuttgart map: local style reference only
+/assets/reference/
+
+# Temporary files
+/work/
+
+__pycache__/
