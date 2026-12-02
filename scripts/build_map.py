@@ -396,8 +396,10 @@ def darker(color, by=0.45):
     return from_oklab(np.array([lab[0] * by, lab[1] * by, lab[2] * by]))
 
 
-# Colour experiment (`farben`): groups of lines in shades of one colour, each
-# group in the lines' order around the city. Shared track is striped in the colours
+# Colour experiment (`farben`): every tram line belongs to a group, Stuttgart style:
+# lines in the same part of the city get shades of one colour, in their order
+# around the city. Colours were chosen to keep apart from the U-Bahn and from
+# groups they meet (see work/palette.py; the closest pair of groups is 2 and O). Shared track is striped in the colours
 # of all its lines (the user tried mixtures first, but they looked like single lines).
 COLOR_GROUPS = [
     # orange, from west to north
@@ -406,6 +408,13 @@ COLOR_GROUPS = [
     {n: oklch(0.60, 0.14, 205 + 20 * k) for k, n in enumerate(["2", "D", "1"])},
     # green: lighter or darker than U4 (oklch 0.62, 0.16, 147), and not as blue as line 2
     {"11": oklch(0.68, 0.16, 122), "71": oklch(0.50, 0.13, 142), "O": oklch(0.60, 0.11, 168)},
+    # grey: along and across the Gürtel, the busiest group, so that the others stand
+    # out (the user suggested greys; wine red looked almost black from a distance)
+    {n: oklch(0.36 + 0.04 * k, 0.012, 250) for k, n in enumerate(["12", "9", "5", "6", "18", "62"])},
+    # raspberry: the west; pinker and stronger than U2's lilac
+    {n: oklch(0.56 + 0.03 * k, 0.19, 345 + 5 * k) for k, n in enumerate(["46", "10", "49", "52", "60"])},
+    # violet: north of the Danube; darker and bluer than U2, darkest where they meet (25, 26, 31)
+    {n: oklch(0.40 + 0.025 * k, 0.16, 280 + 5 * k) for k, n in enumerate(["25", "26", "31", "27", "30"])},
 ]
 COLOR_LINES = {n: c for group in COLOR_GROUPS for n, c in group.items()}
 
@@ -1511,7 +1520,8 @@ def main():
     if trams:
         red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
         few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
-        rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
+        if red_lines:
+            rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
         for group in COLOR_GROUPS if colored else []:
             order = sorted(set(group) & set(trams), key=line_order)
             if order:
