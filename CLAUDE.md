@@ -118,22 +118,23 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel al
 
 ### Colour experiment (2026-12-02)
 
-**The user's idea:** colour groups of tram lines in shades of one colour, Stuttgart style. Use the mixture of the lines' colours where they share track, with no stripes. It's a separate poster, so the finished one stays as it is.
+**The user's idea:** colour groups of tram lines in shades of one colour, Stuttgart style. It's a separate poster, so the finished one stays as it is. The user first wanted the mixture of the lines' colours on shared track, with no stripes. **After seeing it, they switched to stripes** ("I declare failure on my idea of mixed hues"). The colour poster with mixtures is in commit `72bbbaa`.
 
 ```sh
 python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel all a1 farben   # writes output/oeffis-wien-farben.svg
 ```
 
-- **Groups (`COLOR_GROUPS`):** **37–44 in orange**, from red-orange (44, west) to yellow (37, north). **1, 2, 71 and D in blue**, from teal (2) to indigo (71). Within a group, the shades follow the lines' order around the city. The user is happy with the orange group and asked for the blue one. **They haven't reviewed the blue group yet.**
-- **Mixing:** each stretch gets the average of all coloured lines drawn there, mixed in OKLab so that it doesn't look muddy. Outlines are a darker shade of the fill, and tunnels a lighter one. Coloured lines are drawn above red lines.
-- **With red lines:** where a red line shares track with coloured ones, it appears as **red stripes** over the colour, as with the Badner Bahn. Otherwise it would be hidden. This affects short stretches of 0.3–0.4 km, such as 5 and 12 with 37 and 38, 9 with 40, 42 and 43, 46 with 44, and O with 1 at Radetzkyplatz.
+- **Groups (`COLOR_GROUPS`):** within a group, the shades follow the lines' order around the city.
+  - **37–44 in orange**, from red-orange (44, west) to yellow (37, north). The user is happy with it.
+  - **1, 2 and D in blue**, from teal (2) to blue (1). The user says the Ring is confusing but wants to keep it.
+  - **11, 71 and O in green** (the user's suggestion): 11 lime, 71 dark green and O sea green. They're lighter or darker than U4 and not as blue as line 2. 71 was blue at first, but a line can only be in one group, so Claude moved it to the latest group the user named. **The user hasn't reviewed the green group yet.**
+- **Stripes on shared track:** in the colours of all the lines there, in turn, 8 px each (`stripes_of`). That includes red lines and, in colour mode, the Badner Bahn: on Wiedner Hauptstraße, 1, BB and 62 give blue, navy and red. Each shared stretch is drawn by only its first line (in line order), so the stripes don't get out of step where lines overlap. The others draw only their outline there. About 34 km are striped.
+- **Colours:** outlines are a darker shade of the mixture of the colours, and tunnels a lighter shade. Coloured lines are drawn above red lines. `oklab()` and `mix()` are still used for this.
 - **Line numbers:** each number has its own colour within the combined label. On light colours, the number is black. The legend has one row per group.
-- **Weak points (Claude told the user):**
-  - The mixture often looks like one of its lines. On Währinger Straße, the five-line mix (`#e99602`) is almost the same as line 40 (`#eb9500`), and the Ring mix (`#2d8ac2`) is almost the same as line 1 (`#1f86cd`).
-  - 43 and 44 are close to the normal tram red, and 44 is close to U3's orange at Ottakring.
-  - The Badner Bahn's navy stripes are harder to see on line 1's blue.
-  - Line 1's pale blue tunnel is close to the water colour, but its outline keeps it apart.
+- **Why the mixtures didn't work:** they often looked like one of their lines. On Währinger Straße, the five-line mix (`#e99602`) was almost the same as line 40 (`#eb9500`), and the Ring mix (`#2d8ac2`) almost the same as line 1 (`#1f86cd`).
+- **Weak points (Claude told the user):** 43 and 44 are close to the normal tram red, and 44 is close to U3's orange at Ottakring. Shared stretches with five similar oranges, such as Währinger Straße, are hard to tell apart. Line 1's pale blue tunnel is close to the water colour, but its outline keeps it apart.
 - Claude suggested three orange groups based on the shared trunks (Döbling, Währing and Hernals) with clearly different colours. The user preferred to keep the current oranges.
+- **Previews:** `work/crop.py` must fill the background (`--export-background`). Without it, close-ups far into the page were partly transparent, and the transparent part looked black. The map itself was fine.
 
 ### All tram maps
 
@@ -238,7 +239,7 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 
 Nothing is open for the U-Bahn map.
 - **A1 poster:** is a print-ready PDF needed?
-- **Colour experiment:** is the blue group OK? Which other groups should get colours? Should the colour version replace the red poster?
+- **Colour experiment:** is the green group OK? Should 71 stay green or go back to blue? Which other groups should get colours? Should the colour version replace the red poster?
 
 If the project continues, also ask the user about:
 - **Background:** should it have more detail, such as built-up areas, railways and district names?

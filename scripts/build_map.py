@@ -397,12 +397,15 @@ def darker(color, by=0.45):
 
 
 # Colour experiment (`farben`): groups of lines in shades of one colour, each
-# group in the lines' order around the city. Shared track gets the mixture of its lines.
+# group in the lines' order around the city. Shared track is striped in the colours
+# of all its lines (the user tried mixtures first, but they looked like single lines).
 COLOR_GROUPS = [
     # orange, from west to north
     {n: oklch(0.60 + 0.035 * k, 0.17, 32 + 10 * k) for k, n in enumerate(["44", "43", "42", "41", "40", "38", "37"])},
     # blue, from cyan to indigo: clearly lighter than the Badner Bahn and stronger than the water
-    {n: oklch(0.60, 0.14, 205 + 20 * k) for k, n in enumerate(["2", "D", "1", "71"])},
+    {n: oklch(0.60, 0.14, 205 + 20 * k) for k, n in enumerate(["2", "D", "1"])},
+    # green: lighter or darker than U4 (oklch 0.62, 0.16, 147), and not as blue as line 2
+    {"11": oklch(0.68, 0.16, 122), "71": oklch(0.50, 0.13, 142), "O": oklch(0.60, 0.11, 168)},
 ]
 COLOR_LINES = {n: c for group in COLOR_GROUPS for n, c in group.items()}
 
@@ -1121,17 +1124,19 @@ def main():
                 run[2] = run[2] or (run[1] - run[0] < 30 and len(runs) > 1)
             return runs
 
-        # In the colour experiment: which coloured lines are on the same path, and
-        # whether a red line is too.
-        drawn_of = {n: unary_union([g for _, g in tram_lines[n]]) for n in trams if n in colored}
-        red_only = unary_union([g for n in trams if n != "BB" and n not in colored for _, g in tram_lines[n]])
+        # In the colour experiment: which coloured lines (and the Badner Bahn) are on
+        # the same path, and whether a red line is too.
+        line_color = dict(colored, **({"BB": BB_COLOR} if colored and "BB" in trams else {}))
+        drawn_of = {n: unary_union([g for _, g in tram_lines[n]]) for n in trams if n in line_color}
+        red_only = unary_union([g for n in trams if n not in line_color for _, g in tram_lines[n]])
 
         def colour_runs(n, g):
-            """(start, end, fill colour, with a red line) along a part of a coloured line."""
+            """(start, end, colours, drawn by this line) along a part of a coloured line.
+            Each shared stretch is drawn by one of its lines only, so that the stripes match."""
             runs, n_ = [], max(round(g.length / 5), 1)
             for i in range(n_):
                 q = g.interpolate((i + 0.5) / n_, normalized=True)
-                key = (tuple(sorted(m for m, u in drawn_of.items() if m == n or q.distance(u) < 2.5)),
+                key = (tuple(sorted((m for m, u in drawn_of.items() if m == n or q.distance(u) < 2.5), key=line_order)),
                        not red_only.is_empty and q.distance(red_only) < 2.5)
                 if runs and runs[-1][2] == key:
                     runs[-1][1] = (i + 1) / n_ * g.length
@@ -1148,7 +1153,15 @@ def main():
                     else:
                         joined.append(run)
                 runs = joined
-            return [(a, b, mix([colored[m] for m in key[0]]), key[1]) for a, b, key in runs]
+            return [(a, b, [line_color[m] for m in key[0]] + ([TRAM_COLOR] if key[1] else []), key[0][0] == n)
+                    for a, b, key in runs]
+
+        def stripes_of(g, a, b, colours):
+            """Stripes in the colours in turn, each BB_DASH px long."""
+            count = max(len(colours), len(colours) * round((b - a) * PX_PER_M / BB_DASH / len(colours)))
+            dash = (b - a) / count
+            return [f'<path d="{path(substring(g, a + j * dash, a + (j + 1) * dash))}" '
+                    f'stroke="{colours[j % len(colours)]}" stroke-width="{TRAM_W}"/>' for j in range(count)]
 
         def dashes(g, a, b, fill):
             count = 2 * max(1, round((b - a) * PX_PER_M / BB_DASH / 2)) + 1
@@ -1171,16 +1184,18 @@ def main():
                     for g, tunnel in v:
                         if tunnel != layer:
                             continue
-                        if n in colored:
-                            for a, b, c, with_red in colour_runs(n, g):
+                        if n in line_color:
+                            for a, b, colours, mine in colour_runs(n, g):
                                 d = path(substring(g, a, b))
-                                c_fill = lighter(c) if layer else c
-                                outlines.append(f'<path d="{d}" stroke="{darker(c)}" stroke-width="{TRAM_CASING_W}" '
-                                                f'stroke-linecap="{cap}"/>')
-                                colour_fills.append(f'<path d="{d}" stroke="{c_fill}" stroke-width="{TRAM_W}" '
-                                                    f'stroke-linecap="{cap}"/>')
-                                if with_red:
-                                    stripes += dashes(g, a, b, tram_tint if layer else TRAM_COLOR)
+                                fills_ = [lighter(c) if layer else c for c in colours]
+                                outlines.append(f'<path d="{d}" stroke="{darker(mix(colours))}" '
+                                                f'stroke-width="{TRAM_CASING_W}" stroke-linecap="{cap}"/>')
+                                if len(colours) == 1:
+                                    colour_fills.append(f'<path d="{d}" stroke="{fills_[0]}" stroke-width="{TRAM_W}" '
+                                                        f'stroke-linecap="{cap}"/>')
+                                elif mine:
+                                    striped += b - a
+                                    stripes += stripes_of(g, a, b, fills_)
                             continue
                         for a, b, same in together(g) if n == "BB" else [(0, g.length, False)]:
                             if same:
@@ -1193,8 +1208,8 @@ def main():
                                 fills.append(f'<path d="{d}" stroke="{fill}" stroke-width="{TRAM_W}" '
                                              f'stroke-linecap="{cap}"/>')
             svg += outlines + fills + colour_fills + stripes
-        if "BB" in trams:
-            report.append(f"Badner Bahn: {striped:.0f} m striped")
+        if "BB" in trams or colored:
+            report.append(f"{'striped' if colored else 'Badner Bahn striped'}: {striped:.0f} m")
         svg.append('</g><g id="raised" fill="none" stroke-linejoin="round">')
         for m, a, b in raised:
             stroke(m, a, b, "butt", inset=2 / PX_PER_M)
