@@ -99,6 +99,14 @@ Settings are at the top of `build_map.py`.
 - Names keep 3 px between them, and labels avoid BB dots as they do stations. "Südtiroler Pl. - Hbf." goes below its station (`RAPID_LABEL_AT`), because above it was beside Quartier Belvedere. 38 of the 99 U-Bahn names moved compared with the U-Bahn-only map, most by a few px.
 - The script lists stations near a U-Bahn station that it didn't merge (`NOT merged`), for checking.
 
+**On the A1 posters (user, 2026-12-03):** both posters have the S-Bahn too, drawn and merged as on A3. The Badner Bahn stays as it was (with the trams, striped where it shares track).
+- S-Bahn station names are in capitals, like the U-Bahn's (Claude's choice; the rule "capitals for the U-Bahn only" now means "for U-Bahn and S-Bahn"). Names aren't shortened beyond the A1 rules (no "pl.", "bf.").
+- Trams are moved beside S-Bahn lines like beside the U-Bahn, and are above the S-Bahn unless OSM's levels say otherwise (S-Bahn bridges are drawn again on top). At Gersthof, OSM gives 41 and S45 the same level, but 41 is below S45 (user), and it's drawn right: 40 runs on the same path there, and its crossing raises S45.
+- **Rule (user): on the posters, colours of trams may be close to those of the wider U-Bahn and S-Bahn lines.** Don't change tram colours because of that, for example the tram blue next to the S-Bahn blue.
+- 14 tram names are no longer repeated because an S-Bahn station shows them (such as Rennweg, Franz-Josefs-Bahnhof, Quartier Belvedere). Result: 315 names placed together, 65 shown by U-Bahn or S-Bahn stations, 57 cross a line; the same two imperfect names as before.
+- "GERSTHOF" is at the bottom left of its station (`A1_LABEL_AT`): on the left (colour poster), it pushed "Schöffelg." onto the line and the Alsegger Str. stop.
+- The A1 builds now take about 2 minutes (red) and 3.5 minutes (colour).
+
 ## Trams
 
 ### A1 poster (2026-12-02)

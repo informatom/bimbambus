@@ -72,6 +72,8 @@ ON_TOP = [("U1", "U2", "Praterstern")]
 LABEL_LEFT = {"Museumsquartier", "Burggasse-Stadthalle"}
 # On A1, these names can be left, top left or bottom left of their station:
 A1_LEFT_SIDE = {"Karlsplatz"}
+# On A1, these names go only at these positions (numbers in place_label's list):
+A1_LABEL_AT = {"Gersthof": (5,)}  # bottom left: on the left, Schöffelg. had to go on the line (colour poster)
 # On A1, these U-Bahn names are split like this:
 A1_BREAKS = {"Museumsquartier": ["Museums-", "quartier"]}
 # Trams: one colour for all lines, thinner than the U-Bahn.
@@ -1338,13 +1340,14 @@ def main():
     if trams == ["all"]:
         trams = FINAL_TRAMS
     # schnell: the S-Bahn and the Badner Bahn instead of trams. The Badner Bahn is
-    # drawn like a tram, but wider, and its stops are named like U-Bahn stations.
+    # drawn like a tram, but wider. On A1 (sbahn), the S-Bahn is added to the trams.
     rapid = trams == ["schnell"]
     if rapid:
         trams = []
         TRAM_W, TRAM_CASING_W = RAPID_BB_W, RAPID_BB_CASING_W
         SHORT_GASSE = SHORT_PLATZ = True
     a1 = sys.argv[5:6] == ["a1"]
+    sbahn = rapid or a1  # the S-Bahn is on the A3 map with the Badner Bahn and on the A1 posters
     colored = COLOR_LINES if sys.argv[6:] == ["farben"] else {}
     zoom = A1_ZOOM if a1 else 1
     if colored:  # every line on its own track, so they're thinner
@@ -1490,8 +1493,8 @@ def main():
 
     # S-Bahn and Badner Bahn (`schnell`), above the U-Bahn. Where OSM says a line
     # that's drawn below is higher at a crossing, a piece of it is drawn again on top.
-    s_lines, bb_pieces, rapid_stops, rapid_exits, closure, closure_at = {}, [], [], [], None, None
-    if rapid:
+    s_lines, bb_pieces, bb_parts, rapid_stops, rapid_exits, closure, closure_at = {}, [], [], [], [], None, None
+    if sbahn:
         earlier = []
         for n in S_LINES:
             v = load_sbahn(n, city)
@@ -1540,6 +1543,7 @@ def main():
                     rapid_exits.append((Point(v["drawn"].coords[at]), n, dest))
 
         rails = Tracks(osm)
+    if rapid:  # on A1, the Badner Bahn is drawn with the trams
         bb = load_tram("BB")
         bb_line, branches, loops = tram_route(bb, rails, "BB")
         drawn, moved = move_beside(bb_line, {**lines, **{n: v["drawn"] for n, v in s_lines.items()}})
@@ -1560,6 +1564,7 @@ def main():
             if name == CUT["BB"]:
                 rapid_exits.append((q, "BB", CUT_LABEL["BB"].split(" nach ")[-1]))
             rapid_stops.append((name, q, "BB", name in bb_ends and name != CUT["BB"]))
+    if sbahn:
 
         def s_stroke(n, a, b, cap, inset=0, skip=()):
             """Draw S-Bahn line n from a to b: outline, colour (not in skip), tunnels, closure."""
@@ -1704,7 +1709,7 @@ def main():
     # Trams go above the U-Bahn lines, except where those are on a bridge, and
     # always below the U-Bahn's stations and labels.
     tram_data = {n: load_tram(n) for n in trams}
-    tram_lines, tram_flags, tram_points, tram_ends, raised, seen = {}, {}, [], {}, [], set()
+    tram_lines, tram_flags, tram_points, tram_ends, raised, raised_s, seen = {}, {}, [], {}, [], [], set()
     def crossings(n, pieces):
         """Where tram n crosses the U-Bahn: above it, or below where the U-Bahn is on a bridge."""
         for m in names:
@@ -1729,6 +1734,33 @@ def main():
                     if (n, m, near, where) not in seen:
                         seen.add((n, m, near, where))
                         report.append(f"  crossing: {n} and {m} near {near}: {where}")
+        # The S-Bahn: trams are above it, unless OSM says it's higher. Lines on one
+        # path are checked once.
+        for m, v in s_lines.items():
+            for _, g in pieces:
+                x = g.intersection(v["drawn"])
+                for q in [] if x.is_empty else [c.centroid for c in getattr(x, "geoms", [x])]:
+                    key = (n, round(q.x / 30), round(q.y / 30))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    xy = np.array(v["drawn"].coords)
+                    high = v["flags"][int(np.argmin(np.hypot(*(xy - [q.x, q.y]).T)))][1]
+                    low = track_level(rails.edges[int(rails.tree.nearest(q))][2])
+                    if high > low:
+                        pos = v["drawn"].project(q)
+                        a = b = pos
+                        clear = ((CASING_W + TRAM_CASING_W) / 2 + 1) / PX_PER_M
+                        while pos - a < 200 and a > 0 and v["drawn"].interpolate(a).distance(g) < clear:
+                            a -= STEP
+                        while b - pos < 200 and b < v["drawn"].length and v["drawn"].interpolate(b).distance(g) < clear:
+                            b += STEP
+                        raised_s.append((m, max(a, 0), min(b, v["drawn"].length)))
+                    near = min(v["stops"], key=lambda s: abs(s[0] - v["real"].project(q)), default=(0, "?"))[1]
+                    where = (f"{m} higher ({high} over {low}), drawn above" if high > low else
+                             f"tram higher ({low} over {high}), tram above" if low > high else
+                             f"SAME LEVEL ({low}), tram above")
+                    report.append(f"  crossing: {n} and {m} near {near}: {where}")
 
     loops_drawn, loops_open = 0, []
     if trams:
@@ -1737,7 +1769,7 @@ def main():
     for n in trams:
         before = [(piece, flags is None) for m in tram_lines for piece, flags in zip(tram_lines[m], tram_flags[m])]
         line, branches, loops = tram_route(tram_data[n], rails, n)
-        drawn, moved = move_beside(line, lines)
+        drawn, moved = move_beside(line, {**lines, **{m: v["drawn"] for m, v in s_lines.items()}})
         # Loops follow single tracks, so they have to be closer to count as the same track.
         main_piece = follow((line, drawn), [(q, TRAM_APART if is_line else 8) for q, is_line in before])
         pieces, flags = [main_piece], [None]
@@ -1769,7 +1801,8 @@ def main():
             crossings(n, pieces)
     tram_marks = [[q] for _, q, _ in tram_points]  # the points that each stop marker joins
     if colored and trams:
-        tram_lines, tram_flags, beside, together, stop_points = own_tracks(tram_lines, tram_flags, trams, lines)
+        tram_lines, tram_flags, beside, together, stop_points = own_tracks(tram_lines, tram_flags, trams,
+                                                                              {**lines, **{m: v["drawn"] for m, v in s_lines.items()}})
         stop_names = {n: {s["name"] for d in tram_data[n]["directions"].values() for s in d["stops"]} for n in trams}
         tram_marks = [stop_points(n, q, {m for m in trams if s in stop_names[m]}) or [q] for s, q, n in tram_points]
         ends_of = [max(combinations(v, 2), key=lambda pq: pq[0].distance(pq[1])) if len(v) > 1 else (v[0], v[0])
@@ -1856,6 +1889,11 @@ def main():
         svg.append('</g><g id="raised" fill="none" stroke-linejoin="round">')
         for m, a, b in raised:
             stroke(m, a, b, "butt", inset=2 / PX_PER_M)
+        for m, a, b in raised_s:
+            s_stroke(m, a, b, "butt", inset=2 / PX_PER_M)
+            for c, d in s_lines[m]["closed"]:
+                if min(b, d) > max(a, c):
+                    svg.append(closed_part(substring(s_lines[m]["drawn"], max(a, c), min(b, d))))
         svg.append('</g><g id="tram-stops" fill="#fff" stroke-width="1.2">')
         for (s, q, n), mark in zip(tram_points, tram_marks):
             r = TRAM_END_R if s in tram_ends else TRAM_STOP_R
@@ -1882,7 +1920,7 @@ def main():
     # S-Bahn and Badner Bahn stations use the U-Bahn's marker and name where there is
     # one: with the same name (without "Wien"), or close by with another one.
     merged, bb_dots = [], []
-    if rapid:
+    if sbahn:
         def name_set(s):
             s = abbreviate(s).removeprefix("Wien ").removeprefix("Bahnhof ")
             return {v.strip() for v in (s, *s.split("/"))}
@@ -1921,10 +1959,10 @@ def main():
                 place["ends"].append(n)
     for place in places.values():
         # Large markers and names where U-Bahn lines end. S-Bahn and Badner Bahn ends only get a badge.
-        place["big"] = any(n in CASING for n in place["ends"]) if rapid else bool(place["ends"])
+        place["big"] = any(n in CASING for n in place["ends"]) if sbahn else bool(place["ends"])
         place["r"] = r = 8.5 if place["big"] else 4.8
         pts = place["points"]
-        if rapid:  # many lines stop at the same point
+        if sbahn:  # many lines stop at the same point
             pts = place["points"] = [q for k, q in enumerate(pts) if all(math.dist(q, o) >= 3 for o in pts[:k])]
         if len(pts) > 1 and max(math.dist(p, q) for p, q in combinations(pts, 2)) < 3:
             pts = place["points"] = [tuple(np.mean(pts, axis=0))]
@@ -1932,13 +1970,13 @@ def main():
             ends = max(combinations(pts, 2), key=lambda pair: math.dist(*pair))
             if all(LineString(ends).distance(Point(q)) < r for q in pts):
                 pts = place["points"] = list(ends)
-            elif rapid:  # in order along the station
+            elif sbahn:  # in order along the station
                 axis = LineString(ends)
                 pts = place["points"] = sorted(pts, key=lambda q: axis.project(Point(q)))
         place["marker"] = (LineString(pts) if len(pts) > 1 else Point(pts[0])).buffer(r)
 
     route = unary_union([LineString([px(q) for q in g.coords]).buffer(CASING_W / 2 + 1) for g in lines.values()])
-    if rapid:
+    if sbahn:
         route = unary_union([route] + [LineString([px(q) for q in v["drawn"].coords]).buffer(CASING_W / 2 + 1)
                                        for v in s_lines.values()]
                             + [LineString([px(q) for q in g.coords]).buffer(TRAM_CASING_W / 2 + 1) for _, g in bb_pieces])
@@ -1946,7 +1984,7 @@ def main():
     taken = [place["marker"].buffer(2) for place in places.values()]
     bb_marks = [Point(px((q.x, q.y))).buffer(BB_STOP_R) for _, q in bb_dots]
     taken += [m.buffer(1.5) for m in bb_marks]
-    if rapid:  # to check: other stations close to a U-Bahn station
+    if sbahn:  # to check: other stations close to a U-Bahn station
         for s, v in places.items():
             if s not in metro_places:
                 for m in metro_places:
@@ -1996,7 +2034,7 @@ def main():
 
     def spaced(b):
         """On the map with the S-Bahn, names keep some space between them, or two can look like one."""
-        return b.buffer(NAME_SPACE, join_style=2) if rapid else b
+        return b.buffer(NAME_SPACE, join_style=2) if sbahn else b
 
     def place_one(stop):
         place = places[stop]
@@ -2007,6 +2045,8 @@ def main():
                                            for j in range(len(place["ends"])))}
         if rapid and stop in RAPID_LABEL_AT:
             more["only"] = RAPID_LABEL_AT[stop]
+        if a1 and stop in A1_LABEL_AT:
+            more["only"] = A1_LABEL_AT[stop]
         others = [v["marker"] for s, v in places.items() if s != stop] + bb_marks
         placed = [spaced(v["label"][-1]) for s, v in places.items() if s != stop and "label" in v]
         return place_label(place["marker"], metro_text(stop), 25 if place["big"] else 17, place["big"],
@@ -2053,7 +2093,7 @@ def main():
             break
 
     # Where S-Bahn lines and the Badner Bahn leave the city: "S2 nach Mödling".
-    if rapid:
+    if sbahn:
         exits = []
         for q, n, dest in rapid_exits:
             p = Point(px((q.x, q.y)))
@@ -2125,6 +2165,41 @@ def main():
                'paint-order="stroke">' + "".join(labels) + "</g>")
 
     listed = sorted(names)  # names itself is in drawing order
+    # The legend, here because tram names on A1 have to keep clear of it.
+    title = f"U-Bahn-Linie {names[0]}" if len(names) == 1 else \
+        "U-Bahn-Linien " + ", ".join(listed[:-1]) + " und " + listed[-1]
+    if rapid:
+        title = "U-Bahn, S-Bahn und Badner Bahn"
+    if trams:
+        title = "U-Bahn, Straßenbahn und Badner Bahn" if "BB" in trams else "U-Bahn und Straßenbahn"
+    if trams and sbahn:
+        title = "U-Bahn, S-Bahn, Straßenbahn und Badner Bahn"
+    title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
+    rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
+    if trams:
+        red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
+        few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
+        if red_lines:
+            rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
+        for group in [{n: c for n, c in colored.items() if c == col} for col in OWN_PALETTE] if colored else []:
+            order = sorted(set(group) & set(trams), key=line_order)
+            if order:
+                rows.append(([group[n] for n in order], [darker(group[n]) for n in order],
+                             "Straßenbahn " + ", ".join(order)))
+        if "BB" in trams:
+            rows.append(([BB_COLOR], [BB_CASING], "Badner Bahn (BB)"))
+    rapid_rows = [(S_PINK, "S-Bahn-Stammstrecke"), (S_GREEN, "S45  Handelskai – Hütteldorf"), (S_BLUE, "S-Bahn")]
+    if sbahn:
+        rows[len(listed):len(listed)] = [([c], [darker(c)], text) for c, text in rapid_rows]
+    if rapid:
+        rows.append(([BB_COLOR], [BB_CASING], "Badner Bahn (BB)"))
+    rows.append(([tint[n] for n in listed] + ([lighter(c) for c, _ in rapid_rows] if sbahn else [])
+                 + ([tram_tint] if trams else []) + ([bb_tint] if "BB" in trams else [])
+                 + ([lighter(BB_COLOR)] if rapid else []),
+                 [CASING[n] for n in listed] + ([darker(c) for c, _ in rapid_rows] if sbahn else [])
+                 + ([TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
+                 + ([BB_CASING] if rapid else []), "im Tunnel"))
+    legend_h = 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
     # Tram names and line numbers are placed last, around everything the U-Bahn needs.
     tram_labels = []
     if trams:
@@ -2252,7 +2327,7 @@ def main():
                     at_station.add(s)
                 elif not (s in tram_ends and tram_point(s) in c):
                     items.append((s, c))
-            legend_box = box(0, 0, 720 * zoom, 700 * zoom)
+            legend_box = box(0, 0, 720 * zoom, (legend_h + 70) * zoom)
             placed = place_together(items, TRAM_NAME_SIZE, all_routes, taken + [legend_box],
                                     all_dots + [(s, v["marker"]) for s, v in places.items()], frame)
             named, covered, unclear = [s for s, _ in items], [], []
@@ -2283,36 +2358,8 @@ def main():
         svg.append('<g id="tram-labels" fill="#000" stroke="#fff" stroke-width="3" stroke-linejoin="round" '
                    'paint-order="stroke">' + "".join(tram_labels) + "</g>")
 
-    title = f"U-Bahn-Linie {names[0]}" if len(names) == 1 else \
-        "U-Bahn-Linien " + ", ".join(listed[:-1]) + " und " + listed[-1]
-    if rapid:
-        title = "U-Bahn, S-Bahn und Badner Bahn"
-    if trams:
-        title = "U-Bahn, Straßenbahn und Badner Bahn" if "BB" in trams else "U-Bahn und Straßenbahn"
-    title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
-    rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
-    if trams:
-        red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
-        few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
-        if red_lines:
-            rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
-        for group in [{n: c for n, c in colored.items() if c == col} for col in OWN_PALETTE] if colored else []:
-            order = sorted(set(group) & set(trams), key=line_order)
-            if order:
-                rows.append(([group[n] for n in order], [darker(group[n]) for n in order],
-                             "Straßenbahn " + ", ".join(order)))
-        if "BB" in trams:
-            rows.append(([BB_COLOR], [BB_CASING], "Badner Bahn (BB)"))
-    rapid_rows = [(S_PINK, "S-Bahn-Stammstrecke"), (S_GREEN, "S45  Handelskai – Hütteldorf"), (S_BLUE, "S-Bahn")]
-    if rapid:
-        rows += [([c], [darker(c)], text) for c, text in rapid_rows] + [([BB_COLOR], [BB_CASING], "Badner Bahn (BB)")]
-    rows.append(([tint[n] for n in listed] + ([tram_tint] if trams else []) + ([bb_tint] if "BB" in trams else [])
-                 + ([lighter(c) for c, _ in rapid_rows] + [lighter(BB_COLOR)] if rapid else []),
-                 [CASING[n] for n in listed] + ([TRAM_CASING] if trams else [])
-                 + ([BB_CASING] if "BB" in trams else [])
-                 + ([darker(c) for c, _ in rapid_rows] + [BB_CASING] if rapid else []), "im Tunnel"))
     enlarge = f' transform="scale({zoom})"' if zoom > 1 else ""
-    svg.append(f'<g id="legend"{enlarge}><rect x="50" y="50" width="640" height="{230 + 50 * (len(rows) + rapid)}" '
+    svg.append(f'<g id="legend"{enlarge}><rect x="50" y="50" width="640" height="{legend_h}" '
                'rx="24" fill="#fff"/>'
                '<text x="370" y="150" font-size="90" font-weight="700" text-anchor="middle">Wien</text>'
                f'<text x="370" y="205" font-size="{title_size:.3g}" text-anchor="middle">{title}</text>'
@@ -2326,7 +2373,7 @@ def main():
             svg.append(f'<path d="M{95 + j * w:.1f} {yy}h{w:.1f}" stroke="{casing}" stroke-width="{outer}"/>'
                        f'<path d="M{95 + j * w:.1f} {yy}h{w:.1f}" stroke="{fill}" stroke-width="{inner}"/>')
         svg.append(f'<text x="185" y="{yy + 9}" font-size="26">{escape(text)}</text>')
-    if rapid:
+    if sbahn:
         yy = 280 + 50 * len(rows)
         d = f"M95 {yy}h70"
         svg.append(f'<path d="{d}" stroke="#000" stroke-width="{CASING_W}"/><path d="{d}" stroke="{CLOSED_FILL}" '
@@ -2342,7 +2389,8 @@ def main():
     svg.append(f'<text x="{sx:.1f}" y="{sy - 10 * zoom}">0</text><text x="{sx + 2.5 * km:.1f}" y="{sy - 10 * zoom}">Kilometer</text>'
                f'<text x="{sx + 5 * km:.1f}" y="{sy - 10 * zoom}">5</text></g>')
     svg.append(f'<text id="credits" x="{50 * zoom}" y="{height - 25 * zoom}" font-size="{20 * zoom}" fill="#333">'
-               + ('Hintergrund, Tunnel und Wendeschleifen' if trams else
+               + ('Hintergrund, Tunnel, Wendeschleifen und S-Bahn' if trams and sbahn else
+                  'Hintergrund, Tunnel und Wendeschleifen' if trams else
                   'Hintergrund, Tunnel, S-Bahn und Wendeschleife' if rapid else 'Hintergrund und Tunnel') +
                ': © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright · '
                + ('U-Bahn und Badner Bahn' if rapid else 'Linien und Stationen') +
@@ -2371,7 +2419,7 @@ def main():
     print("several lines:", {s: v["lines"] for s, v in places.items() if len(v["lines"]) > 1} or "none")
     print("overlaps:", problems or "none")
     print("labels close to another station:", close or "none")
-    if rapid:
+    if sbahn:
         print("stations merged with a U-Bahn station of another name:", merged or "none")
 
 
