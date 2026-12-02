@@ -36,6 +36,7 @@ from pathlib import Path
 import numpy as np
 from PIL import ImageFont
 from pyproj import Transformer
+from scipy.spatial import cKDTree
 import shapely
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import linemerge, polygonize, substring, unary_union
@@ -89,6 +90,14 @@ LOOP_STEP, LOOP_SMOOTH = 4, 4  # m, finer than for lines, because loops are smal
 TRAM_BRANCH_MIN = 150    # m, ... if that goes on for at least this long
 TRAM_BESIDE_MIN = 300    # m, trams covering a U-Bahn line for this long are moved beside it
 TRAM_SHARED_MIN = 100    # m, trams this long within TRAM_APART of each other share one path
+# Own tracks (`farben`): every line beside the others, none on top of another.
+OWN_W, OWN_CASING_W = 2.9, 4.0  # px; with its outline, a line is 0.39 mm wide on A1 (the user asked for about 0.40)
+OWN_EPS = 1.5            # m, lines this close and parallel are on the same path ...
+OWN_MIN = 40             # m, ... if that goes on for this long (shorter are crossings)
+OWN_KEEP = 2             # lines stay side by side until they're this many line widths apart
+OWN_LOOK = 120           # m, how far to look for where a line goes when another one ends
+OWN_SMOOTH = 25          # m, sigma for the change of position where lines join or leave
+OWN_NEXT_MIN = 60        # m, lines side by side for this long have different colours
 TRAM_TUNNEL_MATCH = 15   # m, how close an OSM tram tunnel must be
 TRAM_NAME_LINES = 3      # this many lines must meet at a stop for it to get a name
 SAME_STATION = 300       # m, how close a tram stop must be to a U-Bahn station to use its name
@@ -387,10 +396,6 @@ def oklch(lightness, chroma, hue):
     return from_oklab(np.array([lightness, chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))]))
 
 
-def mix(colors):
-    return from_oklab(np.mean([oklab(c) for c in colors], axis=0))
-
-
 def darker(color, by=0.45):
     lab = oklab(color)
     return from_oklab(np.array([lab[0] * by, lab[1] * by, lab[2] * by]))
@@ -411,6 +416,7 @@ COLOR_GROUPS = [
     {n: oklch(0.45, 0.01, 250) for n in "5 12 49 D O".split()},  # grey
 ]
 COLOR_LINES = {n: c for group in COLOR_GROUPS for n, c in group.items()}
+OWN_PALETTE = list(dict.fromkeys(COLOR_LINES.values()))  # grey last
 
 
 def turn(a, b):
@@ -732,6 +738,262 @@ def in_parts(piece, tracks, flags=None):
     return [(substring(drawn, a, b), tunnel) for a, b, tunnel in runs]
 
 
+def densify(piece, flags, step=5):
+    """The piece with vertices at most step m apart (the real line gets the same new
+    vertices), and its tunnel flags (None, or one per vertex) for the new vertices."""
+    r, d = np.array(piece[0].coords), np.array(piece[1].coords)
+    seg = np.hypot(*np.diff(d, axis=0).T)
+    out_r, out_d, src = [r[0]], [d[0]], [0]
+    for i, length in enumerate(seg):
+        k = math.ceil(length / step)  # 0 for a point that is there twice
+        for j in range(1, k + 1):
+            out_r.append(r[i] + j / k * (r[i + 1] - r[i]))
+            out_d.append(d[i] + j / k * (d[i + 1] - d[i]))
+            src.append(i)
+    new_flags = None if flags is None else [flags[src[j + 1]] for j in range(len(src) - 1)] + [flags[-1]]
+    return (LineString(out_r), LineString(out_d)), new_flags
+
+
+def smooth_along(values, cum, sigma):
+    """Gaussian smoothing of values (one row per vertex) along a line."""
+    out, lo, hi = np.empty_like(values), 0, 0
+    for i, c in enumerate(cum):
+        while cum[lo] < c - 3 * sigma:
+            lo += 1
+        while hi < len(cum) and cum[hi] <= c + 3 * sigma:
+            hi += 1
+        w = np.exp(-0.5 * ((cum[lo:hi] - c) / sigma) ** 2)
+        out[i] = w @ values[lo:hi] / w.sum()
+    return out
+
+
+def own_tracks(tram_lines, tram_flags, order, metros):
+    """Give every tram line its own track where lines share one (`farben`).
+
+    follow() has put lines on the same track onto one path. Here they are moved side
+    by side, OWN_CASING_W apart. In each bundle, a line goes on the side where it
+    leaves the others; two lines that come in on one side and leave on the other
+    swap once, in the middle of the track they really share (the same place for
+    all lines there, so that a line crosses several at once). Lines stay apart until they are OWN_KEEP away from
+    each other. Beside a U-Bahn line (see move_beside), a bundle grows away from it
+    instead of around its middle. Returns the moved pieces and flags, metres side by
+    side and metres in the same bundle for each pair of lines, and a function that
+    gives a stop's points on all lines through it.
+    """
+    gap = OWN_CASING_W / PX_PER_M  # m between the middles of neighbouring lines
+    keep = OWN_KEEP * gap
+    rank = {n: i for i, n in enumerate(order)}
+    pieces, flags = {}, {}
+    for n in order:
+        done = [densify(q, f) for q, f in zip(tram_lines[n], tram_flags[n])]
+        pieces[n], flags[n] = [q for q, _ in done], [f for _, f in done]
+
+    # Every vertex of every piece, and every segment.
+    owner, xy_all, tan_all, cum_all, ranges = [], [], [], [], {}
+    for n in order:
+        for k, (_, drawn) in enumerate(pieces[n]):
+            xy = np.array(drawn.coords)
+            t = np.gradient(xy, axis=0)
+            ranges[n, k] = (len(owner), len(owner) + len(xy))
+            owner += [(n, k)] * len(xy)
+            xy_all.append(xy)
+            tan_all.append(t / np.linalg.norm(t, axis=1)[:, None])
+            cum_all.append(cumulative(drawn))
+    XY, TAN, CUM = np.vstack(xy_all), np.vstack(tan_all), np.concatenate(cum_all)
+    line_of = np.array([rank[n] for n, _ in owner])
+    last = np.zeros(len(XY), bool)
+    last[[hi - 1 for _, hi in ranges.values()]] = True
+    first = np.flatnonzero(~last)  # segment i runs from vertex i to i + 1
+    A, B = XY[first], XY[first + 1]
+    seg_len = np.hypot(*(B - A).T)
+    seg_dir = (B - A) / seg_len[:, None]
+    tree = shapely.STRtree(shapely.linestrings(np.stack([A, B], axis=1)))
+    vi, si = tree.query(shapely.points(XY), predicate="dwithin", distance=keep)
+    si_v = first[si]
+    ok = (line_of[vi] != line_of[si_v]) & (np.abs(np.sum(TAN[vi] * seg_dir[si], axis=1)) > 0.8)
+    vi, si, si_v = vi[ok], si[ok], si_v[ok]
+    t = np.clip(np.sum((XY[vi] - A[si]) * seg_dir[si], axis=1), 0, seg_len[si])
+    foot = A[si] + t[:, None] * seg_dir[si]
+    dist = np.hypot(*(foot - XY[vi]).T)
+    normal = np.stack([-TAN[:, 1], TAN[:, 0]], axis=1)  # left of the direction of travel
+    lateral = np.sum((foot - XY[vi]) * normal[vi], axis=1)
+    orient = np.sign(np.sum(TAN[vi] * seg_dir[si], axis=1))
+    # near[v][m] = (piece of m, position on it, direction against v's line, distance, sideways)
+    near = [{} for _ in XY]
+    for j in np.lexsort((dist, line_of[si_v], vi)):
+        v, (m, k) = vi[j], owner[si_v[j]]
+        if m not in near[v]:
+            near[v][m] = (k, CUM[si_v[j]] + t[j], orient[j], dist[j], lateral[j])
+
+    # Keep only stretches that include enough really shared track (the rest are
+    # lines on nearby streets) and stay parallel. Record which side each pair is on.
+    # (a, b) -> [(piece of a, from, to, side at start, side at end, where they swap)]: side 1 if b is left of a.
+    # Both lines record the pair: a line may be in several pieces (main line and loop) along one stretch.
+    runs = {}
+    trees = {}
+    for n in order:
+        idx = np.flatnonzero(line_of == rank[n])
+        trees[n] = (cKDTree(XY[idx]), idx)
+
+    def leaving(x, y, v, ahead):
+        """Where x goes next to the end of a stretch at vertex v, apart from y (None if it doesn't)."""
+        tree_x, idx = trees[x]
+        g = idx[tree_x.query_ball_point(XY[v], OWN_LOOK)]
+        g = [u for u in g if (XY[u] - XY[v]) @ ahead > 2 * OWN_EPS and y not in near[u]]
+        return XY[g].mean(axis=0) - XY[v] if g else None
+
+    def side(a, b, v, ahead):
+        """1 if b is left of a (seen along a) where their stretch ends at v, -1 if right, 0 if unclear."""
+        lat = near[v][b][4]
+        if abs(lat) > 2 * OWN_EPS:
+            return float(np.sign(lat))
+        da, db = leaving(a, b, v, ahead), leaving(b, a, v, ahead)  # one of them ends here
+        cross = lambda p, q: p[0] * q[1] - p[1] * q[0]
+        for d, sign in ((db, 1), (da, -1)):
+            if d is not None and abs(cross(TAN[v], d)) > 0.2 * np.hypot(*d):
+                return sign * float(np.sign(cross(TAN[v], d)))
+        return 0.0
+
+    for (n, k), (lo, hi) in ranges.items():
+        for m in {m for v in range(lo, hi) for m in near[v]}:
+            inside = [m in near[v] for v in range(lo, hi)]
+            i = 0
+            while i < hi - lo:
+                if not inside[i]:
+                    i += 1
+                    continue
+                j = i
+                while j + 1 < hi - lo and inside[j + 1]:
+                    j += 1
+                same = [u for u in range(i, j + 1) if near[lo + u][m][3] <= OWN_EPS]
+                core = sum(CUM[lo + u + 1] - CUM[lo + u] for u in same if u < j)
+                if core < OWN_MIN:
+                    for u in range(i, j + 1):
+                        del near[lo + u][m]
+                else:
+                    runs.setdefault((n, m), []).append(
+                        (k, CUM[lo + i], CUM[lo + j], side(n, m, lo + i, -TAN[lo + i]), side(n, m, lo + j, TAN[lo + j]),
+                         (CUM[lo + same[0]] + CUM[lo + same[-1]]) / 2))
+                i = j + 1
+
+    def lookup(a, b, k, pos):
+        """Length of a's stretch with b at pos, and 1 if b is left of a there (0 if unclear)."""
+        for k2, p0, p1, s0, s1, swap in runs.get((a, b), []):
+            if k2 == k and p0 - 20 <= pos <= p1 + 20:
+                return p1 - p0, (s0 if pos < swap else s1) if s0 and s1 and s0 != s1 else s0 or s1
+        return -1, 0
+
+    def prefer(a, b, at_a, at_b):
+        """1 if b is left of a, seen along a. Uses the longer view of the stretch, a's or b's."""
+        length_a, side_a = lookup(a, b, *at_a[:2])
+        length_b, side_b = lookup(b, a, *at_b[:2])
+        side_b *= -at_a[2] * at_b[2]  # a left of b (along b) is b left of a (along a) if they go the same way
+        known = [(length, side) for length, side in ((length_a, side_a), (length_b, side_b)) if side]
+        return max(known)[1] if known else 1
+
+    # The U-Bahn line closest to each vertex, if it runs alongside.
+    points = shapely.points(XY)
+    metro_dist, metro_side = np.full(len(XY), np.inf), np.zeros(len(XY))
+    for metro in metros.values():
+        d = shapely.distance(points, metro)
+        for v in np.flatnonzero(d < metro_dist):
+            if d[v] * PX_PER_M > CASING_W / 2 + 8 * OWN_CASING_W or not near[v]:
+                continue
+            at = metro.project(points[v])
+            q, (nx, ny) = metro.interpolate(at), left_normal(metro, at)
+            if abs(TAN[v] @ np.array([ny, -nx])) > 0.8:
+                metro_dist[v], metro_side[v] = d[v], np.sign((np.array([q.x, q.y]) - XY[v]) @ normal[v])
+
+    # The slot of every vertex in its bundle, and how far that moves it.
+    shift, beside, together = np.zeros_like(XY), {}, {}
+    for v in range(len(XY)):
+        if not near[v]:
+            continue
+        n, k = owner[v]
+        where = {n: (k, CUM[v], 1)} | {m: e[:3] for m, e in near[v].items()}
+        ref = min(where, key=rank.get)
+        o_ref = where[ref][2]
+        left = dict.fromkeys(where, 0)
+        for x, y in combinations(where, 2):
+            a, b = (x, y) if rank[x] < rank[y] else (y, x)
+            left[b if prefer(a, b, where[a], where[b]) * where[a][2] * o_ref > 0 else a] += 1
+        bundle = sorted(where, key=lambda x: (-left[x], rank[x]))
+        slot, size = bundle.index(n), len(bundle)
+        middle = (size - 1) / 2
+        if metro_dist[v] * PX_PER_M < CASING_W / 2 + size * OWN_CASING_W + 1:
+            middle = 0 if metro_side[v] * o_ref > 0 else size - 1  # the line next to the U-Bahn stays put
+        shift[v] = (middle - slot) * gap * o_ref * normal[v]
+        step = CUM[v + 1] - CUM[v] if not last[v] else 0
+        for m in bundle[max(slot - 1, 0):slot] + bundle[slot + 1:slot + 2]:
+            beside[frozenset((n, m))] = beside.get(frozenset((n, m)), 0) + step
+        for m in bundle:
+            if m != n:
+                together[frozenset((n, m))] = together.get(frozenset((n, m)), 0) + step
+
+    moved, new_flags = {}, flags
+    for n in order:
+        moved[n] = []
+        for k, (real, _) in enumerate(pieces[n]):
+            lo, hi = ranges[n, k]
+            new = XY[lo:hi] + smooth_along(shift[lo:hi], CUM[lo:hi], OWN_SMOOTH)
+            moved[n].append((real, LineString(new)))
+
+    def stop_points(n, q, lines_with_stop):
+        """The points of a stop at q (on n's path before moving) on every line through it that stops there."""
+        tree_n, idx = trees[n]
+        v = idx[tree_n.query((q.x, q.y))[1]]
+        found = []
+        for m, e in [(n, (owner[v][1], CUM[v])), *((m, e[:2]) for m, e in near[v].items() if e[3] <= OWN_EPS)]:
+            if m in lines_with_stop:
+                lo, hi = ranges[m, e[0]]
+                drawn = np.array(moved[m][e[0]][1].coords)
+                found.append(Point([float(np.interp(e[1], CUM[lo:hi], drawn[:, c])) for c in (0, 1)]))
+        return found
+
+    return moved, new_flags, beside, together, stop_points
+
+
+def neighbour_colours(beside, together, start, palette, fixed):
+    """One colour per line, different from the lines beside it (for at least
+    OWN_NEXT_MIN metres). As far as possible, lines in the same bundle differ too
+    (on Währinger Straße, five lines share four colours: the two that are together
+    for the shortest stretch get the same one). Changes as few lines from start as
+    possible, and keeps grey away from the Badner Bahn (fixed: lines whose colour
+    can't change)."""
+    pairs = [tuple(p) for p, m in beside.items() if m >= OWN_NEXT_MIN]
+    lines = sorted(start, key=lambda n: -sum(n in p for p in pairs))
+    nb = {n: {m for p in pairs if n in p for m in p if m != n} for n in lines}
+    # Lines in the same bundle but not side by side: same colour costs 2, plus 1 per km together.
+    apart = {n: {m: 2 + km / 1000 for p, km in together.items() if n in p and km >= OWN_NEXT_MIN
+                 for m in p if m != n and m not in nb[n]} for n in lines}
+    grey = palette[-1]
+
+    def cost(n, c, col):
+        return ((c != start[n]) + 0.5 * (c == grey and "BB" in nb[n])
+                + sum(w for m, w in apart[n].items() if col.get(m, fixed.get(m)) == c))
+
+    best = [math.inf, None]
+
+    def go(i, col, total):
+        if total >= best[0]:
+            return
+        if i == len(lines):
+            best[:] = [total, dict(col)]
+            return
+        n = lines[i]
+        for c in sorted(palette, key=lambda c: cost(n, c, col)):
+            if all(col.get(m, fixed.get(m)) != c for m in nb[n]):
+                col[n] = c
+                go(i + 1, col, total + cost(n, c, col))
+                del col[n]
+
+    go(0, {}, 0)
+    if best[1] is None:
+        sys.exit("Four colours aren't enough for the lines side by side")
+    same = sorted(f"{a}/{b}" for a, b in combinations(lines, 2) if b in apart[a] and best[1][a] == best[1][b])
+    return best[1], pairs, same
+
+
 def tram_stops(data, pieces):
     """(name, point) per stop. Both directions share one marker on the main line.
     Elsewhere, such as in loops, they only do if they're at the same place."""
@@ -890,7 +1152,7 @@ def line_order(name):
 
 
 def main():
-    global PX_PER_M, SMOOTH, BESIDE_DIST, SHORT_GASSE, TRAM_END_SIZE, TRAM_NAME_SIZE, TRAM_NUMBER_SIZE
+    global PX_PER_M, SMOOTH, BESIDE_DIST, SHORT_GASSE, TRAM_END_SIZE, TRAM_NAME_SIZE, TRAM_NUMBER_SIZE, TRAM_W, TRAM_CASING_W
     names, osm = sys.argv[1].split(","), Path(sys.argv[2])
     mode = sys.argv[3] if len(sys.argv) > 3 else None
     trams = sys.argv[4].split(",") if len(sys.argv) > 4 else []
@@ -899,6 +1161,8 @@ def main():
     a1 = sys.argv[5:6] == ["a1"]
     colored = COLOR_LINES if sys.argv[6:] == ["farben"] else {}
     zoom = A1_ZOOM if a1 else 1
+    if colored:  # every line on its own track, so they're thinner
+        TRAM_W, TRAM_CASING_W = OWN_W, OWN_CASING_W
     if a1:
         TRAM_END_SIZE, TRAM_NAME_SIZE, TRAM_NUMBER_SIZE = A1_TRAM_SIZES
         SHORT_GASSE = True
@@ -1042,6 +1306,31 @@ def main():
     # always below the U-Bahn's stations and labels.
     tram_data = {n: load_tram(n) for n in trams}
     tram_lines, tram_flags, tram_points, tram_ends, raised, seen = {}, {}, [], {}, [], set()
+    def crossings(n, pieces):
+        """Where tram n crosses the U-Bahn: above it, or below where the U-Bahn is on a bridge."""
+        for m in names:
+            for _, g in pieces:
+                x = g.intersection(lines[m])
+                for q in [] if x.is_empty else [c.centroid for c in getattr(x, "geoms", [x])]:
+                    pos = lines[m].project(q)
+                    near = min(stops[m], key=lambda s: abs(s[0] - pos))[1]
+                    tags = min((v for v in tracks if m in (v[1].get("ref"), v[1].get("name"))),
+                               key=lambda v: v[0].distance(q))[1]
+                    if "bridge" in tags:
+                        a = b = pos
+                        clear = ((CASING_W + TRAM_CASING_W) / 2 + 1) / PX_PER_M
+                        while pos - a < 200 and lines[m].interpolate(a).distance(g) < clear:
+                            a -= STEP
+                        while b - pos < 200 and lines[m].interpolate(b).distance(g) < clear:
+                            b += STEP
+                        raised.append((m, max(a, 0), min(b, lines[m].length)))
+                    where = ("U-Bahn on bridge, drawn above" if "bridge" in tags else
+                             "U-Bahn in tunnel, tram above" if tags.get("tunnel") == "yes" else
+                             "U-Bahn NEITHER on bridge NOR in tunnel, tram above")
+                    if (n, m, near, where) not in seen:
+                        seen.add((n, m, near, where))
+                        report.append(f"  crossing: {n} and {m} near {near}: {where}")
+
     loops_drawn, loops_open = 0, []
     if trams:
         tracks = [(LineString(way(e)), e["tags"]) for e in load(osm, "subway") if len(way(e)) >= 2]
@@ -1077,28 +1366,25 @@ def main():
                 tram_points.append((s, q, n))
         report.append(f"tram {n}: {main_piece[1].length:.0f} m, separate direction: {[round(b.length) for b in branches]} m, "
                       f"loops: {[f'{stop} {g.length:.0f}' for g, _, _, stop in loops]} m, moved: {moved or 'none'}")
-        for m in names:
-            for _, g in pieces:
-                x = g.intersection(lines[m])
-                for q in [] if x.is_empty else [c.centroid for c in getattr(x, "geoms", [x])]:
-                    pos = lines[m].project(q)
-                    near = min(stops[m], key=lambda s: abs(s[0] - pos))[1]
-                    tags = min((v for v in tracks if m in (v[1].get("ref"), v[1].get("name"))),
-                               key=lambda v: v[0].distance(q))[1]
-                    if "bridge" in tags:
-                        a = b = pos
-                        clear = ((CASING_W + TRAM_CASING_W) / 2 + 1) / PX_PER_M
-                        while pos - a < 200 and lines[m].interpolate(a).distance(g) < clear:
-                            a -= STEP
-                        while b - pos < 200 and lines[m].interpolate(b).distance(g) < clear:
-                            b += STEP
-                        raised.append((m, max(a, 0), min(b, lines[m].length)))
-                    where = ("U-Bahn on bridge, drawn above" if "bridge" in tags else
-                             "U-Bahn in tunnel, tram above" if tags.get("tunnel") == "yes" else
-                             "U-Bahn NEITHER on bridge NOR in tunnel, tram above")
-                    if (n, m, near, where) not in seen:
-                        seen.add((n, m, near, where))
-                        report.append(f"  crossing: {n} and {m} near {near}: {where}")
+        if not colored:
+            crossings(n, pieces)
+    tram_marks = [[q] for _, q, _ in tram_points]  # the points that each stop marker joins
+    if colored and trams:
+        tram_lines, tram_flags, beside, together, stop_points = own_tracks(tram_lines, tram_flags, trams, lines)
+        stop_names = {n: {s["name"] for d in tram_data[n]["directions"].values() for s in d["stops"]} for n in trams}
+        tram_marks = [stop_points(n, q, {m for m in trams if s in stop_names[m]}) or [q] for s, q, n in tram_points]
+        ends_of = [max(combinations(v, 2), key=lambda pq: pq[0].distance(pq[1])) if len(v) > 1 else (v[0], v[0])
+                   for v in tram_marks]
+        tram_marks = [[a, b] if a.distance(b) > 0.5 else [a] for a, b in ends_of]
+        tram_points = [(s, Point((a.x + b.x) / 2, (a.y + b.y) / 2), n) for (s, _, n), (a, b) in zip(tram_points, ends_of)]
+        colored, pairs, same = neighbour_colours(beside, together, {n: COLOR_LINES[n] for n in trams if n != "BB"},
+                                                 OWN_PALETTE, {"BB": BB_COLOR})
+        changed = [n for n in colored if colored[n] != COLOR_LINES[n]]
+        report.append(f"own tracks: {len(pairs)} pairs side by side, colours changed: {changed or 'none'}, "
+                      f"same colour in one bundle: {same or 'none'}")
+        report.append(f"  longest side by side: {sorted(((round(m), '/'.join(sorted(p))) for p, m in beside.items()), reverse=True)[:12]}")
+        for n in trams:
+            crossings(n, tram_lines[n])
     if trams:
         def lighter(c):
             return "#" + "".join(f"{round(int(c[i:i + 2], 16) * .5 + 255 * .5):02x}" for i in (1, 3, 5))
@@ -1127,45 +1413,8 @@ def main():
                 run[2] = run[2] or (run[1] - run[0] < 30 and len(runs) > 1)
             return runs
 
-        # In the colour experiment: which coloured lines (and the Badner Bahn) are on
-        # the same path, and whether a red line is too.
+        # In the colour experiment, every line has its own colour and track (own_tracks).
         line_color = dict(colored, **({"BB": BB_COLOR} if colored and "BB" in trams else {}))
-        drawn_of = {n: unary_union([g for _, g in tram_lines[n]]) for n in trams if n in line_color}
-        red_only = unary_union([g for n in trams if n not in line_color for _, g in tram_lines[n]])
-
-        def colour_runs(n, g):
-            """(start, end, colours, drawn by this line) along a part of a coloured line.
-            Each shared stretch is drawn by one of its lines only, so that the stripes match."""
-            runs, n_ = [], max(round(g.length / 5), 1)
-            for i in range(n_):
-                q = g.interpolate((i + 0.5) / n_, normalized=True)
-                key = (tuple(sorted((m for m, u in drawn_of.items() if m == n or q.distance(u) < 2.5), key=line_order)),
-                       not red_only.is_empty and q.distance(red_only) < 2.5)
-                if runs and runs[-1][2] == key:
-                    runs[-1][1] = (i + 1) / n_ * g.length
-                else:
-                    runs.append([i / n_ * g.length, (i + 1) / n_ * g.length, key])
-            # Very short runs come from rounding where lines meet: give them their neighbour's colours.
-            while len(runs) > 1 and min(b - a for a, b, _ in runs) < 30:
-                k = min(range(len(runs)), key=lambda i: runs[i][1] - runs[i][0])
-                runs[k][2] = runs[k - 1][2] if k else runs[k + 1][2]
-                joined = []
-                for run in runs:
-                    if joined and joined[-1][2] == run[2]:
-                        joined[-1][1] = run[1]
-                    else:
-                        joined.append(run)
-                runs = joined
-            # Lines of the same colour on the same track give one stripe colour, not several.
-            return [(a, b, list(dict.fromkeys([line_color[m] for m in key[0]] + ([TRAM_COLOR] if key[1] else []))),
-                     key[0][0] == n) for a, b, key in runs]
-
-        def stripes_of(g, a, b, colours):
-            """Stripes in the colours in turn, each BB_DASH px long."""
-            count = max(len(colours), len(colours) * round((b - a) * PX_PER_M / BB_DASH / len(colours)))
-            dash = (b - a) / count
-            return [f'<path d="{path(substring(g, a + j * dash, a + (j + 1) * dash))}" '
-                    f'stroke="{colours[j % len(colours)]}" stroke-width="{TRAM_W}"/>' for j in range(count)]
 
         def dashes(g, a, b, fill):
             count = 2 * max(1, round((b - a) * PX_PER_M / BB_DASH / 2)) + 1
@@ -1189,18 +1438,11 @@ def main():
                         if tunnel != layer:
                             continue
                         if n in line_color:
-                            for a, b, colours, mine in colour_runs(n, g):
-                                d = path(substring(g, a, b))
-                                fills_ = [lighter(c) if layer else c for c in colours]
-                                outlines.append(f'<path d="{d}" stroke="{darker(mix(colours))}" '
-                                                f'stroke-width="{TRAM_CASING_W}" stroke-linecap="{cap}"/>')
-                                if len(colours) == 1:
-                                    if mine:  # shared track in one colour is drawn once
-                                        colour_fills.append(f'<path d="{d}" stroke="{fills_[0]}" stroke-width="{TRAM_W}" '
-                                                            f'stroke-linecap="{cap}"/>')
-                                elif mine:
-                                    striped += b - a
-                                    stripes += stripes_of(g, a, b, fills_)
+                            c, d = line_color[n], path(g)
+                            outlines.append(f'<path d="{d}" stroke="{BB_CASING if n == "BB" else darker(c)}" '
+                                            f'stroke-width="{TRAM_CASING_W}" stroke-linecap="{cap}"/>')
+                            colour_fills.append(f'<path d="{d}" stroke="{lighter(c) if layer else c}" '
+                                                f'stroke-width="{TRAM_W}" stroke-linecap="{cap}"/>')
                             continue
                         for a, b, same in together(g) if n == "BB" else [(0, g.length, False)]:
                             if same:
@@ -1213,15 +1455,22 @@ def main():
                                 fills.append(f'<path d="{d}" stroke="{fill}" stroke-width="{TRAM_W}" '
                                              f'stroke-linecap="{cap}"/>')
             svg += outlines + fills + colour_fills + stripes
-        if "BB" in trams or colored:
-            report.append(f"{'striped' if colored else 'Badner Bahn striped'}: {striped:.0f} m")
+        if "BB" in trams and not colored:
+            report.append(f"Badner Bahn striped: {striped:.0f} m")
         svg.append('</g><g id="raised" fill="none" stroke-linejoin="round">')
         for m, a, b in raised:
             stroke(m, a, b, "butt", inset=2 / PX_PER_M)
         svg.append('</g><g id="tram-stops" fill="#fff" stroke-width="1.2">')
-        svg += ['<circle cx="{:.1f}" cy="{:.1f}" r="{}" stroke="{}"/>'.format(
-            *px((q.x, q.y)), TRAM_END_R if s in tram_ends else TRAM_STOP_R,
-            BB_CASING if n == "BB" else darker(colored[n]) if n in colored else TRAM_CASING) for s, q, n in tram_points]
+        for (s, q, n), mark in zip(tram_points, tram_marks):
+            r = TRAM_END_R if s in tram_ends else TRAM_STOP_R
+            if len(mark) == 1:
+                svg.append('<circle cx="{:.1f}" cy="{:.1f}" r="{}" stroke="{}"/>'.format(
+                    *px((q.x, q.y)), r,
+                    BB_CASING if n == "BB" else darker(colored[n]) if n in colored else TRAM_CASING))
+            else:  # one bar across all the lines that stop here
+                d = "M{:.1f},{:.1f}L{:.1f},{:.1f}".format(*px((mark[0].x, mark[0].y)), *px((mark[1].x, mark[1].y)))
+                svg.append(f'<path d="{d}" stroke="#333" stroke-width="{2 * r + 1.2}" stroke-linecap="round"/>'
+                           f'<path d="{d}" stroke="#fff" stroke-width="{2 * r - 1.2}" stroke-linecap="round"/>')
         svg.append("</g>")
 
     # One marker per station name. Lines that stop at different points there
@@ -1358,7 +1607,12 @@ def main():
     tram_labels = []
     if trams:
         taken += [v["label"][-1] for v in places.values()]
-        taken += [Point(px((q.x, q.y))).buffer(TRAM_STOP_R + 1.5) for _, q, _ in tram_points]
+
+        def mark_shape(i, r):
+            pts = [px((q.x, q.y)) for q in tram_marks[i]]
+            return (LineString(pts) if len(pts) > 1 else Point(pts[0])).buffer(r)
+
+        taken += [mark_shape(i, TRAM_STOP_R + 1.5) for i in range(len(tram_points))]
         all_routes = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(TRAM_CASING_W / 2 + 1)
                                             for _, g in all_pieces])
         metro_markers = [v["marker"] for v in places.values()]
@@ -1380,7 +1634,7 @@ def main():
 
         def add_name(stop, end):
             size = TRAM_END_SIZE if end else TRAM_NAME_SIZE
-            marker = tram_point(stop).buffer(TRAM_END_R if end else TRAM_STOP_R)
+            marker = mark_shape(next(i for i, p in enumerate(tram_points) if p[0] == stop), TRAM_END_R if end else TRAM_STOP_R)
             text = split_name(stop)
             _, overlap, anchor, ax, top, b = place_label(marker, text, size, end, all_routes, taken,
                                                          frame, metro_markers)
@@ -1518,7 +1772,7 @@ def main():
         few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
         if red_lines:
             rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
-        for group in COLOR_GROUPS if colored else []:
+        for group in [{n: c for n, c in colored.items() if c == col} for col in OWN_PALETTE] if colored else []:
             order = sorted(set(group) & set(trams), key=line_order)
             if order:
                 rows.append(([group[n] for n in order], [darker(group[n]) for n in order],

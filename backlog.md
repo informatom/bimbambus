@@ -25,6 +25,8 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Map details
 
+- **Colour poster, Währinger Straße:** five lines share four colours, so 37 and 42 are both gold. A fifth colour would be the only way to avoid this; the user hasn't asked for it.
+
 - **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
 - **Tram tunnels not confirmed by the user:** Erzherzog-Karl-Straße (25, about 130 m), and 6, 18 and 62 near Matzleinsdorfer Platz.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
@@ -36,7 +38,7 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Housekeeping
 
-- **Move the helper tools into `scripts/`.** `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus) and `work/palette.py` (colour distances) are described in CLAUDE.md, but `work/` isn't in git.
+- **Move the helper tools into `scripts/`.** `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus; for the own-track poster it must also find the end bars, as in the version used on 2026-12-02), `work/palette.py` and `work/palette4.py` (colour distances), `work/conflicts.py` and `work/colouring2.py` (which lines meet and split) and `work/own/probe.py` (slots in each bundle, from the arguments `work/own/capture.py` saves) are described in CLAUDE.md, but `work/` isn't in git.
 - **Split `scripts/build_map.py`.** It's grown to about 1,500 lines (U-Bahn, trams, labels, colours).
 - **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
 - **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.
