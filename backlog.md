@@ -1,0 +1,44 @@
+# Backlog
+
+Open items for the Vienna transit maps, as of 2026-12-02. Background and decisions are in [CLAUDE.md](CLAUDE.md). Remove items when they're done.
+
+## Waiting for the user
+
+- **Push to Gitea.** `origin` is the user's private Gitea. The user pushes there themselves; Claude only pushes when asked. Run `git status` to see what's waiting.
+- **Colour poster (`oeffis-wien-farben.svg`):** are the grey, raspberry and violet groups OK? Should 71 stay green or go back to blue?
+
+## Printing and sharing
+
+- **Print-ready PDFs** of both A1 posters (`oeffis-wien.svg` and `oeffis-wien-farben.svg`): exactly 841 × 594 mm, with the text converted to shapes, so the print shop doesn't need Ubuntu Sans.
+- **A4 test print:** a section of a poster at 100%, to check the text size before printing at A1. Tram names are only 4.7 pt.
+- **PNG of the posters, for Mastodon:** at full size they're 8552 × 6040 px (51.7 megapixels), but on 2026-12-01 Fosstodon allowed at most 33.2. Scale them down, to 6800 × 4800 px for example, and check that the names are still readable.
+
+## Data
+
+- **New GTFS feed.** The current one (files dated 2026-09-28) is valid until **2026-12-12**, and the new timetable year starts on 2026-12-13. After downloading it:
+  - set `REF_DATE` in `scripts/extract_line.py` to a weekday the new feed covers
+  - check whether U1's most common shape is still the full line to Oberlaa (it only just was)
+  - check that the stops, turning loops, `CUT` (Badner Bahn) and `STOP_ALIAS` still match
+  - check the GTFS licence and credit text again
+- **Line `E3`** is in the feed, but didn't run on 2026-11-10, so it isn't drawn. Find out what it is.
+- **Missing OSM layer `districts`** (the server returned error 502). It's needed for district names.
+- **Future network changes**, such as U5: add the new line's colour, outline (`CASING`) and drawing order, and ask the user which line is on top at its crossings.
+
+## Map details
+
+- **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
+- **Tram tunnels not confirmed by the user:** Erzherzog-Karl-Straße (25, about 130 m), and 6, 18 and 62 near Matzleinsdorfer Platz.
+- **Colour poster, weak points:** 41 is almost the same orange as U3, and 44 is close to U3 at Ottakring. The five oranges on Währinger Straße and the four colours on the Ring are hard to tell apart in stripes. The user wants to keep the Ring as it is.
+- **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
+
+## Possible later phases
+
+- **S-Bahn:** it isn't in the GTFS feed, so its lines and stations need another source (OSM or ÖBB). Also needs colours and a decision on shared stations.
+- **Buses:** probably too many for a city-wide map. Ask first.
+
+## Housekeeping
+
+- **Move the helper tools into `scripts/`.** `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus) and `work/palette.py` (colour distances) are described in CLAUDE.md, but `work/` isn't in git.
+- **Split `scripts/build_map.py`.** It's grown to about 1,500 lines (U-Bahn, trams, labels, colours).
+- **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
+- **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.

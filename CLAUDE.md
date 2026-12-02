@@ -4,7 +4,10 @@ Goal: find out whether a map of Vienna's public transport like the [Wikipedia ma
 
 This is a **geographic** map: lines follow their real routes on a real background. It isn't schematic. The schematic (octilinear) maps are in the separate project `../vienna`.
 
-**Status (2026-12-01):** phase 1 (U-Bahn only) is done. The finished map is `output/ubahn-wien.svg`, with all five lines. The user is happy with it ("regarding the metros it's fine"), and it's finished. **Phase 2 is a separate map, `output/oeffis-wien.svg`:** an A1 poster with the U-Bahn, all 29 tram lines, the Badner Bahn and all stop names. The user's first round of changes is done (see A1 poster). The last A3 version, with lines 1, 2, 71 and D, is in commit `3c06f62`. `output/ubahn-wien.*` is for A3 and must stay as it is. The lines were added one at a time (U4, U6, U3, U1, U2). The user had the maps from each step deleted; they're still in the git history up to commit `2423877`.
+**Status (2026-12-02):** there are three finished maps in `output/`, and open items are in [backlog.md](backlog.md).
+- `ubahn-wien.svg` (and `.png`): phase 1, the U-Bahn on A3. It's finished and must stay as it is. The lines were added one at a time (U4, U6, U3, U1, U2). The user had the maps from each step deleted; they're still in the git history up to commit `2423877`.
+- `oeffis-wien.svg`: phase 2, an A1 poster with the U-Bahn, all 29 tram lines (red), the Badner Bahn and all stop names (see A1 poster). The last A3 tram version, with lines 1, 2, 71 and D, is in commit `3c06f62`.
+- `oeffis-wien-farben.svg`: the same poster, with each tram line in a colour by area (see Colour experiment). **Both A1 posters stay.**
 
 ## Decisions (user, 2026-12-01)
 
@@ -49,7 +52,7 @@ inkscape output/ubahn-wien.svg --export-type=png --export-filename=work/ubahn-wi
   - `reference/`: Commons data about the Stuttgart map (not in git). The user had the image deleted; the link at the top of this file still leads to it.
 - `scripts/`: all scripts
 - `work/`: temporary files, such as extracted lines, previews and crops (not in git)
-- `output/`: the finished maps. `oeffis-wien.svg` has the U-Bahn and trams (see Trams). `ubahn-wien.svg` has only the U-Bahn, and there's the same map as `ubahn-wien.png` (3947 × 3080 px). The user asked for the PNG to post on fosstodon.org, which doesn't accept SVGs. After every change to the SVG, export the PNG again: `inkscape output/ubahn-wien.svg --export-type=png --export-dpi=96 --export-filename=output/ubahn-wien.png`. On 2026-12-01, Fosstodon allowed images up to 33.2 megapixels and 16.8 MB. The user doesn't want any other SVGs or PNGs kept. The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
+- `output/`: the finished maps (see Status). `ubahn-wien.png` is the same map as `ubahn-wien.svg` (3947 × 3080 px). The user asked for the PNG to post on fosstodon.org, which doesn't accept SVGs. After every change to the SVG, export the PNG again: `inkscape output/ubahn-wien.svg --export-type=png --export-dpi=96 --export-filename=output/ubahn-wien.png`. On 2026-12-01, Fosstodon allowed images up to 33.2 megapixels and 16.8 MB. The user doesn't want any other SVGs or PNGs kept in `output/`. A PNG of an A1 poster would be 51.7 megapixels, too big for Fosstodon, so it would have to be scaled down (see backlog). The script writes all other maps to `work/`; delete them and any preview PNGs when you're done.
 
 ## How the map is drawn
 
@@ -124,7 +127,7 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel al
 python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel all a1 farben   # writes output/oeffis-wien-farben.svg
 ```
 
-- **All 29 lines have a colour.** The user asked Claude to colour them all ("you have the better colour intuition"), keeping the first three groups. The idea is to colour by area, as Stuttgart does. Within a group, the shades follow the lines' order around the city. **The user hasn't seen the new groups yet.**
+- **All 29 lines have a colour.** The user asked Claude to colour them all ("you have the better colour intuition"), keeping the first three groups. The idea is to colour by area, as Stuttgart does. Within a group, the shades follow the lines' order around the city. The user had it committed and wants to keep both posters, but hasn't said whether the new groups are right.
   - **37–44 in orange**, from red-orange (44, west) to yellow (37, north). The user is happy with it.
   - **1, 2 and D in blue**, from teal (2) to blue (1). The user says the Ring is confusing but wants to keep it.
   - **11, 71 and O in green** (the user's suggestion): 11 lime, 71 dark green and O sea green. They're lighter or darker than U4 and not as blue as line 2. 71 was blue at first, but a line can only be in one group, so Claude moved it to the latest group the user named.
@@ -138,7 +141,7 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel al
 - **Why the mixtures didn't work:** they often looked like one of their lines. On Währinger Straße, the five-line mix (`#e99602`) was almost the same as line 40 (`#eb9500`), and the Ring mix (`#2d8ac2`) almost the same as line 1 (`#1f86cd`).
 - **Weak points (Claude told the user):** 44 is close to U3's orange at Ottakring, and 41 almost matches U3. Shared stretches with five similar oranges, such as Währinger Straße, are hard to tell apart. Line 1's pale blue tunnel is close to the water colour, but its outline keeps it apart.
 - Claude suggested three orange groups based on the shared trunks (Döbling, Währing and Hernals) with clearly different colours. The user preferred to keep the current oranges.
-- **Previews:** `work/crop.py` must fill the background (`--export-background`). Without it, close-ups far into the page were partly transparent, and the transparent part looked black. The map itself was fine.
+- **Previews:** `work/crop.py` (not in git; see backlog) must fill the background (`--export-background`). Without it, close-ups far into the page were partly transparent, and the transparent part looked black. The map itself was fine.
 
 ### All tram maps
 
@@ -207,7 +210,7 @@ The background and the line routes come from data. The difficult parts are the c
 ## Data sources
 
 **GTFS (Wiener Linien and Wiener Lokalbahnen):** the copy in `assets/gtfs/` (about 800 MB, files dated 2026-09-28) is identical to the one in `../vienna` on 2026-12-01 (source: [data.gv.at](https://www.data.gv.at/datasets/ab4a73b6-1c2d-42e1-b4d9-049e04889cf0?locale=de)). Don't change it or add it to git. Checked on 2026-12-01:
-- It has U1–U4 and U6 (`route_type` 1), 30 tram lines and the Badner Bahn `BB` (both `route_type` 0), and buses (`route_type` 3). The tram lines include `E3`; check what that is before drawing it.
+- It has U1–U4 and U6 (`route_type` 1), 30 tram lines and the Badner Bahn `BB` (both `route_type` 0), and buses (`route_type` 3). The tram lines include `E3`, which didn't run on `REF_DATE` and isn't drawn (see backlog). **The feed is valid from 2025-12-14 to 2026-12-12.**
 - Every U-Bahn, tram and Badner Bahn trip has a shape that exists in `shapes.txt`. There are 3,484 of them. For all five lines, we use the most common shape in each direction (the full line from Seestadt to Karlsplatz for U2). For U1, that's the full line from Oberlaa to Leopoldau, but only just: in the whole feed, 565 trips towards Oberlaa use it, and 497 use the most common shape to Alaudagasse. Nearly half of U1's trains start or end at Alaudagasse, so check this again with a new feed. These are identical to the main shapes on 2026-11-10, except U6 towards Floridsdorf, where 2 of 574 points differ but the routes are at most 0.14 m apart. Every stop is within 5 m of its shape. U1, U2, U3 and U6 also have short trips, which aren't used.
 - All these routes have a `route_color`. Only the U-Bahn values have been looked at (see Decisions); they haven't been compared with an official source.
 - The station where U4 meets U3 is called `Mitte-Landstraße`, and the draft shows it as "Mitte-Landstr."
@@ -241,19 +244,12 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 
 ## Open decisions
 
-Nothing is open for the U-Bahn map.
-- **A1 poster:** is a print-ready PDF needed?
-- **Colour experiment:** are the new groups OK (grey, raspberry and violet)? Should 71 stay green?
-
-If the project continues, also ask the user about:
-- **Background:** should it have more detail, such as built-up areas, railways and district names?
-- **Publishing:** the Git remote (`origin`) is the user's private Gitea, so no licence notices are needed there. If the repository is ever made public, it needs the OSM and font licence notices for the files in `assets/`. Never push unless the user asks.
-- **Other types of transport** besides trams: which ones, and in which colours?
+Open questions and work still to do are in [backlog.md](backlog.md). Add new ones there, and remove them when they're done. Nothing is open for the U-Bahn map (`ubahn-wien`).
 
 ## Working rules
 
 The first three rules are carried over from `../vienna`, where the user set them. The user has since extended the first one to files (see Decisions).
-- **Keep project knowledge in this file** (decisions, preferences, lessons, status, open points), not in Claude's auto-memory. Remove anything outdated. If the file gets too big, move details into separate Markdown files in the project and link to them here.
+- **Keep project knowledge in this file** (decisions, preferences, lessons and status) and open items in `backlog.md`, not in Claude's auto-memory. When the user asks Claude to save its memory, update these files. Remove anything outdated. If the file gets too big, move details into separate Markdown files in the project and link to them here.
 - **Ask before any Docker build or long-running command.** This includes `docker compose up` or `run` if the image is missing. Say what it will do, the longest it could take and why it's needed. Once approved, run it in the background with a time limit.
 - **Don't install compilers or build tools on the host**, not even via pip or a venv. Use ready-made programs in Docker where possible, and ask before compiling anything.
 - Also ask before large downloads, such as a full OSM extract of Austria. Say how big they are.
