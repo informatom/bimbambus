@@ -75,11 +75,13 @@ Settings are at the top of `build_map.py`.
 
 **Decisions (user):**
 - **Size:** text and lines suit A3, so scale them to suit A1 and add all lines and names at once. **Tram names are 4.7 pt.**
-- **CAPITALS only for U-Bahn names**, so that they stand out. Tram names use normal text. (Tram names used to be in capitals.) `ubahn-wien` still uses normal text.
-- **Abbreviations:** "gasse" becomes "g." as well as "straße" becoming "str.". On the poster, this also applies to U-Bahn names.
+- **CAPITALS only for U-Bahn names**, so that they stand out. Tram names use normal text. (Tram names used to be in capitals.) `ubahn-wien` stays as it is, with normal text and "gasse" in full (the user confirmed this).
+- **Abbreviations:** "gasse" becomes "g." as well as "straße" becoming "str.". On the poster, this also applies to U-Bahn names (the user confirmed this).
 - **Schottentor:** lines 37, 38, 40, 41 and 42 have a turning loop in the tunnel (Jonasreindl). **Lines 43 and 44 have no tunnel.** The label with the line numbers has two rows.
 - **Turning loops:** all of Vienna's trams drive in one direction only, so **every end has a turning loop, and all loops must be closed**.
-- **Badner Bahn:** in its blue (`#0A295D`, as in the feed).
+- **Badner Bahn:** in its blue (`#0A295D`, as in the feed), with red and blue stripes where it shares track with trams. It ends at Schönbrunner Allee.
+- **"KARLSPLATZ" goes on the left of its station**, because on the right it was where Schwarzenbergplatz really is (`A1_LEFT_SIDE`: left, top left or bottom left). It's now at the bottom left and crosses U4, but is easy to read.
+- **"MUSEUMS-/QUARTIER" is split over two lines** to keep it close to its stop (`A1_BREAKS`, poster only).
 - **Names:** keep "Bahnhof Meidling" and "Hauptbahnhof" as well as the U-Bahn names. It's OK to show only the U-Bahn part of names with "/", such as Heiligenstadt/12.-Februar-Platz.
 - **Crossings:** all crossings with U-Bahn bridges are right. The user corrected the tunnels at Schottentor, but not the others they were asked about (Erzherzog-Karl-Straße, and 6, 18 and 62 near Matzleinsdorfer Platz).
 
@@ -100,7 +102,7 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel al
 **Tunnels:** loops use OSM's tags along their tracks. Other sections use the nearest track, whether in a tunnel or not. Tunnels are drawn first, so they never cover tracks above them.
 
 **Badner Bahn (`BB`):**
-- **Stripes:** it's striped red and blue where it shares track with trams (about 6.2 km, mainly with 1 and 62), and solid blue elsewhere. Claude chose stripes because these lines really share tracks, unlike the U-Bahn lines. **The user hasn't seen this yet.**
+- **Stripes:** it's striped red and blue where it shares track with trams (about 6.2 km, mainly with 1 and 62), and solid blue elsewhere. Claude chose stripes because these lines really share tracks, unlike the U-Bahn lines. The user agreed.
 - **End:** it's drawn as far as Schönbrunner Allee (`CUT`), where it leaves the city, with a "BB nach Baden" label. The stop is about 20 m outside the city limits. That's also where the user ended it in `../vienna`.
 - **Other end:** its stop "Oper" is called "Oper/Karlsplatz" here, so its "BB" label is at Karlsplatz (`STOP_ALIAS`). Its own track by the Opera is solid blue.
 - The U-Bahn is in a tunnel at all its crossings (U1, U4 and U6).
@@ -110,7 +112,7 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel al
 - The cost counts overlaps with names, dots and labels (10x) and with lines (1x). Being too close to another stop, or not clearly closer to its own, also costs a lot. Names also need some space between them: "Stollgasse" and "Mariahilfer Str./Kaiserstr." once looked like one name.
 - **No overlaps doesn't mean the names are right.** When names could move far from their stops, there were no overlaps, but "Blechturmgasse" was next to Laurenzgasse. Check the `names closer to another stop` list, and look at the map.
 - Normal text needs space below the line for letters like "g"; capitals don't. Only trim that space if all the names are in capitals.
-- **Result:** one small overlap (Mariahilfer Str./Kaiserstr., 12 px²), one name slightly closer to another stop (Schöffelg.: 14 px from its own, 12 px from Alsegger Str.), and 43 names crossing a line. Some U-Bahn names cross lines too. "KARLSPLATZ" covers part of the junction where D and 71 split.
+- **Result:** one small overlap (Mariahilfer Str./Kaiserstr., 12 px²), one name slightly closer to another stop (Schöffelg.: 14 px from its own, 12 px from Alsegger Str.), and 42 names crossing a line. Some U-Bahn names cross lines too. Moving just one name can also move tram names far away, so check the whole map after every change.
 - **U-Bahn names** also avoid tram lines. At U-Bahn ends, the name and badge are placed together, because Karlsplatz's U2 badge once hid a tram line. `LABEL_LEFT` isn't used on A1.
 - **Matching names:** a final " U" is ignored, as in "Stubentor U" and "Vorgartenstraße U".
 
@@ -216,11 +218,11 @@ Its design choices (colours, abbreviations, label position order, ending the Bad
 ## Open decisions
 
 Nothing is open for the U-Bahn map.
-- **A1 poster:** are the Badner Bahn's stripes and its end at Schönbrunner Allee OK? Should "KARLSPLATZ" move? Should U-Bahn names also use "g."? Should `ubahn-wien` get capitals and "g." too? Is a print-ready PDF needed?
+- **A1 poster:** is a print-ready PDF needed?
 
 If the project continues, also ask the user about:
 - **Background:** should it have more detail, such as built-up areas, railways and district names?
-- **Publishing:** where, and as what? If the repository is published too, it needs the OSM and font licence notices for the files in `assets/`.
+- **Publishing:** the Git remote (`origin`) is the user's private Gitea, so no licence notices are needed there. If the repository is ever made public, it needs the OSM and font licence notices for the files in `assets/`. Never push unless the user asks.
 - **Other types of transport** besides trams: which ones, and in which colours?
 
 ## Working rules

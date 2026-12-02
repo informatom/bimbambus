@@ -64,6 +64,10 @@ BESIDE_DIST, BESIDE_MIN = 90, 100  # m, used there instead of SHARED_DIST and SH
 ON_TOP = [("U1", "U2", "Praterstern")]
 # Labels that always go to the left of their station on A3; the others make room for them:
 LABEL_LEFT = {"Museumsquartier", "Burggasse-Stadthalle"}
+# On A1, these names can be left, top left or bottom left of their station:
+A1_LEFT_SIDE = {"Karlsplatz"}
+# On A1, these U-Bahn names are split like this:
+A1_BREAKS = {"Museumsquartier": ["Museums-", "quartier"]}
 # Trams: one colour for all lines, thinner than the U-Bahn.
 TRAM_COLOR, TRAM_CASING = "#C00808", "#5e0404"
 TRAM_W, TRAM_CASING_W = 4, 5.5
@@ -320,7 +324,7 @@ def split_name(name):
 
 
 def place_label(marker, lines, size, bold, route, taken, frame, others, left_only=False,
-                gaps=LABEL_GAPS, extra=None):
+                gaps=LABEL_GAPS, extra=None, left_side=False):
     """Try eight positions around the marker, then the same ones further away.
 
     Besides overlaps, being close to another station's marker (others) counts
@@ -343,6 +347,8 @@ def place_label(marker, lines, size, bold, route, taken, frame, others, left_onl
                    ("start", x + c, y - d - h), ("start", x + c, y + d),
                    ("end", x - c, y - d - h), ("end", x - c, y + d),
                    ("middle", x, y - v - h), ("middle", x, y + v)]
+        if left_side:
+            options = [o for o in options if o[0] == "end"]
         for anchor, ax, top in options[1:2] if left_only else options:
             left = {"start": ax, "end": ax - w, "middle": ax - w / 2}[anchor]
             b = box(left, top, left + w, top + h)
@@ -1146,7 +1152,8 @@ def main():
 
     def metro_text(stop):
         """U-Bahn names are in capitals on maps with trams, so that they stand out."""
-        return [s.upper() if trams else s for s in split_name(stop)]
+        lines_ = A1_BREAKS[stop] if a1 and stop in A1_BREAKS else split_name(stop)
+        return [s.upper() if trams else s for s in lines_]
 
     def badge_boxes(b, j):
         bx = b.centroid.x - 22 + 50 * j
@@ -1164,7 +1171,7 @@ def main():
         place = places[stop]
         more = {}
         if a1 and place["ends"]:  # place the name and its badges together
-            more = {"gaps": (*LABEL_GAPS, 24, 32),
+            more = {"left_side": stop in A1_LEFT_SIDE, "gaps": (*LABEL_GAPS, 24, 32),
                     "extra": lambda b: sum(min(map(badge_cost, badge_boxes(b, j))) for j in range(len(place["ends"])))}
         others = [v["marker"] for s, v in places.items() if s != stop]
         placed = [v["label"][-1] for s, v in places.items() if s != stop and "label" in v]
