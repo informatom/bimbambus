@@ -12,6 +12,7 @@ except that it's drawn above them where it's on a bridge.
   python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/<YYYY-MM-DD> parallel all a1
 
 This writes output/oeffis-wien.svg: an A1 page with all tram lines and all names.
+Adding farben after a1 writes the colour experiment, output/oeffis-wien-farben.svg.
 On A1, the names of U-Bahn stations also avoid the tram lines.
 
 The parallel map of all five lines is written to output/ubahn-wien.svg. Any
@@ -361,6 +362,49 @@ def place_label(marker, lines, size, bold, route, taken, frame, others, left_onl
         if best[0] <= 0.01:
             break
     return best
+
+
+def oklab(hex_color):
+    """sRGB to OKLab, a colour space where averages look like real mixtures."""
+    lin = [((c / 255 + 0.055) / 1.055) ** 2.4 if c / 255 > 0.04045 else c / 255 / 12.92
+           for c in (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))]
+    m = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566],
+                  [0.0883024619, 0.2817188376, 0.6299787005]]) @ lin
+    return np.array([[0.2104542553, 0.7936177850, -0.0040720468], [1.9779984951, -2.4285922050, 0.4505937099],
+                     [0.0259040371, 0.7827717662, -0.8086757660]]) @ np.cbrt(m)
+
+
+def from_oklab(lab):
+    lms = (np.array([[1, 0.3963377774, 0.2158037573], [1, -0.1055613458, -0.0638541728],
+                     [1, -0.0894841775, -1.2914855480]]) @ lab) ** 3
+    lin = np.array([[4.0767416621, -3.3077115913, 0.2309699292], [-1.2684380046, 2.6097574011, -0.3413193965],
+                    [-0.0041960863, -0.7034186147, 1.7076147010]]) @ lms
+    srgb = [1.055 * c ** (1 / 2.4) - 0.055 if c > 0.0031308 else 12.92 * c for c in np.clip(lin, 0, 1)]
+    return "#" + "".join(f"{round(min(max(c, 0), 1) * 255):02x}" for c in srgb)
+
+
+def oklch(lightness, chroma, hue):
+    return from_oklab(np.array([lightness, chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))]))
+
+
+def mix(colors):
+    return from_oklab(np.mean([oklab(c) for c in colors], axis=0))
+
+
+def darker(color, by=0.45):
+    lab = oklab(color)
+    return from_oklab(np.array([lab[0] * by, lab[1] * by, lab[2] * by]))
+
+
+# Colour experiment (`farben`): groups of lines in shades of one colour, each
+# group in the lines' order around the city. Shared track gets the mixture of its lines.
+COLOR_GROUPS = [
+    # orange, from west to north
+    {n: oklch(0.60 + 0.035 * k, 0.17, 32 + 10 * k) for k, n in enumerate(["44", "43", "42", "41", "40", "38", "37"])},
+    # blue, from cyan to indigo: clearly lighter than the Badner Bahn and stronger than the water
+    {n: oklch(0.60, 0.14, 205 + 20 * k) for k, n in enumerate(["2", "D", "1", "71"])},
+]
+COLOR_LINES = {n: c for group in COLOR_GROUPS for n, c in group.items()}
 
 
 def turn(a, b):
@@ -846,7 +890,8 @@ def main():
     trams = sys.argv[4].split(",") if len(sys.argv) > 4 else []
     if trams == ["all"]:
         trams = FINAL_TRAMS
-    a1 = sys.argv[5:] == ["a1"]
+    a1 = sys.argv[5:6] == ["a1"]
+    colored = COLOR_LINES if sys.argv[6:] == ["farben"] else {}
     zoom = A1_ZOOM if a1 else 1
     if a1:
         TRAM_END_SIZE, TRAM_NAME_SIZE, TRAM_NUMBER_SIZE = A1_TRAM_SIZES
@@ -1076,12 +1121,47 @@ def main():
                 run[2] = run[2] or (run[1] - run[0] < 30 and len(runs) > 1)
             return runs
 
+        # In the colour experiment: which coloured lines are on the same path, and
+        # whether a red line is too.
+        drawn_of = {n: unary_union([g for _, g in tram_lines[n]]) for n in trams if n in colored}
+        red_only = unary_union([g for n in trams if n != "BB" and n not in colored for _, g in tram_lines[n]])
+
+        def colour_runs(n, g):
+            """(start, end, fill colour, with a red line) along a part of a coloured line."""
+            runs, n_ = [], max(round(g.length / 5), 1)
+            for i in range(n_):
+                q = g.interpolate((i + 0.5) / n_, normalized=True)
+                key = (tuple(sorted(m for m, u in drawn_of.items() if m == n or q.distance(u) < 2.5)),
+                       not red_only.is_empty and q.distance(red_only) < 2.5)
+                if runs and runs[-1][2] == key:
+                    runs[-1][1] = (i + 1) / n_ * g.length
+                else:
+                    runs.append([i / n_ * g.length, (i + 1) / n_ * g.length, key])
+            # Very short runs come from rounding where lines meet: give them their neighbour's colours.
+            while len(runs) > 1 and min(b - a for a, b, _ in runs) < 30:
+                k = min(range(len(runs)), key=lambda i: runs[i][1] - runs[i][0])
+                runs[k][2] = runs[k - 1][2] if k else runs[k + 1][2]
+                joined = []
+                for run in runs:
+                    if joined and joined[-1][2] == run[2]:
+                        joined[-1][1] = run[1]
+                    else:
+                        joined.append(run)
+                runs = joined
+            return [(a, b, mix([colored[m] for m in key[0]]), key[1]) for a, b, key in runs]
+
+        def dashes(g, a, b, fill):
+            count = 2 * max(1, round((b - a) * PX_PER_M / BB_DASH / 2)) + 1
+            dash = (b - a) / count
+            return [f'<path d="{path(substring(g, a + j * dash, a + (j + 1) * dash))}" '
+                    f'stroke="{fill}" stroke-width="{TRAM_W}"/>' for j in range(1, count, 2)]
+
         # Tunnels first, so that they never cover tracks above them. In each layer,
-        # all outlines come first, so that lines join up.
+        # all outlines come first, so that lines join up. Coloured lines go above red ones.
         svg.append('<g id="trams" fill="none" stroke-linejoin="round">')
         striped = 0
         for layer in (True, False):
-            outlines, fills, stripes = [], [], []
+            outlines, fills, colour_fills, stripes = [], [], [], []
             for n in trams:
                 main_color, casing, light = ((BB_COLOR, BB_CASING, bb_tint) if n == "BB"
                                              else (TRAM_COLOR, TRAM_CASING, tram_tint))
@@ -1091,20 +1171,28 @@ def main():
                     for g, tunnel in v:
                         if tunnel != layer:
                             continue
+                        if n in colored:
+                            for a, b, c, with_red in colour_runs(n, g):
+                                d = path(substring(g, a, b))
+                                c_fill = lighter(c) if layer else c
+                                outlines.append(f'<path d="{d}" stroke="{darker(c)}" stroke-width="{TRAM_CASING_W}" '
+                                                f'stroke-linecap="{cap}"/>')
+                                colour_fills.append(f'<path d="{d}" stroke="{c_fill}" stroke-width="{TRAM_W}" '
+                                                    f'stroke-linecap="{cap}"/>')
+                                if with_red:
+                                    stripes += dashes(g, a, b, tram_tint if layer else TRAM_COLOR)
+                            continue
                         for a, b, same in together(g) if n == "BB" else [(0, g.length, False)]:
                             if same:
                                 striped += b - a
-                                count = 2 * max(1, round((b - a) * PX_PER_M / BB_DASH / 2)) + 1
-                                dash = (b - a) / count
-                                stripes += [f'<path d="{path(substring(g, a + j * dash, a + (j + 1) * dash))}" '
-                                            f'stroke="{fill}" stroke-width="{TRAM_W}"/>' for j in range(1, count, 2)]
+                                stripes += dashes(g, a, b, fill)
                             else:
                                 d = path(substring(g, a, b))
                                 outlines.append(f'<path d="{d}" stroke="{casing}" stroke-width="{TRAM_CASING_W}" '
                                                 f'stroke-linecap="{cap}"/>')
                                 fills.append(f'<path d="{d}" stroke="{fill}" stroke-width="{TRAM_W}" '
                                              f'stroke-linecap="{cap}"/>')
-            svg += outlines + fills + stripes
+            svg += outlines + fills + colour_fills + stripes
         if "BB" in trams:
             report.append(f"Badner Bahn: {striped:.0f} m striped")
         svg.append('</g><g id="raised" fill="none" stroke-linejoin="round">')
@@ -1113,7 +1201,7 @@ def main():
         svg.append('</g><g id="tram-stops" fill="#fff" stroke-width="1.2">')
         svg += ['<circle cx="{:.1f}" cy="{:.1f}" r="{}" stroke="{}"/>'.format(
             *px((q.x, q.y)), TRAM_END_R if s in tram_ends else TRAM_STOP_R,
-            BB_CASING if n == "BB" else TRAM_CASING) for s, q, n in tram_points]
+            BB_CASING if n == "BB" else darker(colored[n]) if n in colored else TRAM_CASING) for s, q, n in tram_points]
         svg.append("</g>")
 
     # One marker per station name. Lines that stop at different points there
@@ -1307,6 +1395,23 @@ def main():
             taken.append(b)
             if cost > 0.01:
                 problems.append(f"line numbers at {stop} ({cost:.0f})")
+            if any(n in colored for n in numbers):
+                tram_labels.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="3.5" '
+                                   f'fill="{TRAM_COLOR}" stroke="none"/>')
+                cols = len(text[0].split(" · "))
+                for r_, row in enumerate([numbers[k:k + cols] for k in range(0, len(numbers), cols)]):
+                    widths = [f.getlength(n) / 10 + 8 for n in row]
+                    cx = x + (w - sum(widths)) / 2
+                    for n, cw in zip(row, widths):
+                        c = colored.get(n, TRAM_COLOR)
+                        ink = "#000" if oklab(c)[0] > 0.72 else "#fff"
+                        tram_labels.append(
+                            f'<rect x="{cx:.1f}" y="{y + 1.5 + row_h * r_:.1f}" width="{cw:.1f}" height="{row_h}" '
+                            f'rx="2.5" fill="{c}" stroke="none"/><text x="{cx + cw / 2:.1f}" '
+                            f'y="{y + 1.5 + row_h * r_ + TRAM_NUMBER_SIZE * 0.93:.1f}" font-size="{TRAM_NUMBER_SIZE}" '
+                            f'font-weight="700" text-anchor="middle" fill="{ink}" stroke="none">{n}</text>')
+                        cx += cw
+                return
             spans = "".join(f'<tspan x="{x + w / 2:.1f}" y="{y + 1.5 + row_h * k + TRAM_NUMBER_SIZE * 0.93:.1f}">{s}</tspan>'
                             for k, s in enumerate(text))
             tram_labels.append(
@@ -1389,9 +1494,14 @@ def main():
     title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
     rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
     if trams:
-        red_lines = sorted(set(trams) - {"BB"}, key=line_order)
+        red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
         few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
         rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
+        for group in COLOR_GROUPS if colored else []:
+            order = sorted(set(group) & set(trams), key=line_order)
+            if order:
+                rows.append(([group[n] for n in order], [darker(group[n]) for n in order],
+                             "Straßenbahn " + ", ".join(order)))
         if "BB" in trams:
             rows.append(([BB_COLOR], [BB_CASING], "Badner Bahn (BB)"))
     rows.append(([tint[n] for n in listed] + ([tram_tint] if trams else []) + ([bb_tint] if "BB" in trams else []),
@@ -1404,7 +1514,7 @@ def main():
                '<path d="M90 232H650" stroke="#000" stroke-width="1.5"/>')
     for k, (fills, casings, text) in enumerate(rows):
         yy, w = 280 + 50 * k, 70 / len(fills)
-        outer, inner = (TRAM_CASING_W, TRAM_W) if fills in ([TRAM_COLOR], [BB_COLOR]) else (CASING_W, LINE_W)
+        outer, inner = (TRAM_CASING_W, TRAM_W) if fills in ([TRAM_COLOR], [BB_COLOR]) or set(fills) <= set(colored.values()) else (CASING_W, LINE_W)
         if zoom > 1:
             outer, inner = outer / zoom, inner / zoom
         for j, (fill, casing) in enumerate(zip(fills, casings)):
@@ -1430,7 +1540,7 @@ def main():
     if listed == sorted(CASING) and mode == "parallel" and not trams and not a1:
         out = Path("output/ubahn-wien.svg")
     elif listed == sorted(CASING) and mode == "parallel" and set(trams) == set(FINAL_TRAMS) and a1:
-        out = Path("output/oeffis-wien.svg")
+        out = Path("output/oeffis-wien-farben.svg" if colored else "output/oeffis-wien.svg")
     else:
         suffix = f"-{mode}" if len(names) > 1 else ""
         suffix += (f"-tram-{'-'.join(trams)}" if len(trams) < 10 else "-tram-many") if trams else ""
