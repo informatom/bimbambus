@@ -25,6 +25,14 @@ LAYERS = {
     "subway": AREA + 'way(area.a)[railway=subway][!service];out geom;',
     # All tram and Badner Bahn tracks, including the turning loops.
     "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
+    # S-Bahn route relations (S, S1 ... S80), with their ways (geometry and
+    # tunnel/bridge tags) and member nodes (stops and platforms, with names).
+    "sbahn": AREA + 'rel(area.a)[route=train][network=VOR][ref~"^S"]->.r;.r out body;'
+                    'way(r.r);out geom;node(r.r);out;',
+    # Main-line tracks (no sidings) and stations, to fill in the closed Stammstrecke.
+    # While it's being repaired, its tracks are tagged railway=construction.
+    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
+                   'node(area.a)[railway~"^(station|halt)$"];);out geom;',
     "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
     "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'

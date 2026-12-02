@@ -25,6 +25,9 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Map details
 
+- **Schnellverbindungen, names that aren't perfect yet:** "Südtiroler Pl. - Hbf." crosses the blue line, "Kettenbrückeng." crosses U1 and the Badner Bahn, "Tscherttegasse" crosses a line.
+- **When the Stammstrecke reopens,** remove the closure. OSM's relations will then have no gap, and `extract_sbahn.py` won't mark anything as closed; check the stops at Wien Mitte, Rennweg and Quartier Belvedere.
+
 - **Colour poster, Währinger Straße:** five lines share four colours, so 37 and 42 are both gold. A fifth colour would be the only way to avoid this; the user hasn't asked for it.
 
 - **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
@@ -33,7 +36,7 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Possible later phases
 
-- **S-Bahn:** it isn't in the GTFS feed, so its lines and stations need another source (OSM or ÖBB). Also needs colours and a decision on shared stations.
+- **S-Bahn on the A1 posters:** the user wants it (2026-12-03). In progress.
 - **Buses:** probably too many for a city-wide map. Ask first.
 
 ## Housekeeping
