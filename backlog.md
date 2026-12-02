@@ -5,7 +5,6 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 ## Waiting for the user
 
 - **Push to Gitea.** `origin` is the user's private Gitea. The user pushes there themselves; Claude only pushes when asked. Run `git status` to see what's waiting.
-- **Colour poster (`oeffis-wien-farben.svg`):** are the grey, raspberry and violet groups OK? Should 71 stay green or go back to blue?
 
 ## Printing and sharing
 
@@ -28,7 +27,6 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 - **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
 - **Tram tunnels not confirmed by the user:** Erzherzog-Karl-Straße (25, about 130 m), and 6, 18 and 62 near Matzleinsdorfer Platz.
-- **Colour poster, weak points:** 41 is almost the same orange as U3, and 44 is close to U3 at Ottakring. The five oranges on Währinger Straße and the four colours on the Ring are hard to tell apart in stripes. The user wants to keep the Ring as it is.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
 
 ## Possible later phases

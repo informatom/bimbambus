@@ -396,25 +396,19 @@ def darker(color, by=0.45):
     return from_oklab(np.array([lab[0] * by, lab[1] * by, lab[2] * by]))
 
 
-# Colour experiment (`farben`): every tram line belongs to a group, Stuttgart style:
-# lines in the same part of the city get shades of one colour, in their order
-# around the city. Colours were chosen to keep apart from the U-Bahn and from
-# groups they meet (see work/palette.py; the closest pair of groups is 2 and O). Shared track is striped in the colours
-# of all its lines (the user tried mixtures first, but they looked like single lines).
+# Colour experiment (`farben`): four colours, so that lines can be followed by eye.
+# Lines that share track and then split again at both ends ("meet and split", as on
+# the Ring) never have the same colour. Lines that share track and end together
+# (bundles, as on Währinger Straße) may, and mostly do, so that their trunk is one
+# calm stroke. work/conflicts.py lists the pairs, work/colouring2.py searched for the
+# groups. 62 is magenta rather than grey, because it shares 3 km with the dark
+# Badner Bahn and splits from it again. Shared track in different colours is striped
+# (the user tried mixtures first, but they looked like single lines).
 COLOR_GROUPS = [
-    # orange, from west to north
-    {n: oklch(0.60 + 0.035 * k, 0.17, 32 + 10 * k) for k, n in enumerate(["44", "43", "42", "41", "40", "38", "37"])},
-    # blue, from cyan to indigo: clearly lighter than the Badner Bahn and stronger than the water
-    {n: oklch(0.60, 0.14, 205 + 20 * k) for k, n in enumerate(["2", "D", "1"])},
-    # green: lighter or darker than U4 (oklch 0.62, 0.16, 147), and not as blue as line 2
-    {"11": oklch(0.68, 0.16, 122), "71": oklch(0.50, 0.13, 142), "O": oklch(0.60, 0.11, 168)},
-    # grey: along and across the Gürtel, the busiest group, so that the others stand
-    # out (the user suggested greys; wine red looked almost black from a distance)
-    {n: oklch(0.36 + 0.04 * k, 0.012, 250) for k, n in enumerate(["12", "9", "5", "6", "18", "62"])},
-    # raspberry: the west; pinker and stronger than U2's lilac
-    {n: oklch(0.56 + 0.03 * k, 0.19, 345 + 5 * k) for k, n in enumerate(["46", "10", "49", "52", "60"])},
-    # violet: north of the Danube; darker and bluer than U2, darkest where they meet (25, 26, 31)
-    {n: oklch(0.40 + 0.025 * k, 0.16, 280 + 5 * k) for k, n in enumerate(["25", "26", "31", "27", "30"])},
+    {n: oklch(0.60, 0.15, 245) for n in "1 11 25 26 43 44 52 60 71".split()},  # blue, lighter than the Badner Bahn
+    {n: oklch(0.80, 0.16, 88) for n in "6 9 18 37 38 40 41 42".split()},  # gold, clearly yellower than U3
+    {n: oklch(0.58, 0.22, 350) for n in "2 10 27 30 31 46 62".split()},  # magenta, redder and stronger than U2
+    {n: oklch(0.45, 0.01, 250) for n in "5 12 49 D O".split()},  # grey
 ]
 COLOR_LINES = {n: c for group in COLOR_GROUPS for n, c in group.items()}
 
@@ -1162,8 +1156,9 @@ def main():
                     else:
                         joined.append(run)
                 runs = joined
-            return [(a, b, [line_color[m] for m in key[0]] + ([TRAM_COLOR] if key[1] else []), key[0][0] == n)
-                    for a, b, key in runs]
+            # Lines of the same colour on the same track give one stripe colour, not several.
+            return [(a, b, list(dict.fromkeys([line_color[m] for m in key[0]] + ([TRAM_COLOR] if key[1] else []))),
+                     key[0][0] == n) for a, b, key in runs]
 
         def stripes_of(g, a, b, colours):
             """Stripes in the colours in turn, each BB_DASH px long."""
@@ -1200,8 +1195,9 @@ def main():
                                 outlines.append(f'<path d="{d}" stroke="{darker(mix(colours))}" '
                                                 f'stroke-width="{TRAM_CASING_W}" stroke-linecap="{cap}"/>')
                                 if len(colours) == 1:
-                                    colour_fills.append(f'<path d="{d}" stroke="{fills_[0]}" stroke-width="{TRAM_W}" '
-                                                        f'stroke-linecap="{cap}"/>')
+                                    if mine:  # shared track in one colour is drawn once
+                                        colour_fills.append(f'<path d="{d}" stroke="{fills_[0]}" stroke-width="{TRAM_W}" '
+                                                            f'stroke-linecap="{cap}"/>')
                                 elif mine:
                                     striped += b - a
                                     stripes += stripes_of(g, a, b, fills_)
