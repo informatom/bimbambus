@@ -41,7 +41,7 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Housekeeping
 
-- **Move the helper tools into `scripts/`.** `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus; for the own-track poster it must also find the end bars, as in the version used on 2026-12-02), `work/palette.py` and `work/palette4.py` (colour distances), `work/conflicts.py` and `work/colouring2.py` (which lines meet and split) and `work/own/probe.py` (slots in each bundle, from the arguments `work/own/capture.py` saves) are described in CLAUDE.md, but `work/` isn't in git.
+- **Move the helper tools into `scripts/`.** Also `work/own/capture.py`, `pair.py` and `twice.py` (own tracks, one place at a time). `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus; for the own-track poster it must also find the end bars, as in the version used on 2026-12-02), `work/palette.py` and `work/palette4.py` (colour distances), `work/conflicts.py` and `work/colouring2.py` (which lines meet and split) and `work/own/probe.py` (slots in each bundle, from the arguments `work/own/capture.py` saves) are described in CLAUDE.md, but `work/` isn't in git.
 - **Split `scripts/build_map.py`.** It's grown to about 1,500 lines (U-Bahn, trams, labels, colours).
 - **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
 - **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.
