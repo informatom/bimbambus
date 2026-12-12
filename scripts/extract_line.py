@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Extract U-Bahn lines, tram lines and the Badner Bahn (BB) from GTFS into work/lines/<line>.json.
+"""Extract U-Bahn, tram and bus lines and the Badner Bahn (BB) from GTFS into work/lines/<line>.json.
 
 Usage (from the project folder):
   python3 -I scripts/extract_line.py U4        one or more lines, about 15 s in total
   python3 -I scripts/extract_line.py trams BB  every tram line that runs on REF_DATE, and the Badner Bahn
+  python3 -I scripts/extract_line.py buses     every day bus line (not N...) that runs on REF_DATE
 
 For each direction it keeps the shape used by most trips, and the stops of one
 trip on that shape. U-Bahn lines use the whole feed. Trams use only the trips
 on REF_DATE, because their stops change during the year: line 1 stopped at
-Parlament in March and June 2026, but not from mid-September.
+Parlament in March and June 2026, but not from mid-September. Buses do the same.
+Day bus lines are those called a number and a letter (13A); U2E and ZF aren't.
+Replacement services ("Ersatzverkehr" in the long name, such as 26E) are left out.
 Lines with branches need a closer look.
 """
 import csv
 import datetime
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -46,8 +50,10 @@ def main():
             if name == "BB" and "BB" in wanted and kind == "0":
                 routes[r["route_id"]] = r
             continue
-        listed = name in wanted or ("trams" in wanted and kind == "0")
-        if r["agency_id"] == "04" and listed and kind == ("1" if name.startswith("U") else "0"):
+        day_bus = (kind == "3" and re.fullmatch(r"\d+[A-Z]", name)
+                   and "ersatzverkehr" not in r["route_long_name"].lower())
+        listed = name in wanted or ("trams" in wanted and kind == "0") or ("buses" in wanted and day_bus)
+        if r["agency_id"] == "04" and listed and kind == ("1" if name.startswith("U") else "3" if day_bus else "0"):
             routes[r["route_id"]] = r
     active = active_services()
     count, example = Counter(), {}
@@ -60,7 +66,7 @@ def main():
     best = {}
     for (line, direction, shape), _ in count.most_common():
         best.setdefault((line, direction), shape)
-    missing = set(wanted) - {"trams"} - {line for line, _ in best}
+    missing = set(wanted) - {"trams", "buses"} - {line for line, _ in best}
     if missing:
         sys.exit(f"No trips found for: {', '.join(sorted(missing))}")
     trip_key = {example[line, d, s]: (line, d) for (line, d), s in best.items()}

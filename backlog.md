@@ -14,12 +14,15 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Data
 
-- **New GTFS feed.** The current one (files dated 2026-09-28) is valid until **2026-12-12**, and the new timetable year starts on 2026-12-13. After downloading it:
+- **New GTFS feed.** The current one (files dated 2026-09-28) is valid until **2026-12-12**, and the new timetable year starts on 2026-12-13. On 2026-12-12, Wiener Linien's published feed was newer than ours but also ended on 2026-12-12; the user decided to **wait for the new timetable's feed** (`https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip`, about 830 MB unpacked; a HEAD request gives no size). Then rebuild all maps.
+  - **Tram 26 is too short on both A1 posters:** on `REF_DATE` (2026-11-10) it only ran Kagran–Hausfeldstraße, while bus 26E replaced it from Floridsdorf (until 2026-12-11; the user says the network is joined again from 2026-12-12). With the new feed, 26 should run in full; check its loops at both ends.
+  - Replacement services (`Ersatzverkehr` in `route_long_name`, such as 26E, 41E, E3, U2E, SEV BB) are left out of the bus extraction.
+
+  After downloading it:
   - set `REF_DATE` in `scripts/extract_line.py` to a weekday the new feed covers
   - check whether U1's most common shape is still the full line to Oberlaa (it only just was)
   - check that the stops, turning loops, `CUT` (Badner Bahn) and `STOP_ALIAS` still match
   - check the GTFS licence and credit text again
-- **Line `E3`** is in the feed, but didn't run on 2026-11-10, so it isn't drawn. Find out what it is.
 - **Missing OSM layer `districts`** (the server returned error 502). It's needed for district names.
 - **Future network changes**, such as U5: add the new line's colour, outline (`CASING`) and drawing order, and ask the user which line is on top at its crossings.
 
@@ -37,11 +40,15 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Possible later phases
 
-- **Buses:** probably too many for a city-wide map. Ask first.
+- **Bus poster (A0):** in progress, see "Bus poster" in CLAUDE.md. State on 2026-12-12: the first full version is `work/oeffis-bus-wien.svg` (built with the code as it is now). The user has only seen a test with 3 bus lines, not the full poster. Next:
+  - show the full poster (whole, and crops at print scale) and ask about the bus blue `#2a52be`
+  - 42 bus/S-Bahn crossings where OSM gives the S-Bahn level 0 (`bus crossings, S-Bahn same level` in the build's output): the bus is drawn on top; check with the user
+  - more U-Bahn names now overlap something, because they also avoid bus lines; check them on the map
+  - when the user is happy: `out` of `MAPS["bus"]` to `output/`, then commit
 
 ## Housekeeping
 
 - **Move the helper tools into `scripts/`.** Also `work/own/capture.py`, `pair.py` and `twice.py` (own tracks, one place at a time). `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus; for the own-track poster it must also find the end bars, as in the version used on 2026-12-02), `work/palette.py` and `work/palette4.py` (colour distances), `work/conflicts.py` and `work/colouring2.py` (which lines meet and split) and `work/own/probe.py` (slots in each bundle, from the arguments `work/own/capture.py` saves) are described in CLAUDE.md, but `work/` isn't in git.
-- **Split `scripts/build_map.py`.** It's grown to about 1,500 lines (U-Bahn, trams, labels, colours).
+- **Split `scripts/build_map.py`.** It's grown to about 2,500 lines (U-Bahn, S-Bahn, trams, labels, colours), and `main()` alone is about 1,100. The map types (`MAPS`, 2026-12-12) only replaced the argument flags; the steps inside `main()` still share state in one function.
 - **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
 - **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.

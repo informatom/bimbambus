@@ -37,11 +37,13 @@ python3 -I scripts/extract_line.py U3
 python3 -I scripts/extract_line.py U1
 python3 -I scripts/extract_line.py U2
 python3 -I scripts/build_map.py U4 assets/osm/2026-12-01  # test map of one line; writes work/u4.svg
-python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel  # U-Bahn only, writes work/ubahn-wien.svg (to check, see below)
+python3 -I scripts/build_map.py ubahn assets/osm/2026-12-01    # U-Bahn only, writes work/ubahn-wien.svg (to check, see below)
 python3 -I scripts/extract_sbahn.py assets/osm/2026-12-01  # S-Bahn from OSM; writes work/lines/S*.json
 python3 -I scripts/extract_line.py trams BB                # (only BB is needed here)
-python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel schnell  # about 1 min; writes output/schnellverbindungen-wien.svg
+python3 -I scripts/build_map.py schnell assets/osm/2026-12-01  # about 1 min; writes output/schnellverbindungen-wien.svg
 ```
+
+**Map types** (since 2026-12-12): each finished map is an entry in `MAPS` in `build_map.py` (`ubahn`, `schnell`, `oeffis`, `oeffis-farben`), with its lines, types of transport, page (`POSTERS`) and output file. The first argument is its name. The old form (lines, OSM folder, `parallel`, trams or `schnell`, page such as `a1`, `farben`) still works, but only for test maps, which always go to `work/`. A new map is a new entry; settings that differ between maps go into `Spec`, not into argument positions.
 
 `scripts/check_subway_shapes.py` compares the lines' shapes and checks U4's stops.
 
@@ -104,8 +106,33 @@ Settings are at the top of `build_map.py`.
 - Trams are moved beside S-Bahn lines like beside the U-Bahn, and are above the S-Bahn unless OSM's levels say otherwise (S-Bahn bridges are drawn again on top). At Gersthof, OSM gives 41 and S45 the same level, but 41 is below S45 (user), and it's drawn right: 40 runs on the same path there, and its crossing raises S45.
 - **Rule (user): on the posters, colours of trams may be close to those of the wider U-Bahn and S-Bahn lines.** Don't change tram colours because of that, for example the tram blue next to the S-Bahn blue.
 - 14 tram names are no longer repeated because an S-Bahn station shows them (such as Rennweg, Franz-Josefs-Bahnhof, Quartier Belvedere). Result: 315 names placed together, 65 shown by U-Bahn or S-Bahn stations, 57 cross a line; the same two imperfect names as before.
-- "GERSTHOF" is at the bottom left of its station (`A1_LABEL_AT`): on the left (colour poster), it pushed "Schöffelg." onto the line and the Alsegger Str. stop.
+- "GERSTHOF" is at the bottom left of its station (`POSTER_LABEL_AT`): on the left (colour poster), it pushed "Schöffelg." onto the line and the Alsegger Str. stop.
 - The A1 builds now take about 2 minutes (red) and 3.5 minutes (colour).
+
+## Bus poster (A0, planned 2026-12-12)
+
+**Decisions (user):**
+- **A0** (1189 × 841 mm), like the red tram poster (all trams red), plus all **bus lines in blue**. It's built from `build_map.py` as a new entry in `MAPS`, not a copy of the script. Before it, `main()` was cleaned up (map types instead of argument positions).
+- **Day lines only:** 124 in the feed (no N lines, `SEV BB`, `U2E` or `ZF`).
+- **Bus stops are white dots without names** (user, 2026-12-12; at first "ends and important stops"). Only the ends have a name, with the line numbers in blue, unless a U-Bahn station or tram end already shows it.
+- **Buses are thinner than trams.**
+- **26E isn't drawn** (user): it was the replacement bus for tram 26 until 2026-12-11. See the backlog for the new feed.
+- **Scale:** everything except the map itself (text, line widths, dots, legend, scale bar, credits) is smaller than on A1, **also on paper**: the user will print it at A0 in a copy shop. So the map is twice as large as on A1 compared with the text (`zoom` 4 in `POSTERS`), and on the A0 print everything else is 71% of its A1 size: tram names 3.3 pt, tram lines 0.38 mm. On A1, the legend, scale bar and credits grow with the map (2x A3); the user hadn't noticed that, and on A0 they don't grow further (`frame_scale` 2, as on A1).
+
+```sh
+python3 -I scripts/extract_line.py buses                  # about 15 s; 118 day lines on REF_DATE, writes work/lines/13A.json etc.
+python3 -I scripts/build_map.py bus assets/osm/2026-12-01  # about 5 min; writes work/oeffis-bus-wien.svg (A0)
+```
+
+**How it's drawn (Claude's choices so far, not yet confirmed by the user):**
+- The map type `bus` in `MAPS`: the red tram poster (all trams, S-Bahn, Badner Bahn) on A0, plus all bus lines. It goes to `work/` until the user is happy with it. Test maps: add `bus` or `bus=13A,2A` after the page (`... parallel 1,2,D A0 bus=13A,2A,3A`, about 1 min).
+- **Extraction:** `extract_line.py buses` takes lines called a number and a letter, without replacement services (`Ersatzverkehr`). 20B, 38B, 39B didn't run on `REF_DATE` (a Tuesday), so they aren't drawn.
+- **Colour:** `#2a52be` (`BUS_COLOR`), because the feed gives buses the Badner Bahn's `#0A295D`. Lines 2.6 px, with outline 3.6 px (trams 4 and 5.5).
+- **Routes:** `tram_route()` without loops: both directions averaged where they're within 25 m, the other direction drawn separately where it takes another street for at least 150 m (one-way streets, such as 13A in the 8th district). Buses have no OSM track network, so their ends are where the GTFS shapes end.
+- **Same street:** `follow()`, like trams, so buses on one street share a path. Where a bus would cover a U-Bahn, S-Bahn or tram line for at least 150 m (`BUS_BESIDE_MIN`), it's moved beside it.
+- **Above or below:** buses are above the U-Bahn and S-Bahn and below the trams. The U-Bahn is drawn again on top where OSM says it's on a bridge, and the S-Bahn where its level is above 0. Crossings at level 0 are listed (`bus crossings, S-Bahn same level`) and not checked yet.
+- **Leaving the city:** 26A, 70A and 71A are cut at the city limits with "nach Groß-Enzersdorf", "nach Kledering" and "nach Schwechat" (`BUS_EXIT`, like the S-Bahn). Other lines only have stops a few metres outside; the build lists any stop more than 150 m out.
+- **Names:** bus ends with a name already on the map (a U-Bahn station within 300 m, or a tram end) get their numbers beside it; the others get a name of their own, like tram ends. A tram stop with the same name as a bus end nearby doesn't get a second name. Tram and U-Bahn names avoid bus lines and dots.
 
 ## Trams
 
@@ -118,14 +145,14 @@ Settings are at the top of `build_map.py`.
 - **Schottentor:** lines 37, 38, 40, 41 and 42 have a turning loop in the tunnel (Jonasreindl). **Lines 43 and 44 have no tunnel.** The label with the line numbers has two rows.
 - **Turning loops:** all of Vienna's trams drive in one direction only, so **every end has a turning loop, and all loops must be closed**.
 - **Badner Bahn:** in its blue (`#0A295D`, as in the feed), with red and blue stripes where it shares track with trams. It ends at Schönbrunner Allee.
-- **"KARLSPLATZ" goes on the left of its station**, because on the right it was where Schwarzenbergplatz really is (`A1_LEFT_SIDE`: left, top left or bottom left). It's now at the bottom left and crosses U4, but is easy to read.
-- **"MUSEUMS-/QUARTIER" is split over two lines** to keep it close to its stop (`A1_BREAKS`, poster only).
+- **"KARLSPLATZ" goes on the left of its station**, because on the right it was where Schwarzenbergplatz really is (`POSTER_LEFT_SIDE`: left, top left or bottom left). It's now at the bottom left and crosses U4, but is easy to read.
+- **"MUSEUMS-/QUARTIER" is split over two lines** to keep it close to its stop (`POSTER_BREAKS`, posters only).
 - **Names:** keep "Bahnhof Meidling" and "Hauptbahnhof" as well as the U-Bahn names. It's OK to show only the U-Bahn part of names with "/", such as Heiligenstadt/12.-Februar-Platz.
 - **Crossings:** all crossings with U-Bahn bridges are right. The user corrected the tunnels at Schottentor, but not the others they were asked about (Erzherzog-Karl-Straße, and 6, 18 and 62 near Matzleinsdorfer Platz).
 
 ```sh
 python3 -I scripts/extract_line.py trams BB
-python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel all a1   # about 1 min; writes output/oeffis-wien.svg
+python3 -I scripts/build_map.py oeffis assets/osm/2026-12-01   # about 2 min; writes output/oeffis-wien.svg
 ```
 
 **Page:** 841 × 594 mm (8552 × 6040 units), with the city twice as large as on A3 (0.26 px per m). On paper, U-Bahn names are 4.7 pt and U-Bahn ends 7.0 pt, and tram ends are 5.3 pt. Tram lines are 0.54 mm wide and U-Bahn lines 1.18 mm. The legend, scale bar and credits are twice as large, but line samples in the legend match the map. `a1` also halves the smoothing and `BESIDE_DIST`, and gives a more detailed background. **After every change, check that the U-Bahn-only map is still identical** (see All tram maps). A3 tram test maps have changed since `3c06f62`, because they now have loops and the new capitals.
@@ -159,7 +186,7 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel al
 **The user's idea:** colour tram lines in groups, Stuttgart style. It's a separate poster: **both posters stay**, the red one (`oeffis-wien.svg`) and the colour one (`oeffis-wien-farben.svg`), as the user decided. The user first wanted the mixture of the lines' colours on shared track. **After seeing it, they switched to stripes** ("I declare failure on my idea of mixed hues"). The colour poster with mixtures is in commit `72bbbaa`.
 
 ```sh
-python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel all a1 farben   # writes output/oeffis-wien-farben.svg
+python3 -I scripts/build_map.py oeffis-farben assets/osm/2026-12-01   # about 3.5 min; writes output/oeffis-wien-farben.svg
 ```
 
 - **Own tracks (user, 2026-12-02):** no shared track and no stripes on the colour poster. Every tram line, and the Badner Bahn, has its own track beside the others. **Stops on shared track are one white bar across all lines that stop there. Lines are thinner: 0.39 mm with their outline** (`OWN_W`, `OWN_CASING_W`; the user asked for about 0.40 mm, so five lines are about 2 mm). This version replaces the striped one, which is in commit `45d1d12`.
@@ -197,9 +224,9 @@ python3 -I scripts/extract_line.py trams BB   # all 29 lines and the Badner Bahn
 python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel 1,2,71,D   # about 25 s; A3 test map, writes to work/
 ```
 
-Only `all a1` writes `output/oeffis-wien.svg`. `all` stands for `FINAL_TRAMS`, so update that list if the lines change. Any other selection is a test and goes to `work/`.
+Only the map types in `MAPS` write to `output/`. `all` and both posters stand for `FINAL_TRAMS`, so update that list if the lines change. Any other selection is a test and goes to `work/`.
 
-- **The U-Bahn must not change:** without trams, the script must still produce exactly the same map as `output/ubahn-wien.svg` in commit `53de570`: `git show 53de570:output/ubahn-wien.svg > work/ubahn-wien-ref.svg`, build the U-Bahn only (it writes `work/ubahn-wien.svg`) and `cmp` both. Check this after every change, and also that both A1 posters are unchanged (`git diff --quiet output/`). Trams are placed around the U-Bahn's lines, names and badges.
+- **The U-Bahn must not change:** without trams, the script must still produce exactly the same map as `output/ubahn-wien.svg` in commit `53de570`: `git show 53de570:output/ubahn-wien.svg > work/ubahn-wien-ref.svg`, build `ubahn` (it writes `work/ubahn-wien.svg`) and `cmp` both. Check this after every change, and also that both A1 posters are unchanged (`git diff --quiet output/`). Trams are placed around the U-Bahn's lines, names and badges.
 - **Stops depend on the date:** trams use only the trips on `REF_DATE` (2026-11-10). On the dates checked, line 1 stopped at Parlament in March and June 2026, but not from mid-September on. The U-Bahn still uses the whole feed.
 - **Directions on different streets:** they're only averaged where they're at most 25 m apart. Elsewhere, the line follows direction 0. If direction 1 takes another route for at least 150 m, it's drawn as well.
 - **Beside the U-Bahn:** where a tram would cover a U-Bahn line for at least 300 m, only the tram is moved beside it.
@@ -247,7 +274,7 @@ The background and the line routes come from data. The difficult parts are the c
 ## Data sources
 
 **GTFS (Wiener Linien and Wiener Lokalbahnen):** the copy in `assets/gtfs/` (about 800 MB, files dated 2026-09-28) is identical to the one in `../vienna` on 2026-12-01 (source: [data.gv.at](https://www.data.gv.at/datasets/ab4a73b6-1c2d-42e1-b4d9-049e04889cf0?locale=de)). Don't change it or add it to git. Checked on 2026-12-01:
-- It has U1–U4 and U6 (`route_type` 1), 30 tram lines and the Badner Bahn `BB` (both `route_type` 0), and buses (`route_type` 3). The tram lines include `E3`, which didn't run on `REF_DATE` and isn't drawn (see backlog). **The feed is valid from 2025-12-14 to 2026-12-12.**
+- It has U1–U4 and U6 (`route_type` 1), 30 tram lines and the Badner Bahn `BB` (both `route_type` 0), and buses (`route_type` 3). The tram lines include `E3`, a replacement service (Westbahnhof–Breitensee, 2026-07-12 to 2026-08-30), which didn't run on `REF_DATE` and isn't drawn. Replacement services have `Ersatzverkehr` in `route_long_name`. **The feed is valid from 2025-12-14 to 2026-12-12.**
 - Every U-Bahn, tram and Badner Bahn trip has a shape that exists in `shapes.txt`. There are 3,484 of them. For all five lines, we use the most common shape in each direction (the full line from Seestadt to Karlsplatz for U2). For U1, that's the full line from Oberlaa to Leopoldau, but only just: in the whole feed, 565 trips towards Oberlaa use it, and 497 use the most common shape to Alaudagasse. Nearly half of U1's trains start or end at Alaudagasse, so check this again with a new feed. These are identical to the main shapes on 2026-11-10, except U6 towards Floridsdorf, where 2 of 574 points differ but the routes are at most 0.14 m apart. Every stop is within 5 m of its shape. U1, U2, U3 and U6 also have short trips, which aren't used.
 - All these routes have a `route_color`. Only the U-Bahn values have been looked at (see Decisions); they haven't been compared with an official source.
 - The station where U4 meets U3 is called `Mitte-Landstraße`, and the draft shows it as "Mitte-Landstr."
