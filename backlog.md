@@ -34,7 +34,6 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 - **Colour poster, Währinger Straße:** five lines share four colours, so 37 and 42 are both gold. A fifth colour would be the only way to avoid this; the user hasn't asked for it.
 
-- **Bus poster (A0), names:** more U-Bahn names overlap something than on A1, because they also avoid bus lines; check them on the map.
 - **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
 - **Tram tunnels not confirmed by the user:** Erzherzog-Karl-Straße (25, about 130 m), and 6, 18 and 62 near Matzleinsdorfer Platz.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
