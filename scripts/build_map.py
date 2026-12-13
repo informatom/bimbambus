@@ -118,6 +118,7 @@ BUS_COLOR, BUS_CASING = "#2a52be", "#07153d"
 BUS_W, BUS_CASING_W = 2.6, 3.6  # px, like TRAM_W and TRAM_CASING_W
 BUS_STOP_R, BUS_END_R = 1.8, 2.8  # px; dots without names (user)
 BUS_BESIDE_MIN = 150     # m, buses covering a U-Bahn, S-Bahn or tram line for this long are moved beside it
+BUS_STOP_MERGE = 100     # m, both directions' stops of a name share one dot only this close along the line
 # Bus lines that leave the city are cut at its limits, like the S-Bahn: "71A nach Schwechat".
 BUS_EXIT = {"26A": "Groß-Enzersdorf", "70A": "Kledering", "71A": "Schwechat"}
 BUS_OUTSIDE = 150        # m, stops further out than this are listed, if the line isn't in BUS_EXIT
@@ -1241,9 +1242,12 @@ def spread_colours(beside, together, lines, palette, fixed):
     return best, pairs, same
 
 
-def tram_stops(data, pieces):
+def tram_stops(data, pieces, merge=None):
     """(name, point) per stop. Both directions share one marker on the main line.
-    Elsewhere, such as in loops, they only do if they're at the same place."""
+    Elsewhere, such as in loops, they only do if they're at the same place. merge (m):
+    on the main line too, only stops this close along it share one (buses: their two
+    directions can be on different streets, and the main line can run out to an end
+    and back between them, as 58A between both Montecuccoliplatz stops)."""
     found = {}
     for d in data["directions"].values():
         for s in d["stops"]:
@@ -1254,7 +1258,8 @@ def tram_stops(data, pieces):
     for (name, k), positions in found.items():
         groups = []
         for pos in sorted(positions):
-            if groups and (k == 0 or pos - groups[-1][-1] <= 15):
+            if groups and ((k == 0 and (merge is None or pos - groups[-1][-1] <= merge))
+                           or pos - groups[-1][-1] <= 15):
                 groups[-1].append(pos)
             else:
                 groups.append([pos])
@@ -2078,7 +2083,7 @@ def main():
                         main = pieces[0][1]
                         rapid_exits.append((main.interpolate(main.project(tip)), n, BUS_EXIT[n]))
             # Stops on a path shared with an earlier line use its dot.
-            for s, q in tram_stops(data_n, pieces):
+            for s, q in tram_stops(data_n, pieces, BUS_STOP_MERGE):
                 if not any(q.distance(q2) < 60 and min(g.distance(q2) for _, g in pieces) < 5
                            for q2 in bus_at.get(s, ())):
                     bus_points.append((s, q, n))
