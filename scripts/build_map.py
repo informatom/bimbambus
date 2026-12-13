@@ -124,6 +124,12 @@ BUS_STOP_MERGE = 100     # m, both directions' stops of a name share one dot onl
 # Bus lines that leave the city are cut at its limits, like the S-Bahn: "71A nach Schwechat".
 BUS_EXIT = {"26A": "Groß-Enzersdorf", "70A": "Kledering", "71A": "Schwechat"}
 BUS_OUTSIDE = 150        # m, stops further out than this are listed, if the line isn't in BUS_EXIT
+# Tram/S-Bahn crossings where OSM's levels are wrong, from the user (2026-12-13; they confirmed all
+# others): (tram line, S-Bahn line, nearest S-Bahn station) -> "S" or "tram".
+TRAM_CROSSING = {
+    ("1", "S", "Wien Mitte"): "tram",
+    ("2", "S45", "Wien Ottakring"): "S",
+}
 # Bus/S-Bahn crossings where OSM doesn't say which is on top (see bus_s_top): (bus line,
 # nearest S-Bahn station) -> "S" or "bus", from the user. Not listed: the bus is drawn on top.
 BUS_CROSSING = {
@@ -1979,7 +1985,9 @@ def main():
                     xy = np.array(v["drawn"].coords)
                     high = v["flags"][int(np.argmin(np.hypot(*(xy - [q.x, q.y]).T)))][1]
                     low = track_level(rails.edges[int(rails.tree.nearest(q))][2])
-                    if high > low:
+                    near = min(v["stops"], key=lambda s: abs(s[0] - v["real"].project(q)), default=(0, "?"))[1]
+                    user = TRAM_CROSSING.get((n, m, near))
+                    if user == "S" if user else high > low:
                         pos = v["drawn"].project(q)
                         a = b = pos
                         clear = ((CASING_W + TRAM_CASING_W) / 2 + 1) / PX_PER_M
@@ -1988,8 +1996,8 @@ def main():
                         while b - pos < 200 and b < v["drawn"].length and v["drawn"].interpolate(b).distance(g) < clear:
                             b += STEP
                         raised_s.append((m, max(a, 0), min(b, v["drawn"].length)))
-                    near = min(v["stops"], key=lambda s: abs(s[0] - v["real"].project(q)), default=(0, "?"))[1]
-                    where = (f"{m} higher ({high} over {low}), drawn above" if high > low else
+                    where = (f"{'tram' if user == 'tram' else m} above (user; OSM: {m} {high}, tram {low}; at %.0f, %.0f px)" % px((q.x, q.y)) if user else
+                             f"{m} higher ({high} over {low}), drawn above" if high > low else
                              f"tram higher ({low} over {high}), tram above" if low > high else
                              f"SAME LEVEL ({low}), tram above")
                     report.append(f"  crossing: {n} and {m} near {near}: {where}")
