@@ -121,6 +121,17 @@ BUS_BESIDE_MIN = 150     # m, buses covering a U-Bahn, S-Bahn or tram line for t
 # Bus lines that leave the city are cut at its limits, like the S-Bahn: "71A nach Schwechat".
 BUS_EXIT = {"26A": "Groß-Enzersdorf", "70A": "Kledering", "71A": "Schwechat"}
 BUS_OUTSIDE = 150        # m, stops further out than this are listed, if the line isn't in BUS_EXIT
+# Bus/S-Bahn crossings where OSM doesn't say which is on top (see bus_s_top): (bus line,
+# nearest S-Bahn station) -> "S" or "bus", from the user. Not listed: the bus is drawn on top.
+BUS_CROSSING = {
+    ("12A", "Wien Westbahnhof"): "bus",
+    ("42A", "Wien Gersthof"): "bus",
+    ("47A", "Wien Penzing"): "S",
+    ("47A", "Wien Hütteldorf"): "S",
+    ("5B", "Wien Heiligenstadt"): "S",    # 5B and 11A pass under S40 and S45 at the bus station
+    ("11A", "Wien Heiligenstadt"): "S",
+    ("95A", "Wien Aspern Nord"): "bus",
+}
 TRAM_NAME_LINES = 3      # this many lines must meet at a stop for it to get a name
 SAME_STATION = 300       # m, how close a tram stop must be to a U-Bahn station to use its name
 # All tram lines that run on REF_DATE (see extract_line.py), and the Badner Bahn; "all" stands for these.
@@ -734,6 +745,38 @@ def cut_at_city(data, city):
         v["line"] = substring(v["line"], a, b)
         v["stops"] = [s for s in v["stops"] if city.contains(Point(metres([(s["lon"], s["lat"])])[0]))]
     return cut
+
+
+class Ways:
+    """OSM ways of a layer with their tags, and a tree to find those near a point."""
+    def __init__(self, osm, name):
+        self.items = [(LineString(way(e)), e["tags"]) for e in load(osm, name) if len(way(e)) >= 2]
+        self.tree = shapely.STRtree([g for g, _ in self.items])
+
+    def near(self, q, d):
+        return [self.items[i] for i in self.tree.query(q.buffer(d))]
+
+
+def bus_s_top(q, s_real, bus_real, s_level, rails, roads):
+    """Which is on top where a bus crosses the S-Bahn at q (real routes): ("S" or "bus", why),
+    or (None, "unclear"). A bridge only counts if it crosses the other one there."""
+    around = q.buffer(30)
+    for g, tags in rails.near(q, 30):
+        if track_level(tags) > 0 and g.intersection(around).intersects(bus_real):
+            return "S", "railway bridge"
+    for g, tags in roads.near(q, 15):
+        if g.intersection(around).intersects(s_real.buffer(15)):
+            if track_level(tags) > 0:
+                return "bus", "road bridge"
+            if track_level(tags) < 0:
+                return "S", "road tunnel"
+    if s_level < 0:
+        return "bus", "S-Bahn in a tunnel"
+    if any(tags.get("cutting") not in (None, "no") for _, tags in rails.near(q, 20)):
+        return "bus", "railway in a cutting"
+    if s_level > 0:
+        return "S", "S-Bahn track higher"
+    return None, "unclear"
 
 
 def around_line(line, q, other, width):
@@ -2001,7 +2044,9 @@ def main():
         for m in trams:
             for k, (_, g) in enumerate(tram_lines[m]):
                 below[f"{m}/{k}"], under[f"{m}/{k}"] = g, TRAM_CASING_W
-        earlier, bus_moved, bus_x = [], {}, {"U-Bahn bridge": [], "S-Bahn higher": [], "S-Bahn same level": []}
+        earlier, bus_moved, bus_x = [], {}, {"U-Bahn bridge": [], "S-Bahn on top": [], "bus on top": [],
+                                             "decided by the user": [], "unclear, bus on top": []}
+        rail_ways, road_ways = Ways(osm, "rail"), Ways(osm, "roads")
         bus_seen = set()  # each crossing once; lines on one path come in the order of S_LINES, the Stammstrecke first
         far_out = []
         for n in buses:
@@ -2041,7 +2086,7 @@ def main():
                     bus_at.setdefault(s, []).append(q)
             # Crossings: the U-Bahn is drawn again on top where it's on a bridge, and the
             # S-Bahn where OSM says it's higher than the street (bridge or layer).
-            for _, g in pieces:
+            for real_g, g in pieces:
                 for m in names:
                     x = g.intersection(lines[m])
                     for q in [] if x.is_empty else [c.centroid for c in getattr(x, "geoms", [x])]:
@@ -2057,18 +2102,34 @@ def main():
                         if key in bus_seen:
                             continue
                         bus_seen.add(key)
-                        xy = np.array(v["drawn"].coords)
-                        high = v["flags"][int(np.argmin(np.hypot(*(xy - [q.x, q.y]).T)))][1]
-                        if high > 0:
+                        # Decide on the real routes, at their crossing closest to this one. It can be
+                        # with another S-Bahn line on the same drawn path, and where the S-Bahn's path
+                        # is moved, some way off: 15A's drawn crossing near Simmering is 200 m from
+                        # the real one at Grillgasse (S60), and 300 m from the one with S80.
+                        real_x = []
+                        for v2 in s_lines.values():
+                            xr = real_g.intersection(v2["real"])
+                            real_x += [] if xr.is_empty else [(c.centroid, v2) for c in getattr(xr, "geoms", [xr])]
+                        qr, vr = min(real_x, key=lambda c: q.distance(c[0]), default=(q, v))
+                        qr, vr = (qr, vr) if qr.distance(q) < 250 else (q, v)
+                        xy = np.array(vr["real"].coords)
+                        high = vr["flags"][int(np.argmin(np.hypot(*(xy - [qr.x, qr.y]).T)))][1]
+                        near = min(vr["stops"], key=lambda s: abs(s[0] - vr["real"].project(qr)), default=(0, "?"))[1]
+                        top, why = bus_s_top(qr, vr["real"], real_g, high, rail_ways, road_ways)
+                        if top is None and (n, near) in BUS_CROSSING:
+                            top, why = BUS_CROSSING[n, near], "user"
+                        if top == "S":
                             raised_s.append((m, *around_line(v["drawn"], q, g, BUS_CASING_W)))
-                        near = min(v["stops"], key=lambda s: abs(s[0] - v["real"].project(q)), default=(0, "?"))[1]
-                        bus_x["S-Bahn higher" if high > 0 else "S-Bahn same level"].append(f"{n}/{m} near {near}")
+                        group = ("decided by the user" if why == "user" else "unclear, bus on top" if top is None
+                                 else "S-Bahn on top" if top == "S" else "bus on top")
+                        at = "" if top else " at {1:.5f},{0:.5f}".format(*Transformer.from_crs(31256, 4326, always_xy=True).transform(qr.x, qr.y))
+                        bus_x[group].append(f"{n}/{m} near {near}" + (f" ({why})" if top else at))
         report.append(f"buses: {len(buses)} lines, {len(bus_points)} stops, {len(bus_ends)} end names")
         report.append(f"  separate directions: { {n: [round(g.length) for _, g in v[1:]] for n, v in bus_lines.items() if len(v) > 1} }")
         report.append(f"  moved beside other lines: {bus_moved or 'none'}")
         report.append(f"  stops more than {BUS_OUTSIDE} m outside the city, not in BUS_EXIT: {far_out or 'none'}")
         for k, v in bus_x.items():
-            report.append(f"  bus crossings, {k} ({len(v)}): {v if k != 'U-Bahn bridge' else len(v)}")
+            report.append(f"  bus crossings, {k} ({len(v)}): {v if k in ('decided by the user', 'unclear, bus on top') else len(v)}")
         svg.append('<g id="buses" fill="none" stroke-linejoin="round" stroke-linecap="round">')
         bus_paths = [path(g) for pieces in bus_lines.values() for _, g in pieces]
         svg += [f'<path d="{d}" stroke="{BUS_CASING}" stroke-width="{BUS_CASING_W}"/>' for d in bus_paths]

@@ -41,8 +41,7 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 ## Possible later phases
 
 - **Bus poster (A0):** in progress, see "Bus poster" in CLAUDE.md. State on 2026-12-12: the first full version is `work/oeffis-bus-wien.svg` (built with the code as it is now). The user has only seen a test with 3 bus lines, not the full poster. Next:
-  - show the full poster (whole, and crops at print scale) and ask about the bus blue `#2a52be`
-  - 42 bus/S-Bahn crossings where OSM gives the S-Bahn level 0 (`bus crossings, S-Bahn same level` in the build's output): the bus is drawn on top; check with the user
+  - **labels for bus stops** (user, 2026-12-13: "I now believe we could add labels to the bus stops as well"); ask how (all stops, size), then try
   - more U-Bahn names now overlap something, because they also avoid bus lines; check them on the map
   - when the user is happy: `out` of `MAPS["bus"]` to `output/`, then commit
 
