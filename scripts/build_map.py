@@ -2692,13 +2692,37 @@ def main():
                     at_bus_end.add(s)
                 elif not (s in tram_ends and tram_point(s) in c):
                     items.append((s, c))
+            # Bus stops whose name isn't on the map yet (user), placed with the tram names: not
+            # if a U-Bahn or S-Bahn station, a tram stop or a bus end shows it within SAME_STATION.
+            bus_shown, bus_items = 0, []
+            if buses:
+                bus_clusters = []
+                for s, q in bus_dots:
+                    group = next((c for n, c in bus_clusters if n == s
+                                  and min(q.distance(o) for o in c) < NAME_CLUSTER * PX_PER_M), None)
+                    if group is None:
+                        bus_clusters.append((s, [q]))
+                    else:
+                        group.append(q)
+                shown = ([(short(m), v["marker"]) for m, v in places.items()]
+                         + [(s, q) for s, q in all_dots] + bus_named
+                         + [(s, Point(px((bus_at[s][0].x, bus_at[s][0].y)))) for s in bus_ends])
+                shown_tree = shapely.STRtree([g for _, g in shown])
+                for s, c in bus_clusters:
+                    parts = name_parts(s)
+                    found = shown_tree.query(shapely.MultiPoint(c).buffer(SAME_STATION * PX_PER_M), predicate="intersects")
+                    if any(name_parts(shown[i][0]) & parts for i in found):
+                        bus_shown += 1
+                    else:
+                        bus_items.append((s, c))
+                items += bus_items
             legend_box = box(0, 0, 720 * frame_scale, (legend_h + 70) * frame_scale)
             placed = place_together(items, TRAM_NAME_SIZE, all_routes, taken + [legend_box],
                                     all_dots + [(s, v["marker"]) for s, v in places.items()] + bus_dots, frame)
             named, covered, unclear = [s for s, _ in items], [], []
-            for s, *_, b, _ in placed:
-                own = min(b.distance(q) for q in next(c for n, c in items if n == s))
-                other = min(((b.distance(q), n) for n, q in all_dots if n != s), default=(math.inf, ""))
+            for (_, c), (s, *_, b, _) in zip(items, placed):  # in the same order; names can repeat
+                own = min(b.distance(q) for q in c)
+                other = min(((b.distance(q), n) for n, q in all_dots + bus_dots if n != s), default=(math.inf, ""))
                 if other[0] < own + 1:
                     unclear.append(f"{s} ({own:.0f} px, {other[1]} {other[0]:.0f} px)")
             report.append(f"names closer to another stop: {unclear or 'none'}")
@@ -2715,6 +2739,8 @@ def main():
             report.append(f"names covering names, dots or numbers: {covered or 'none'}")
             if buses:
                 report.append(f"tram names shown by a bus end: {sorted(at_bus_end) or 'none'}")
+                report.append(f"bus stop names: {len(bus_items)} placed together (included above), "
+                              f"{bus_shown} already shown by a station, tram stop or bus end")
         else:
             named = [s for s in crossing_stops(tram_data) if s not in tram_ends and not metro_station(s)]
             for s in named:
