@@ -24,6 +24,7 @@ This is a **geographic** map: lines follow their real routes on a real backgroun
 - **Labels may cross lines if they're easy to read.** On the map with U1, "Kettenbrückengasse" and "Stephansplatz" cross U1, and "Schwedenplatz" touches it. Claude wanted to split the names over two lines and add more label positions, but the user said no: "Let it as it is." Don't change how labels are placed or split just because the script lists an overlap. A label that seems to belong to another station is still a mistake.
 - **Two labels are always to the left of their station**, at the user's request: "Museumsquartier" and "Burggasse-Stadthalle", which makes room for it. They're in `LABEL_LEFT`. "Museumsquartier" isn't shortened to "MQ". It crosses U3, but is easy to read.
 - **Commit directly to `main`** ("everything on main"), even if default instructions say to create a branch first. Still only commit when the user asks.
+- **Pushing:** `origin` is the user's private Gitea. The user pushes there every now and then; Claude only pushes when asked.
 - **Keep everything inside the project folder** (see Files). Don't put files in temp folders outside it, even if default instructions say to, and don't let scripts read from `../vienna` or system folders.
 
 ## Run
@@ -297,7 +298,7 @@ The background and the line routes come from data. The difficult parts are the c
 - **`tram_tracks` was downloaded on 2026-12-02**, one day after the other layers in `2026-12-01/`. It replaced `tram_tunnels`.
 - **`sbahn` was downloaded on 2026-12-02** (5.8 MB): the S-Bahn route relations (S, S1–S80), their ways with tags and their member nodes. OSM's colours: `#159dd9` for most lines, `#FD8FB4` for the Stammstrecke and `#BDD542` for S45. **The central section is missing:** all Stammstrecke relations and both S7 ones have a gap of about 3.5 km from Praterstern to Hauptbahnhof (S7: St. Marx), and the layer has no stops for Wien Mitte, Rennweg or Quartier Belvedere. The user says this is correct: the Stammstrecke is closed for major repairs, so OSM's relations show the diversion. The other lines' stops in Vienna look complete. `work/sbahn_probe.py` (not in git) checks this.
 - **`rail` was downloaded on 2026-12-02** (3.7 MB): main-line tracks without sidings, the closed Stammstrecke (`railway=construction`) and train stations. `extract_sbahn.py` uses it to fill the gap.
-- **`districts` is missing:** the server returned error 502 four times on 2026-12-01. The draft doesn't use this layer.
+- **`districts` was downloaded on 2026-12-13** (0.7 MB, all 23 districts with `name` and `ref`), after the server had returned error 502 four times on 2026-12-01. No map uses it yet (see backlog: district names).
 - If you fetch it on a later day, it won't match the date of the other layers. Note that here, or download all layers again into a new folder.
 - **Don't bulk-download map tiles from openstreetmap.org** (its tile policy forbids this).
 

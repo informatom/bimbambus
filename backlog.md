@@ -1,16 +1,18 @@
 # Backlog
 
-Open items for the Vienna transit maps, as of 2026-12-02. Background and decisions are in [CLAUDE.md](CLAUDE.md). Remove items when they're done.
+Open items for the Vienna transit maps, as of 2026-12-13. Background and decisions are in [CLAUDE.md](CLAUDE.md). Remove items when they're done.
 
-## Waiting for the user
+## Map details
 
-- **Push to Gitea.** `origin` is the user's private Gitea. The user pushes there themselves; Claude only pushes when asked. Run `git status` to see what's waiting.
+- **Bus poster, line numbers along the lines:** more places (the user picks them; `LINE_HINTS`). Short pieces get no numbers ("8A" at the edge of the Pohlgasse area, "40 41" west of Spitalgasse, 28–30 px), and "37 38" north of Spitalgasse is drawn over 40A.
+- **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map. The `districts` layer is there now (2026-12-13).
 
-## Printing and sharing
+## Housekeeping
 
-- **Print-ready PDFs** of both A1 posters (`oeffis-wien.svg` and `oeffis-wien-farben.svg`): exactly 841 × 594 mm, with the text converted to shapes, so the print shop doesn't need Ubuntu Sans.
-- **A4 test print:** a section of a poster at 100%, to check the text size before printing at A1. Tram names are only 4.7 pt.
-- **PNG of the posters, for Mastodon:** at full size they're 8552 × 6040 px (51.7 megapixels), but on 2026-12-01 Fosstodon allowed at most 33.2. Scale them down, to 6800 × 4800 px for example, and check that the names are still readable.
+- **Move the helper tools into `scripts/`.** Also `work/own/capture.py`, `pair.py` and `twice.py` (own tracks, one place at a time). `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus; for the own-track poster it must also find the end bars, as in the version used on 2026-12-02), `work/palette.py` and `work/palette4.py` (colour distances), `work/conflicts.py` and `work/colouring2.py` (which lines meet and split) and `work/own/probe.py` (slots in each bundle, from the arguments `work/own/capture.py` saves) are described in CLAUDE.md, but `work/` isn't in git.
+- **Split `scripts/build_map.py`.** It's grown to about 2,500 lines (U-Bahn, S-Bahn, trams, labels, colours), and `main()` alone is about 1,100. The map types (`MAPS`, 2026-12-12) only replaced the argument flags; the steps inside `main()` still share state in one function.
+- **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
+- **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.
 
 ## Data
 
@@ -23,18 +25,14 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
   - check whether U1's most common shape is still the full line to Oberlaa (it only just was)
   - check that the stops, turning loops, `CUT` (Badner Bahn) and `STOP_ALIAS` still match
   - check the GTFS licence and credit text again
-- **Missing OSM layer `districts`** (the server returned error 502). It's needed for district names.
+
+## Printing and sharing
+
+- **Print-ready PDFs** of both A1 posters (`oeffis-wien.svg` and `oeffis-wien-farben.svg`): exactly 841 × 594 mm, with the text converted to shapes, so the print shop doesn't need Ubuntu Sans.
+- **A4 test print:** a section of a poster at 100%, to check the text size before printing at A1. Tram names are only 4.7 pt.
+- **PNG of the posters, for Mastodon:** at full size they're 8552 × 6040 px (51.7 megapixels), but on 2026-12-01 Fosstodon allowed at most 33.2. Scale them down, to 6800 × 4800 px for example, and check that the names are still readable.
+
+## Future
+
+- **When the Stammstrecke reopens** (in about a year, says the user on 2026-12-13), remove the closure. OSM's relations will then have no gap, and `extract_sbahn.py` won't mark anything as closed; check the stops at Wien Mitte, Rennweg and Quartier Belvedere.
 - **Future network changes**, such as U5: add the new line's colour, outline (`CASING`) and drawing order, and ask the user which line is on top at its crossings.
-
-## Map details
-
-- **When the Stammstrecke reopens,** remove the closure. OSM's relations will then have no gap, and `extract_sbahn.py` won't mark anything as closed; check the stops at Wien Mitte, Rennweg and Quartier Belvedere.
-- **Bus poster, line numbers along the lines:** more places (the user picks them; `LINE_HINTS`). Short pieces get no numbers ("8A" at the edge of the Pohlgasse area, "40 41" west of Spitalgasse, 28–30 px), and "37 38" north of Spitalgasse is drawn over 40A.
-- **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
-
-## Housekeeping
-
-- **Move the helper tools into `scripts/`.** Also `work/own/capture.py`, `pair.py` and `twice.py` (own tracks, one place at a time). `work/crop.py` (previews), `work/sheet.py` (close-ups of every terminus; for the own-track poster it must also find the end bars, as in the version used on 2026-12-02), `work/palette.py` and `work/palette4.py` (colour distances), `work/conflicts.py` and `work/colouring2.py` (which lines meet and split) and `work/own/probe.py` (slots in each bundle, from the arguments `work/own/capture.py` saves) are described in CLAUDE.md, but `work/` isn't in git.
-- **Split `scripts/build_map.py`.** It's grown to about 2,500 lines (U-Bahn, S-Bahn, trams, labels, colours), and `main()` alone is about 1,100. The map types (`MAPS`, 2026-12-12) only replaced the argument flags; the steps inside `main()` still share state in one function.
-- **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
-- **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.
