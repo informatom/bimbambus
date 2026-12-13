@@ -4,7 +4,7 @@ Open items for the Vienna transit maps, as of 2026-12-13. Background and decisio
 
 ## Map details
 
-- **Bus poster, line numbers along the lines:** more places (the user picks them; `LINE_HINTS`). Short pieces get no numbers ("8A" at the edge of the Pohlgasse area, "40 41" west of Spitalgasse, 28–30 px), and "37 38" north of Spitalgasse is drawn over 40A.
+- **Bus poster, line numbers along the lines:** pieces too short or too curved get no numbers (the build lists them under "no room"); check whether any of them matter. The Schottentor label with one row per level could go on the A1 posters too.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map. The `districts` layer is there now (2026-12-13).
 
 ## Housekeeping

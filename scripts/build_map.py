@@ -23,7 +23,7 @@ The fourth argument is a list of tram lines (all for FINAL_TRAMS), or schnell.
 Trams never change how the U-Bahn is drawn, except that it's drawn above them
 where it's on a bridge. Then a page from POSTERS (a1 works too), and farben, bus
 (all bus lines) or bus=13A,14A (only these), and hints (line numbers along the
-lines in LINE_HINTS).
+lines, next to junctions; see HINT_NEAR).
   python3 -I scripts/build_map.py bus assets/osm/<YYYY-MM-DD>            # output/oeffis-bus-wien.svg (A0)
 
 Needs work/lines/<line>.json from extract_line.py. The third argument says how
@@ -100,6 +100,7 @@ LOOP_CLOSE, LOOP_SIDE = 10, 60  # m: directions this close for this long count a
 LOOP_MAX = 1500          # m, how far from an end to look for that
 LOOP_STEP, LOOP_SMOOTH = 4, 4  # m, finer than for lines, because loops are small
 TRAM_BRANCH_MIN = 150    # m, ... if that goes on for at least this long
+BUS_BRANCH_GAP = 60      # m, a bus's other direction that comes this close to the main line for a shorter stretch only crosses it
 TRAM_BESIDE_MIN = 300    # m, trams covering a U-Bahn line for this long are moved beside it
 TRAM_SHARED_MIN = 100    # m, trams this long within TRAM_APART of each other share one path
 # Own tracks (`farben`): every line beside the others, none on top of another.
@@ -164,9 +165,14 @@ NAME_WRONG_STOP = 40     # px² of overlap that each px too close to another sto
 NAME_SPACE = 3           # px of space around each name, so that two names don't look like one
 NAME_CLUSTER = 200       # m, dots with the same name this close together share one name
 NAME_KEEP = 130          # the best positions for each name to choose from
-# Line numbers along the lines (user, 2026-12-13), only in busy places where lines of one colour
-# meet: each stretch between two junctions gets its numbers once, where there's room. Stop: radius in m.
-LINE_HINTS = {"Spitalgasse": 450, "Pohlgasse": 450}
+# Line numbers along the lines (user, 2026-12-13), trams and buses: next to every junction where
+# someone following a line could take a wrong turn: where a line turns while another goes straight on,
+# or where lines join or split. Not at plain crossings of trams (but of buses), and not where a line
+# only ends (its end label shows it). A stretch gets its numbers once in the middle if it's short, else close to each such end.
+HINT_NEAR = 400          # m, numbers go this close to the junction (about 15 mm on A0)
+HINT_END = 300           # m, a line that joins or leaves this close to one of its ends only ends there
+HINT_BUS_CROSSINGS = True  # plain crossings of buses count as junctions too (user, rule B plus these)
+HINT_TURN = 35           # degrees, a line turns at a junction if its direction changes this much
 HINT_BEND = 1.5          # px, the line may curve this far from straight under the numbers
 HINT_GAP = "\u00a0\u00a0"  # between the numbers, where the line shows (user: "the line is it"); no-break, so SVG keeps both
 HINT_ONE_WAY = 25        # m, a direction runs along a stretch if its shape is this close
@@ -685,8 +691,11 @@ def tram_route(data, tracks, name):
     line = smooth(pts)
     far = [i * STEP for i in range(int(d1.length // STEP) + 1) if d1.interpolate(i * STEP).distance(d0) > TRAM_APART]
     runs = []
+    # A bus's other direction that only crosses the main line is still on its own street (9A at
+    # Gatterholzgasse, user); for trams, every return to the main line ends a stretch.
+    join = BUS_BRANCH_GAP if tracks is None else STEP
     for s in far:
-        if runs and s - runs[-1][1] <= STEP:
+        if runs and s - runs[-1][1] <= join:
             runs[-1][1] = s
         else:
             runs.append([s, s])
@@ -1532,7 +1541,7 @@ class Spec:
     poster: str = None       # a page in POSTERS; None for a page that fits the city (A3)
     colored: bool = False    # every tram line in its own colour, on its own track
     buses: tuple = ()        # bus lines; ("all",) for all in work/lines (see all_buses)
-    hints: bool = False      # line numbers along the lines in LINE_HINTS (posters only)
+    hints: bool = False      # line numbers along the lines, next to junctions (see HINT_NEAR; posters only)
     out: str = None         # None for a test map in work/
 
 
@@ -2571,115 +2580,205 @@ def main():
         all_routes = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(TRAM_CASING_W / 2 + 1)
                                             for _, g in all_pieces])
         metro_markers = [v["marker"] for v in places.values()]
+        def line_hints():
+            """Line numbers along the lines, next to junctions where one could take a wrong turn (see
+            HINT_NEAR). Placed before all names, so that the names avoid them. Returns SVG elements."""
+            hint_font, hint_h = font(TRAM_NUMBER_SIZE, True), TRAM_NUMBER_SIZE
+            gap = hint_font.getlength(HINT_GAP) / 10
+            near_px, end_px = HINT_NEAR * PX_PER_M, HINT_END * PX_PER_M
+
+            # Everything drawn, in short pieces, to find what numbers would cover.
+            pieces_, piece_line = [], []
+
+            def add_pieces(g, w, name):
+                g = LineString([px(c) for c in g.coords])
+                k = max(1, int(g.length // 100))
+                for i in range(k):
+                    pieces_.append(substring(g, i * g.length / k, (i + 1) * g.length / k).buffer(w / 2 + 1))
+                    piece_line.append(name)
+
+            for n, g in lines.items():
+                add_pieces(g, CASING_W, n)
+            for n, v in s_lines.items():
+                add_pieces(v["drawn"], CASING_W, n)
+            for _, g in bb_pieces:
+                add_pieces(g, TRAM_CASING_W, "BB")
+            for n in trams:
+                for _, g in tram_lines[n]:
+                    add_pieces(g, TRAM_CASING_W, n)
+            for n, v in bus_lines.items():
+                for _, g in v:
+                    add_pieces(g, BUS_CASING_W, n)
+            piece_tree = shapely.STRtree(pieces_)
+            fixed_tree = shapely.STRtree(taken)  # names, dots and badges so far
+            grid = {}  # numbers placed here, by 100 px cell
+
+            def cells(b):
+                x0, y0, x1, y1 = b.bounds
+                return [(i, j) for i in range(int(x0 // 100), int(x1 // 100) + 1) for j in range(int(y0 // 100), int(y1 // 100) + 1)]
+
+            def heading(g, a, b):
+                p, q = g.interpolate(max(a, 0)), g.interpolate(min(b, g.length))
+                return math.atan2(q.y - p.y, q.x - p.x)
+
+            out, placed_n, no_room, n_junctions = [], 0, [], 0
+            for fill, order, width, lines_, data_ in (
+                    (TRAM_COLOR, line_order, TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
+                    (BUS_COLOR, bus_order, BUS_CASING_W, bus_lines, bus_data)):
+                names_, parts_ = [], []
+                for n, pieces in lines_.items():
+                    g = unary_union([LineString([px(c) for c in d.coords]) for _, d in pieces])
+                    for part in getattr(g, "geoms", [g]):
+                        if part.geom_type == "LineString" and part.length > 0:
+                            names_.append(n)
+                            parts_.append(part)
+                if not parts_:
+                    continue
+                tree = shapely.STRtree(parts_)
+                # Where each line ends: its first and last stops, and the ends of its main line.
+                ends = {}
+                for n in lines_:
+                    pts = [px(metres([(v["stops"][k]["lon"], v["stops"][k]["lat"])])[0])
+                           for v in data_[n]["directions"].values() for k in (0, -1)]
+                    main = lines_[n][0][1]
+                    ends[n] = shapely.MultiPoint(pts + [px(main.coords[0]), px(main.coords[-1])])
+                # Where a line's two directions split or meet again (each has its triangle), and, for
+                # buses, where one crosses the other: junctions too, though the lines stay the same.
+                own = []
+                for n, pieces in lines_.items():
+                    main = LineString([px(c) for c in pieces[0][1].coords])
+                    for _, d in pieces[1:]:
+                        b = LineString([px(c) for c in d.coords])
+                        meet = [Point(b.coords[0]), Point(b.coords[-1])]
+                        if fill == BUS_COLOR and HINT_BUS_CROSSINGS:
+                            x = b.intersection(main)
+                            meet += [] if x.is_empty else [g if g.geom_type == "Point" else g.centroid
+                                                           for g in getattr(x, "geoms", [x])]
+                        own += [q for q in meet if ends[n].distance(q) > end_px]
+                own_tree = shapely.STRtree(own)
+                # Walk along each line and note which lines are on the same path. A short change is
+                # where another line crosses; a longer one is where lines join or split.
+                junctions, walks = list(own), []
+                for n, part in zip(names_, parts_):
+                    steps = np.arange(0, part.length, 2.0)
+                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=1.5)
+                    sets_ = [set() for _ in steps]
+                    for i, j in zip(pi, gi):
+                        sets_[i].add(names_[j])
+                    runs = []  # [lines, start, end]
+                    for t, on in zip(steps, (tuple(sorted(v, key=order)) for v in sets_)):
+                        if runs and runs[-1][0] == on:
+                            runs[-1][2] = t
+                        else:
+                            runs.append([on, t, t])
+                    runs = [r for r in runs if r[2] - r[1] >= HINT_MIN_RUN]
+                    cuts = sorted(part.project(own[k]) for k in own_tree.query(part, predicate="dwithin", distance=2))
+                    split_ = []
+                    for on, a, b in runs:  # stretches end where the directions split, meet or cross
+                        inner = [t for t in cuts if a + 6 < t < b - 6]
+                        for x0, x1 in zip([a] + inner, inner + [b]):
+                            split_.append([on, x0 if x0 == a else x0 + 3, x1 if x1 == b else x1 - 3])
+                    for r1, r2 in zip(runs, runs[1:]):
+                        at = part.interpolate((r1[2] + r2[1]) / 2)
+                        if r1[0] == r2[0]:  # crossed by another line: for buses always (user), else if this one turns there
+                            turn = heading(part, r2[1] + 6, r2[1] + 20) - heading(part, r1[2] - 20, r1[2] - 6)
+                            if (fill == BUS_COLOR and HINT_BUS_CROSSINGS) or abs(math.degrees((turn + math.pi) % (2 * math.pi) - math.pi)) > HINT_TURN:
+                                junctions.append(at)
+                        elif any(ends[m].distance(at) > end_px for m in set(r1[0]) ^ set(r2[0])):
+                            junctions.append(at)  # lines join or split, and don't just end there
+                    walks.append((n, part, split_))
+                n_junctions += len(junctions)
+                junction_tree = shapely.STRtree(junctions)
+
+                def at_junction(q):
+                    return len(junction_tree.query(q, predicate="dwithin", distance=10)) > 0
+
+                todo = []
+                for n, part, runs in walks:
+                    for on, a, b in runs:
+                        if on[0] != n:  # each stretch once, by the first of its lines
+                            continue
+                        edge = substring(part, a, min(b + 2, part.length))
+                        first, last = at_junction(Point(edge.coords[0])), at_junction(Point(edge.coords[-1]))
+                        L = edge.length
+                        if first and last and L <= 2 * near_px:
+                            todo.append((on, edge, 0, L, L / 2))  # once, in the middle
+                        else:
+                            if first:
+                                todo.append((on, edge, 0, min(L, near_px), min(L / 2, 40)))
+                            if last:
+                                todo.append((on, edge, max(0, L - near_px), L, max(L / 2, L - 40)))
+                for on, edge, lo, hi, target in sorted(todo, key=lambda v: v[3] - v[2]):  # short ones have less choice
+                    # A line that runs here in one direction only gets a triangle pointing that way.
+                    samples = [edge.interpolate(lo + f * (hi - lo)) for f in (0.2, 0.5, 0.8)]
+                    forward = {}
+                    for m in on:
+                        ways = [LineString([px(c) for c in v["line"].coords]) for v in data_[m]["directions"].values()]
+                        ways = [g for g in ways if all(g.distance(q) < HINT_ONE_WAY * PX_PER_M for q in samples)]
+                        if len(ways) == 1:
+                            forward[m] = ways[0].project(samples[0]) < ways[0].project(samples[-1])
+
+                    def hint_tokens(along):
+                        """Numbers and triangles in reading order; along: the text reads the way the stretch runs."""
+                        if len(forward) == len(on) and len(set(forward.values())) == 1:  # all one way: one triangle
+                            return list(on) + ["▶"] if forward[on[0]] == along else ["◀"] + list(on)
+                        return [v for m in on for v in ([m] if m not in forward
+                                                        else [m, "▶"] if forward[m] == along else ["◀", m])]
+
+                    tokens = hint_tokens(True)
+                    sizes = [HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10 for t in tokens]
+                    w = sum(sizes) + gap * (len(tokens) - 1) + 4
+                    label_ = " ".join(on)
+                    if hi - lo < w + 8:
+                        no_room.append(label_)
+                        continue
+                    best = None
+                    for pos in np.arange(lo + w / 2 + 4, hi - w / 2 - 4, 3):
+                        a, b = edge.interpolate(pos - w / 2), edge.interpolate(pos + w / 2)
+                        chord = LineString([a, b])
+                        if max(chord.distance(Point(c)) for c in substring(edge, pos - w / 2, pos + w / 2).coords) > HINT_BEND:
+                            continue
+                        angle = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
+                        along = -90 <= angle <= 90  # the text reads the way the stretch runs
+                        angle = angle - 180 if angle > 90 else angle + 180 if angle < -90 else angle
+                        c = edge.interpolate(pos)
+                        shape = shapely.affinity.rotate(box(c.x - w / 2, c.y - hint_h / 2, c.x + w / 2, c.y + hint_h / 2),
+                                                        angle, origin=c)
+                        cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
+                                   if piece_line[k] not in on)
+                        cost += 10 * sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
+                        cost += 10 * sum(shape.intersection(o).area for cell in cells(shape) for o in grid.get(cell, ()))
+                        cost += 0.01 * abs(pos - target)
+                        if best is None or cost < best[0]:
+                            best = (cost, c, angle, shape, along)
+                    if best is None:
+                        no_room.append(label_ + " (curved)")
+                        continue
+                    cost, c, angle, shape, along = best
+                    taken.append(shape)
+                    for cell in cells(shape):
+                        grid.setdefault(cell, []).append(shape)
+                    placed_n += 1
+                    # Numbers and triangles one after the other, centred on the line.
+                    x, items_ = -(w - 4) / 2, []
+                    for t in hint_tokens(along):
+                        size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
+                        if t in "▶◀":
+                            tw, th = HINT_ARROW
+                            x0_, x1_ = (x, x + tw) if t == "▶" else (x + tw, x)
+                            items_.append(f'<path d="M{x0_:.1f} {-th / 2:.1f}L{x1_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
+                        else:
+                            items_.append(f'<text x="{x:.1f}" y="{0.36 * hint_h:.1f}">{escape(t)}</text>')
+                        x += size_ + gap
+                    out.append(f'<g transform="translate({c.x:.1f},{c.y:.1f}) rotate({angle:.1f})" '
+                               f'font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
+            report.append(f"line numbers along the lines: {placed_n} placed at {n_junctions} junctions; "
+                          f"no room for {len(no_room)}: {sorted(set(no_room))[:40]}")
+            return out
+
         hint_labels = []
         if spec.hints and poster:
-            # Line numbers along the lines, placed before all names, so that the names avoid them.
-            hint_font, hint_h = font(TRAM_NUMBER_SIZE, True), TRAM_NUMBER_SIZE
-            for stop, radius in LINE_HINTS.items():
-                at = next((q for s, q, _ in tram_points + bus_points if s == stop), None)
-                if at is None:
-                    report.append(f"line numbers along the lines, {stop}: no such stop on the map")
-                    continue
-                zone = Point(px((at.x, at.y))).buffer(radius * PX_PER_M)
-                local_routes = all_routes.intersection(zone.buffer(40))
-                local_taken = [o for o in taken if o.intersects(zone)]
-                done, short_ = [], []
-                for fill, order, width, lines_, data_ in (
-                        (TRAM_COLOR, line_order, TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
-                        (BUS_COLOR, bus_order, BUS_CASING_W, bus_lines, bus_data)):
-                    geoms = {}
-                    for n, pieces in lines_.items():
-                        g = unary_union([LineString([px(c) for c in d.coords]) for _, d in pieces]).intersection(zone)
-                        if not g.is_empty:
-                            geoms[n] = g
-                    if not geoms:
-                        continue
-                    # Walk along each line and note which lines are on the same path; a stretch with the
-                    # same lines is kept once, by the first of them. Short changes (crossings) don't count.
-                    stretches = []
-                    for n, g in geoms.items():
-                        for part in getattr(g, "geoms", [g]):
-                            if part.geom_type != "LineString":
-                                continue
-                            steps = np.arange(0, part.length, 2)
-                            sets = [tuple(sorted((m for m, h in geoms.items() if h.distance(part.interpolate(t)) < 1.5),
-                                                 key=order)) for t in steps]
-                            runs = []  # [set, start, end]
-                            for t, on in zip(steps, sets):
-                                if runs and runs[-1][0] == on:
-                                    runs[-1][2] = t
-                                else:
-                                    runs.append([on, t, t])
-                            # A crossing is a short change; the stretch ends there (user: split at every
-                            # junction), and so does it where lines join or leave.
-                            runs = [r for r in runs if r[2] - r[1] >= HINT_MIN_RUN] or runs
-                            stretches += [(on, substring(part, a, min(b + 2, part.length))) for on, a, b in runs
-                                          if on and on[0] == n]
-                    for on, edge in sorted(stretches, key=lambda v: v[1].length):  # short ones have less choice
-                        # A line that runs here in one direction only gets a triangle pointing that way.
-                        samples = [edge.interpolate(f, normalized=True) for f in (0.2, 0.5, 0.8)]
-                        forward = {}
-                        for m in on:
-                            ways = [LineString([px(c) for c in v["line"].coords]) for v in data_[m]["directions"].values()]
-                            ways = [g for g in ways if all(g.distance(q) < HINT_ONE_WAY * PX_PER_M for q in samples)]
-                            if len(ways) == 1:
-                                forward[m] = ways[0].project(samples[0]) < ways[0].project(samples[-1])
-
-                        def hint_tokens(along):
-                            """Numbers and triangles in reading order; along: the text reads the way the stretch runs."""
-                            if len(forward) == len(on) and len(set(forward.values())) == 1:  # all one way: one triangle
-                                return list(on) + ["▶"] if forward[on[0]] == along else ["◀"] + list(on)
-                            return [v for m in on for v in ([m] if m not in forward
-                                                            else [m, "▶"] if forward[m] == along else ["◀", m])]
-
-                        tokens = hint_tokens(True)
-                        text = HINT_GAP.join(tokens)
-                        gap = hint_font.getlength(HINT_GAP) / 10
-                        sizes = [HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10 for t in tokens]
-                        w = sum(sizes) + gap * (len(tokens) - 1) + 4
-                        if edge.length < w + 8:
-                            short_.append(f"{text} ({edge.length:.0f} px)")
-                            continue
-                        own = edge.buffer(width / 2 + 1.5)
-                        others = local_routes.difference(own)
-                        best = None
-                        for pos in np.arange(w / 2 + 4, edge.length - w / 2 - 4, 3):
-                            a, b = edge.interpolate(pos - w / 2), edge.interpolate(pos + w / 2)
-                            chord = LineString([a, b])
-                            if max(chord.distance(Point(c)) for c in substring(edge, pos - w / 2, pos + w / 2).coords) > HINT_BEND:
-                                continue
-                            angle = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
-                            along = -90 <= angle <= 90  # the text reads the way the stretch runs
-                            angle = angle - 180 if angle > 90 else angle + 180 if angle < -90 else angle
-                            c = edge.interpolate(pos)
-                            shape = shapely.affinity.rotate(box(c.x - w / 2, c.y - hint_h / 2, c.x + w / 2, c.y + hint_h / 2),
-                                                            angle, origin=c)
-                            cost = (shape.intersection(others).area + 10 * sum(shape.intersection(o).area for o in local_taken)
-                                    + 0.01 * abs(pos - edge.length / 2))
-                            if best is None or cost < best[0]:
-                                best = (cost, c, angle, shape, along)
-                        if best is None:
-                            short_.append(f"{text} (no straight piece in {edge.length:.0f} px)")
-                            continue
-                        cost, c, angle, shape, along = best
-                        taken.append(shape)
-                        local_taken.append(shape)
-                        tokens = hint_tokens(along)
-                        done.append(f"{' '.join(tokens)} ({cost:.0f})")
-                        # Numbers and triangles one after the other, centred on the stretch.
-                        x, items_ = -(w - 4) / 2, []
-                        for t in tokens:
-                            size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
-                            if t in "▶◀":
-                                tw, th = HINT_ARROW
-                                x0_, x1_ = (x, x + tw) if t == "▶" else (x + tw, x)
-                                items_.append(f'<path d="M{x0_:.1f} {-th / 2:.1f}L{x1_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
-                            else:
-                                items_.append(f'<text x="{x:.1f}" y="{0.36 * hint_h:.1f}">{escape(t)}</text>')
-                            x += size_ + gap
-                        hint_labels.append(f'<g transform="translate({c.x:.1f},{c.y:.1f}) rotate({angle:.1f})" '
-                                           f'font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
-                report.append(f"line numbers along the lines, {stop}: {done}; no room: {short_ or 'none'}")
+            hint_labels = line_hints()
 
         def short(name):
             return name.replace("straße", "str.").replace("Straße", "Str.")
@@ -2715,14 +2814,17 @@ def main():
                                f'text-anchor="{anchor}">{spans}</text>')
             return b
 
-        def add_numbers(stop, label, numbers, fill=TRAM_COLOR):
-            """Place one label with all line numbers beside a name, in one to three rows."""
+        def add_numbers(stop, label, numbers, fill=TRAM_COLOR, rows=None):
+            """Place one label with all line numbers beside a name, in one to three rows.
+            rows: the numbers already split into rows."""
             f, gap, row_h = font(TRAM_NUMBER_SIZE, True), 3, TRAM_NUMBER_SIZE + 2
             x0_, y0_, x1_, y1_ = label.bounds
             best = None
-            for rows_ in range(2 if len(numbers) > ROW_NUMBERS else 1, min(3, len(numbers)) + 1):
-                cols = math.ceil(len(numbers) / rows_)
-                text = [" · ".join(numbers[k:k + cols]) for k in range(0, len(numbers), cols)]
+            splits = [rows] if rows else [[numbers[k:k + cols] for k in range(0, len(numbers), cols)]
+                                          for cols in (math.ceil(len(numbers) / r) for r in
+                                                       range(2 if len(numbers) > ROW_NUMBERS else 1, min(3, len(numbers)) + 1))]
+            for split in splits:
+                text = [" · ".join(r) for r in split]
                 w, h = max(f.getlength(s) for s in text) / 10 + 10, len(text) * row_h + 3
                 mid = (x0_ + x1_ - w) / 2
                 for x, y in ((mid, y0_ - gap - h), (mid, y1_ + gap), (x0_, y0_ - gap - h), (x1_ - w, y0_ - gap - h),
@@ -2732,16 +2834,15 @@ def main():
                     cost = (b.intersection(all_routes).area + 3 * sum(b.intersection(o).area for o in taken)
                             + 3 * b.difference(frame).area)
                     if best is None or cost < best[0] - 0.01:
-                        best = (cost, x, y, w, h, text, b)
-            cost, x, y, w, h, text, b = best
+                        best = (cost, x, y, w, h, text, b, split)
+            cost, x, y, w, h, text, b, split = best
             taken.append(b)
             if cost > 0.01:
                 problems.append(f"line numbers at {stop} ({cost:.0f})")
             if any(n in colored for n in numbers):
                 tram_labels.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="3.5" '
                                    f'fill="{TRAM_COLOR}" stroke="none"/>')
-                cols = len(text[0].split(" · "))
-                for r_, row in enumerate([numbers[k:k + cols] for k in range(0, len(numbers), cols)]):
+                for r_, row in enumerate(split):
                     widths = [f.getlength(n) / 10 + 8 for n in row]
                     cx = x + (w - sum(widths)) / 2
                     for n, cw in zip(row, widths):
@@ -2769,7 +2870,11 @@ def main():
                 groups.setdefault(station, set()).update(tram_ends[s])
         def add_all_numbers(stop, label, numbers):
             red_numbers = sorted(set(numbers) - {"BB"}, key=line_order)
-            if red_numbers:
+            if red_numbers and spec.hints and stop in LOOP_TUNNEL:  # one row for each level (user)
+                below_ = LOOP_TUNNEL[stop]
+                add_numbers(stop, label, red_numbers, rows=[[n for n in red_numbers if n not in below_],
+                                                            [n for n in red_numbers if n in below_]])
+            elif red_numbers:
                 add_numbers(stop, label, red_numbers)
             if "BB" in numbers:
                 add_numbers(stop, label, [CUT_LABEL["BB"] if stop == CUT["BB"] else "BB"], BB_COLOR)
