@@ -22,7 +22,8 @@ Test maps go to work/, named after their lines:
 The fourth argument is a list of tram lines (all for FINAL_TRAMS), or schnell.
 Trams never change how the U-Bahn is drawn, except that it's drawn above them
 where it's on a bridge. Then a page from POSTERS (a1 works too), and farben, bus
-(all bus lines) or bus=13A,14A (only these).
+(all bus lines) or bus=13A,14A (only these), and hints (line numbers along the
+lines in LINE_HINTS).
   python3 -I scripts/build_map.py bus assets/osm/<YYYY-MM-DD>            # output/oeffis-bus-wien.svg (A0)
 
 Needs work/lines/<line>.json from extract_line.py. The third argument says how
@@ -46,6 +47,7 @@ from PIL import ImageFont
 from pyproj import Transformer
 from scipy.spatial import cKDTree
 import shapely
+import shapely.affinity
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import linemerge, polygonize, substring, unary_union
 
@@ -156,6 +158,14 @@ NAME_WRONG_STOP = 40     # px² of overlap that each px too close to another sto
 NAME_SPACE = 3           # px of space around each name, so that two names don't look like one
 NAME_CLUSTER = 200       # m, dots with the same name this close together share one name
 NAME_KEEP = 130          # the best positions for each name to choose from
+# Line numbers along the lines (user, 2026-12-13), only in busy places where lines of one colour
+# meet: each stretch between two junctions gets its numbers once, where there's room. Stop: radius in m.
+LINE_HINTS = {"Spitalgasse": 450, "Pohlgasse": 450}
+HINT_BEND = 1.5          # px, the line may curve this far from straight under the numbers
+HINT_GAP = "\u00a0\u00a0"  # between the numbers, where the line shows (user: "the line is it"); no-break, so SVG keeps both
+HINT_ONE_WAY = 25        # m, a direction runs along a stretch if its shape is this close
+HINT_ARROW = (8, 9)      # px, width and height of the triangle that shows a one-way line (user: ▶ ◀, the line is its pole)
+HINT_MIN_RUN = 12        # px, shorter changes of the lines on a path are where lines cross
 NAME_ROUNDS, NAME_SEEDS = 400, (1, 2, 3)  # rounds of looking for the best combination, once per seed
 # Schnellverbindungen (`schnell`): U-Bahn, S-Bahn (OSM, see extract_sbahn.py) and Badner Bahn.
 # Lines in this order; later ones go on the path of earlier ones where they share track.
@@ -1516,7 +1526,8 @@ class Spec:
     poster: str = None       # a page in POSTERS; None for a page that fits the city (A3)
     colored: bool = False    # every tram line in its own colour, on its own track
     buses: tuple = ()        # bus lines; ("all",) for all in work/lines (see all_buses)
-    out: str = None          # None for a test map in work/
+    hints: bool = False      # line numbers along the lines in LINE_HINTS (posters only)
+    out: str = None         # None for a test map in work/
 
 
 MAPS = {
@@ -1525,7 +1536,8 @@ MAPS = {
     "oeffis": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", out="output/oeffis-wien.svg"),
     "oeffis-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True,
                           out="output/oeffis-wien-farben.svg"),
-    "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), out="output/oeffis-bus-wien.svg"),
+    "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
+                out="output/oeffis-bus-wien.svg"),
 }
 
 
@@ -1555,7 +1567,7 @@ def parse_args(args):
         sys.exit(f"No page called {args[4]}: {', '.join(POSTERS)}")
     return Spec(metro=tuple(args[0].split(",")), mode=args[2] if len(args) > 2 else None,
                 trams=() if rapid else tuple(trams), rapid=rapid, sbahn=rapid or bool(poster), poster=poster,
-                colored="farben" in extra, buses=buses), Path(args[1])
+                colored="farben" in extra, buses=buses, hints="hints" in extra), Path(args[1])
 
 
 def main():
@@ -2041,7 +2053,7 @@ def main():
 
     # Buses: above the U-Bahn and S-Bahn, unless those are on a bridge, and below the
     # trams. Like trams, but without turning loops. Lines on the same street share one path.
-    bus_lines, bus_points, bus_ends, bus_at = {}, [], {}, {}
+    bus_lines, bus_points, bus_ends, bus_at, bus_data = {}, [], {}, {}, {}
     if buses:
         u_tracks = [(LineString(way(e)), e["tags"]) for e in load(osm, "subway") if len(way(e)) >= 2]
         below, under = {**lines, **{m: v["drawn"] for m, v in s_lines.items()}}, {}
@@ -2054,7 +2066,7 @@ def main():
         bus_seen = set()  # each crossing once; lines on one path come in the order of S_LINES, the Stammstrecke first
         far_out = []
         for n in buses:
-            data_n = load_tram(n)
+            data_n = bus_data[n] = load_tram(n)
             color[n] = BUS_COLOR
             if n in BUS_EXIT:
                 cut = cut_at_city(data_n, city)
@@ -2551,6 +2563,115 @@ def main():
         all_routes = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(TRAM_CASING_W / 2 + 1)
                                             for _, g in all_pieces])
         metro_markers = [v["marker"] for v in places.values()]
+        hint_labels = []
+        if spec.hints and poster:
+            # Line numbers along the lines, placed before all names, so that the names avoid them.
+            hint_font, hint_h = font(TRAM_NUMBER_SIZE, True), TRAM_NUMBER_SIZE
+            for stop, radius in LINE_HINTS.items():
+                at = next((q for s, q, _ in tram_points + bus_points if s == stop), None)
+                if at is None:
+                    report.append(f"line numbers along the lines, {stop}: no such stop on the map")
+                    continue
+                zone = Point(px((at.x, at.y))).buffer(radius * PX_PER_M)
+                local_routes = all_routes.intersection(zone.buffer(40))
+                local_taken = [o for o in taken if o.intersects(zone)]
+                done, short_ = [], []
+                for fill, order, width, lines_, data_ in (
+                        (TRAM_COLOR, line_order, TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
+                        (BUS_COLOR, bus_order, BUS_CASING_W, bus_lines, bus_data)):
+                    geoms = {}
+                    for n, pieces in lines_.items():
+                        g = unary_union([LineString([px(c) for c in d.coords]) for _, d in pieces]).intersection(zone)
+                        if not g.is_empty:
+                            geoms[n] = g
+                    if not geoms:
+                        continue
+                    # Walk along each line and note which lines are on the same path; a stretch with the
+                    # same lines is kept once, by the first of them. Short changes (crossings) don't count.
+                    stretches = []
+                    for n, g in geoms.items():
+                        for part in getattr(g, "geoms", [g]):
+                            if part.geom_type != "LineString":
+                                continue
+                            steps = np.arange(0, part.length, 2)
+                            sets = [tuple(sorted((m for m, h in geoms.items() if h.distance(part.interpolate(t)) < 1.5),
+                                                 key=order)) for t in steps]
+                            runs = []  # [set, start, end]
+                            for t, on in zip(steps, sets):
+                                if runs and runs[-1][0] == on:
+                                    runs[-1][2] = t
+                                else:
+                                    runs.append([on, t, t])
+                            # A crossing is a short change; the stretch ends there (user: split at every
+                            # junction), and so does it where lines join or leave.
+                            runs = [r for r in runs if r[2] - r[1] >= HINT_MIN_RUN] or runs
+                            stretches += [(on, substring(part, a, min(b + 2, part.length))) for on, a, b in runs
+                                          if on and on[0] == n]
+                    for on, edge in sorted(stretches, key=lambda v: v[1].length):  # short ones have less choice
+                        # A line that runs here in one direction only gets a triangle pointing that way.
+                        samples = [edge.interpolate(f, normalized=True) for f in (0.2, 0.5, 0.8)]
+                        forward = {}
+                        for m in on:
+                            ways = [LineString([px(c) for c in v["line"].coords]) for v in data_[m]["directions"].values()]
+                            ways = [g for g in ways if all(g.distance(q) < HINT_ONE_WAY * PX_PER_M for q in samples)]
+                            if len(ways) == 1:
+                                forward[m] = ways[0].project(samples[0]) < ways[0].project(samples[-1])
+
+                        def hint_tokens(along):
+                            """Numbers and triangles in reading order; along: the text reads the way the stretch runs."""
+                            if len(forward) == len(on) and len(set(forward.values())) == 1:  # all one way: one triangle
+                                return list(on) + ["▶"] if forward[on[0]] == along else ["◀"] + list(on)
+                            return [v for m in on for v in ([m] if m not in forward
+                                                            else [m, "▶"] if forward[m] == along else ["◀", m])]
+
+                        tokens = hint_tokens(True)
+                        text = HINT_GAP.join(tokens)
+                        gap = hint_font.getlength(HINT_GAP) / 10
+                        sizes = [HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10 for t in tokens]
+                        w = sum(sizes) + gap * (len(tokens) - 1) + 4
+                        if edge.length < w + 8:
+                            short_.append(f"{text} ({edge.length:.0f} px)")
+                            continue
+                        own = edge.buffer(width / 2 + 1.5)
+                        others = local_routes.difference(own)
+                        best = None
+                        for pos in np.arange(w / 2 + 4, edge.length - w / 2 - 4, 3):
+                            a, b = edge.interpolate(pos - w / 2), edge.interpolate(pos + w / 2)
+                            chord = LineString([a, b])
+                            if max(chord.distance(Point(c)) for c in substring(edge, pos - w / 2, pos + w / 2).coords) > HINT_BEND:
+                                continue
+                            angle = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
+                            along = -90 <= angle <= 90  # the text reads the way the stretch runs
+                            angle = angle - 180 if angle > 90 else angle + 180 if angle < -90 else angle
+                            c = edge.interpolate(pos)
+                            shape = shapely.affinity.rotate(box(c.x - w / 2, c.y - hint_h / 2, c.x + w / 2, c.y + hint_h / 2),
+                                                            angle, origin=c)
+                            cost = (shape.intersection(others).area + 10 * sum(shape.intersection(o).area for o in local_taken)
+                                    + 0.01 * abs(pos - edge.length / 2))
+                            if best is None or cost < best[0]:
+                                best = (cost, c, angle, shape, along)
+                        if best is None:
+                            short_.append(f"{text} (no straight piece in {edge.length:.0f} px)")
+                            continue
+                        cost, c, angle, shape, along = best
+                        taken.append(shape)
+                        local_taken.append(shape)
+                        tokens = hint_tokens(along)
+                        done.append(f"{' '.join(tokens)} ({cost:.0f})")
+                        # Numbers and triangles one after the other, centred on the stretch.
+                        x, items_ = -(w - 4) / 2, []
+                        for t in tokens:
+                            size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
+                            if t in "▶◀":
+                                tw, th = HINT_ARROW
+                                x0_, x1_ = (x, x + tw) if t == "▶" else (x + tw, x)
+                                items_.append(f'<path d="M{x0_:.1f} {-th / 2:.1f}L{x1_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
+                            else:
+                                items_.append(f'<text x="{x:.1f}" y="{0.36 * hint_h:.1f}">{escape(t)}</text>')
+                            x += size_ + gap
+                        hint_labels.append(f'<g transform="translate({c.x:.1f},{c.y:.1f}) rotate({angle:.1f})" '
+                                           f'font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
+                report.append(f"line numbers along the lines, {stop}: {done}; no room: {short_ or 'none'}")
 
         def short(name):
             return name.replace("straße", "str.").replace("Straße", "Str.")
@@ -2753,7 +2874,7 @@ def main():
         report.append(f"line numbers at U-Bahn names: { {k: sorted(v, key=line_order) for k, v in groups.items()} }")
         report.append(f"shared ends: { {s: v for s, v in tram_ends.items() if len(v) > 1} }")
         svg.append('<g id="tram-labels" fill="#000" stroke="#fff" stroke-width="3" stroke-linejoin="round" '
-                   'paint-order="stroke">' + "".join(tram_labels) + "</g>")
+                   'paint-order="stroke">' + "".join(hint_labels + tram_labels) + "</g>")
 
     enlarge = f' transform="scale({frame_scale})"' if frame_scale > 1 else ""
     svg.append(f'<g id="legend"{enlarge}><rect x="50" y="50" width="640" height="{legend_h}" '
@@ -2810,6 +2931,7 @@ def main():
         suffix += f"-{spec.poster.lower()}" if poster else ""
         suffix += "-farben" if spec.colored else ""
         suffix += (f"-bus-{'-'.join(buses)}" if len(buses) < 10 else "-bus-many") if buses else ""
+        suffix += "-hints" if spec.hints else ""
         out = Path("work") / ("-".join(listed).lower() + suffix + ".svg")
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(svg))
