@@ -28,13 +28,8 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 ## Map details
 
-- **Tram/S-Bahn crossings on the A1 posters** follow OSM's levels and are listed by the script (`crossing: ... and S...`). The user has only confirmed 41 and S45 at Gersthof.
 - **When the Stammstrecke reopens,** remove the closure. OSM's relations will then have no gap, and `extract_sbahn.py` won't mark anything as closed; check the stops at Wien Mitte, Rennweg and Quartier Belvedere.
-
-- **Colour poster, Währinger Straße:** five lines share four colours, so 37 and 42 are both gold. A fifth colour would be the only way to avoid this; the user hasn't asked for it.
-
 - **Bus poster, line numbers along the lines:** more places (the user picks them; `LINE_HINTS`). Short pieces get no numbers ("8A" at the edge of the Pohlgasse area, "40 41" west of Spitalgasse, 28–30 px), and "37 38" north of Spitalgasse is drawn over 40A.
-- **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
 
 ## Housekeeping
