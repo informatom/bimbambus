@@ -23,7 +23,7 @@ The fourth argument is a list of tram lines (all for FINAL_TRAMS), or schnell.
 Trams never change how the U-Bahn is drawn, except that it's drawn above them
 where it's on a bridge. Then a page from POSTERS (a1 works too), and farben, bus
 (all bus lines) or bus=13A,14A (only these).
-  python3 -I scripts/build_map.py bus assets/osm/<YYYY-MM-DD>            # work/oeffis-bus-wien.svg (A0)
+  python3 -I scripts/build_map.py bus assets/osm/<YYYY-MM-DD>            # output/oeffis-bus-wien.svg (A0)
 
 Needs work/lines/<line>.json from extract_line.py. The third argument says how
 to draw stretches where two lines run together.
@@ -1520,8 +1520,7 @@ MAPS = {
     "oeffis": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", out="output/oeffis-wien.svg"),
     "oeffis-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True,
                           out="output/oeffis-wien-farben.svg"),
-    # In work/ until the user is happy with it.
-    "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), out="work/oeffis-bus-wien.svg"),
+    "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), out="output/oeffis-bus-wien.svg"),
 }
 
 

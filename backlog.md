@@ -34,16 +34,13 @@ Open items for the Vienna transit maps, as of 2026-12-02. Background and decisio
 
 - **Colour poster, Währinger Straße:** five lines share four colours, so 37 and 42 are both gold. A fifth colour would be the only way to avoid this; the user hasn't asked for it.
 
+- **Bus poster (A0), names:** two names are about as close to another stop as to their own: "Mommsengasse" (19 px, Argentinierstraße 20 px) and "Montecuccoliplatz" (6 px, Küniglberg/ORF-Zentrum 6 px); look at both. More U-Bahn names overlap something than on A1, because they also avoid bus lines; check them on the map. Some bus names appear twice where two stops of the same name are more than 200 m apart (such as "Brüßlg." in Ottakring); the user hasn't said whether one is enough.
 - **Names that aren't perfect yet** on the A1 posters: "Mariahilfer Str./Kaiserstr." overlaps something slightly (12 px²). "Schöffelg." is slightly closer to Alsegger Str. than its own stop. "KARLSPLATZ" crosses U4.
 - **Tram tunnels not confirmed by the user:** Erzherzog-Karl-Straße (25, about 130 m), and 6, 18 and 62 near Matzleinsdorfer Platz.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map.
 
 ## Possible later phases
 
-- **Bus poster (A0):** in progress, see "Bus poster" in CLAUDE.md. State on 2026-12-12: the first full version is `work/oeffis-bus-wien.svg` (built with the code as it is now). The user has only seen a test with 3 bus lines, not the full poster. Next:
-  - **bus stop names** (added 2026-12-13): look at the full poster, check `names closer to another stop` and how long the build takes
-  - more U-Bahn names now overlap something, because they also avoid bus lines; check them on the map
-  - when the user is happy: `out` of `MAPS["bus"]` to `output/`, then commit
 
 ## Housekeeping
 

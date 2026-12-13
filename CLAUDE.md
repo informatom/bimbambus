@@ -4,10 +4,11 @@ Goal: find out whether a map of Vienna's public transport like the [Wikipedia ma
 
 This is a **geographic** map: lines follow their real routes on a real background. It isn't schematic. The schematic (octilinear) maps are in the separate project `../vienna`.
 
-**Status (2026-12-02):** there are three finished maps in `output/`, and open items are in [backlog.md](backlog.md).
+**Status (2026-12-13):** there are four finished maps in `output/`, and open items are in [backlog.md](backlog.md).
 - `schnellverbindungen-wien.svg` (and `.png`): the A3 map with the U-Bahn, the S-Bahn and the Badner Bahn (see Schnellverbindungen). It replaced `ubahn-wien.svg`, phase 1 with the U-Bahn only, which the user had renamed and extended on 2026-12-02; that map is in commit `53de570`. Its lines were added one at a time (U4, U6, U3, U1, U2); the maps from each step are in the git history up to commit `2423877`.
 - `oeffis-wien.svg`: phase 2, an A1 poster with the U-Bahn, all 29 tram lines (red), the Badner Bahn and all stop names (see A1 poster). The last A3 tram version, with lines 1, 2, 71 and D, is in commit `3c06f62`.
 - `oeffis-wien-farben.svg`: the same poster in colour (Tableau 10), with every tram line on its own track beside the others (see Colour experiment). The user called it "amazing". **Both A1 posters stay.**
+- `oeffis-bus-wien.svg`: an A0 poster, the red tram poster plus all 118 day bus lines in blue, with bus stop names (see Bus poster). Moved to `output/` at the user's request on 2026-12-13.
 
 ## Decisions (user, 2026-12-01)
 
@@ -43,7 +44,7 @@ python3 -I scripts/extract_line.py trams BB                # (only BB is needed 
 python3 -I scripts/build_map.py schnell assets/osm/2026-12-01  # about 1 min; writes output/schnellverbindungen-wien.svg
 ```
 
-**Map types** (since 2026-12-12): each finished map is an entry in `MAPS` in `build_map.py` (`ubahn`, `schnell`, `oeffis`, `oeffis-farben`), with its lines, types of transport, page (`POSTERS`) and output file. The first argument is its name. The old form (lines, OSM folder, `parallel`, trams or `schnell`, page such as `a1`, `farben`) still works, but only for test maps, which always go to `work/`. A new map is a new entry; settings that differ between maps go into `Spec`, not into argument positions.
+**Map types** (since 2026-12-12): each finished map is an entry in `MAPS` in `build_map.py` (`ubahn`, `schnell`, `oeffis`, `oeffis-farben`, `bus`), with its lines, types of transport, page (`POSTERS`) and output file. The first argument is its name. The old form (lines, OSM folder, `parallel`, trams or `schnell`, page such as `a1`, `farben`) still works, but only for test maps, which always go to `work/`. A new map is a new entry; settings that differ between maps go into `Spec`, not into argument positions.
 
 `scripts/check_subway_shapes.py` compares the lines' shapes and checks U4's stops.
 
@@ -109,7 +110,7 @@ Settings are at the top of `build_map.py`.
 - "GERSTHOF" is at the bottom left of its station (`POSTER_LABEL_AT`): on the left (colour poster), it pushed "Schöffelg." onto the line and the Alsegger Str. stop.
 - The A1 builds now take about 2 minutes (red) and 3.5 minutes (colour).
 
-## Bus poster (A0, planned 2026-12-12)
+## Bus poster (A0, 2026-12-12)
 
 **Decisions (user):**
 - **A0** (1189 × 841 mm), like the red tram poster (all trams red), plus all **bus lines in blue**. It's built from `build_map.py` as a new entry in `MAPS`, not a copy of the script. Before it, `main()` was cleaned up (map types instead of argument positions).
@@ -125,11 +126,11 @@ Settings are at the top of `build_map.py`.
 
 ```sh
 python3 -I scripts/extract_line.py buses                  # about 15 s; 118 day lines on REF_DATE, writes work/lines/13A.json etc.
-python3 -I scripts/build_map.py bus assets/osm/2026-12-01  # about 5 min; writes work/oeffis-bus-wien.svg (A0)
+python3 -I scripts/build_map.py bus assets/osm/2026-12-01  # about 5.5 min; writes output/oeffis-bus-wien.svg (A0)
 ```
 
 **How it's drawn (Claude's choices so far, not yet confirmed by the user):**
-- The map type `bus` in `MAPS`: the red tram poster (all trams, S-Bahn, Badner Bahn) on A0, plus all bus lines. It goes to `work/` until the user is happy with it. Test maps: add `bus` or `bus=13A,2A` after the page (`... parallel 1,2,D A0 bus=13A,2A,3A`, about 1 min).
+- The map type `bus` in `MAPS`: the red tram poster (all trams, S-Bahn, Badner Bahn) on A0, plus all bus lines. Test maps: add `bus` or `bus=13A,2A` after the page (`... parallel 1,2,D A0 bus=13A,2A,3A`, about 1 min).
 - **Extraction:** `extract_line.py buses` takes lines called a number and a letter, without replacement services (`Ersatzverkehr`). 20B, 38B, 39B didn't run on `REF_DATE` (a Tuesday), so they aren't drawn.
 - **Colour:** `#2a52be` (`BUS_COLOR`), because the feed gives buses the Badner Bahn's `#0A295D`. Lines 2.6 px, with outline 3.6 px (trams 4 and 5.5).
 - **Routes:** `tram_route()` without loops: both directions averaged where they're within 25 m, the other direction drawn separately where it takes another street for at least 150 m (one-way streets, such as 13A in the 8th district). Buses have no OSM track network, so their ends are where the GTFS shapes end.
@@ -230,7 +231,7 @@ python3 -I scripts/build_map.py U1,U3,U2,U4,U6 assets/osm/2026-12-01 parallel 1,
 
 Only the map types in `MAPS` write to `output/`. `all` and both posters stand for `FINAL_TRAMS`, so update that list if the lines change. Any other selection is a test and goes to `work/`.
 
-- **The U-Bahn must not change:** without trams, the script must still produce exactly the same map as `output/ubahn-wien.svg` in commit `53de570`: `git show 53de570:output/ubahn-wien.svg > work/ubahn-wien-ref.svg`, build `ubahn` (it writes `work/ubahn-wien.svg`) and `cmp` both. Check this after every change, and also that both A1 posters are unchanged (`git diff --quiet output/`). Trams are placed around the U-Bahn's lines, names and badges.
+- **The U-Bahn must not change:** without trams, the script must still produce exactly the same map as `output/ubahn-wien.svg` in commit `53de570`: `git show 53de570:output/ubahn-wien.svg > work/ubahn-wien-ref.svg`, build `ubahn` (it writes `work/ubahn-wien.svg`) and `cmp` both. Check this after every change, and also that the maps in `output/` are unchanged (`git diff --quiet output/`; the bus poster takes 5.5 minutes, so only build it when bus or poster code changed). Trams are placed around the U-Bahn's lines, names and badges.
 - **Stops depend on the date:** trams use only the trips on `REF_DATE` (2026-11-10). On the dates checked, line 1 stopped at Parlament in March and June 2026, but not from mid-September on. The U-Bahn still uses the whole feed.
 - **Directions on different streets:** they're only averaged where they're at most 25 m apart. Elsewhere, the line follows direction 0. If direction 1 takes another route for at least 150 m, it's drawn as well.
 - **Beside the U-Bahn:** where a tram would cover a U-Bahn line for at least 300 m, only the tram is moved beside it.
