@@ -172,6 +172,7 @@ NAME_KEEP = 130          # the best positions for each name to choose from
 HINT_NEAR = 400          # m, numbers go this close to the junction (about 15 mm on A0)
 HINT_END = 300           # m, a line that joins or leaves this close to one of its ends only ends there
 HINT_BUS_CROSSINGS = True  # plain crossings of buses count as junctions too (user, rule B plus these)
+HINT_CURVE = 60          # degrees, the numbers of one stretch may turn this much along a curve
 HINT_TURN = 35           # degrees, a line turns at a junction if its direction changes this much
 HINT_BEND = 1.5          # px, the line may curve this far from straight under the numbers
 HINT_GAP = "\u00a0\u00a0"  # between the numbers, where the line shows (user: "the line is it"); no-break, so SVG keeps both
@@ -2730,50 +2731,65 @@ def main():
                     w = sum(sizes) + gap * (len(tokens) - 1) + 4
                     label_ = " ".join(on)
                     if hi - lo < w + 8:
-                        no_room.append(label_)
+                        no_room.append((label_, "short", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
                         continue
                     best = None
                     for pos in np.arange(lo + w / 2 + 4, hi - w / 2 - 4, 3):
-                        a, b = edge.interpolate(pos - w / 2), edge.interpolate(pos + w / 2)
-                        chord = LineString([a, b])
-                        if max(chord.distance(Point(c)) for c in substring(edge, pos - w / 2, pos + w / 2).coords) > HINT_BEND:
-                            continue
-                        angle = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
-                        along = -90 <= angle <= 90  # the text reads the way the stretch runs
-                        angle = angle - 180 if angle > 90 else angle + 180 if angle < -90 else angle
-                        c = edge.interpolate(pos)
-                        shape = shapely.affinity.rotate(box(c.x - w / 2, c.y - hint_h / 2, c.x + w / 2, c.y + hint_h / 2),
-                                                        angle, origin=c)
-                        cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
-                                   if piece_line[k] not in on)
-                        cost += 10 * sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
-                        cost += 10 * sum(shape.intersection(o).area for cell in cells(shape) for o in grid.get(cell, ()))
-                        cost += 0.01 * abs(pos - target)
-                        if best is None or cost < best[0]:
-                            best = (cost, c, angle, shape, along)
+                        # Each number and triangle sits on its own piece of the line, turned to follow
+                        # it, so the numbers can follow a curve. They read left to right.
+                        s0, s1 = pos - (w - 4) / 2, pos + (w - 4) / 2
+                        a, b = edge.interpolate(s0), edge.interpolate(s1)
+                        along = -90 <= math.degrees(math.atan2(b.y - a.y, b.x - a.x)) <= 90  # reads the way the stretch runs
+                        laid, k = [], 0.0
+                        for t in hint_tokens(along):
+                            size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
+                            m0, m1 = (s0 + k, s0 + k + size_) if along else (s1 - k - size_, s1 - k)
+                            k += size_ + gap
+                            p0, p1 = edge.interpolate(m0), edge.interpolate(m1)
+                            if max(LineString([p0, p1]).distance(Point(c)) for c in substring(edge, m0, m1).coords) > HINT_BEND:
+                                break
+                            angle = (math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x)) + (0 if along else 180) + 180) % 360 - 180
+                            if abs(angle) > 100:  # upside down
+                                break
+                            laid.append((t, edge.interpolate((m0 + m1) / 2), angle, size_))
+                        else:
+                            angles = [v[2] for v in laid]
+                            if max(angles) - min(angles) > HINT_CURVE:
+                                continue
+                            shape = unary_union([shapely.affinity.rotate(
+                                box(c.x - size_ / 2 - 1, c.y - hint_h / 2, c.x + size_ / 2 + 1, c.y + hint_h / 2), angle, origin=c)
+                                for _, c, angle, size_ in laid])
+                            cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
+                                       if piece_line[k] not in on)
+                            cost += 10 * sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
+                            cost += 10 * sum(shape.intersection(o).area for cell in cells(shape) for o in grid.get(cell, ()))
+                            cost += 0.01 * abs(pos - target)
+                            if best is None or cost < best[0]:
+                                best = (cost, laid, shape)
                     if best is None:
-                        no_room.append(label_ + " (curved)")
+                        no_room.append((label_, "curved", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
                         continue
-                    cost, c, angle, shape, along = best
+                    cost, laid, shape = best
                     taken.append(shape)
                     for cell in cells(shape):
                         grid.setdefault(cell, []).append(shape)
                     placed_n += 1
-                    # Numbers and triangles one after the other, centred on the line.
-                    x, items_ = -(w - 4) / 2, []
-                    for t in hint_tokens(along):
-                        size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
+                    items_ = []
+                    tw, th = HINT_ARROW
+                    for t, c, angle, size_ in laid:
+                        at = f'transform="translate({c.x:.1f},{c.y:.1f}) rotate({angle:.1f})"'
                         if t in "▶◀":
-                            tw, th = HINT_ARROW
-                            x0_, x1_ = (x, x + tw) if t == "▶" else (x + tw, x)
-                            items_.append(f'<path d="M{x0_:.1f} {-th / 2:.1f}L{x1_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
+                            x0_ = -tw / 2 if t == "▶" else tw / 2
+                            items_.append(f'<path {at} d="M{x0_:.1f} {-th / 2:.1f}L{-x0_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
                         else:
-                            items_.append(f'<text x="{x:.1f}" y="{0.36 * hint_h:.1f}">{escape(t)}</text>')
-                        x += size_ + gap
-                    out.append(f'<g transform="translate({c.x:.1f},{c.y:.1f}) rotate({angle:.1f})" '
-                               f'font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
+                            items_.append(f'<text {at} y="{0.36 * hint_h:.1f}" text-anchor="middle">{escape(t)}</text>')
+                    out.append(f'<g font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
             report.append(f"line numbers along the lines: {placed_n} placed at {n_junctions} junctions; "
-                          f"no room for {len(no_room)}: {sorted(set(no_room))[:40]}")
+                          f"no room for {len(no_room)} "
+                          f"({sum(v[1] == 'curved' for v in no_room)} too curved, the others too short; listed below)")
+            for label_, why, length, window, q in sorted(no_room, key=lambda v: -v[3]):
+                report.append(f"  no room: {label_}: {why}, stretch {length / PX_PER_M:.0f} m, "
+                              f"window {window / PX_PER_M:.0f} m, at {q.x:.0f}, {q.y:.0f} px")
             return out
 
         hint_labels = []
