@@ -4,7 +4,8 @@ Open items for the Vienna transit maps, as of 2026-12-13. Background and decisio
 
 ## Map details
 
-- **Bus poster, line numbers along the lines:** 335 stretches still have no room (21 too curved, the rest too short; the build lists them). Check whether any of them matter. The Schottentor label with one row per level could go on the A1 posters too.
+- **Bus poster, line numbers along the lines:** 335 stretches still have no room (21 too curved, the rest too short; the build lists them). Check whether any of them matter. The red A1 poster has them too (2026-12-14); the colour poster doesn't.
+- **Legend:** the new legend with map pieces (`full_legend()`) is only on the bus poster. Carry it over to the A1 posters and the A3 map, each with only the symbols it uses.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map. The `districts` layer is there now (2026-12-13).
 
 ## Housekeeping

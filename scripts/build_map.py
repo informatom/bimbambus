@@ -96,6 +96,12 @@ STOP_ALIAS = {("BB", "Oper"): "Oper/Karlsplatz"}  # the same stop, but with anot
 # From the user. Loops on two levels are too close together to tell apart by distance:
 # at these ends, these lines turn in the tunnel and all others above ground.
 LOOP_TUNNEL = {"Schottentor": {"37", "38", "40", "41", "42"}}
+# With one end label per level (hints), these lines' label goes left of the name (user: 43 and 44 below
+# U2, beside their loop; that leaves room below the name for the tunnel lines' label in two rows).
+# On A0, the tunnel lines' label also goes left of the dot, closer to the stop (user: Landesgerichtsstraße
+# moves left to make room); on A1 it stays beside the name (user: "perfect"). (page, stop): lines
+NUMBERS_LEFT = {("A1", "Schottentor"): {"43", "44"}, ("A0", "Schottentor"): {"43", "44", "37", "38", "40", "41", "42"}}
+NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
 LOOP_CLOSE, LOOP_SIDE = 10, 60  # m: directions this close for this long count as side by side
 LOOP_MAX = 1500          # m, how far from an end to look for that
 LOOP_STEP, LOOP_SMOOTH = 4, 4  # m, finer than for lines, because loops are small
@@ -122,6 +128,11 @@ BUS_W, BUS_CASING_W = 2.6, 3.6  # px, like TRAM_W and TRAM_CASING_W
 BUS_STOP_R, BUS_END_R = 1.8, 2.8  # px; dots without names (user)
 BUS_BESIDE_MIN = 150     # m, buses covering a U-Bahn, S-Bahn or tram line for this long are moved beside it
 BUS_STOP_MERGE = 100     # m, both directions' stops of a name share one dot only this close along the line
+BUS_BADGE_GAPS = (3, 9)  # px, a badge at a bus end's own dot tries these distances from it
+# The full legend's data dates (full_legend); update them with a new feed or OSM download.
+LEGEND_STAND = ["Datenstand: Fahrplan der Wiener Linien vom 28. 9. 2026, Linien und Haltestellen wie am Dienstag, 10. 11. 2026;",
+                "S-Bahn und Hintergrund: OpenStreetMap vom 1. und 2. 12. 2026"]
+BUS_HUB = 100            # m, bus ends this close to a U-Bahn station have their numbers beside its name (user)
 # Bus lines that leave the city are cut at its limits, like the S-Bahn: "71A nach Schwechat".
 BUS_EXIT = {"26A": "Groß-Enzersdorf", "70A": "Kledering", "71A": "Schwechat"}
 BUS_OUTSIDE = 150        # m, stops further out than this are listed, if the line isn't in BUS_EXIT
@@ -1543,17 +1554,18 @@ class Spec:
     colored: bool = False    # every tram line in its own colour, on its own track
     buses: tuple = ()        # bus lines; ("all",) for all in work/lines (see all_buses)
     hints: bool = False      # line numbers along the lines, next to junctions (see HINT_NEAR; posters only)
+    full_legend: bool = False  # the legend with pieces of map as samples (full_legend; with trams, S-Bahn and buses)
     out: str = None         # None for a test map in work/
 
 
 MAPS = {
     "ubahn": Spec(out="work/ubahn-wien.svg"),  # U-Bahn only, to check that it doesn't change
     "schnell": Spec(rapid=True, sbahn=True, out="output/schnellverbindungen-wien.svg"),
-    "oeffis": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", out="output/oeffis-wien.svg"),
+    "oeffis": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", hints=True, out="output/oeffis-wien.svg"),
     "oeffis-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True,
                           out="output/oeffis-wien-farben.svg"),
     "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
-                out="output/oeffis-bus-wien.svg"),
+                full_legend=True, out="output/oeffis-bus-wien.svg"),
 }
 
 
@@ -1584,6 +1596,203 @@ def parse_args(args):
     return Spec(metro=tuple(args[0].split(",")), mode=args[2] if len(args) > 2 else None,
                 trams=() if rapid else tuple(trams), rapid=rapid, sbahn=rapid or bool(poster), poster=poster,
                 colored="farben" in extra, buses=buses, hints="hints" in extra), Path(args[1])
+
+
+def full_legend(title, metro_rows, n_trams, n_buses, k, stand):
+    """The legend of the bus poster, with samples that are small pieces of map (user, 2026-12-14,
+    after the Wiener Linien network map): what lines, stops, ends, badges and line numbers
+    look like, in sections. German only.
+    metro_rows: (line, colour, casing, text) for each U-Bahn line. k: legend units per map px,
+    so 1 / frame_scale draws the samples as large as on the map. stand: the data's dates.
+    Returns the SVG (in legend units) and the panel's width and height."""
+    out, sw = [], 190  # legend units: the width of a sample
+    col_w, gap_x, x_text = 700, 60, 215
+    body, small, head = 22, 18, 28
+
+    def text(x, y, s, size=body, bold=False, fill="#000", anchor="start"):
+        weight = ' font-weight="700"' if bold else ""
+        out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}"{weight} fill="{fill}" '
+                   f'text-anchor="{anchor}">{escape(s)}</text>')
+
+    def sample(x, y, svg_):  # map px, from (x, y) in legend units
+        out.append(f'<g transform="translate({x:.1f},{y:.1f}) scale({k:.4g})">{svg_}</g>')
+
+    L = sw / k  # the sample's width in map px
+
+    def stroke(d, colour, casing, w, cw, extra=""):
+        return (f'<path d="{d}" fill="none" stroke="{casing}" stroke-width="{cw}"/>'
+                f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{w}"{extra}/>')
+
+    def name(x, y, s, size, bold=False, anchor="start", fill="#000"):
+        return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{700 if bold else 400}" '
+                f'text-anchor="{anchor}" fill="{fill}" stroke="#fff" stroke-width="3" stroke-linejoin="round" '
+                f'paint-order="stroke">{escape(s)}</text>')
+
+    def badge(cx, top, n, fill, w=None, h=30, size=22, rx=0):
+        w = w or (44 if len(n) <= 2 else 58)
+        return (f'<rect x="{cx - w / 2:.1f}" y="{top:.1f}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"/>'
+                f'<text x="{cx:.1f}" y="{top + h * 0.75:.1f}" font-size="{size}" font-weight="700" '
+                f'text-anchor="middle" fill="#fff">{escape(n)}</text>')
+
+    def number_badge(cx, top, n, fill):  # like add_numbers
+        w = font(TRAM_NUMBER_SIZE, True).getlength(n) / 10 + 10
+        return badge(cx, top, n, fill, w, TRAM_NUMBER_SIZE + 5, TRAM_NUMBER_SIZE, 3.5)
+
+    def hint(x, y, angle, tokens, fill):  # like line_hints: each number on its own piece of the line
+        f, parts, pos = font(TRAM_NUMBER_SIZE, True), [], 0.0
+        widths = [HINT_ARROW[0] if t in "▶◀" else f.getlength(t) / 10 for t in tokens]
+        gap = f.getlength(HINT_GAP) / 10
+        total = sum(widths) + gap * (len(tokens) - 1)
+        c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+        for t, w in zip(tokens, widths):
+            mid = pos - total / 2 + w / 2
+            tx, ty = x + c * mid, y + s * mid
+            if t in "▶◀":
+                a, b = HINT_ARROW[0] / 2, HINT_ARROW[1] / 2
+                d = f"M{-a} {-b}L{a} 0L{-a} {b}Z" if t == "▶" else f"M{a} {-b}L{-a} 0L{a} {b}Z"
+                parts.append(f'<path transform="translate({tx:.1f},{ty:.1f}) rotate({angle:.1f})" d="{d}" '
+                             f'fill="{fill}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>')
+            else:
+                parts.append(f'<text transform="translate({tx:.1f},{ty:.1f}) rotate({angle:.1f})" '
+                             f'y="{TRAM_NUMBER_SIZE * 0.36:.1f}" font-size="{TRAM_NUMBER_SIZE}" font-weight="700" '
+                             f'text-anchor="middle" fill="{fill}" stroke="#fff" stroke-width="3" '
+                             f'stroke-linejoin="round" paint-order="stroke">{escape(t)}</text>')
+            pos += w + gap
+        return "".join(parts)
+
+    def entry(x, y, h, lines_):  # the text beside a sample, centred on its height
+        n = len(lines_)
+        top = y + h / 2 - (n * body * 1.25) / 2 + body * 0.85
+        for j, s in enumerate(lines_):
+            grey = s.startswith("~")
+            text(x + x_text, top + j * body * 1.25, s.lstrip("~"), small if grey else body, fill="#555" if grey else "#000")
+
+    def bar(x, y, colour, casing, w, cw, label):
+        sample(x, y, stroke(f"M0 0H{70 / k:.1f}", colour, casing, w, cw))
+        text(x + 90, y + 8, label)
+
+    tram_tint, s_rows = lighter(TRAM_COLOR), [(S_PINK, "S-Bahn-Stammstrecke"), (S_GREEN, "S45  Handelskai – Hütteldorf"),
+                                               (S_BLUE, "übrige S-Bahn-Linien")]
+    x0, y0 = 90, 270
+    # Rapid transit
+    x, y = x0, y0
+    text(x, y, "Schnellverbindungen", head, True)
+    y += 30
+    u1, u1c = metro_rows[0][1], metro_rows[0][2]
+    h = 95
+    sample(x, y + 55, stroke(f"M0 0H{L - 20:.1f}", u1, u1c, LINE_W, CASING_W)
+           + f'<circle cx="{L * 0.3:.1f}" cy="0" r="4.8" fill="#fff" stroke="#000" stroke-width="2"/>'
+           + name(L * 0.3, 30, "STATION", 17, anchor="middle")
+           + f'<circle cx="{L - 20:.1f}" cy="0" r="8.5" fill="#fff" stroke="#000" stroke-width="3"/>'
+           + name(L - 20, -16, "ENDSTATION", 25, True, "end") + badge(L - 20 - 22 + 22, 14, metro_rows[0][0], u1))
+    entry(x, y, h, ["U-Bahn mit Station", "und Endstation"])
+    y += h + 15
+    for n, colour, casing, label in metro_rows:
+        bar(x, y + 10, colour, casing, LINE_W, CASING_W, label)
+        y += 40
+    y += 15
+    h = 70
+    (a, ac), (b, bc) = [(r[1], r[2]) for r in metro_rows[1:2] + metro_rows[3:4]]
+    sample(x, y + h / 2, stroke(f"M0 {-PARALLEL_GAP / 2}H{L:.1f}", a, ac, LINE_W, CASING_W)
+           + stroke(f"M0 {PARALLEL_GAP / 2}H{L:.1f}", b, bc, LINE_W, CASING_W)
+           + "".join(f'<path d="M{L * 0.5:.1f} {-PARALLEL_GAP / 2}V{PARALLEL_GAP / 2}" stroke="{c_}" stroke-width="{w_}" '
+                     'stroke-linecap="round" fill="none"/>' for c_, w_ in (("#000", 11.6), ("#fff", 7.6)))
+           + name(L * 0.5, -22, "STATION", 17, anchor="middle"))
+    entry(x, y, h, ["Station mehrerer Linien:", "~eine Station, Umsteigen"])
+    y += h + 15
+    for colour, label in s_rows:
+        bar(x, y + 10, colour, darker(colour), LINE_W, CASING_W, label)
+        y += 40
+    y += 15
+    h = 60
+    sample(x, y + h / 2, stroke(f"M{L * 0.68:.1f} 0H{L:.1f}", S_BLUE, darker(S_BLUE), LINE_W, CASING_W)
+           + f'<text x="{L * 0.65:.1f}" y="6" font-size="{EXIT_SIZE}" text-anchor="end" stroke="#fff" stroke-width="3" '
+           f'paint-order="stroke"><tspan font-weight="700" fill="{darker(S_BLUE, 0.7)}">S2</tspan> nach Mödling</text>')
+    entry(x, y, h, ["Linie verlässt die Stadt"])
+    y += h + 15
+    h = 50
+    sample(x, y + h / 2, stroke(f"M0 0H{L:.1f}", BB_COLOR, BB_CASING, TRAM_W, TRAM_CASING_W))
+    entry(x, y, h, ["Badner Bahn (BB)"])
+    y += h + 5
+    stripes = "".join(f'<path d="M{j * BB_DASH:.1f} 0h{BB_DASH}" stroke="{(TRAM_COLOR, BB_COLOR)[j % 2]}" '
+                      f'stroke-width="{TRAM_W}"/>' for j in range(int(L // BB_DASH)))
+    sample(x, y + h / 2, f'<path d="M0 0H{int(L // BB_DASH) * BB_DASH}" stroke="{BB_CASING}" stroke-width="{TRAM_CASING_W}"/>' + stripes)
+    entry(x, y, h, ["Badner Bahn und Straßenbahn", "~auf demselben Gleis"])
+    y += h + 15
+    h = 50
+    sample(x, y + h / 2, stroke(f"M0 0H{L / 2:.1f}", u1, u1c, LINE_W, CASING_W)
+           + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(u1), u1c, LINE_W, CASING_W))
+    entry(x, y, h, ["im Tunnel: heller"])
+    y += h + 10
+    closed = (f'<path d="M0 0H{L:.1f}" stroke="#000" stroke-width="{CASING_W}"/>'
+              f'<path d="M0 0H{L:.1f}" stroke="{CLOSED_FILL}" stroke-width="{LINE_W}"/>'
+              f'<path d="M0 0H{L:.1f}" stroke="#000" stroke-width="{LINE_W}" stroke-dasharray="{CLOSED_DASH}"/>'
+              f'<g transform="translate({L / 2:.1f},0)"><circle r="11" fill="#fff" stroke="#000" stroke-width="2.5"/>'
+              '<path d="M-6,-6L6,6M6,-6L-6,6" stroke="#000" stroke-width="2.5"/></g>')
+    sample(x, y + h / 2, closed)
+    entry(x, y, h, ["gesperrt (Bauarbeiten)"])
+    y_left = y + h
+
+    # Trams and buses
+    x, y = x0 + col_w + gap_x, y0
+    text(x, y, "Straßenbahn und Bus", head, True)
+    y += 30
+    for colour, casing, w, cw, r_stop, r_end, sw_, numbers, label in (
+            (TRAM_COLOR, TRAM_CASING, TRAM_W, TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, "43",
+             ["Straßenbahn mit Haltestelle", "und Endstelle", f"~{n_trams} Linien, alle in Rot"]),
+            (BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W, BUS_STOP_R, BUS_END_R, 1, "13A",
+             ["Bus mit Haltestelle", "und Endstelle", f"~{n_buses} Linien, alle in Blau"])):
+        h = 100
+        end_x = L - 10
+        sample(x, y + 70, stroke(f"M0 0H{end_x:.1f}", colour, casing, w, cw)
+               + "".join(f'<circle cx="{q:.1f}" cy="0" r="{r_stop}" fill="#fff" stroke="{casing}" stroke-width="{sw_}"/>'
+                         for q in (L * 0.12, L * 0.42))
+               + name(L * 0.42, 22, "Haltestelle", TRAM_NAME_SIZE, anchor="middle")
+               + f'<circle cx="{end_x:.1f}" cy="0" r="{r_end}" fill="#fff" stroke="{casing}" stroke-width="{sw_}"/>'
+               + name(end_x, -10, "Endstelle", TRAM_END_SIZE, True, "end")
+               + number_badge(end_x, -10 - TRAM_END_SIZE - TRAM_NUMBER_SIZE - 9, numbers, colour))
+        entry(x, y, h, label)
+        y += h + 15
+    h = 110
+    fork = L * 0.55
+    up = (L - fork) * 0.7
+    sample(x, y + 75, stroke(f"M0 0H{L:.1f}", BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W)
+           + stroke(f"M{fork:.1f} 0L{fork + up:.1f} {-up:.1f}", BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W)
+           + hint(fork * 0.5, 0, 0, ["13A", "14A"], BUS_COLOR)
+           + hint(fork + (L - fork) * 0.55, 0, 0, ["13A"], BUS_COLOR)
+           + hint(fork + up * 0.55, -up * 0.55, -45, ["14A"], BUS_COLOR))
+    entry(x, y, h, ["Liniennummern, wo sich", "Linien teilen, treffen", "oder kreuzen"])
+    y += h + 15
+    h = 60
+    sample(x, y + h / 2, stroke(f"M0 0H{L:.1f}", BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W)
+           + hint(L / 2, 0, 0, ["9A", "▶"], BUS_COLOR))
+    entry(x, y, h, ["Linie fährt hier nur in", "Pfeilrichtung"])
+    y += h + 15
+    h = 50
+    sample(x, y + h / 2, stroke(f"M0 0H{L / 2:.1f}", TRAM_COLOR, TRAM_CASING, TRAM_W, TRAM_CASING_W)
+           + stroke(f"M{L / 2:.1f} 0H{L:.1f}", tram_tint, TRAM_CASING, TRAM_W, TRAM_CASING_W))
+    entry(x, y, h, ["Straßenbahn im Tunnel"])
+    y += h + 25
+    text(x, y + 10, "Namen", head, True)
+    y += 30
+    for sample_, label in ((name(0, 0, "KARLSPLATZ", 17), "U-Bahn- und S-Bahn-Station"),
+                           (name(0, 0, "Rathausplatz", TRAM_NAME_SIZE), "Haltestelle"),
+                           (name(0, 0, "Neuwaldegg", TRAM_END_SIZE, True), "Endstelle"),
+                           (name(0, 0, "Brüßlg.", TRAM_NAME_SIZE), "g. = gasse, str. = straße")):
+        sample(x, y + 32, sample_)
+        text(x + x_text, y + 32, label)
+        y += 42
+    y_right = y
+    height = max(y_left, y_right) + 40
+    for j, s in enumerate(stand):
+        text(x0, height + j * small * 1.3, s, small, fill="#555")
+    height += len(stand) * small * 1.3 + 15
+    width = 2 * col_w + gap_x + 2 * (x0 - 50)
+    head_svg = (f'<rect x="50" y="50" width="{width}" height="{height - 50}" rx="24" fill="#fff"/>'
+                f'<text x="{x0}" y="150" font-size="90" font-weight="700">Wien</text>'
+                f'<text x="{x0}" y="205" font-size="30">{escape(title)}</text>'
+                f'<path d="M{x0} 232H{50 + width - (x0 - 50)}" stroke="#000" stroke-width="1.5"/>')
+    return head_svg + "".join(out), width, height
 
 
 def main():
@@ -2071,7 +2280,7 @@ def main():
 
     # Buses: above the U-Bahn and S-Bahn, unless those are on a bridge, and below the
     # trams. Like trams, but without turning loops. Lines on the same street share one path.
-    bus_lines, bus_points, bus_ends, bus_at, bus_data = {}, [], {}, {}, {}
+    bus_lines, bus_points, bus_ends, bus_at, bus_data, bus_end_at = {}, [], {}, {}, {}, {}
     if buses:
         u_tracks = [(LineString(way(e)), e["tags"]) for e in load(osm, "subway") if len(way(e)) >= 2]
         below, under = {**lines, **{m: v["drawn"] for m, v in s_lines.items()}}, {}
@@ -2118,6 +2327,12 @@ def main():
                            for q2 in bus_at.get(s, ())):
                     bus_points.append((s, q, n))
                     bus_at.setdefault(s, []).append(q)
+            # Each end's own dot: the one with its name closest to where the line really ends there.
+            for d, v in data_n["directions"].items():
+                for k, stop in ((0, v["stops"][0]), (1, v["stops"][-1])):
+                    if not cut[d][k] and stop["name"] in bus_at:
+                        real = Point(metres([(stop["lon"], stop["lat"])])[0])
+                        bus_end_at.setdefault((n, stop["name"]), min(bus_at[stop["name"]], key=real.distance))
             # Crossings: the U-Bahn is drawn again on top where it's on a bridge, and the
             # S-Bahn where OSM says it's higher than the street (bridge or layer).
             for real_g, g in pieces:
@@ -2169,7 +2384,8 @@ def main():
         svg += [f'<path d="{d}" stroke="{BUS_CASING}" stroke-width="{BUS_CASING_W}"/>' for d in bus_paths]
         svg += [f'<path d="{d}" stroke="{BUS_COLOR}" stroke-width="{BUS_W}"/>' for d in bus_paths]
         svg.append(f'</g><g id="bus-stops" fill="#fff" stroke="{BUS_CASING}" stroke-width="1">')
-        svg += ['<circle cx="{:.1f}" cy="{:.1f}" r="{}"/>'.format(*px((q.x, q.y)), BUS_END_R if s in bus_ends else BUS_STOP_R)
+        end_dots = {(q.x, q.y) for q in bus_end_at.values()}  # only where a line really ends, not every stop of that name
+        svg += ['<circle cx="{:.1f}" cy="{:.1f}" r="{}"/>'.format(*px((q.x, q.y)), BUS_END_R if (q.x, q.y) in end_dots else BUS_STOP_R)
                 for s, q, _ in bus_points]
         svg.append("</g>")
     if trams:
@@ -2565,7 +2781,12 @@ def main():
                  [CASING[n] for n in listed] + ([darker(c) for c, _ in rapid_rows] if sbahn else [])
                  + ([TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
                  + ([BB_CASING] if rapid else []), "im Tunnel"))
-    legend_h = 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
+    legend_w, legend_h = 640, 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
+    if spec.full_legend:  # samples twice as large as on the map (k = 1 with frame_scale 2): at map size they were too small
+        legend_svg, legend_w, legend_h = full_legend(
+            title, [(n, color[n], CASING[n], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed],
+            len(red_lines), len(buses), 2 / frame_scale, LEGEND_STAND)
+        legend_h -= 50  # like the old panel's height, which starts at 50
     # Tram names and line numbers are placed last, around everything the U-Bahn needs.
     tram_labels = []
     if trams:
@@ -2577,7 +2798,8 @@ def main():
 
         taken += [mark_shape(i, TRAM_STOP_R + 1.5) for i in range(len(tram_points))]
         bus_dots = [(s, Point(px((q.x, q.y)))) for s, q, _ in bus_points]
-        taken += [q.buffer((BUS_END_R if s in bus_ends else BUS_STOP_R) + 1.5) for s, q in bus_dots]
+        end_dots_px = {px((q.x, q.y)) for q in bus_end_at.values()}
+        taken += [q.buffer((BUS_END_R if (q.x, q.y) in end_dots_px else BUS_STOP_R) + 1.5) for s, q in bus_dots]
         all_routes = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(TRAM_CASING_W / 2 + 1)
                                             for _, g in all_pieces])
         metro_markers = [v["marker"] for v in places.values()]
@@ -2830,27 +3052,43 @@ def main():
                                f'text-anchor="{anchor}">{spans}</text>')
             return b
 
-        def add_numbers(stop, label, numbers, fill=TRAM_COLOR, rows=None):
+        def add_numbers(stop, label, numbers, fill=TRAM_COLOR, gaps=(3,), left=False):
             """Place one label with all line numbers beside a name, in one to three rows.
-            rows: the numbers already split into rows."""
-            f, gap, row_h = font(TRAM_NUMBER_SIZE, True), 3, TRAM_NUMBER_SIZE + 2
+            gaps: px from the name or dot, tried in this order (further only if better).
+            left: only left of the stop's tram dot (its loop), as close to it as it's free (NUMBERS_LEFT)."""
+            f, row_h = font(TRAM_NUMBER_SIZE, True), TRAM_NUMBER_SIZE + 2
             x0_, y0_, x1_, y1_ = label.bounds
             best = None
-            splits = [rows] if rows else [[numbers[k:k + cols] for k in range(0, len(numbers), cols)]
-                                          for cols in (math.ceil(len(numbers) / r) for r in
-                                                       range(2 if len(numbers) > ROW_NUMBERS else 1, min(3, len(numbers)) + 1))]
-            for split in splits:
-                text = [" · ".join(r) for r in split]
-                w, h = max(f.getlength(s) for s in text) / 10 + 10, len(text) * row_h + 3
+            splits = [[numbers[k:k + cols] for k in range(0, len(numbers), cols)]
+                      for cols in (math.ceil(len(numbers) / r) for r in
+                                   range(2 if len(numbers) > ROW_NUMBERS else 1, min(3, len(numbers)) + 1))]
+            for gap, split in ((g, sp) for g in gaps for sp in splits):
+                # Numbers without "·" between them (user: saves space). The colour poster draws
+                # each number on its own colour, so its widths stay as they were.
+                text = [" ".join(r) for r in split]
+                w = max(f.getlength(" · ".join(r) if colored else s) for r, s in zip(split, text)) / 10 + 10
+                h = len(text) * row_h + 3
                 mid = (x0_ + x1_ - w) / 2
-                for x, y in ((mid, y0_ - gap - h), (mid, y1_ + gap), (x0_, y0_ - gap - h), (x1_ - w, y0_ - gap - h),
-                             (x0_, y1_ + gap), (x1_ - w, y1_ + gap), (x1_ + gap, (y0_ + y1_ - h) / 2),
-                             (x0_ - gap - w, (y0_ + y1_ - h) / 2)):
+                spots = ((mid, y0_ - gap - h), (mid, y1_ + gap), (x0_, y0_ - gap - h), (x1_ - w, y0_ - gap - h),
+                         (x0_, y1_ + gap), (x1_ - w, y1_ + gap), (x1_ + gap, (y0_ + y1_ - h) / 2),
+                         (x0_ - gap - w, (y0_ + y1_ - h) / 2))
+                if left:  # nearest to the dot first, all of the label left of it
+                    q = tram_point(stop)
+                    r_ = NUMBERS_LEFT_R * PX_PER_M
+                    spots = sorted(((q.x - gap - w - dx, q.y - h / 2 + dy) for dx in np.arange(0, r_, 2)
+                                    for dy in np.arange(-r_, r_, 2)),
+                                   key=lambda v: box(v[0], v[1], v[0] + w, v[1] + h).distance(q))
+                near = q.buffer(r_ + 2 * w + h) if left else None
+                routes_ = all_routes.intersection(near) if left else all_routes
+                taken_ = [o for o in taken if o.intersects(near)] if left else taken
+                for x, y in spots:
                     b = box(x, y, x + w, y + h)
-                    cost = (b.intersection(all_routes).area + 3 * sum(b.intersection(o).area for o in taken)
+                    cost = (b.intersection(routes_).area + 3 * sum(b.intersection(o).area for o in taken_)
                             + 3 * b.difference(frame).area)
                     if best is None or cost < best[0] - 0.01:
                         best = (cost, x, y, w, h, text, b, split)
+                    if left and cost <= 0.01:  # the nearest free spot
+                        break
             cost, x, y, w, h, text, b, split = best
             taken.append(b)
             if cost > 0.01:
@@ -2886,10 +3124,11 @@ def main():
                 groups.setdefault(station, set()).update(tram_ends[s])
         def add_all_numbers(stop, label, numbers):
             red_numbers = sorted(set(numbers) - {"BB"}, key=line_order)
-            if red_numbers and spec.hints and stop in LOOP_TUNNEL:  # one row for each level (user)
+            if red_numbers and spec.hints and stop in LOOP_TUNNEL:  # one label for each level (user)
                 below_ = LOOP_TUNNEL[stop]
-                add_numbers(stop, label, red_numbers, rows=[[n for n in red_numbers if n not in below_],
-                                                            [n for n in red_numbers if n in below_]])
+                for level in ([n for n in red_numbers if n not in below_], [n for n in red_numbers if n in below_]):
+                    if level:
+                        add_numbers(stop, label, level, left=bool(set(level) & NUMBERS_LEFT.get((spec.poster, stop), set())))
             elif red_numbers:
                 add_numbers(stop, label, red_numbers)
             if "BB" in numbers:
@@ -2902,28 +3141,42 @@ def main():
             if not station:
                 end_labels[s] = add_name(s, True)
                 add_all_numbers(s, end_labels[s], tram_ends[s])
-        # Bus ends: the line numbers go beside the name of a U-Bahn station or tram end
-        # that's already there, or beside their own name.
-        bus_named, bus_groups = [], {}
-        for s, ns in bus_ends.items():
-            q = Point(px((bus_at[s][0].x, bus_at[s][0].y)))
+        # Bus ends: the line numbers go beside the end's own dot (user: as on the Stuttgart map,
+        # each badge where its line ends); lines that end at the same dot share one. The name only
+        # if no U-Bahn station, tram end or other bus end nearby shows it already. Ends right at a
+        # U-Bahn station share one label beside its name instead (user: at hubs, badges at every
+        # dot crowd the station).
+        at_dot, hubs, rest = {}, {}, []
+        for (n, s), q in bus_end_at.items():
+            at_dot.setdefault((s, round(q.x, 1), round(q.y, 1)), [s, Point(px((q.x, q.y))), set()])[2].add(n)
+        for s, q, ns in sorted(at_dot.values(), key=lambda v: (v[0], v[1].x, v[1].y)):
             station = metro_station(s, q)
-            tram_end = next((e for e in end_labels if name_parts(e) & name_parts(s)
-                             and tram_point(e).distance(q) < SAME_STATION * PX_PER_M), None)
-            key = ("U", station) if station else ("T", tram_end) if tram_end else ("B", s)
-            bus_groups.setdefault(key, [s, q, set()])[2].update(ns)
-        for (kind, owner), (s, q, ns) in bus_groups.items():
-            if kind == "U":
-                label = places[owner]["label"][-1]
-            elif kind == "T":
-                label = end_labels[owner]
+            if station and places[station]["marker"].distance(q) < BUS_HUB * PX_PER_M:
+                hubs.setdefault(station, [0, set()])[1].update(ns)
+                hubs[station][0] += 1
             else:
-                label = add_name(s, True, q.buffer(BUS_END_R))
+                rest.append((s, q, ns, station))
+        for station, (_, ns) in sorted(hubs.items()):
+            add_numbers(station, places[station]["label"][-1], sorted(ns, key=bus_order), BUS_COLOR)
+        bus_named, kinds = [], {"U": 0, "T": 0, "B": 0, "badge": 0}
+        for s, q, ns, station in rest:
+            dot = q.buffer(BUS_END_R + 1)
+            if station:
+                kinds["U"] += 1
+            elif any(name_parts(e) & name_parts(s) and tram_point(e).distance(q) < SAME_STATION * PX_PER_M
+                     for e in end_labels):
+                kinds["T"] += 1
+            elif any(b == s and bq.distance(q) < SAME_STATION * PX_PER_M for b, bq in bus_named):
+                kinds["badge"] += 1
+            else:
+                kinds["B"] += 1
+                dot = add_name(s, True, dot)
                 bus_named.append((s, q))
-            add_numbers(s, label, sorted(ns, key=bus_order), BUS_COLOR)
+            add_numbers(s, dot, sorted(ns, key=bus_order), BUS_COLOR, BUS_BADGE_GAPS)
         if buses:
-            report.append(f"bus ends: {sum(k == 'U' for k, _ in bus_groups)} at U-Bahn names, "
-                          f"{sum(k == 'T' for k, _ in bus_groups)} at tram ends, {len(bus_named)} with their own name")
+            report.append(f"bus end dots: {sum(v[0] for v in hubs.values())} at {len(hubs)} U-Bahn stations "
+                          f"(one label beside the name), {kinds['U']} near a U-Bahn name, {kinds['T']} at tram ends, "
+                          f"{kinds['B']} with their own name, {kinds['badge']} sharing another bus end's name")
         if poster:
             # All other names at once. Dots with the same name that are close together share one.
             all_dots = [(s, Point(px((q.x, q.y)))) for s, q, _ in tram_points]
@@ -2960,7 +3213,7 @@ def main():
                         group.append(q)
                 shown = ([(short(m), v["marker"]) for m, v in places.items()]
                          + [(s, q) for s, q in all_dots] + bus_named
-                         + [(s, Point(px((bus_at[s][0].x, bus_at[s][0].y)))) for s in bus_ends])
+                         + [(s, Point(px((q.x, q.y)))) for (_, s), q in bus_end_at.items()])
                 shown_tree = shapely.STRtree([g for _, g in shown])
                 for s, c in bus_clusters:
                     parts = name_parts(s)
@@ -2970,7 +3223,7 @@ def main():
                     else:
                         bus_items.append((s, c))
                 items += bus_items
-            legend_box = box(0, 0, 720 * frame_scale, (legend_h + 70) * frame_scale)
+            legend_box = box(0, 0, (legend_w + 80) * frame_scale, (legend_h + 70) * frame_scale)
             placed = place_together(items, TRAM_NAME_SIZE, all_routes, taken + [legend_box],
                                     all_dots + [(s, v["marker"]) for s, v in places.items()] + bus_dots, frame)
             named, covered, unclear = [s for s, _ in items], [], []
@@ -3006,11 +3259,16 @@ def main():
                    'paint-order="stroke">' + "".join(hint_labels + tram_labels) + "</g>")
 
     enlarge = f' transform="scale({frame_scale})"' if frame_scale > 1 else ""
-    svg.append(f'<g id="legend"{enlarge}><rect x="50" y="50" width="640" height="{legend_h}" '
-               'rx="24" fill="#fff"/>'
-               '<text x="370" y="150" font-size="90" font-weight="700" text-anchor="middle">Wien</text>'
-               f'<text x="370" y="205" font-size="{title_size:.3g}" text-anchor="middle">{title}</text>'
-               '<path d="M90 232H650" stroke="#000" stroke-width="1.5"/>')
+    if spec.full_legend:
+        svg.append(f'<g id="legend"{enlarge}>{legend_svg}')
+        rows, sbahn_row = [], False
+    else:
+        sbahn_row = sbahn
+        svg.append(f'<g id="legend"{enlarge}><rect x="50" y="50" width="640" height="{legend_h}" '
+                   'rx="24" fill="#fff"/>'
+                   '<text x="370" y="150" font-size="90" font-weight="700" text-anchor="middle">Wien</text>'
+                   f'<text x="370" y="205" font-size="{title_size:.3g}" text-anchor="middle">{title}</text>'
+                   '<path d="M90 232H650" stroke="#000" stroke-width="1.5"/>')
     for k, row in enumerate(rows):
         yy = 280 + 50 * k
         # A row has a sample and a text, and with many tram colours a second pair beside it.
@@ -3026,7 +3284,7 @@ def main():
                     svg.append(f'<path d="M{95 + dx + j * w:.1f} {yy}h{w:.1f}" stroke="{casing}" stroke-width="{outer}"/>'
                                f'<path d="M{95 + dx + j * w:.1f} {yy}h{w:.1f}" stroke="{fill}" stroke-width="{inner}"/>')
             svg.append(f'<text x="{185 + dx if fills else 95}" y="{yy + 9}" font-size="26">{escape(text)}</text>')
-    if sbahn:
+    if sbahn_row:
         yy = 280 + 50 * len(rows)
         d = f"M95 {yy}h70"
         svg.append(f'<path d="{d}" stroke="#000" stroke-width="{CASING_W}"/><path d="{d}" stroke="{CLOSED_FILL}" '
