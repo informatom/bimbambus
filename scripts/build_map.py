@@ -96,11 +96,13 @@ STOP_ALIAS = {("BB", "Oper"): "Oper/Karlsplatz"}  # the same stop, but with anot
 # From the user. Loops on two levels are too close together to tell apart by distance:
 # at these ends, these lines turn in the tunnel and all others above ground.
 LOOP_TUNNEL = {"Schottentor": {"37", "38", "40", "41", "42"}}
-# With one end label per level (hints), these lines' label goes left of the name (user: 43 and 44 below
-# U2, beside their loop; that leaves room below the name for the tunnel lines' label in two rows).
-# On A0, the tunnel lines' label also goes left of the dot, closer to the stop (user: Landesgerichtsstraße
-# moves left to make room); on A1 it stays beside the name (user: "perfect"). (page, stop): lines
-NUMBERS_LEFT = {("A1", "Schottentor"): {"43", "44"}, ("A0", "Schottentor"): {"43", "44", "37", "38", "40", "41", "42"}}
+# With one end label per level (hints), these lines' label goes to the nearest free spot left of the
+# stop's tram dot, "below" or "above" it, instead of beside the name (user: 43 and 44 below U2, beside
+# their loop; that leaves room below the name for the tunnel lines' label in two rows). On A0, the
+# tunnel lines' label also goes left of the dot, above it, closer to the stop (user: Landesgerichtsstraße
+# moves left to make room); on A1 it stays beside the name (user: "perfect"). (page, stop): {lines: where}
+_43, _TUNNEL = frozenset({"43", "44"}), frozenset({"37", "38", "40", "41", "42"})
+NUMBERS_LEFT = {("A1", "Schottentor"): {_43: "below"}, ("A0", "Schottentor"): {_43: "below", _TUNNEL: "above"}}
 NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
 LOOP_CLOSE, LOOP_SIDE = 10, 60  # m: directions this close for this long count as side by side
 LOOP_MAX = 1500          # m, how far from an end to look for that
@@ -3052,10 +3054,11 @@ def main():
                                f'text-anchor="{anchor}">{spans}</text>')
             return b
 
-        def add_numbers(stop, label, numbers, fill=TRAM_COLOR, gaps=(3,), left=False):
+        def add_numbers(stop, label, numbers, fill=TRAM_COLOR, gaps=(3,), left=None):
             """Place one label with all line numbers beside a name, in one to three rows.
             gaps: px from the name or dot, tried in this order (further only if better).
-            left: only left of the stop's tram dot (its loop), as close to it as it's free (NUMBERS_LEFT)."""
+            left: "below" or "above": only left of the stop's tram dot (its loop), as close to it as it's
+            free (NUMBERS_LEFT); "above" also only above the dot."""
             f, row_h = font(TRAM_NUMBER_SIZE, True), TRAM_NUMBER_SIZE + 2
             x0_, y0_, x1_, y1_ = label.bounds
             best = None
@@ -3076,7 +3079,7 @@ def main():
                     q = tram_point(stop)
                     r_ = NUMBERS_LEFT_R * PX_PER_M
                     spots = sorted(((q.x - gap - w - dx, q.y - h / 2 + dy) for dx in np.arange(0, r_, 2)
-                                    for dy in np.arange(-r_, r_, 2)),
+                                    for dy in np.arange(-r_, r_, 2) if left != "above" or q.y - h / 2 + dy + h <= q.y),
                                    key=lambda v: box(v[0], v[1], v[0] + w, v[1] + h).distance(q))
                 near = q.buffer(r_ + 2 * w + h) if left else None
                 routes_ = all_routes.intersection(near) if left else all_routes
@@ -3128,7 +3131,7 @@ def main():
                 below_ = LOOP_TUNNEL[stop]
                 for level in ([n for n in red_numbers if n not in below_], [n for n in red_numbers if n in below_]):
                     if level:
-                        add_numbers(stop, label, level, left=bool(set(level) & NUMBERS_LEFT.get((spec.poster, stop), set())))
+                        add_numbers(stop, label, level, left=NUMBERS_LEFT.get((spec.poster, stop), {}).get(frozenset(level)))
             elif red_numbers:
                 add_numbers(stop, label, red_numbers)
             if "BB" in numbers:
