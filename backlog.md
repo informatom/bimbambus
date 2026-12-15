@@ -5,7 +5,7 @@ Open items for the Vienna transit maps, as of 2026-12-15. Background and decisio
 ## Map details
 
 - **Bus poster, line numbers along the lines:** 335 stretches still have no room (21 too curved, the rest too short; the build lists them). Check whether any of them matter. The red A1 poster has them too (2026-12-14); the colour poster doesn't.
-- **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map. The `districts` layer is there now (2026-12-13).
+- **District boundaries and numbers** (user, 2026-12-16): only the 23 district boundaries and each district's number in Roman numerals ("XIX"), no other background elements (no built-up areas, industry, railways or names). The `districts` layer (2026-12-13, with `ref`) has what's needed. On all four maps; check that the numbers don't sit under lines or names.
 
 ## Housekeeping
 

@@ -24,7 +24,7 @@ def main():
     s = Path(src).read_text()
     head = re.match(r'<svg[^>]*>', s)[0]
     w_mm, h_mm = (float(v) for v in re.search(r'width="([\d.]+)mm" height="([\d.]+)mm"', head).groups())
-    vw, vh = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', head).groups())
+    vw, vh = (float(v) for v in re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', head).groups())  # cropped pages start elsewhere
     per_mm = vw / w_mm  # units per mm on the poster's print
     assert abs(vh / h_mm - per_mm) < 0.01 * per_mm
 
