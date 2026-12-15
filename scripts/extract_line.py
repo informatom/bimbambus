@@ -23,7 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 GTFS = Path("assets/gtfs")
-REF_DATE = "20261110"
+REF_DATE = "20270112"  # a normal Tuesday in the feed of 2026-12-14 (timetable 2026-12-13 to 2027-12-11)
 
 
 def rows(name):

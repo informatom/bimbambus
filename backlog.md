@@ -1,11 +1,10 @@
 # Backlog
 
-Open items for the Vienna transit maps, as of 2026-12-13. Background and decisions are in [CLAUDE.md](CLAUDE.md). Remove items when they're done.
+Open items for the Vienna transit maps, as of 2026-12-15. Background and decisions are in [CLAUDE.md](CLAUDE.md). Remove items when they're done.
 
 ## Map details
 
 - **Bus poster, line numbers along the lines:** 335 stretches still have no room (21 too curved, the rest too short; the build lists them). Check whether any of them matter. The red A1 poster has them too (2026-12-14); the colour poster doesn't.
-- **Legend:** the new legend with map pieces (`full_legend()`) is only on the bus poster. Carry it over to the A1 posters and the A3 map, each with only the symbols it uses.
 - **More background detail:** built-up areas, industry, railways and district names, as on the Stuttgart map. The `districts` layer is there now (2026-12-13).
 
 ## Housekeeping
@@ -15,23 +14,10 @@ Open items for the Vienna transit maps, as of 2026-12-13. Background and decisio
 - **A3 tram test maps** (for example `parallel 1,2,71,D`) aren't kept up to date. Remove that option, or check it still works.
 - **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.
 
-## Data
-
-- **New GTFS feed.** The current one (files dated 2026-09-28) is valid until **2026-12-12**, and the new timetable year starts on 2026-12-13. On 2026-12-12, Wiener Linien's published feed was newer than ours but also ended on 2026-12-12; the user decided to **wait for the new timetable's feed** (`https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip`, about 830 MB unpacked; a HEAD request gives no size). Then rebuild all maps.
-  - **Tram 26 is too short on both A1 posters:** on `REF_DATE` (2026-11-10) it only ran Kagran–Hausfeldstraße, while bus 26E replaced it from Floridsdorf (until 2026-12-11; the user says the network is joined again from 2026-12-12). With the new feed, 26 should run in full; check its loops at both ends.
-  - Replacement services (`Ersatzverkehr` in `route_long_name`, such as 26E, 41E, E3, U2E, SEV BB) are left out of the bus extraction.
-
-  After downloading it:
-  - set `REF_DATE` in `scripts/extract_line.py` to a weekday the new feed covers
-  - check whether U1's most common shape is still the full line to Oberlaa (it only just was)
-  - check that the stops, turning loops, `CUT` (Badner Bahn) and `STOP_ALIAS` still match
-  - check the GTFS licence and credit text again
-
 ## Printing and sharing
 
 - **Print-ready PDFs** of both A1 posters (`oeffis-wien.svg` and `oeffis-wien-farben.svg`): exactly 841 × 594 mm, with the text converted to shapes, so the print shop doesn't need Ubuntu Sans.
-- **A4 test print:** a section of a poster at 100%, to check the text size before printing at A1. Tram names are only 4.7 pt.
-- **PNG of the posters, for Mastodon:** at full size they're 8552 × 6040 px (51.7 megapixels), but on 2026-12-01 Fosstodon allowed at most 33.2. Scale them down, to 6800 × 4800 px for example, and check that the names are still readable.
+- **A4 test print:** the two Schwedenplatz excerpts at 100% are ready (`work/schwedenplatz-a4.pdf` for the red A1 poster, `work/schwedenplatz-bus-a4.pdf` for the A0 bus poster; `scripts/excerpt.py`). Print them to check the text size before printing a poster: tram names are 4.7 pt on A1 and 3.3 pt on A0.
 
 ## Future
 
