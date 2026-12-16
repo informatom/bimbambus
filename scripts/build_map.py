@@ -101,24 +101,40 @@ def parse_args(args):
                 colored="farben" in extra, buses=buses, hints="hints" in extra), Path(args[1])
 
 
-def main():
+def build(spec, osm, after=lambda step, result, ctx: None):
     """Build one map: the steps below, in drawing order (each adds to ctx.svg). Each step takes
     the shared context and the results of the earlier steps it needs, and returns its own result
     (a SimpleNamespace of what later steps use). A step only sets what its map has: on maps without
-    trams, for example, tram_routes() gives empty lines."""
-    spec, osm = parse_args(sys.argv[1:])
+    trams, for example, tram_routes() gives empty lines. after(step, result, ctx) is called after
+    each step (tests/steps.py uses it to check every step)."""
     ctx = setup(spec, osm)
+    after("setup", None, ctx)
     metro = draw_metro(ctx)
+    after("draw_metro", metro, ctx)
     rail_net = draw_rapid(ctx, metro)
+    after("draw_rapid", rail_net, ctx)
     routes = tram_routes(ctx, metro, rail_net)
+    after("tram_routes", routes, ctx)
     bus_net = draw_buses(ctx, metro, rail_net, routes)
+    after("draw_buses", bus_net, ctx)
     tram_drawn = draw_trams(ctx, routes, metro, rail_net)
+    after("draw_trams", tram_drawn, ctx)
     station_set = station_places(ctx, metro, rail_net)
+    after("station_places", station_set, ctx)
     legend = legend_rows(ctx, metro, tram_drawn)
+    after("legend_rows", legend, ctx)
     page = crop(ctx, station_set, routes, bus_net, legend, tram_drawn)
+    after("crop", page, ctx)
     metro_names = metro_labels(ctx, page, station_set, rail_net)
+    after("metro_labels", metro_names, ctx)
     tram_text = tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn, metro, rail_net)
+    after("tram_names", tram_text, ctx)
     finish(ctx, page, tram_text, station_set, legend, metro, metro_names)
+    after("finish", None, ctx)
+
+
+def main():
+    build(*parse_args(sys.argv[1:]))
 
 
 if __name__ == "__main__":

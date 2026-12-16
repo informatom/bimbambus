@@ -7,6 +7,7 @@ picture is what the build would give. Only for trying; the build does this for r
 poster isn't supported (its colour groups come from the build)."""
 import re
 import subprocess
+from pathlib import Path
 import sys
 
 sys.path.insert(0, "scripts")
@@ -43,6 +44,9 @@ m = re.search(r"scale\(([\d.]+)\)", tag)
 k = float(m[1]) if m else 1
 tmp = "work/_legend_try.svg"
 open(tmp, "w").write(s)
-subprocess.run(["python3", "-I", "scripts/tools/crop.py", tmp, out, str(ox), str(oy),
-                str(ox + k * (w + 600)), str(oy + k * (h + 400)), "1400"], check=True)
+try:
+    subprocess.run(["python3", "-I", "scripts/tools/crop.py", tmp, out, str(ox), str(oy),
+                    str(ox + k * (w + 600)), str(oy + k * (h + 400)), "1400"], check=True)
+finally:
+    Path(tmp).unlink()
 print(f"panel {w} x {h} legend units")
