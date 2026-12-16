@@ -1,0 +1,29 @@
+title = "Öffi-Karten Wien"
+language = "de-AT"
+description = "Karten aller Wiener Öffis, gezeichnet von einem Programm: zum Ansehen, Ausdrucken, und wie sie entstanden sind."
+base_url = "https://maps.mittenin.at/"
+mark_external_links = true
+page_width = "extra-wide"
+theme = "custom"
+
+[languages.en]
+title = "Vienna transit maps"
+description = "Maps of all of Vienna's public transport, drawn by a program: to look at, to print, and how they came about."
+
+# The colours of the maps themselves: their pale paper, the bus blue, the tram red
+# and the purple of the city and district boundaries.
+[custom_theme]
+from = "light"
+name = "Stadtplan"
+background = "#f2efe9"
+primary = "#2a52be"
+secondary = "#b48ad0"
+accent = "#c00808"
+neutral = "#2b2a28"
+corners = "soft"
+
+# The font of the maps (Ubuntu Sans, Ubuntu Font Licence), so that the text on the
+# pages looks like the names on the maps. q.e.d. downloads it from Fontsource.
+[fonts]
+text = "Ubuntu Sans"
+headings = "Ubuntu Sans"

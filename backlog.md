@@ -4,7 +4,8 @@ Open items for the Vienna transit maps, as of 2026-12-16. Background and decisio
 
 ## Documentation
 
-- **How the maps came about** (user, 2026-12-16): a short page in `docs/` that tells the story of the design, with a few chosen before/after views rendered from the maps in git, for example mixtures (`72bbbaa`), stripes (`45d1d12`) and own tracks at Währinger Straße, or the Schottentor loops. Not a dump of old previews. The user (2026-12-16): close-ups like the before/after sheets of the line numbers show off how the maps look, and they like it a lot. Worth saying on that page: a few years ago, programmatic map-making was thought almost impossible, especially in a way that looks good; that's one reason why iconic hand-drawn maps, such as New York's or Harry Beck's London Tube map, are still famous: their makers' skill hasn't been beaten.
+- **ki.mittenin.at project page:** drafts in `docs/ki.mittenin.at/` (German, English, and a suggested timeline line); the user is happy with them (2026-12-16). Writing to that site needs the user's go-ahead first (see `docs/README.md`).
+- **maps.mittenin.at** (built 2026-12-16, see CLAUDE.md, Files): the user checks the preview in qed and publishes.
 
 ## Future
 

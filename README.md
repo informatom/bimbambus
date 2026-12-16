@@ -6,11 +6,11 @@ The style follows the [map of the Stuttgart Stadtbahn](https://commons.wikimedia
 
 ## The maps
 
-All maps are in [`output/`](output/), as SVG, and the posters also as print-ready PDF (exact paper size, text converted to shapes).
+All maps are in [`output/`](output/), as SVG and as print-ready PDF (exact paper size, text converted to shapes).
 
 | File | Paper | What's on it |
 |---|---|---|
-| `u-s-wien-a3.svg` | A3 | U-Bahn, S-Bahn and Badner Bahn |
+| `u-s-wien-a3.svg` / `.pdf` | A3 | U-Bahn, S-Bahn and Badner Bahn |
 | `u-s-tram-wien-a1.svg` / `.pdf` | A1 | U-Bahn, S-Bahn, all 29 tram lines (red) and the Badner Bahn, with every stop named |
 | `u-s-tram-wien-a1-farben.svg` / `.pdf` | A1 | the same, with each tram line in its own colour on its own track |
 | `u-s-tram-bus-wien-a0.svg` / `.pdf` | A0 | the A1 map plus all 118 day bus lines (blue) |
@@ -45,7 +45,7 @@ Python 3.12 with shapely 2, pyproj, numpy, scipy, Pillow and requests. Inkscape 
    python3 -I scripts/build_map.py u-s-tram-wien-a1 assets/osm/2026-12-01
    ```
    Each build prints a report: lines, crossings, names that are tight, line numbers that found no room.
-5. **PDF** of a poster: `inkscape output/u-s-tram-wien-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/u-s-tram-wien-a1.pdf`
+5. **PDF** of a poster: `inkscape output/u-s-tram-wien-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/u-s-tram-wien-a1.pdf`. The A3 map's page is cropped to its lines, so `python3 -I scripts/tools/fit_pdf.py output/u-s-wien-a3.svg A3 output/u-s-wien-a3.pdf` puts it on an A3 sheet first.
 
 **Tests:** `python3 -I -m unittest discover -s tests -t .` (about 20 seconds). They check the helpers on small made-up networks and compare every build step of two quick maps with saved fingerprints; `python3 -I tests/steps.py check MAP` does the same for any map.
 
