@@ -3,11 +3,12 @@ import math
 from itertools import combinations
 
 import numpy as np
+import shapely
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
 
 from transit.osm import metres, load, way
-from transit.geometry import smooth, cumulative, left_normal
+from transit.geometry import smooth, cumulative, left_normal, distances, points_along
 from transit.settings import *  # noqa: F403
 from transit import settings as S
 
@@ -16,8 +17,12 @@ def shared_runs(a, b, max_dist=SHARED_DIST, min_length=SHARED_MIN):
     """Stretches (start, end) along a that run close to b."""
     runs, start = [], None
     n = int(a.length // STEP)
+    at = np.arange(n + 1) * STEP
+    d = distances(points_along(a, at), b)
+    for i in np.flatnonzero(np.abs(d - max_dist) < 1e-6):  # too close to the limit to be sure: exactly
+        d[i] = a.interpolate(at[i]).distance(b)
     for i in range(n + 2):
-        near = i <= n and a.interpolate(i * STEP).distance(b) <= max_dist
+        near = i <= n and d[i] <= max_dist
         if near and start is None:
             start = i * STEP
         elif not near and start is not None:
@@ -112,9 +117,14 @@ def tunnel_runs(osm, name, line):
               for e in load(osm, "subway")
               if name in (e["tags"].get("ref"), e["tags"].get("name")) and len(way(e)) >= 2]
     n, flags, unmatched = round(line.length / STEP), [], 0
-    for i in range(n):
-        p = line.interpolate((i + 0.5) / n, normalized=True)
-        dist, tunnel = min((g.distance(p), t) for g, t in tracks)
+    points = shapely.line_interpolate_point(line, (np.arange(n) + 0.5) / n, normalized=True)
+    d = np.array([shapely.distance(points, g) for g, _ in tracks])
+    nearest = d.min(axis=0)
+    # The nearest track's tag; if several are as near, not in a tunnel if one of them isn't.
+    in_tunnel = np.array([t for _, t in tracks])
+    tunnels = ~((d == nearest) & ~in_tunnel[:, None]).any(axis=0)
+    for dist, tunnel in zip(nearest, tunnels):
+        tunnel = bool(tunnel)
         if dist > TUNNEL_MATCH:
             unmatched += 1
             tunnel = flags[-1] if flags else False

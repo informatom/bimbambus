@@ -3,13 +3,14 @@ import math
 import unittest
 
 import numpy as np
+import shapely
 from shapely.geometry import LineString, Point, box
 
 from tests import per_map
 from transit import settings as S
 from transit.colours import darker, from_oklab, lighter, oklab
-from transit.geometry import (cumulative, displace, flag_runs, left_normal, short_pieces, smooth,
-                              smooth_along, turn)
+from transit.geometry import (cumulative, displace, distances, flag_runs, left_normal, overlap_sum, points_along,
+                              short_pieces, smooth, smooth_along, turn)
 from transit.labels import abbreviate, font, split_name, tram_text
 from transit.osm import bus_order, line_order, track_level
 from transit.page import crop_page, roman
@@ -149,6 +150,35 @@ class Geometry(unittest.TestCase):
         self.assertEqual(short_pieces([name]), [name])
         band = LineString([(0, 0), (1000, 0)]).buffer(5)  # a buffered line: its outline in pieces
         self.assertTrue(all(p.geom_type == "LineString" for p in short_pieces([band])))
+
+
+class Distances(unittest.TestCase):
+    """distances() and points_along() replace many single shapely calls: same results."""
+    WIGGLE = LineString([(x, 30 * math.sin(x / 70)) for x in range(0, 2001, 7)])
+
+    def test_same_as_shapely(self):
+        rng = np.random.default_rng(1)
+        xy = rng.uniform([-100, -100], [2100, 100], (500, 2))
+        for geom in (self.WIGGLE, self.WIGGLE.union(LineString([(0, 50), (2000, 50)])),
+                     box(500, -20, 700, 20), Point(1000, 0)):
+            self.assertTrue(np.array_equal(distances(xy, geom), [Point(p).distance(geom) for p in xy]), geom.geom_type)
+
+    def test_empty(self):
+        d = distances([(0, 0)], LineString())
+        self.assertTrue(np.isnan(d[0]))  # as Point(0, 0).distance(LineString())
+
+    def test_overlap_sum(self):
+        rng = np.random.default_rng(2)
+        shapes = np.array([box(x, y, x + w, y + 8) for x, y, w in rng.uniform([0, 0, 5], [500, 500, 60], (300, 3))]
+                          + [Point(250, 250).buffer(30), LineString([(0, 0), (500, 500)]), Point()])
+        bounds = shapely.bounds(shapes)
+        for b in (box(240, 240, 300, 260), box(-100, -100, -50, -50), box(0, 0, 500, 500)):
+            self.assertEqual(overlap_sum(b, shapes, bounds), sum(b.intersection(o).area for o in shapes))
+
+    def test_points_along(self):
+        at = np.arange(0, self.WIGGLE.length, 10.0)
+        exact = np.array([self.WIGGLE.interpolate(x).coords[0] for x in at])
+        self.assertLess(np.abs(points_along(self.WIGGLE, at) - exact).max(), 1e-8)
 
 
 class Colours(unittest.TestCase):

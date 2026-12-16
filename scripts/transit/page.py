@@ -36,9 +36,14 @@ def district_numbers(districts, reach, labels, frame, report):
         boxes = shapely.box(xs - w / 2, ys - h / 2, xs + w / 2, ys + h / 2)
         score = np.where(shapely.contains(part, boxes), shapely.distance(boxes, edge), -np.inf)
         for tree, clear in trees:
-            (k, _), dist = tree.query_nearest(boxes, return_distance=True)
+            # Only boxes that fit, and only as far as could still lower their score.
+            inside = np.flatnonzero(score > -np.inf)
+            if not len(inside):
+                break
+            (k, _), dist = tree.query_nearest(boxes[inside], max_distance=score[inside].max() + clear + 1,
+                                              return_distance=True)
             near = np.full(len(boxes), np.inf)
-            np.minimum.at(near, k, dist)
+            np.minimum.at(near, inside[k], dist)
             score = np.minimum(score, near - clear)
         return score
 

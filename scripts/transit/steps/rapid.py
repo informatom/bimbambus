@@ -7,7 +7,7 @@ from shapely.ops import linemerge, substring, unary_union
 
 from transit import settings as S
 from transit.colours import darker, lighter
-from transit.geometry import cumulative, flag_runs, moved_point
+from transit.geometry import cumulative, distances, flag_runs, moved_point, segment_tree
 from transit.osm import load, load_sbahn, load_tram, track_level, way
 from transit.trams import attach, ease_join, follow, in_parts, move_beside, Tracks, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
@@ -55,9 +55,11 @@ def draw_rapid(ctx, metro):
         # gap, the relations differ a little (some end on a siding).
         open_parts = unary_union([substring(v["real"], a, b) for v in s_lines.values()
                                   for a, b in flag_runs(cumulative(v["real"]), [not f[2] for f in v["flags"]])])
+        open_tree = segment_tree(open_parts)
         for n, v in s_lines.items():
             cum_d = cumulative(v["drawn"])
-            shut = [f[2] and Point(q).distance(open_parts) > S_APART for q, f in zip(v["real"].coords, v["flags"])]
+            far = distances(v["real"].coords, open_parts, open_tree) > S_APART
+            shut = [bool(f[2] and x) for x, f in zip(far, v["flags"])]
             v["tunnels"] = flag_runs(cum_d, [f[0] for f in v["flags"]], MIN_RUN)
             v["closed"] = flag_runs(cum_d, shut)
             report.append(f"  {n} tunnels: {[(round(a), round(b)) for a, b in v['tunnels']]}, "

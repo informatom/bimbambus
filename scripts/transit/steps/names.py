@@ -10,7 +10,7 @@ from shapely.ops import substring, unary_union
 
 from transit import settings as S
 from transit.colours import oklab
-from transit.geometry import heading, turn
+from transit.geometry import heading, overlap_sum, turn
 from transit.labels import font, place_label, place_together, split_name
 from transit.osm import bus_order, line_order, metres
 from transit.trams import crossing_stops
@@ -209,7 +209,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                             m0, m1 = (s0 + k, s0 + k + size_) if along else (s1 - k - size_, s1 - k)
                             k += size_ + gap
                             p0, p1 = edge.interpolate(m0), edge.interpolate(m1)
-                            if max(LineString([p0, p1]).distance(Point(c)) for c in substring(edge, m0, m1).coords) > HINT_BEND:
+                            if shapely.distance(LineString([p0, p1]), shapely.points(substring(edge, m0, m1).coords)).max() > HINT_BEND:
                                 break
                             angle = (math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x)) + (0 if along else 180) + 180) % 360 - 180
                             if abs(angle) > 100:  # upside down
@@ -322,10 +322,11 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                    key=lambda v: box(v[0], v[1], v[0] + w, v[1] + h).distance(q))
                 near = q.buffer(r_ + 2 * w + h) if left else None
                 routes_ = all_routes.intersection(near) if left else all_routes
-                taken_ = [o for o in taken if o.intersects(near)] if left else taken
+                taken_ = np.asarray([o for o in taken if o.intersects(near)] if left else taken, dtype=object)
+                taken_bounds = shapely.bounds(taken_).reshape(-1, 4)
                 for x, y in spots:
                     b = box(x, y, x + w, y + h)
-                    cost = (b.intersection(routes_).area + 3 * sum(b.intersection(o).area for o in taken_)
+                    cost = (b.intersection(routes_).area + 3 * overlap_sum(b, taken_, taken_bounds)
                             + 3 * b.difference(frame).area)
                     if best is None or cost < best[0] - 0.01:
                         best = (cost, x, y, w, h, text, b, split)
@@ -469,9 +470,14 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                     all_dots + [(s, v["marker"]) for s, v in places.items()] + bus_dots, frame)
             named, covered, unclear = [s for s, _ in items], [], []
             name_boxes = [b for *_, b, _ in placed]
+            every_dot = all_dots + bus_dots
+            dot_tree = shapely.STRtree([q for _, q in every_dot])
             for (_, c), (s, *_, b, _) in zip(items, placed):  # in the same order; names can repeat
                 own = min(b.distance(q) for q in c)
-                other = min(((b.distance(q), n) for n, q in all_dots + bus_dots if n != s), default=(math.inf, ""))
+                # Only stops about as close as its own can count (the index finds them, then exactly).
+                near_ = dot_tree.query(b, predicate="dwithin", distance=own + 2)
+                other = min(((b.distance(q), n) for n, q in (every_dot[i] for i in sorted(near_)) if n != s),
+                            default=(math.inf, ""))
                 if other[0] < own + 1:
                     unclear.append(f"{s} ({own:.0f} px, {other[1]} {other[0]:.0f} px)")
             report.append(f"names closer to another stop: {unclear or 'none'}")

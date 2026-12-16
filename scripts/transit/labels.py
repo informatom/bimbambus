@@ -55,6 +55,11 @@ def place_label(marker, lines, size, bold, route, taken, frame, others, left_onl
     near = box(mx0 - 500, my0 - 200, mx1 + 500, my1 + 200)
     route = route.intersection(near)
     taken = [o for o in taken if o.intersects(near)]
+    if len(others):  # stations further than any position could reach add nothing
+        r = max(gaps) + w + h + OTHER_CLEAR
+        ob = shapely.bounds(np.asarray(others, dtype=object))
+        reach = (ob[:, 0] <= mx1 + r) & (ob[:, 2] >= mx0 - r) & (ob[:, 1] <= my1 + r) & (ob[:, 3] >= my0 - r)
+        others = [o for o, k in zip(others, reach) if k]
     x, y, hw, hh = (mx0 + mx1) / 2, (my0 + my1) / 2, (mx1 - mx0) / 2, (my1 - my0) / 2
     best = None
     for gap in gaps:

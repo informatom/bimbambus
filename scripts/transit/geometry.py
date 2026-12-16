@@ -2,6 +2,7 @@
 import math
 
 import numpy as np
+import shapely
 from shapely.geometry import LineString
 
 from transit.settings import *  # noqa: F403
@@ -17,6 +18,47 @@ def smooth(pts, sigma=None, step=STEP):
         w = [math.exp(-0.5 * (j * step / sigma) ** 2) for j in range(-k, k + 1)]
         out.append(tuple(sum(a * pts[i + j][c] for a, j in zip(w, range(-k, k + 1))) / sum(w) for c in (0, 1)))
     return LineString(out)
+
+
+def segment_tree(geom):
+    """An index of the geometry's pieces, with lines cut into their segments, so that
+    the distance from many points to it is fast: the distance to a line is the
+    smallest distance to one of its segments, exactly as shapely computes it."""
+    pieces = []
+    for g in shapely.get_parts(geom):
+        if g.geom_type == "LineString":
+            xy = shapely.get_coordinates(g)
+            pieces += list(shapely.linestrings(np.stack([xy[:-1], xy[1:]], axis=1)))
+        else:
+            pieces.append(g)  # points and areas as they are (inside an area, the distance is 0)
+    return shapely.STRtree(pieces)
+
+
+def distances(xy, geom, tree=None):
+    """The distance from each point (rows of xy) to the geometry, the same as
+    Point(p).distance(geom), but in one go."""
+    points = shapely.points(np.asarray(xy, float))
+    if geom.is_empty:
+        return np.full(len(points), np.nan)
+    idx, d = (tree or segment_tree(geom)).query_nearest(points, return_distance=True, all_matches=False)
+    out = np.full(len(points), np.inf)
+    out[idx[0]] = d
+    return out
+
+
+def overlap_sum(b, shapes, bounds):
+    """sum(b.intersection(o).area for o in shapes), the same number, but only for the
+    shapes whose box meets b's: the others add 0. shapes: an array, bounds: shapely.bounds(shapes)."""
+    x0, y0, x1, y1 = b.bounds
+    hit = np.flatnonzero((bounds[:, 0] <= x1) & (bounds[:, 2] >= x0) & (bounds[:, 1] <= y1) & (bounds[:, 3] >= y0))
+    return sum(shapely.area(shapely.intersection(b, shapes[hit])).tolist()) if len(hit) else 0
+
+
+def points_along(line, at):
+    """The points at these distances along the line, as an array. Within about 1e-9 m
+    of line.interpolate(), but without walking along the line for each point."""
+    xy, cum = np.array(line.coords), cumulative(line)
+    return np.column_stack([np.interp(at, cum, xy[:, 0]), np.interp(at, cum, xy[:, 1])])
 
 
 def cumulative(line):

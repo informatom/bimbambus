@@ -42,16 +42,18 @@ python3 -I scripts/build_map.py U4 assets/osm/2026-12-01  # test map of one line
 python3 -I scripts/build_map.py ubahn assets/osm/2026-12-01    # U-Bahn only, writes work/ubahn-wien.svg (to check, see below)
 python3 -I scripts/extract_sbahn.py assets/osm/2026-12-01  # S-Bahn from OSM; writes work/lines/S*.json
 python3 -I scripts/extract_line.py trams BB                # (only BB is needed here)
-python3 -I scripts/build_map.py schnell assets/osm/2026-12-01  # about 1 min; writes output/schnellverbindungen-wien.svg
+python3 -I scripts/build_map.py schnell assets/osm/2026-12-01  # about 40 s; writes output/schnellverbindungen-wien.svg
 ```
 
 **Map types** (since 2026-12-12): each finished map is an entry in `MAPS` in `build_map.py` (`ubahn`, `schnell`, `oeffis`, `oeffis-farben`, `bus`), with its lines, types of transport, page (`POSTERS`) and output file. The first argument is its name. The old form (lines, OSM folder, `parallel`, trams or `schnell`, page such as `a1`, `farben`) still works, but only for test maps, which always go to `work/`. A new map is a new entry; settings that differ between maps go into `Spec`, not into argument positions.
 
-**Tests** (since 2026-12-16; user: building whole maps to check every change is "development like in the 80ies"): `python3 -I -m unittest discover -s tests -t .` (about 36 s; Python's own `unittest`, nothing to install).
+**Tests** (since 2026-12-16; user: building whole maps to check every change is "development like in the 80ies"): `python3 -I -m unittest discover -s tests -t .` (about 20 s; Python's own `unittest`, nothing to install).
 - `tests/test_helpers.py`: the helpers in `scripts/transit/` with small made-up inputs (0.1 s): geometry, colours, abbreviations and splitting names, Roman numerals, line order, OSM levels, `crop_page()`.
 - `tests/test_lines.py`: the larger helpers on small made-up networks in metres or px (0.6 s): `shared_runs()`, `join_shared()` (parallel, stripes, `BESIDE`), `move_beside()`, `follow()`, `attach()`, `turning_loop()` and `split_point()` (tracks given as OSM ways, with a surface and a tunnel loop at one place, as at Schottentor), `own_tracks()` (two lines side by side, and swapping once), `place_label()` and `place_together()`. Each test was checked by breaking its helper on purpose; the one change not caught is the 10x weight of overlapping names in `place_together()`, as the spacing between names keeps them apart there too.
 - `tests/test_steps.py`: every step of the quick maps (`ubahn`, `trams-a3`: the A3 tram test map) against saved fingerprints in `tests/data/steps-<map>.json` (`tests/steps.py`: after each step, a hash of each field of its result, of the context and of the SVG so far; `build()` in `build_map.py` calls a hook after each step). A failure names the first step and the fields that changed. The test maps go to `work/test-<map>.svg`, never to `output/`.
 - After a change you meant: look at the map, then `python3 -I tests/steps.py update [MAP ...]`. `python3 -I tests/steps.py check MAP` checks one map, also the slow ones (`schnell`, `oeffis`, `oeffis-farben`, `bus`; their fingerprints were saved on 2026-12-16 from builds identical to `output/`).
+
+**Speed** (2026-12-16): profiled with `cProfile` (a small script that runs `build()` with a timer as its step hook). Nearly all the time was inside shapely, not in Python: the same question asked hundreds of thousands of times, one point or one box at a time, against a whole line or every name so far. Asked in one go with an index, it gives exactly the same numbers: `distances()` (point to geometry, via `segment_tree()`), `points_along()` (only where a tiny difference can't matter: `shared_runs()` recomputes points within 1e-6 m of its limit exactly) and `overlap_sum()` (only shapes whose box meets). Every map stayed byte-identical. Bus poster 8 min to 3.5, red poster 2.5 to 1.5, colour poster 3.5 to 1.5, A3 1 min to 40 s, tests 36 to 20 s. Rust (installed on the host) was considered (user's idea): the time was in GEOS, which is already C++, so a port would only help in pure Python loops; see backlog.
 
 `scripts/check_subway_shapes.py` compares the lines' shapes and checks U4's stops.
 
@@ -130,7 +132,7 @@ Settings are in `scripts/transit/settings.py`, the steps in the modules beside i
 - **Rule (user): on the posters, colours of trams may be close to those of the wider U-Bahn and S-Bahn lines.** Don't change tram colours because of that, for example the tram blue next to the S-Bahn blue.
 - 14 tram names are no longer repeated because an S-Bahn station shows them (such as Rennweg, Franz-Josefs-Bahnhof, Quartier Belvedere). Result: 315 names placed together, 65 shown by U-Bahn or S-Bahn stations, 57 cross a line; the same two imperfect names as before.
 - "GERSTHOF" is at the bottom left of its station (`POSTER_LABEL_AT`): on the left (colour poster), it pushed "Schöffelg." onto the line and the Alsegger Str. stop.
-- The A1 builds now take about 2 minutes (red) and 3.5 minutes (colour).
+- The A1 builds now take about 1.5 minutes each (red and colour; 2026-12-16, see Speed).
 
 ## Bus poster (A0, 2026-12-12)
 
@@ -158,7 +160,7 @@ Settings are in `scripts/transit/settings.py`, the steps in the modules beside i
 
 ```sh
 python3 -I scripts/extract_line.py buses                  # about 15 s; 118 day lines on REF_DATE, writes work/lines/13A.json etc.
-python3 -I scripts/build_map.py bus assets/osm/2026-12-01  # about 6 min; writes output/oeffis-bus-wien.svg (A0)
+python3 -I scripts/build_map.py bus assets/osm/2026-12-01  # about 3.5 min; writes output/oeffis-bus-wien.svg (A0)
 ```
 
 **How it's drawn (Claude's choices so far, not yet confirmed by the user):**
@@ -191,7 +193,7 @@ python3 -I scripts/build_map.py bus assets/osm/2026-12-01  # about 6 min; writes
 
 ```sh
 python3 -I scripts/extract_line.py trams BB
-python3 -I scripts/build_map.py oeffis assets/osm/2026-12-01   # about 2 min; writes output/oeffis-wien.svg
+python3 -I scripts/build_map.py oeffis assets/osm/2026-12-01   # about 1.5 min; writes output/oeffis-wien.svg
 ```
 
 **Page:** 841 × 594 mm (8552 × 6040 units), with the city twice as large as on A3 (0.26 px per m). On paper, U-Bahn names are 4.7 pt and U-Bahn ends 7.0 pt, and tram ends are 5.3 pt. Tram lines are 0.54 mm wide and U-Bahn lines 1.18 mm. The legend, scale bar and credits have the same size in px as on A3 (since 2026-12-16, see Page; before, twice as large). These sizes are from before the crop, which makes them 1.19x larger. `a1` also halves the smoothing and `BESIDE_DIST`, and gives a more detailed background. **After every change, check that the U-Bahn-only map is still identical** (see All tram maps). A3 tram test maps have changed since `3c06f62`, because they now have loops and the new capitals.
@@ -225,7 +227,7 @@ python3 -I scripts/build_map.py oeffis assets/osm/2026-12-01   # about 2 min; wr
 **The user's idea:** colour tram lines in groups, Stuttgart style. It's a separate poster: **both posters stay**, the red one (`oeffis-wien.svg`) and the colour one (`oeffis-wien-farben.svg`), as the user decided. The user first wanted the mixture of the lines' colours on shared track. **After seeing it, they switched to stripes** ("I declare failure on my idea of mixed hues"). The colour poster with mixtures is in commit `72bbbaa`.
 
 ```sh
-python3 -I scripts/build_map.py oeffis-farben assets/osm/2026-12-01   # about 3.5 min; writes output/oeffis-wien-farben.svg
+python3 -I scripts/build_map.py oeffis-farben assets/osm/2026-12-01   # about 1.5 min; writes output/oeffis-wien-farben.svg
 ```
 
 - **Own tracks (user, 2026-12-02):** no shared track and no stripes on the colour poster. Every tram line, and the Badner Bahn, has its own track beside the others. **Stops on shared track are one white bar across all lines that stop there. Lines are thinner: 0.39 mm with their outline** (`OWN_W`, `OWN_CASING_W`; the user asked for about 0.40 mm, so five lines are about 2 mm). This version replaces the striped one, which is in commit `45d1d12`.
@@ -267,7 +269,7 @@ The A3 test map still works (checked 2026-12-16, about 20 s), so it's the quicke
 
 Only the map types in `MAPS` write to `output/`. `all` and both posters stand for `FINAL_TRAMS`, so update that list if the lines change. Any other selection is a test and goes to `work/`.
 
-- **The U-Bahn must not change:** without trams, the script must still produce exactly the same map as the reference: build `ubahn` (it writes `work/ubahn-wien.svg`) and `cmp` it with `work/ubahn-wien-ref-2026-12-14.svg`. Until 2026-12-15, the reference was `output/ubahn-wien.svg` in commit `53de570`; the new feed's stop coordinates moved Aspern Nord by 4 px and Thaliastraße by 2 px, so the reference is now the `ubahn` build with the feed of 2026-12-14. If it's lost, build `ubahn` from the commit that switched to that feed. Check this after every change, and also that the maps in `output/` are unchanged (`git diff --quiet output/`; the bus poster takes 6 minutes, so only build it when bus or poster code changed). Trams are placed around the U-Bahn's lines, names and badges.
+- **The U-Bahn must not change:** without trams, the script must still produce exactly the same map as the reference: build `ubahn` (it writes `work/ubahn-wien.svg`) and `cmp` it with `work/ubahn-wien-ref-2026-12-14.svg`. Until 2026-12-15, the reference was `output/ubahn-wien.svg` in commit `53de570`; the new feed's stop coordinates moved Aspern Nord by 4 px and Thaliastraße by 2 px, so the reference is now the `ubahn` build with the feed of 2026-12-14. If it's lost, build `ubahn` from the commit that switched to that feed. Check this after every change, and also that the maps in `output/` are unchanged (`git diff --quiet output/`; the bus poster takes 3.5 minutes, so only build it when bus or poster code changed). Trams are placed around the U-Bahn's lines, names and badges.
 - **Stops depend on the date:** trams use only the trips on `REF_DATE` (2027-01-12; with the old feed 2026-11-10). On the dates checked, line 1 stopped at Parlament in March and June 2026, but not from mid-September on. The U-Bahn still uses the whole feed.
 - **Directions on different streets:** they're only averaged where they're at most 25 m apart. Elsewhere, the line follows direction 0. If direction 1 takes another route for at least 150 m, it's drawn as well.
 - **Beside the U-Bahn:** where a tram would cover a U-Bahn line for at least 300 m, only the tram is moved beside it.
@@ -364,7 +366,7 @@ The first three rules are carried over from `../vienna`, where the user set them
 - **Don't install compilers or build tools on the host**, not even via pip or a venv. Use ready-made programs in Docker where possible, and ask before compiling anything.
 - Also ask before large downloads, such as a full OSM extract of Austria. Say how big they are.
 
-- **Think before running a full map build** (user, 2026-12-03): is it really needed? To fix one place, test only the lines involved (for own tracks: `scripts/tools/own/capture.py` saves the input once, then run `own_tracks()` on just those lines). Build the whole map once at the end, to check. Before any run over a minute, say what runs and how long it takes. **Fix problems one at a time** (user): look only at the next one, fix it, then see what's left; no sheets of all cases first. A3 takes about 1 minute, the red poster 2 and the colour poster 3. **Tests first** (user, 2026-12-16): after a change, run the tests (35 s; they include the quick check maps) on their own first, and start the long builds (posters) only once they pass; don't run them alongside the long builds, and don't build a check map that isn't needed as a gate. Write a test for a new helper or a bug that a test would have caught.
+- **Think before running a full map build** (user, 2026-12-03): is it really needed? To fix one place, test only the lines involved (for own tracks: `scripts/tools/own/capture.py` saves the input once, then run `own_tracks()` on just those lines). Build the whole map once at the end, to check. Before any run over a minute, say what runs and how long it takes. **Fix problems one at a time** (user): look only at the next one, fix it, then see what's left; no sheets of all cases first. A3 takes about 40 s, the red and the colour poster 1.5 minutes each and the bus poster 3.5. **Tests first** (user, 2026-12-16): after a change, run the tests (20 s; they include the quick check maps) on their own first, and start the long builds (posters) only once they pass; don't run them alongside the long builds, and don't build a check map that isn't needed as a gate. Write a test for a new helper or a bug that a test would have caught.
 
 When working with the user:
 - They know Vienna's network in detail and spot map errors by eye. Treat their facts about the network as reliable.
