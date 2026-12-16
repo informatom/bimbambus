@@ -12,11 +12,12 @@ def patch(src, old, new):
 from itertools import combinations
 import numpy as np
 spec = importlib.util.spec_from_file_location("bm", "scripts/build_map.py"); bm = importlib.util.module_from_spec(spec); spec.loader.exec_module(bm)
-bm.PX_PER_M *= bm.POSTERS["A1"][1]  # as main() sets it for the poster
+own = inspect.getmodule(bm.own_tracks)  # transit.own: the patched copy runs with its names
+own.S.PX_PER_M *= bm.POSTERS["A1"][1]  # as main() sets it for the poster
 src = inspect.getsource(bm.own_tracks)
 src = patch(src, "    return moved, new_flags, beside, together, stop_points, twice",
                   "    return moved, new_flags, beside, together, stop_points, twice, runs")
-ns = dict(vars(bm))
+ns = dict(vars(own))
 exec(src, ns)
 args = pickle.load(open("work/own/own_input.pkl", "rb"))
 moved, flags, beside, together, stop_points, twice, runs = ns["own_tracks"](*args)

@@ -11,7 +11,8 @@ def patch(src, old, new):
 
 from itertools import combinations
 spec = importlib.util.spec_from_file_location("bm", "scripts/build_map.py"); bm = importlib.util.module_from_spec(spec); spec.loader.exec_module(bm)
-bm.PX_PER_M *= bm.POSTERS["A1"][1]  # as main() sets it for the poster
+own = inspect.getmodule(bm.own_tracks)  # transit.own: the patched copy runs with its names
+own.S.PX_PER_M *= bm.POSTERS["A1"][1]  # as main() sets it for the poster
 src = patch(inspect.getsource(bm.own_tracks),
     "    return moved, new_flags, beside, together, stop_points, twice",
     "    return moved, new_flags, beside, together, stop_points, twice, runs")
@@ -20,7 +21,7 @@ src = patch(src, """        da, db = leaving(a, b, v, ahead), leaving(b, a, v, a
                   "lat", round(near[v][b][4], 1), "b piece", near[v][b][0],
                   "leave a", leaving(a, b, v, ahead), "leave b", leaving(b, a, v, ahead))
         da, db = leaving(a, b, v, ahead), leaving(b, a, v, ahead)  # one of them ends here""")
-ns = dict(vars(bm)); ns["DBG"] = set(sys.argv[1:3]) if "--dbg" in sys.argv else set()
+ns = dict(vars(own)); ns["DBG"] = set(sys.argv[1:3]) if "--dbg" in sys.argv else set()
 exec(src, ns)
 tram_lines, tram_flags, order, metros = pickle.load(open("work/own/own_input.pkl", "rb"))
 lines = [n for n in order if n in sys.argv[1:]]

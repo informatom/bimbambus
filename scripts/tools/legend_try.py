@@ -11,16 +11,17 @@ import sys
 
 sys.path.insert(0, "scripts")
 import build_map as bm
+from transit import settings as S  # the settings that differ between maps
 
 kind, out = sys.argv[1], sys.argv[2]
 svg = {"schnell": "output/schnellverbindungen-wien.svg", "oeffis": "output/oeffis-wien.svg",
        "bus": "output/oeffis-bus-wien.svg"}[kind]
 if kind == "schnell":
-    bm.SHORT_GASSE = bm.SHORT_PLATZ = True
-    bm.TRAM_W, bm.TRAM_CASING_W = bm.RAPID_BB_W, bm.RAPID_BB_CASING_W
+    S.SHORT_GASSE = S.SHORT_PLATZ = True
+    S.TRAM_W, S.TRAM_CASING_W = bm.RAPID_BB_W, bm.RAPID_BB_CASING_W
 else:
-    bm.TRAM_END_SIZE, bm.TRAM_NAME_SIZE, bm.TRAM_NUMBER_SIZE = bm.POSTER_TRAM_SIZES
-    bm.SHORT_GASSE = True
+    S.TRAM_END_SIZE, S.TRAM_NAME_SIZE, S.TRAM_NUMBER_SIZE = bm.POSTER_TRAM_SIZES
+    S.SHORT_GASSE = True
 rows = [("U1", "#E3000F", bm.CASING["U1"], "U1  Oberlaa – Leopoldau"),
         ("U2", "#A862A4", bm.CASING["U2"], "U2  Seestadt – Karlsplatz"),
         ("U3", "#EF7C00", bm.CASING["U3"], "U3  Ottakring – Simmering"),
