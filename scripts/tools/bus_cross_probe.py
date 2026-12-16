@@ -1,21 +1,23 @@
 """Where bus lines cross the S-Bahn (real routes), with what OSM says about the railway
 and the road there. Run from the project folder: python3 -I scripts/tools/bus_cross_probe.py (about 10 s)"""
-import importlib.util
+import sys
 from pathlib import Path
 
 import numpy as np
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
-spec = importlib.util.spec_from_file_location("bm", "scripts/build_map.py")
-bm = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(bm)
+sys.path.insert(0, "scripts")
+from pyproj import Transformer  # noqa: E402
+from transit.osm import all_buses, area, bus_order, cut_at_city, load, load_sbahn, load_tram, track_level, way  # noqa: E402
+from transit.settings import BUS_EXIT, S_LINES  # noqa: E402
+from transit.trams import tram_route  # noqa: E402
 osm = Path("assets/osm/2026-12-01")
-city = bm.area(bm.load(osm, "boundary")[0])
+city = area(load(osm, "boundary")[0])
 
 
 def ways(name):
-    out = [(LineString(bm.way(e)), e["tags"]) for e in bm.load(osm, name) if len(bm.way(e)) >= 2]
+    out = [(LineString(way(e)), e["tags"]) for e in load(osm, name) if len(way(e)) >= 2]
     return out, STRtree([g for g, _ in out])
 
 
@@ -32,15 +34,15 @@ def describe(tags):
     return ",".join(f"{k}={tags[k]}" for k in keys) or "-"
 
 
-s_lines = {n: bm.load_sbahn(n, city) for n in bm.S_LINES}
+s_lines = {n: load_sbahn(n, city) for n in S_LINES}
 found = {}
-for n in bm.all_buses():
-    data = bm.load_tram(n)
-    if n in bm.BUS_EXIT:
-        bm.cut_at_city(data, city)
-    line, branches, _ = bm.tram_route(data, None, n)
+for n in all_buses():
+    data = load_tram(n)
+    if n in BUS_EXIT:
+        cut_at_city(data, city)
+    line, branches, _ = tram_route(data, None, n)
     for g in [line, *branches]:
-        for m in bm.S_LINES:
+        for m in S_LINES:
             v = s_lines[m]
             x = g.intersection(v["line"])
             for q in [] if x.is_empty else [c.centroid for c in getattr(x, "geoms", [x])]:
@@ -54,7 +56,7 @@ for n in bm.all_buses():
                 found[key]["lines"].append(g)
 
 def level(tags):
-    return bm.track_level(tags)
+    return track_level(tags)
 
 
 def decide(c):
@@ -84,8 +86,8 @@ for k, c in sorted(found.items(), key=lambda kv: (kv[1]["stop"], kv[0])):
     q = c["q"]
     rail = sorted({describe(t) for _, t in near(rail_tree, rails, q, 20)})
     road = sorted({f"{t.get('highway')}:{describe(t)}" for g, t in near(road_tree, roads, q, 15)})
-    lon, lat = bm.Transformer.from_crs(31256, 4326, always_xy=True).transform(q.x, q.y)
+    lon, lat = Transformer.from_crs(31256, 4326, always_xy=True).transform(q.x, q.y)
     print(f"{c['top'] or '??':<4}{c['why']:<38}{c['stop'][5:] if c['stop'].startswith('Wien ') else c['stop']:<22} {c['s']:<4} level {c['level']:>2}  "
-          f"buses {','.join(sorted(c['buses'], key=bm.bus_order)):<16} rail {rail}  road {road}  "
+          f"buses {','.join(sorted(c['buses'], key=bus_order)):<16} rail {rail}  road {road}  "
           f"({lat:.5f},{lon:.5f})")
 print(len(found), "crossings")

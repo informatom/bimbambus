@@ -10,10 +10,10 @@ def patch(src, old, new):
 
 
 from itertools import combinations
-spec = importlib.util.spec_from_file_location("bm", "scripts/build_map.py"); bm = importlib.util.module_from_spec(spec); spec.loader.exec_module(bm)
-own = inspect.getmodule(bm.own_tracks)  # transit.own: the patched copy runs with its names
-own.S.PX_PER_M *= bm.POSTERS["A1"][1]  # as main() sets it for the poster
-src = patch(inspect.getsource(bm.own_tracks),
+sys.path.insert(0, "scripts")
+import transit.own as own  # the patched copy runs with its names
+own.S.PX_PER_M *= own.POSTERS["A1"][1]  # as main() sets it for the poster
+src = patch(inspect.getsource(own.own_tracks),
     "    return moved, new_flags, beside, together, stop_points, twice",
     "    return moved, new_flags, beside, together, stop_points, twice, runs")
 src = patch(src, """        da, db = leaving(a, b, v, ahead), leaving(b, a, v, ahead)  # one of them ends here""", """        if {a, b} == DBG:

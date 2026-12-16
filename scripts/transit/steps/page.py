@@ -1,0 +1,123 @@
+"""Steps for the legend and the cropped page."""
+import math
+from types import SimpleNamespace
+
+from shapely.geometry import LineString, Point, box
+from shapely.ops import unary_union
+
+from transit import settings as S
+from transit.colours import darker, lighter
+from transit.labels import font
+from transit.osm import line_order
+from transit.page import crop_page, full_legend
+from transit.settings import *  # noqa: F403
+
+
+def legend_rows(ctx, metro, tram_drawn):
+    """The legend: its rows and title, and its size (the page is cropped around it)."""
+    names, rapid, trams, sbahn, buses, color, colored, tint, spec = ctx.names, ctx.rapid, ctx.trams, ctx.sbahn, ctx.buses, ctx.color, ctx.colored, ctx.tint, ctx.spec
+    stops = metro.stops
+    tram_tint, bb_tint = tram_drawn.tram_tint, tram_drawn.bb_tint
+    legend_svg = None  # only set for some maps
+    listed = sorted(names)  # names itself is in drawing order
+    # The legend, here because the page is cropped around it and names keep clear of it.
+    title = f"U-Bahn-Linie {names[0]}" if len(names) == 1 else \
+        "U-Bahn-Linien " + ", ".join(listed[:-1]) + " und " + listed[-1]
+    if rapid:
+        title = "U-Bahn, S-Bahn und Badner Bahn"
+    if trams:
+        title = "U-Bahn, Straßenbahn und Badner Bahn" if "BB" in trams else "U-Bahn und Straßenbahn"
+    if trams and sbahn:
+        title = "U-Bahn, S-Bahn, Straßenbahn und Badner Bahn"
+    if trams and sbahn and buses:
+        title = "U-Bahn, S-Bahn, Straßenbahn, Bus und Badner Bahn"
+    title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
+    rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
+    if trams:
+        red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
+        few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
+        if red_lines:
+            rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
+        groups_ = []
+        for group in [{n: c for n, c in colored.items() if c == col} for col in OWN_PALETTE] if colored else []:
+            order = sorted(set(group) & set(trams), key=line_order)
+            if order:
+                groups_.append(([group[n] for n in order], [darker(group[n]) for n in order], ", ".join(order)))
+        if groups_:  # many colours: in two columns, under one heading
+            rows.append(([], [], "Straßenbahn"))
+            rows += [(*a, b) if b else a for a, b in zip(groups_[::2], groups_[1::2] + [None])]
+        if "BB" in trams:
+            rows.append(([BB_COLOR], [BB_CASING], "Badner Bahn (BB)"))
+    if buses:
+        rows.append(([BUS_COLOR], [BUS_CASING], f"Bus ({len(buses)} Linien)" if len(buses) > 8 else "Bus " + ", ".join(buses)))
+    rapid_rows = [(S_PINK, "S-Bahn-Stammstrecke"), (S_GREEN, "S45  Handelskai – Hütteldorf"), (S_BLUE, "S-Bahn")]
+    if sbahn:
+        rows[len(listed):len(listed)] = [([c], [darker(c)], text) for c, text in rapid_rows]
+    if rapid:
+        rows.append(([BB_COLOR], [BB_CASING], "Badner Bahn (BB)"))
+    rows.append(([tint[n] for n in listed] + ([lighter(c) for c, _ in rapid_rows] if sbahn else [])
+                 + ([tram_tint] if trams else []) + ([bb_tint] if "BB" in trams else [])
+                 + ([lighter(BB_COLOR)] if rapid else []),
+                 [CASING[n] for n in listed] + ([darker(c) for c, _ in rapid_rows] if sbahn else [])
+                 + ([TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
+                 + ([BB_CASING] if rapid else []), "im Tunnel"))
+    legend_w, legend_h = 640, 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
+    if spec.full_legend:  # each map with only what it shows (user, 2026-12-15)
+        legend_svg, legend_w, legend_h = full_legend(
+            title, [(n, color[n], CASING[n], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed],
+            LEGEND_STAND, sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
+            colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
+            short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße")
+        legend_h -= 50  # like the old panel's height, which starts at 50
+    return SimpleNamespace(legend_h=legend_h, legend_svg=legend_svg, legend_w=legend_w, listed=listed, rows=rows, title=title, title_size=title_size)
+
+
+
+def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
+    """The page cropped to the lines and stops (crop_page), and the frame names stay in."""
+    px, spec, frame_scale, page_mm, report, width, height, sbahn, poster, trams, buses = ctx.px, ctx.spec, ctx.frame_scale, ctx.page_mm, ctx.report, ctx.width, ctx.height, ctx.sbahn, ctx.poster, ctx.trams, ctx.buses
+    route, places, bb_marks, metro_places, merged, bb_dots = station_set.route, station_set.places, station_set.bb_marks, station_set.metro_places, station_set.merged, station_set.bb_dots
+    tram_lines, tram_points = routes.tram_lines, routes.tram_points
+    bus_lines, bus_points = bus_net.bus_lines, bus_net.bus_points
+    legend_w, legend_h = legend.legend_w, legend.legend_h
+    all_pieces = tram_drawn.all_pieces
+    # The page, cropped to the lines and stops instead of the city (user, 2026-12-16: printed,
+    # the text was too small), so that everything is larger on the same paper. The legend
+    # (top left) and the scale bar (bottom right) need a corner clear of lines and stops: the
+    # page grows to the left and up, or to the right and down, as little as it can for them.
+    ox, oy, name_boxes = 0, 0, []
+    reach = ([route] + [LineString([px(q) for q in g.coords]) for pieces in list(tram_lines.values()) + list(bus_lines.values())
+                        for _, g in pieces]
+             + [v["marker"] for v in places.values()] + bb_marks
+             + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
+    if spec.crop:
+        ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * S.PX_PER_M,
+                                          report, width, height)
+    legend_box = box(ox, oy, ox + (legend_w + 80) * frame_scale, oy + (legend_h + 70) * frame_scale)
+    frame = box(ox, oy, ox + width, oy + height)
+    if spec.crop:  # names keep clear of the legend too
+        frame = frame.difference(legend_box)
+    if sbahn:  # to check: other stations close to a U-Bahn station
+        for s, v in places.items():
+            if s not in metro_places:
+                for m in metro_places:
+                    d = min(math.dist(a, b) for a in v["points"] for b in places[m]["points"]) / S.PX_PER_M
+                    if d < RAPID_CHECK:
+                        merged.append(f"NOT merged: {s} is {d:.0f} m from {m}")
+        for s, q in bb_dots:
+            if any(s in v["names"] for v in places.values()):
+                continue
+            for m in metro_places:
+                d = min(math.dist(px((q.x, q.y)), b) for b in places[m]["points"]) / S.PX_PER_M
+                if d < RAPID_CHECK:
+                    merged.append(f"NOT merged: {s} (BB) is {d:.0f} m from {m}")
+    if poster and trams:
+        route = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(S.TRAM_CASING_W / 2 + 1)
+                                       for _, g in all_pieces])
+    bus_route = unary_union([LineString([px(q) for q in g.coords]).buffer(BUS_CASING_W / 2 + 1)
+                             for pieces in bus_lines.values() for _, g in pieces])
+    if buses:  # names of U-Bahn stations avoid them too
+        route = unary_union([route, bus_route])
+    ctx.height = height
+    ctx.width = width
+    return SimpleNamespace(frame=frame, legend_box=legend_box, name_boxes=name_boxes, ox=ox, oy=oy, reach=reach, route=route)

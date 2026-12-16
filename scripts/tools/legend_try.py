@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, "scripts")
 import build_map as bm
 from transit import settings as S  # the settings that differ between maps
+from transit.page import full_legend
 
 kind, out = sys.argv[1], sys.argv[2]
 svg = {"schnell": "output/schnellverbindungen-wien.svg", "oeffis": "output/oeffis-wien.svg",
@@ -32,7 +33,7 @@ title = {"schnell": "U-Bahn, S-Bahn und Badner Bahn", "oeffis": "U-Bahn, S-Bahn,
 args = {"schnell": dict(rapid=True, caps=False, short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße"),
         "oeffis": dict(trams=sum(t != "BB" for t in bm.FINAL_TRAMS), hints=True),
         "bus": dict(trams=sum(t != "BB" for t in bm.FINAL_TRAMS), buses=118, hints=True)}[kind]
-body, w, h = bm.full_legend(title, rows, bm.LEGEND_STAND, **args)
+body, w, h = full_legend(title, rows, bm.LEGEND_STAND, **args)
 s = open(svg).read()
 i, j = s.index('<g id="legend"'), s.index('<g id="scale"')
 tag = re.match(r'<g id="legend"[^>]*>', s[i:])[0]
