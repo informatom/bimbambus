@@ -2,6 +2,7 @@
 
     python3 -I scripts/tools/qed_mcp.py SITE TOOL '{"arg": "value"}'   one tool call, prints its answer
     python3 -I scripts/tools/qed_mcp.py SITE edit PAGE_FILE EDITS.json   read_page, replace, write_page
+    python3 -I scripts/tools/qed_mcp.py SITE put PAGE_FILE LOCAL_FILE    the whole page anew (a new one, or a draft translation)
 
 EDITS.json is a list of [old, new] pairs; each old text must occur exactly once in the page
 as it is now (read from qed, so changes made in the app meanwhile are kept), else nothing is
@@ -60,6 +61,10 @@ def main():
                 sys.exit(f"{page}: found {text.count(old)} times, nothing written: {old[:60]!r}")
             text = text.replace(old, new)
         print(c.call("write_page", {"file": page, "text": text, "stamp": stamp.group(1)}))
+    elif tool == "put":
+        page, local = rest
+        stamp = re.match(r"stamp: (\S+)", c.call("read_page", {"file": page})).group(1)
+        print(c.call("write_page", {"file": page, "text": open(local, encoding="utf-8").read(), "stamp": stamp}))
     else:
         print(c.call(tool, json.loads(rest[0]) if rest else {}))
 

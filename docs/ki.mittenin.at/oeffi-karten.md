@@ -2,7 +2,7 @@
 title = "Öffi-Karten für Wien"
 description = "Wiens U-Bahn, S-Bahn, Straßenbahn und Busse als Karten im Stil einer handgezeichneten Netzkarte – ganz von einem Programm gemacht, aus offenen Daten, mit KI-Unterstützung an acht Arbeitstagen."
 summary = "Karten aller Wiener Öffis, die aussehen wie von Hand gezeichnet. Gemacht hat sie ein Programm, aus offenen Daten – vom A4-Ausschnitt bis zum A0-Poster."
-image = "projekt-karten.png"
+image = "projekt-oeffi-karten.png"
 weight = 45
 +++
 
@@ -12,7 +12,7 @@ Gute Netzkarten werden bis heute von Hand gezeichnet. Die berühmten – der Lon
 
 Ausgangspunkt war die [Karte der Stuttgarter Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) von Maximilian Dörrbecker: echte Strecken auf einem ruhigen Stadtplan. Die Frage war, ob ein Programm so eine Karte für Wien zeichnen kann – und ob sie dann auch **schön** ist.
 """
-image = "projekt-karten.png"
+image = "projekt-oeffi-karten.png"
 alt = "Ausschnitt der Wiener Öffi-Karte rund um die Innere Stadt: farbige U-Bahn-Linien, rote Straßenbahnen, S-Bahn und Badner Bahn auf einem blassen Stadtplan, mit Stationsnamen und Liniennummern"
 image_side = "right"
 :::
@@ -39,7 +39,7 @@ boxed = true
 title = "Ergebnis"
 boxed = true
 :::
-:icon-circle-check: **Vier Karten** von A3 bis A0: U-Bahn und S-Bahn; dazu alle 29 Straßenbahnlinien, rot oder jede in eigener Farbe; und mit allen 118 Buslinien. Acht Arbeitstage, **48 Änderungen**, 56 automatische Tests.
+:icon-circle-check: **Vier Karten** von A3 bis A0: U-Bahn und S-Bahn; dazu alle 29 Straßenbahnlinien, rot oder jede in eigener Farbe; und mit allen 118 Buslinien. Acht Arbeitstage, bisher **49 Änderungen** und 56 automatische Tests.
 ::::
 :::::
 

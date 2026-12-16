@@ -2,7 +2,7 @@
 title = "Transit maps of Vienna"
 description = "Vienna's U-Bahn, S-Bahn, trams and buses as maps in the style of a hand-drawn network map – made entirely by a program, from open data, with AI support in eight working days."
 summary = "Maps of all of Vienna's public transport that look hand-drawn. A program made them, from open data – from an A4 excerpt to an A0 poster."
-image = "projekt-karten.png"
+image = "projekt-oeffi-karten.png"
 weight = 45
 +++
 
@@ -12,7 +12,7 @@ Good network maps are still drawn by hand. The famous ones – Harry Beck's Lond
 
 The starting point was the [map of the Stuttgart Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker: real routes on a calm city map. The question was whether a program could draw a map like that for Vienna – and whether it would also be **beautiful**.
 """
-image = "projekt-karten.png"
+image = "projekt-oeffi-karten.png"
 alt = "Part of the Vienna transit map around the city centre: coloured U-Bahn lines, red trams, S-Bahn and Badner Bahn on a pale city map, with station names and line numbers"
 image_side = "right"
 :::
@@ -39,7 +39,7 @@ boxed = true
 title = "Result"
 boxed = true
 :::
-:icon-circle-check: **Four maps** from A3 to A0: U-Bahn and S-Bahn; then all 29 tram lines, in red or each in its own colour; and with all 118 bus lines. Eight working days, **48 changes**, 56 automated tests.
+:icon-circle-check: **Four maps** from A3 to A0: U-Bahn and S-Bahn; then all 29 tram lines, in red or each in its own colour; and with all 118 bus lines. Eight working days, so far **49 changes** and 56 automated tests.
 ::::
 :::::
 
@@ -61,7 +61,7 @@ How the maps should look: colours, what runs side by side and what is striped, w
 
 ## More
 
-- :icon-world: [maps.mittenin.at](https://maps.mittenin.at), the maps to look at and download, and how they came about
+- :icon-world: [maps.mittenin.at](https://maps.mittenin.at/en/), the maps to look at and download, and how they came about
 - :icon-brand-github: [Source code on GitHub](https://github.com/informatom/vienna-transit-maps), free software under the MIT licence; the maps under CC BY-SA 4.0
 
 ::: shared
