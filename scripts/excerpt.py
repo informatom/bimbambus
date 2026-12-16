@@ -2,7 +2,7 @@
 """Cut an A4 excerpt out of a finished poster, at true size (1 mm on the A4 is 1 mm on the
 poster's print), centred on a U-Bahn station, and save it as a PDF (user, 2026-12-14).
 
-  python3 -I scripts/excerpt.py output/oeffis-wien.svg Schwedenplatz output/schwedenplatz-a4.pdf [portrait]
+  python3 -I scripts/excerpt.py output/u-s-tram-wien-a1.svg Schwedenplatz output/u-s-tram-wien-a1-schwedenplatz-a4.pdf [portrait]
 
 The poster's credit line is repeated at the bottom of the page (OSM and GTFS licences), in
 lines that fit. Needs Inkscape and the font Ubuntu Sans, like the posters.

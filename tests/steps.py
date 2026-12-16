@@ -91,7 +91,8 @@ def record(name):
 
     def after(step, result, ctx):
         steps[step] = {"svg": digest(ctx.svg),
-                       "ctx": {k: digest(v) for k, v in sorted(vars(ctx).items()) if k != "svg"},
+                       "ctx": {k: digest(dataclasses.replace(v, out=None) if k == "spec" else v)  # not where it's written
+                               for k, v in sorted(vars(ctx).items()) if k != "svg"},
                        "result": {k: digest(v) for k, v in sorted(vars(result).items())} if result is not None else {}}
     try:
         with contextlib.redirect_stdout(io.StringIO()):

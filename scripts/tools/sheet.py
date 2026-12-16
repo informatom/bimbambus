@@ -1,7 +1,7 @@
 """Close-ups of every tram end on a poster, numbered, on contact sheets: for checking that all
 turning loops are closed after a change to routes.
 
-    python3 -I scripts/tools/sheet.py SVG OUT_PREFIX        (e.g. output/oeffis-wien.svg work/ends)
+    python3 -I scripts/tools/sheet.py SVG OUT_PREFIX        (e.g. output/u-s-tram-wien-a1.svg work/ends)
 
 Works on all three posters (about 10 s). Renders the whole page once (OUT_PREFIX-page.png),
 finds the ends (the largest circles in the tram-stops group, and on the colour poster the bars

@@ -2,16 +2,19 @@
 """Draw Vienna's U-Bahn, and more, on an OSM background clipped to the city limits.
 
 Finished maps (from the project folder), one of the names in MAPS:
-  python3 -I scripts/build_map.py ubahn assets/osm/<YYYY-MM-DD>          # work/ubahn-wien.svg
-  python3 -I scripts/build_map.py schnell assets/osm/<YYYY-MM-DD>        # output/schnellverbindungen-wien.svg
-  python3 -I scripts/build_map.py oeffis assets/osm/<YYYY-MM-DD>         # output/oeffis-wien.svg
-  python3 -I scripts/build_map.py oeffis-farben assets/osm/<YYYY-MM-DD>  # output/oeffis-wien-farben.svg
+  python3 -I scripts/build_map.py ubahn assets/osm/<YYYY-MM-DD>                    # work/ubahn-wien.svg
+  python3 -I scripts/build_map.py u-s-wien-a3 assets/osm/<YYYY-MM-DD>              # output/u-s-wien-a3.svg
+  python3 -I scripts/build_map.py u-s-tram-wien-a1 assets/osm/<YYYY-MM-DD>         # output/u-s-tram-wien-a1.svg
+  python3 -I scripts/build_map.py u-s-tram-wien-a1-farben assets/osm/<YYYY-MM-DD>  # output/u-s-tram-wien-a1-farben.svg
+  python3 -I scripts/build_map.py u-s-tram-bus-wien-a0 assets/osm/<YYYY-MM-DD>     # output/u-s-tram-bus-wien-a0.svg
 
 ubahn is the five U-Bahn lines alone, to check that the U-Bahn doesn't change.
-schnell is the A3 map with the S-Bahn (from extract_sbahn.py) and the Badner
-Bahn. oeffis is an A1 page with all tram lines and all names, and oeffis-farben
-the same in colour, with every tram line on its own track. On posters, the names
-of U-Bahn stations also avoid the tram lines.
+The names say what's on the map (U-Bahn, S-Bahn, trams, buses; the Badner Bahn
+is on all of them) and the paper size. u-s-wien-a3 is the A3 map with the S-Bahn
+(from extract_sbahn.py) and the Badner Bahn. u-s-tram-wien-a1 is an A1 page with
+all tram lines and all names, and u-s-tram-wien-a1-farben the same in colour, with
+every tram line on its own track. u-s-tram-bus-wien-a0 adds all bus lines on A0.
+On posters, the names of U-Bahn stations also avoid the tram lines.
 
 Test maps go to work/, named after their lines:
   python3 -I scripts/build_map.py U4 assets/osm/<YYYY-MM-DD>
@@ -24,7 +27,6 @@ Trams never change how the U-Bahn is drawn, except that it's drawn above them
 where it's on a bridge. Then a page from POSTERS (a1 works too), and farben, bus
 (all bus lines) or bus=13A,14A (only these), and hints (line numbers along the
 lines, next to junctions; see HINT_NEAR).
-  python3 -I scripts/build_map.py bus assets/osm/<YYYY-MM-DD>            # output/oeffis-bus-wien.svg (A0)
 
 This file has the map types (MAPS), the arguments and main(), which runs the steps in
 transit/steps/ (setup, draw_metro, draw_rapid, ..., finish) in drawing order. Their
@@ -72,13 +74,13 @@ class Spec:
 
 MAPS = {
     "ubahn": Spec(out="work/ubahn-wien.svg"),  # U-Bahn only, to check that it doesn't change
-    "schnell": Spec(rapid=True, sbahn=True, full_legend=True, crop=True, districts=True, out="output/schnellverbindungen-wien.svg"),
-    "oeffis": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", hints=True, full_legend=True, crop=True,
-                     districts=True, out="output/oeffis-wien.svg"),
-    "oeffis-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True, full_legend=True, crop=True, districts=True,
-                          out="output/oeffis-wien-farben.svg"),
-    "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
-                full_legend=True, crop=True, districts=True, out="output/oeffis-bus-wien.svg"),
+    "u-s-wien-a3": Spec(rapid=True, sbahn=True, full_legend=True, crop=True, districts=True, out="output/u-s-wien-a3.svg"),
+    "u-s-tram-wien-a1": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", hints=True, full_legend=True, crop=True,
+                             districts=True, out="output/u-s-tram-wien-a1.svg"),
+    "u-s-tram-wien-a1-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True, full_legend=True,
+                                    crop=True, districts=True, out="output/u-s-tram-wien-a1-farben.svg"),
+    "u-s-tram-bus-wien-a0": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
+                                 full_legend=True, crop=True, districts=True, out="output/u-s-tram-bus-wien-a0.svg"),
 }
 
 

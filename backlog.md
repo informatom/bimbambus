@@ -10,10 +10,6 @@ Open items for the Vienna transit maps, as of 2026-12-16. Background and decisio
 
 - **If the repository is ever made public:** add licence notices for the OSM data and the font in `assets/`.
 
-## Printing and sharing
-
-- **A4 test print:** the two Schwedenplatz excerpts (`output/schwedenplatz-a4.pdf`, `output/schwedenplatz-bus-a4.pdf`; `scripts/excerpt.py`) printed on 2026-12-15 showed the text was too small, which led to the cropped pages. Made again from the cropped posters on 2026-12-16 (1.19x larger on A1, 1.15x on A0: tram names 5.6 pt on A1, 3.8 pt on A0). Left: the user prints them and checks the sizes.
-
 ## Documentation
 
 - **How the maps came about** (user, 2026-12-16): a short page in `docs/` that tells the story of the design, with a few chosen before/after views rendered from the maps in git, for example mixtures (`72bbbaa`), stripes (`45d1d12`) and own tracks at Währinger Straße, or the Schottentor loops. Not a dump of old previews.

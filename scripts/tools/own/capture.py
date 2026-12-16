@@ -16,5 +16,5 @@ def grab(*args):
 
 
 sys.modules["transit.steps.trams"].own_tracks = grab  # tram_routes() calls it there
-sys.argv = ["build_map.py", "oeffis-farben", "assets/osm/2026-12-01"]
+sys.argv = ["build_map.py", "u-s-tram-wien-a1-farben", "assets/osm/2026-12-01"]
 bm.main()
