@@ -226,6 +226,11 @@ RAPID_BB_W, RAPID_BB_CASING_W = 6, 8.5  # px, the Badner Bahn on this map
 CLOSED_FILL, CLOSED_DASH = "#ffd200", 7  # closed for repairs: yellow and black, as on the Stuttgart map
 CLOSED_MIN = 200         # m, shorter closed pieces come from differences in the relations where they end
 EXIT_SIZE = 16           # px, "S2 nach Mödling" where lines leave the city
+DISTRICT_COLOR = "#b48ad0"  # district boundaries and numbers, like the city boundary (user, 2026-12-16)
+DISTRICT_W = 1.2         # px; the city boundary is 2.5
+DISTRICT_SIZE = 34       # px, the Roman numbers
+DISTRICT_SPACING = 0.15  # em between letters, as on the Stuttgart map
+DISTRICT_CLEAR = 10      # px from lines and stops
 DASH = 9                 # px, length of each stripe
 BASE, OUTSIDE, GREEN, WATER = "#f2efe9", "#fafafa", "#d5e5cc", "#a9c8d6"
 ROADS = [("secondary", 2.2), ("primary", 3.2), ("trunk", 4.2), ("motorway", 4.2)]
@@ -1563,18 +1568,19 @@ class Spec:
     hints: bool = False      # line numbers along the lines, next to junctions (see HINT_NEAR; posters only)
     full_legend: bool = False  # the legend with pieces of map as samples (full_legend), with only what the map shows
     crop: bool = False       # the page cropped to the lines and stops, not the city (crop_page)
+    districts: bool = False  # district boundaries and numbers (district_numbers)
     out: str = None         # None for a test map in work/
 
 
 MAPS = {
     "ubahn": Spec(out="work/ubahn-wien.svg"),  # U-Bahn only, to check that it doesn't change
-    "schnell": Spec(rapid=True, sbahn=True, full_legend=True, crop=True, out="output/schnellverbindungen-wien.svg"),
+    "schnell": Spec(rapid=True, sbahn=True, full_legend=True, crop=True, districts=True, out="output/schnellverbindungen-wien.svg"),
     "oeffis": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", hints=True, full_legend=True, crop=True,
-                     out="output/oeffis-wien.svg"),
-    "oeffis-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True, full_legend=True, crop=True,
+                     districts=True, out="output/oeffis-wien.svg"),
+    "oeffis-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True, full_legend=True, crop=True, districts=True,
                           out="output/oeffis-wien-farben.svg"),
     "bus": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
-                full_legend=True, crop=True, out="output/oeffis-bus-wien.svg"),
+                full_legend=True, crop=True, districts=True, out="output/oeffis-bus-wien.svg"),
 }
 
 
@@ -1605,6 +1611,83 @@ def parse_args(args):
     return Spec(metro=tuple(args[0].split(",")), mode=args[2] if len(args) > 2 else None,
                 trams=() if rapid else tuple(trams), rapid=rapid, sbahn=rapid or bool(poster), poster=poster,
                 colored="farben" in extra, buses=buses, hints="hints" in extra), Path(args[1])
+
+
+def roman(n):
+    out = ""
+    for value, letters in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= value:
+            out, n = out + letters, n - value
+    return out
+
+
+def short_pieces(geoms, n=16):
+    """Lines and outlines in pieces of at most n points, so that a spatial index finds the
+    nearest one quickly: a long line has a large bounding box and is near everything."""
+    out = []
+    for geom in geoms:
+        for g in getattr(geom, "geoms", [geom]):
+            x0, y0, x1, y1 = g.bounds
+            if g.geom_type == "Polygon" and max(x1 - x0, y1 - y0) < 300:  # names and dots stay whole
+                out.append(g)  # (a number can lie inside a name's box, far from its outline)
+                continue
+            if g.geom_type == "Polygon":  # buffered lines: too narrow for a number inside
+                rings = [g.exterior, *g.interiors]
+            elif g.geom_type == "LineString":
+                rings = [g]
+            else:
+                out.append(g)
+                continue
+            for r in rings:
+                c = np.asarray(r.coords)
+                out += [LineString(c[k:k + n + 1]) for k in range(0, max(len(c) - 1, 1), n) if len(c[k:k + n + 1]) > 1]
+    return out
+
+
+def district_numbers(districts, reach, labels, frame, report):
+    """Each district's number in Roman numerals (user, 2026-12-16), where the visible part of the
+    district (the legend is outside frame) has most room: the text's box as far as it can be from
+    lines and stops (reach, at least DISTRICT_CLEAR), names and other labels (labels, at least 3 px)
+    and the district's edge. Positions on a grid, then a finer one around the best. Placed last,
+    so that nothing else moves for them."""
+    trees = [(shapely.STRtree(short_pieces(g)), clear) for g, clear in ((reach, DISTRICT_CLEAR), (labels, 3)) if g]
+    f = font(DISTRICT_SIZE, False)
+    out, tight = [], []
+
+    def room(part, edge, w, h, xs, ys):  # how far each box could grow; below 0: it doesn't fit
+        boxes = shapely.box(xs - w / 2, ys - h / 2, xs + w / 2, ys + h / 2)
+        score = np.where(shapely.contains(part, boxes), shapely.distance(boxes, edge), -np.inf)
+        for tree, clear in trees:
+            (k, _), dist = tree.query_nearest(boxes, return_distance=True)
+            near = np.full(len(boxes), np.inf)
+            np.minimum.at(near, k, dist)
+            score = np.minimum(score, near - clear)
+        return score
+
+    for n, d in sorted(districts):
+        text = roman(n)
+        w = f.getlength(text) / 10 + DISTRICT_SPACING * DISTRICT_SIZE * (len(text) - 1)
+        h = DISTRICT_SIZE * 0.75  # capitals only
+        part = d.intersection(frame)
+        if part.is_empty:
+            continue
+        edge = part.boundary
+        x0, y0, x1, y1 = part.bounds
+        step = max(4.0, math.sqrt(part.area) / 60)
+        xs, ys = (v.ravel() for v in np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step)))
+        score = room(part, edge, w, h, xs, ys)
+        k = int(np.argmax(score))
+        fine = np.linspace(-step, step, 9)
+        fx, fy = (v.ravel() for v in np.meshgrid(xs[k] + fine, ys[k] + fine))
+        fine_score = room(part, edge, w, h, fx, fy)
+        j = int(np.argmax(fine_score))
+        x, y, best = (fx[j], fy[j], fine_score[j]) if fine_score[j] > score[k] else (xs[k], ys[k], score[k])
+        if best < 0:
+            tight.append(text)
+        out.append(f'<text x="{x:.1f}" y="{y + h / 2:.1f}">{text}</text>')
+    report.append(f"district numbers: {len(out)}; little room: {tight or 'none'}")
+    return (f'<g id="districts" font-size="{DISTRICT_SIZE}" fill="{DISTRICT_COLOR}" text-anchor="middle" '
+            f'letter-spacing="{DISTRICT_SPACING}em">' + "".join(out) + "</g>")
 
 
 def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h):
@@ -2001,7 +2084,14 @@ def main():
         svg.append(f'<path d="{d}" fill="none" stroke="#d9d4cc" stroke-width="{w + 1:.1f}"/>')
     for d, w in drawn:
         svg.append(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="{w}"/>')
+    districts = []
+    if spec.districts:  # the lines between districts, thinner than the city's (user, 2026-12-16)
+        districts = [(int(e["tags"]["ref"]), area(e).intersection(city)) for e in load(osm, "districts")]
+        inner = unary_union([d.boundary for _, d in districts]).difference(city.boundary.buffer(1))
+        svg.append(f'<path d="{path(inner.simplify(5 / zoom))}" fill="none" stroke="{DISTRICT_COLOR}" '
+                   f'stroke-width="{DISTRICT_W}" stroke-linejoin="round"/>')
     svg.append(f'<path d="{path(city.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/></g>')
+    numbers_at = len(svg)  # district numbers go here, under the lines, once these are drawn
 
     # Tunnels and stations are matched to the real routes, then moved along
     # with the lines where those are shifted.
@@ -2743,14 +2833,14 @@ def main():
     # the text was too small), so that everything is larger on the same paper. The legend
     # (top left) and the scale bar (bottom right) need a corner clear of lines and stops: the
     # page grows to the left and up, or to the right and down, as little as it can for them.
-    ox, oy = 0, 0
+    ox, oy, name_boxes = 0, 0, []
+    reach = ([route] + [LineString([px(q) for q in g.coords]) for pieces in list(tram_lines.values()) + list(bus_lines.values())
+                        for _, g in pieces]
+             + [v["marker"] for v in places.values()] + bb_marks
+             + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
     if spec.crop:
-        ox, oy, width, height = crop_page(
-            [route] + [LineString([px(q) for q in g.coords]) for pieces in list(tram_lines.values()) + list(bus_lines.values())
-                       for _, g in pieces]
-            + [v["marker"] for v in places.values()] + bb_marks
-            + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points],
-            frame_scale, page_mm, legend_w, legend_h, 1000 * PX_PER_M, report, width, height)
+        ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * PX_PER_M,
+                                          report, width, height)
     legend_box = box(ox, oy, ox + (legend_w + 80) * frame_scale, oy + (legend_h + 70) * frame_scale)
     frame = box(ox, oy, ox + width, oy + height)
     if spec.crop:  # names keep clear of the legend too
@@ -3379,6 +3469,7 @@ def main():
             placed = place_together(items, TRAM_NAME_SIZE, all_routes, taken + [legend_box],
                                     all_dots + [(s, v["marker"]) for s, v in places.items()] + bus_dots, frame)
             named, covered, unclear = [s for s, _ in items], [], []
+            name_boxes = [b for *_, b, _ in placed]
             for (_, c), (s, *_, b, _) in zip(items, placed):  # in the same order; names can repeat
                 own = min(b.distance(q) for q in c)
                 other = min(((b.distance(q), n) for n, q in all_dots + bus_dots if n != s), default=(math.inf, ""))
@@ -3410,6 +3501,10 @@ def main():
         svg.append('<g id="tram-labels" fill="#000" stroke="#fff" stroke-width="3" stroke-linejoin="round" '
                    'paint-order="stroke">' + "".join(hint_labels + tram_labels) + "</g>")
 
+    if districts:  # last, in the room that lines, stops and names leave
+        svg.insert(numbers_at, district_numbers([(n, shapely.ops.transform(lambda x, y: px((x, y)), d)) for n, d in districts],
+                                                reach, taken + name_boxes + [v["label"][-1] for v in places.values() if "label" in v],
+                                                frame, report))
     enlarge = " ".join(([f"translate({ox:.1f},{oy:.1f})"] if spec.crop else []) + ([f"scale({frame_scale})"] if frame_scale > 1 else []))
     enlarge = f' transform="{enlarge}"' if enlarge else ""
     if spec.full_legend:
