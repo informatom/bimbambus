@@ -341,6 +341,8 @@ Checked on 2026-12-01, with the old feed (the numbers are from then):
 
 ## Licences
 
+- **For publication (user, 2026-12-16):** `README.md` (for GitHub visitors, in English) and `LICENSE`. **Code: MIT** (`LICENSE`, only the MIT text, so GitHub recognises it). **Maps in `output/`: CC BY-SA 4.0**, said in the README. The README also lists the data licences (OSM: ODbL, also for the extracts in `assets/osm/`; GTFS: CC BY 4.0, the feed isn't in git; Ubuntu Sans: Ubuntu Font Licence 1.0, full text in `assets/fonts/UbuntuSans-copyright.txt`) and says the Stuttgart map was only a style model. Keep the README's build steps and file names in step with the scripts.
+
 - OSM data is under the ODbL. Any map that uses it must visibly credit "© OpenStreetMap contributors".
 - Commons lists the Stuttgart map as CC BY-SA 2.0. It's our style reference: **don't trace it or copy parts of it.** If we ever use any of it, we have to credit the author and follow the licence.
 - **GTFS data: CC BY 4.0** (checked on 2026-12-01, and again on 2026-12-15 for the new feed). Commercial use is allowed. Maps must use the credit text from the dataset record, "Datenquelle: Stadt Wien - https://data.wien.gv.at", name and link the licence, and say that the data was changed ("bearbeitet"). `build_map.py` puts all of this in the credit line, so don't shorten it. The older maps in the git history have the old, incomplete credit, so don't publish those.
