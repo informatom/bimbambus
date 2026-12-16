@@ -12,8 +12,7 @@ Open items for the Vienna transit maps, as of 2026-12-16. Background and decisio
 
 ## Printing and sharing
 
-- **Print-ready PDFs** of both A1 posters (`oeffis-wien.svg` and `oeffis-wien-farben.svg`): exactly 841 × 594 mm, with the text converted to shapes, so the print shop doesn't need Ubuntu Sans.
-- **A4 test print:** the two Schwedenplatz excerpts (`work/schwedenplatz-a4.pdf`, `work/schwedenplatz-bus-a4.pdf`; `scripts/excerpt.py`) were printed on 2026-12-15 and showed the text was too small, which led to the cropped pages. They're from before the crop: make them again from the current posters and print them to check the new sizes (tram names 5.6 pt on A1, 3.8 pt on A0).
+- **A4 test print:** the two Schwedenplatz excerpts (`output/schwedenplatz-a4.pdf`, `output/schwedenplatz-bus-a4.pdf`; `scripts/excerpt.py`) printed on 2026-12-15 showed the text was too small, which led to the cropped pages. Made again from the cropped posters on 2026-12-16 (1.19x larger on A1, 1.15x on A0: tram names 5.6 pt on A1, 3.8 pt on A0). Left: the user prints them and checks the sizes.
 
 ## Documentation
 
