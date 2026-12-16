@@ -85,7 +85,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 p, q = g.interpolate(max(a, 0)), g.interpolate(min(b, g.length))
                 return math.atan2(q.y - p.y, q.x - p.x)
 
-            out, placed_n, no_room, n_junctions = [], 0, [], 0
+            out, placed_n, no_room, n_junctions, on_other = [], 0, [], 0, []
             for fill, order, width, lines_, data_ in (
                     (TRAM_COLOR, line_order, S.TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
                     (BUS_COLOR, bus_order, BUS_CASING_W, bus_lines, bus_data)):
@@ -166,13 +166,15 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                         first, last = at_junction(Point(edge.coords[0])), at_junction(Point(edge.coords[-1]))
                         L = edge.length
                         if first and last and L <= 2 * near_px:
-                            todo.append((on, edge, 0, L, L / 2))  # once, in the middle
+                            todo.append((on, edge, 0, L, L / 2, None))  # once, in the middle
                         else:
+                            # Close to each end; if that's too curved, further along: up to the middle,
+                            # or anywhere if the other end isn't a junction.
                             if first:
-                                todo.append((on, edge, 0, min(L, near_px), min(L / 2, 40)))
+                                todo.append((on, edge, 0, min(L, near_px), min(L / 2, 40), (0, L / 2 if last else L)))
                             if last:
-                                todo.append((on, edge, max(0, L - near_px), L, max(L / 2, L - 40)))
-                for on, edge, lo, hi, target in sorted(todo, key=lambda v: v[3] - v[2]):  # short ones have less choice
+                                todo.append((on, edge, max(0, L - near_px), L, max(L / 2, L - 40), (L / 2 if first else 0, L)))
+                for on, edge, lo, hi, target, wider in sorted(todo, key=lambda v: v[3] - v[2]):  # short ones have less choice
                     # A line that runs here in one direction only gets a triangle pointing that way.
                     samples = [edge.interpolate(lo + f * (hi - lo)) for f in (0.2, 0.5, 0.8)]
                     forward = {}
@@ -197,42 +199,48 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                         no_room.append((label_, "short", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
                         continue
                     best = None
-                    for pos in np.arange(lo + w / 2 + 4, hi - w / 2 - 4, 3):
-                        # Each number and triangle sits on its own piece of the line, turned to follow
-                        # it, so the numbers can follow a curve. They read left to right.
-                        s0, s1 = pos - (w - 4) / 2, pos + (w - 4) / 2
-                        a, b = edge.interpolate(s0), edge.interpolate(s1)
-                        along = -90 <= math.degrees(math.atan2(b.y - a.y, b.x - a.x)) <= 90  # reads the way the stretch runs
-                        laid, k = [], 0.0
-                        for t in hint_tokens(along):
-                            size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
-                            m0, m1 = (s0 + k, s0 + k + size_) if along else (s1 - k - size_, s1 - k)
-                            k += size_ + gap
-                            p0, p1 = edge.interpolate(m0), edge.interpolate(m1)
-                            if shapely.distance(LineString([p0, p1]), shapely.points(substring(edge, m0, m1).coords)).max() > HINT_BEND:
-                                break
-                            angle = (math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x)) + (0 if along else 180) + 180) % 360 - 180
-                            if abs(angle) > 100:  # upside down
-                                break
-                            laid.append((t, edge.interpolate((m0 + m1) / 2), angle, size_))
-                        else:
-                            angles = [v[2] for v in laid]
-                            if max(angles) - min(angles) > HINT_CURVE:
-                                continue
-                            shape = unary_union([shapely.affinity.rotate(
-                                box(c.x - size_ / 2 - 1, c.y - hint_h / 2, c.x + size_ / 2 + 1, c.y + hint_h / 2), angle, origin=c)
-                                for _, c, angle, size_ in laid])
-                            cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
-                                       if piece_line[k] not in on)
-                            cost += 10 * sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
-                            cost += 10 * sum(shape.intersection(o).area for cell in cells(shape) for o in grid.get(cell, ()))
-                            cost += 0.01 * abs(pos - target)
-                            if best is None or cost < best[0]:
-                                best = (cost, laid, shape)
+                    for lo_, hi_ in [(lo, hi)] + ([wider] if wider and wider != (lo, hi) else []):
+                        if best is not None:
+                            break
+                        for pos in np.arange(lo_ + w / 2 + 4, hi_ - w / 2 - 4, 3):
+                            # Each number and triangle sits on its own piece of the line, turned to follow
+                            # it, so the numbers can follow a curve. They read left to right.
+                            s0, s1 = pos - (w - 4) / 2, pos + (w - 4) / 2
+                            a, b = edge.interpolate(s0), edge.interpolate(s1)
+                            along = -90 <= math.degrees(math.atan2(b.y - a.y, b.x - a.x)) <= 90  # reads the way the stretch runs
+                            laid, k = [], 0.0
+                            for t in hint_tokens(along):
+                                size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
+                                m0, m1 = (s0 + k, s0 + k + size_) if along else (s1 - k - size_, s1 - k)
+                                k += size_ + gap
+                                p0, p1 = edge.interpolate(m0), edge.interpolate(m1)
+                                if shapely.distance(LineString([p0, p1]), shapely.points(substring(edge, m0, m1).coords)).max() > HINT_BEND:
+                                    break
+                                angle = (math.degrees(math.atan2(p1.y - p0.y, p1.x - p0.x)) + (0 if along else 180) + 180) % 360 - 180
+                                if abs(angle) > 100:  # upside down
+                                    break
+                                laid.append((t, edge.interpolate((m0 + m1) / 2), angle, size_))
+                            else:  # any curve is fine, only not upside down (user, 2026-12-16)
+                                shape = unary_union([shapely.affinity.rotate(
+                                    box(c.x - size_ / 2 - 1, c.y - hint_h / 2, c.x + size_ / 2 + 1, c.y + hint_h / 2), angle, origin=c)
+                                    for _, c, angle, size_ in laid])
+                                near_numbers = {id(o): o for cell in cells(shape) for o in grid.get(cell, ())}  # each once
+                                on_numbers = sum(shape.intersection(o).area for o in near_numbers.values())
+                                if on_numbers > HINT_ON_NUMBERS:  # not much on other numbers: rather none (user: don't force them in)
+                                    continue
+                                cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
+                                           if piece_line[k] not in on)
+                                cost += 10 * sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
+                                cost += 10 * on_numbers
+                                cost += 0.01 * abs(pos - target)
+                                if best is None or cost < best[0]:
+                                    best = (cost, laid, shape, on_numbers)
                     if best is None:
                         no_room.append((label_, "curved", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
                         continue
-                    cost, laid, shape = best
+                    cost, laid, shape, on_numbers = best
+                    if on_numbers > 0:
+                        on_other.append(f"{label_} ({on_numbers:.0f} px²)")
                     taken.append(shape)
                     for cell in cells(shape):
                         grid.setdefault(cell, []).append(shape)
@@ -249,7 +257,9 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                     out.append(f'<g font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
             report.append(f"line numbers along the lines: {placed_n} placed at {n_junctions} junctions; "
                           f"no room for {len(no_room)} "
-                          f"({sum(v[1] == 'curved' for v in no_room)} too curved, the others too short; listed below)")
+                          f"({sum(v[1] == 'curved' for v in no_room)} too curved or on other numbers, the others too short; "
+                          f"listed below)")
+            report.append(f"line numbers on other numbers: {sorted(on_other, key=lambda v: -float(v.split('(')[-1].split()[0])) or 'none'}")
             for label_, why, length, window, q in sorted(no_room, key=lambda v: -v[3]):
                 report.append(f"  no room: {label_}: {why}, stretch {length / S.PX_PER_M:.0f} m, "
                               f"window {window / S.PX_PER_M:.0f} m, at {q.x:.0f}, {q.y:.0f} px")

@@ -145,9 +145,9 @@ NAME_KEEP = 130          # the best positions for each name to choose from
 HINT_NEAR = 400          # m, numbers go this close to the junction (about 15 mm on A0)
 HINT_END = 300           # m, a line that joins or leaves this close to one of its ends only ends there
 HINT_BUS_CROSSINGS = True  # plain crossings of buses count as junctions too (user, rule B plus these)
-HINT_CURVE = 60          # degrees, the numbers of one stretch may turn this much along a curve
 HINT_TURN = 35           # degrees, a line turns at a junction if its direction changes this much
-HINT_BEND = 1.5          # px, the line may curve this far from straight under the numbers
+HINT_ON_NUMBERS = 25     # px², a set of line numbers may touch others this much, as at junctions, but not lie on them
+HINT_BEND = 3            # px, the line may curve this far from straight under one number (1.5 until 2026-12-16)
 HINT_GAP = "\u00a0\u00a0"  # between the numbers, where the line shows (user: "the line is it"); no-break, so SVG keeps both
 HINT_ONE_WAY = 25        # m, a direction runs along a stretch if its shape is this close
 HINT_ARROW = (8, 9)      # px, width and height of the triangle that shows a one-way line (user: ▶ ◀, the line is its pole)
@@ -214,7 +214,7 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'LEGEND_STAND', 'BUS_HUB', 'BUS_EXIT', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
 'TRAM_NAME_LINES', 'SAME_STATION', 'FINAL_TRAMS', 'POSTER_TRAM_SIZES', 'ROW_NUMBERS', 'POSTERS',
 'NAME_GAPS', 'NAME_CLEAR', 'NAME_CLOSER', 'NAME_WRONG_STOP', 'NAME_SPACE', 'NAME_CLUSTER',
-'NAME_KEEP', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_CURVE', 'HINT_TURN', 'HINT_BEND',
+'NAME_KEEP', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_TURN', 'HINT_BEND', 'HINT_ON_NUMBERS',
 'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'NAME_ROUNDS', 'NAME_SEEDS', 'S_LINES',
 'S_BLUE', 'S_PINK', 'S_GREEN', 'S_COLOR', 'S_APART', 'S_OUTSIDE_MIN', 'S_SHARED', 'S_SHARED_MIN',
 'S_SHARED_BLUE', 'S_BLUE_BRIDGE', 'S_BLUE_FADE', 'S_EASE', 'S_FOLLOW', 'STAMM_LINES', 'STAMM_MIN',
