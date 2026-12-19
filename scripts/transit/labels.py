@@ -32,7 +32,10 @@ def split_name(name):
     name = abbreviate(name)
     if len(name) <= 13:
         return [name]
-    cuts = [i + 1 for i, c in enumerate(name) if c == "-"] or [i + 1 for i, c in enumerate(name) if c == " "]
+    # A "/" joins two names, so cut there first (user, 2026-12-19: "Smart City/" over "Peter-Tunner-G."),
+    # then at a hyphen, then at a space.
+    cuts = next(([i + 1 for i, c in enumerate(name) if c == sep] for sep in "/- "
+                 if sep in name), [])
     if not cuts:
         return [name]
     cut = min(cuts, key=lambda c: abs(c - len(name) / 2))

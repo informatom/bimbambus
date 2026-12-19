@@ -31,13 +31,16 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
         title = "U-Bahn, S-Bahn, Straßenbahn und Badner Bahn"
     if trams and sbahn and buses:
         title = "U-Bahn, S-Bahn, Straßenbahn, Bus und Badner Bahn"
+    if not names:  # no U-Bahn (Graz): what the map has
+        kinds = ["S-Bahn"] * sbahn + ["Straßenbahn"] * bool(trams) + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams)
+        title = " und ".join([", ".join(kinds[:-1]), kinds[-1]]) if len(kinds) > 1 else kinds[0]
     title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
     rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
     if trams:
         red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
         few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
         if red_lines:
-            rows.append(([TRAM_COLOR], [TRAM_CASING], "Straßenbahn" + few))
+            rows.append(([S.TRAM_COLOR], [S.TRAM_CASING], "Straßenbahn" + few))
         groups_ = []
         for group in [{n: c for n, c in colored.items() if c == col} for col in OWN_PALETTE] if colored else []:
             order = sorted(set(group) & set(trams), key=line_order)
@@ -59,7 +62,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
                  + ([tram_tint] if trams else []) + ([bb_tint] if "BB" in trams else [])
                  + ([lighter(BB_COLOR)] if rapid else []),
                  [CASING[n] for n in listed] + ([darker(c) for c, _ in rapid_rows] if sbahn else [])
-                 + ([TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
+                 + ([S.TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
                  + ([BB_CASING] if rapid else []), "im Tunnel"))
     legend_w, legend_h = 640, 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
     s_rows, exit_, s_tunnel = (), None, True

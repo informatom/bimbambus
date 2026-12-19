@@ -252,10 +252,17 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             only_s.append(block(50, lambda h: (h / 2, stroke(f"M0 0H{L / 2:.1f}", c0, cs0, LINE_W, CASING_W)
                                                + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(c0), cs0, LINE_W, CASING_W)),
                                 ["im Tunnel: heller"], 10))
-        only_names = [heading("Namen")] + [
-            (42, lambda x, y, svg_=svg_, label=label: (sample(x, y + 32, svg_), text(x + x_text, y + 32, label)))
-            for svg_, label in ((name(0, 0, up("Don Bosco"), 17), "Station"),
-                                (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation"))]
+        named = [(name(0, 0, up("Don Bosco"), 17), "S-Bahn-Station" if trams else "Station"),
+                 (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation der S-Bahn" if trams else "Endstation")]
+        if trams:
+            named += [(name(0, 0, "Jakominiplatz", S.TRAM_NAME_SIZE), "Haltestelle"),
+                      (name(0, 0, "Andritz", S.TRAM_END_SIZE, True), "Endstelle"),
+                      (name(0, 0, "Steyrerg.", S.TRAM_NAME_SIZE), short)]
+        only_names = [heading("Namen")]
+        for svg_, label in named:
+            label = label.split("\n")
+            only_names.append((42 + (len(label) - 1) * body * 1.25, lambda x, y, svg_=svg_, label=label: (
+                sample(x, y + 32, svg_), [text(x + x_text, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
         metro_rows = [("", c0, cs0, "")]  # for the samples below, which this map doesn't show
     u1, u1c = metro_rows[0][1], metro_rows[0][2]
     bb_w, bb_cw = (RAPID_BB_W, RAPID_BB_CASING_W) if rapid else (S.TRAM_W if not colored else OWN_W, S.TRAM_CASING_W if not colored else OWN_CASING_W)
@@ -290,7 +297,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                       ["Badner Bahn (BB)"] + (["~mit Haltestelle"] if rapid else []), 5))
     if trams and not colored:
         n_d = int(L // BB_DASH)
-        stripes = "".join(f'<path d="M{j * BB_DASH:.1f} 0h{BB_DASH}" stroke="{(TRAM_COLOR, BB_COLOR)[j % 2]}" '
+        stripes = "".join(f'<path d="M{j * BB_DASH:.1f} 0h{BB_DASH}" stroke="{(S.TRAM_COLOR, BB_COLOR)[j % 2]}" '
                           f'stroke-width="{S.TRAM_W}"/>' for j in range(n_d))
         rail.append(block(50, lambda h: (h / 2, f'<path d="M0 0H{n_d * BB_DASH}" stroke="{BB_CASING}" '
                                          f'stroke-width="{S.TRAM_CASING_W}"/>' + stripes),
@@ -312,8 +319,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         local.append(heading("Straßenbahn und Bus" if buses else "Straßenbahn"))
     kinds = []
     if trams and not colored:
-        kinds.append((TRAM_COLOR, TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, "43",
-                      ["Straßenbahn mit Haltestelle", "und Endstelle", f"~{trams} Linien, alle in Rot"]))
+        kinds.append((S.TRAM_COLOR, S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.LEGEND_TRAM_NUMBERS[0],
+                      ["Straßenbahn mit Haltestelle", "und Endstelle", f"~{trams} Linien, alle in {S.TRAM_COLOR_WORD}"]))
     if buses:
         kinds.append((BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W, BUS_STOP_R, BUS_END_R, 1, "13A",
                       ["Bus mit Haltestelle", "und Endstelle", f"~{buses} Linien, alle in Blau"]))
@@ -361,8 +368,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             local.append(bar(row, None, OWN_W, OWN_CASING_W, None, rows=2))
         local.append(space(15))
     if hints:
-        fill, nums, one = (BUS_COLOR, ("13A", "14A"), "9A") if buses else (TRAM_COLOR, ("37", "38"), "5")
-        casing, w, cw = (BUS_CASING, BUS_W, BUS_CASING_W) if buses else (TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W)
+        fill, nums, one = (BUS_COLOR, ("13A", "14A"), "9A") if buses else (S.TRAM_COLOR, *S.LEGEND_TRAM_NUMBERS[1:])
+        casing, w, cw = (BUS_CASING, BUS_W, BUS_CASING_W) if buses else (S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W)
         def fork(h):
             f_ = L * 0.55
             u = (L - f_) * 0.7
@@ -375,7 +382,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         local.append(block(60, lambda h: (h / 2, stroke(f"M0 0H{L:.1f}", fill, casing, w, cw) + hint(L / 2, 0, 0, [one, "▶"], fill)),
                            ["Linie fährt hier nur in", "Pfeilrichtung"]))
     if trams or colored:
-        tc, tcs = (TRAM_COLOR, TRAM_CASING) if not colored else (colored[0][0][0], colored[0][1][0])
+        tc, tcs = (S.TRAM_COLOR, S.TRAM_CASING) if not colored else (colored[0][0][0], colored[0][1][0])
         tw, tcw = (S.TRAM_W, S.TRAM_CASING_W) if not colored else (OWN_W, OWN_CASING_W)
         local.append(block(50, lambda h: (h / 2, stroke(f"M0 0H{L / 2:.1f}", tc, tcs, tw, tcw)
                                           + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(tc), tcs, tw, tcw)),
@@ -396,8 +403,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         names.append((42 + (len(label) - 1) * body * 1.25, lambda x, y, svg_=svg_, label=label: (
             sample(x, y + 32, svg_), [text(x + x_text, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
 
-    if s_rows:
-        columns = [only_s + [space(25)] + only_names]
+    if s_rows:  # no U-Bahn (Graz): with trams, those in a second column
+        columns = [only_s, local + only_names] if local else [only_s + [space(25)] + only_names]
     elif local:
         columns = [metro + s_bars + rail, local + names]
     else:  # A3: narrow, so that it keeps clear of "S40 nach St. Pölten"

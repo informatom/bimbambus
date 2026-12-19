@@ -80,7 +80,7 @@ def tram_routes(ctx, metro, rail_net):
 
     loops_drawn, loops_open = 0, []
     if trams:
-        tracks = [(LineString(way(e)), e["tags"]) for e in load(osm, "subway") if len(way(e)) >= 2]
+        tracks = [(LineString(way(e)), e["tags"]) for e in (load(osm, "subway") if names else []) if len(way(e)) >= 2]
         rails = Tracks(osm)
     for n in trams:
         before = [(piece, flags is None) for m in tram_lines for piece, flags in zip(tram_lines[m], tram_flags[m])]
@@ -148,7 +148,7 @@ def draw_trams(ctx, routes, metro, rail_net):
     s_stroke, s_lines, closed_part = rail_net.s_stroke, rail_net.s_lines, rail_net.closed_part
     all_pieces = bb_tint = tram_tint = None  # only set for some maps
     if trams:
-        tram_tint, bb_tint = lighter(TRAM_COLOR), lighter(BB_COLOR)
+        tram_tint, bb_tint = lighter(S.TRAM_COLOR), lighter(BB_COLOR)
         all_pieces = [piece for pieces in tram_lines.values() for piece in pieces]
         parts = {n: [in_parts(q, rails, f) for q, f in zip(tram_lines[n], tram_flags[n])] for n in trams}
         for n in trams:
@@ -189,7 +189,7 @@ def draw_trams(ctx, routes, metro, rail_net):
             outlines, fills, colour_fills, stripes = [], [], [], []
             for n in trams:
                 main_color, casing, light = ((BB_COLOR, BB_CASING, bb_tint) if n == "BB"
-                                             else (TRAM_COLOR, TRAM_CASING, tram_tint))
+                                             else (S.TRAM_COLOR, S.TRAM_CASING, tram_tint))
                 fill = light if layer else main_color
                 for v in parts[n]:
                     cap = "round" if len(v) == 1 else "butt"
@@ -230,7 +230,7 @@ def draw_trams(ctx, routes, metro, rail_net):
             if len(mark) == 1:
                 svg.append('<circle cx="{:.1f}" cy="{:.1f}" r="{}" stroke="{}"/>'.format(
                     *px((q.x, q.y)), r,
-                    BB_CASING if n == "BB" else darker(colored[n]) if n in colored else TRAM_CASING))
+                    BB_CASING if n == "BB" else darker(colored[n]) if n in colored else S.TRAM_CASING))
             else:  # one bar across all the lines that stop here
                 d = "M{:.1f},{:.1f}L{:.1f},{:.1f}".format(*px((mark[0].x, mark[0].y)), *px((mark[1].x, mark[1].y)))
                 svg.append(f'<path d="{d}" stroke="#333" stroke-width="{2 * r + 1.2}" stroke-linecap="round"/>'

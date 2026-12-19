@@ -1,6 +1,6 @@
 # Vienna transit maps, drawn by script
 
-Geographic maps of Vienna's public transport (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), and since December 2026 of Graz's S-Bahn, generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of Vienna's public transport (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), and since December 2026 of Graz (S-Bahn and trams), generated entirely from open data. No line, label or loop is placed by hand.
 
 The style follows the [map of the Stuttgart Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker: lines follow their real routes on a quiet map background, rather than the straight lines of a schematic diagram. The question behind the project was whether a map like that, which was drawn by hand, can be made by a program and still look good.
 
@@ -16,6 +16,7 @@ All maps are in [`output/`](output/), as SVG and as print-ready PDF (exact paper
 | `u-s-tram-bus-wien-a0.svg` / `.pdf` | A0 | the A1 map plus all 118 day bus lines (blue) |
 | `…-schwedenplatz-a4.pdf` | A4 | excerpts of the two posters at their print scale, for test prints |
 | `s-graz-a4.svg` / `.pdf` | A4 | **Graz:** the S-Bahn, each line in its own colour |
+| `s-tram-graz-a2.svg` / `.pdf` | A2 (portrait) | **Graz:** the S-Bahn and all trams in green, with line numbers along the lines |
 
 The names say what's on each map, then the city and the paper size. The Badner Bahn is on all of Vienna's. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
 
@@ -30,13 +31,16 @@ The names say what's on each map, then the city and the paper size. The Badner B
 
 ## Another city: Graz
 
-The same code draws Graz. What makes a city different is in one place, `CITIES` in `scripts/transit/settings.py`: its lines and their colours, the folder of its extracted lines, district numbers where OSM has none, and the rules for single places (in Vienna, for example, which line is on top at a crossing). The Graz S-Bahn map uses only OSM data: Graz has no GTFS feed in this repository.
+The same code draws Graz. What makes a city different is in one place, `CITIES` in `scripts/transit/settings.py`: its lines and their colours, the folder of its extracted lines, district numbers where OSM has none, and the rules for single places (in Vienna, for example, which line is on top at a crossing). The Graz maps use only OSM data: Graz has no GTFS feed in this repository. Its trams come from OSM's route relations (`scripts/extract_tram_osm.py`).
 
 ```sh
 python3 -I scripts/fetch_osm.py assets/osm/graz-<YYYY-MM-DD> --city graz
 python3 -I scripts/extract_sbahn.py assets/osm/graz-<YYYY-MM-DD> work/lines-graz
 python3 -I scripts/build_map.py s-graz-a4 assets/osm/graz-<YYYY-MM-DD>
 python3 -I scripts/tools/fit_pdf.py output/s-graz-a4.svg A4 output/s-graz-a4.pdf
+python3 -I scripts/extract_tram_osm.py assets/osm/graz-<YYYY-MM-DD> work/lines-graz
+python3 -I scripts/build_map.py s-tram-graz-a2 assets/osm/graz-<YYYY-MM-DD>
+inkscape output/s-tram-graz-a2.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-graz-a2.pdf
 ```
 
 ## Building the maps
@@ -59,7 +63,7 @@ Python 3.12 with shapely 2, pyproj, numpy, scipy, Pillow and requests. Inkscape 
    Each build prints a report: lines, crossings, names that are tight, line numbers that found no room.
 5. **PDF** of a poster: `inkscape output/u-s-tram-wien-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/u-s-tram-wien-a1.pdf`. The A3 map's page is cropped to its lines, so `python3 -I scripts/tools/fit_pdf.py output/u-s-wien-a3.svg A3 output/u-s-wien-a3.pdf` puts it on an A3 sheet first (the same for Graz on A4).
 
-**Tests:** `python3 -I -m unittest discover -s tests -t .` (about 20 seconds). They check the helpers on small made-up networks and compare every build step of three quick maps (two of Vienna, the Graz S-Bahn) with saved fingerprints; `python3 -I tests/steps.py check MAP` does the same for any map.
+**Tests:** `python3 -I -m unittest discover -s tests -t .` (about 40 seconds). They check the helpers on small made-up networks and compare every build step of four quick maps (two of Vienna, two of Graz) with saved fingerprints; `python3 -I tests/steps.py check MAP` does the same for any map.
 
 The design decisions, with the reasons behind them, are in [`CLAUDE.md`](CLAUDE.md) (the project was developed with Claude Code), and open items in [`backlog.md`](backlog.md).
 

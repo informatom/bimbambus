@@ -146,7 +146,7 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
         for dx, (fills, casings, text) in zip((0, 300), [row[:3]] + list(row[3:])):
             if fills:
                 w = 70 / len(fills)
-                outer, inner = (S.TRAM_CASING_W, S.TRAM_W) if fills in ([TRAM_COLOR], [BB_COLOR]) or set(fills) <= set(colored.values()) else (CASING_W, LINE_W)
+                outer, inner = (S.TRAM_CASING_W, S.TRAM_W) if fills in ([S.TRAM_COLOR], [BB_COLOR]) or set(fills) <= set(colored.values()) else (CASING_W, LINE_W)
                 if fills == [BUS_COLOR]:
                     outer, inner = BUS_CASING_W, BUS_W
                 if frame_scale > 1:
@@ -170,10 +170,11 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
                    f'fill="{"#000" if k % 2 == 0 else "#fff"}" stroke="#000"/>')
     svg.append(f'<text x="{sx:.1f}" y="{sy - 10 * frame_scale}">0</text><text x="{sx + 2.5 * km:.1f}" y="{sy - 10 * frame_scale}">Kilometer</text>'
                f'<text x="{sx + 5 * km:.1f}" y="{sy - 10 * frame_scale}">5</text></g>')
-    if not (names or trams or buses or rapid):  # all from OSM (Graz's S-Bahn, 2026-12-19)
+    if S.OSM_ONLY or not (names or trams or buses or rapid):  # all from OSM (Graz, 2026-12-19)
         svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
-                   'Hintergrund, Linien, Stationen und Tunnel: © OpenStreetMap contributors (ODbL), '
-                   'https://www.openstreetmap.org/copyright</text></svg>')
+                   + ('Hintergrund, Linien, Haltestellen, Tunnel und Wendeschleifen' if trams else
+                      'Hintergrund, Linien, Stationen und Tunnel') +
+                   ': © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright</text></svg>')
     else:
         svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
                + ('Hintergrund, Tunnel, Wendeschleifen und S-Bahn' if trams and sbahn else

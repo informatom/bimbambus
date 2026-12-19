@@ -211,7 +211,10 @@ def metro_labels(ctx, page, station_set, rail_net):
 
     def badge_boxes(b, j, ends):
         w, off = badge_w(ends[j]), sum(badge_w(m) + 6 for m in ends[:j])
-        bx = b.centroid.x - 22 + off
+        # Above or below the name: one badge starts at its middle, a row of them is centred on it
+        # (user, 2026-12-19: at Graz Hauptbahnhof, S3 S6 S61 S7 started "way too far to the right").
+        row = sum(badge_w(m) + 6 for m in ends) - 6
+        bx = b.centroid.x + (-22 if len(ends) == 1 else -row / 2) + off
         boxes = [box(bx, by, bx + w, by + 30) for by in (b.bounds[1] - 34, b.bounds[3] + 4)]
         if poster:
             top = b.centroid.y - 15
@@ -251,10 +254,17 @@ def metro_labels(ctx, page, station_set, rail_net):
         place = places[stop]
         place["label"] = place_one(stop)
         b = place["label"][-1]
+        # A station's badges stay together: the first position where all of them are free (Graz
+        # Hauptbahnhof, 2026-12-19: S7, the fourth, went elsewhere, beside another station's name).
+        all_options = [badge_boxes(b, j, place["ends"]) for j in range(len(place["ends"]))]
+        together = next((k for k in range(len(all_options[0])) if all(free(o[k]) and not o[k].intersects(b)
+                                                                      for o in all_options)), None) \
+            if len(place["ends"]) > 1 else None
         for j, n in enumerate(place["ends"]):
-            options = badge_boxes(b, j, place["ends"])
+            options = all_options[j]
             fallback = min(options, key=badge_cost) if poster or rapid else options[0]
-            badge = next((o for o in options if free(o) and not o.intersects(b)), fallback)
+            badge = options[together] if together is not None else \
+                next((o for o in options if free(o) and not o.intersects(b)), fallback)
             bx, by = badge.bounds[:2]
             if not free(badge):
                 problems.append(f"badge {n} at {stop}")

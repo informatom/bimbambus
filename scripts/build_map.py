@@ -86,6 +86,11 @@ MAPS = {
     # alone, on A4 (fit_pdf.py); the legend at 80 %, so that its text is as large as the names (user).
     "s-graz-a4": Spec(city="graz", metro=(), sbahn=True, full_legend=True, crop=True, districts=True,
                       legend_scale=0.8, out="output/s-graz-a4.svg"),
+    # S-Bahn and trams, all trams in Styria's green with line numbers along the lines, like the red
+    # poster (user, 2026-12-19). In work/ until the user has seen it.
+    "s-tram-graz-a2": Spec(city="graz", metro=(), trams=tuple("1 3 4 5 6 7 16 17 23".split()), sbahn=True,
+                           poster="A2", hints=True, full_legend=True, crop=True, districts=True,
+                           out="output/s-tram-graz-a2.svg"),
     "u-s-tram-bus-wien-a0": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
                                  full_legend=True, crop=True, districts=True, out="output/u-s-tram-bus-wien-a0.svg"),
 }

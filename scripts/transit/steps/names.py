@@ -87,7 +87,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
 
             out, placed_n, no_room, n_junctions, on_other = [], 0, [], 0, []
             for fill, order, width, lines_, data_ in (
-                    (TRAM_COLOR, line_order, S.TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
+                    (S.TRAM_COLOR, line_order, S.TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
                     (BUS_COLOR, bus_order, BUS_CASING_W, bus_lines, bus_data)):
                 names_, parts_ = [], []
                 for n, pieces in lines_.items():
@@ -303,7 +303,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                f'text-anchor="{anchor}">{spans}</text>')
             return b
 
-        def add_numbers(stop, label, numbers, fill=TRAM_COLOR, gaps=(3,), left=None):
+        def add_numbers(stop, label, numbers, fill=S.TRAM_COLOR, gaps=(3,), left=None):
             """Place one label with all line numbers beside a name, in one to three rows.
             gaps: px from the name or dot, tried in this order (further only if better).
             left: "below" or "above": only left of the stop's tram dot (its loop), as close to it as it's
@@ -348,12 +348,12 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 problems.append(f"line numbers at {stop} ({cost:.0f})")
             if any(n in colored for n in numbers):
                 tram_labels.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="3.5" '
-                                   f'fill="{TRAM_COLOR}" stroke="none"/>')
+                                   f'fill="{S.TRAM_COLOR}" stroke="none"/>')
                 for r_, row in enumerate(split):
                     widths = [f.getlength(n) / 10 + 8 for n in row]
                     cx = x + (w - sum(widths)) / 2
                     for n, cw in zip(row, widths):
-                        c = colored.get(n, TRAM_COLOR)
+                        c = colored.get(n, S.TRAM_COLOR)
                         ink = "#000" if oklab(c)[0] > 0.72 else "#fff"
                         tram_labels.append(
                             f'<rect x="{cx:.1f}" y="{y + 1.5 + row_h * r_:.1f}" width="{cw:.1f}" height="{row_h}" '

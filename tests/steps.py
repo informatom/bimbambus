@@ -27,8 +27,8 @@ import numpy as np  # noqa: E402
 import shapely  # noqa: E402
 
 OSM = "assets/osm/2026-12-01"
-OSM_OF = {"s-graz-a4": "assets/osm/graz-2026-12-19"}  # maps of other cities
-QUICK = ["ubahn", "trams-a3", "s-graz-a4"]  # about 15 s, 20 s and 5 s
+OSM_OF = {"s-graz-a4": "assets/osm/graz-2026-12-19", "s-tram-graz-a2": "assets/osm/graz-2026-12-19"}  # maps of other cities
+QUICK = ["ubahn", "trams-a3", "s-graz-a4", "s-tram-graz-a2"]  # about 15 s, 20 s, 5 s and 12 s
 DATA = ROOT / "tests" / "data"
 
 

@@ -21,7 +21,7 @@ def draw_buses(ctx, metro, rail_net, routes):
     # trams. Like trams, but without turning loops. Lines on the same street share one path.
     bus_lines, bus_points, bus_ends, bus_at, bus_data, bus_end_at = {}, [], {}, {}, {}, {}
     if buses:
-        u_tracks = [(LineString(way(e)), e["tags"]) for e in load(osm, "subway") if len(way(e)) >= 2]
+        u_tracks = [(LineString(way(e)), e["tags"]) for e in (load(osm, "subway") if names else []) if len(way(e)) >= 2]
         below, under = {**lines, **{m: v["drawn"] for m, v in s_lines.items()}}, {}
         for m in trams:
             for k, (_, g) in enumerate(tram_lines[m]):

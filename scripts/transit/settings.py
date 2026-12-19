@@ -130,7 +130,10 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 # credits (user, 2026-12-16: twice as large, they were "huge"; A3 is balanced). On A0,
 # the map is twice as large as on A1, and everything else is 71% of its size on A1
 # (user, 2026-12-12: less crowded; tram names 3.3 pt); its legend stays at 2x (user).
-POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2)}  # page in mm, zoom, frame_scale
+# Graz's S-Bahn and trams on A3 (2026-12-19): the city at 1.6x the A3 map's scale fills the page,
+# with text about as large on paper as on Vienna's A1 posters.
+POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
+           "A2": ((420, 594), 2.65, 1)}  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt  # page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
 NAME_CLOSER = 5          # px, ... and so are names that aren't this much closer to their own
@@ -207,6 +210,9 @@ CITY_NAME = "Wien"       # the legend's title, and taken off station names ("Wie
 LINES_DIR = "work/lines"  # where extract_line.py and extract_sbahn.py wrote the lines
 S_STRIPED = {"S45"}      # S-Bahn lines in S_COLOR that are striped where they share a path with a line in another colour
 DISTRICT_NUMBERS = {}    # district name -> number, where OSM has no ref (Vienna's districts have one)
+TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
+LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
+OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
     "wien": {},  # filled in below, from the settings above
     # Graz (2026-12-19): S-Bahn from OSM (no GTFS yet), each line in its colour from OSM
@@ -219,6 +225,10 @@ CITIES = {
         S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
         S_STRIPED={"S1", "S3", "S6", "S61", "S7"},
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 19. 12. 2026"],
+        # Trams: all in one green, Styria's colour (user), a little darker than its flag's, so that it
+        # stands out from the pale green parks and woods (Claude's choice, to be seen).
+        TRAM_COLOR="#00843d", TRAM_CASING="#003a1b", TRAM_COLOR_WORD="Grün",
+        LEGEND_TRAM_NUMBERS=("4", ("7", "17"), "23"), OSM_ONLY=True,
         # Graz's districts in OSM have no ref: their official numbers, I to XVII.
         DISTRICT_NUMBERS={name: k + 1 for k, name in enumerate(
             ["Innere Stadt", "Sankt Leonhard", "Geidorf", "Lend", "Gries", "Jakomini", "Liebenau", "Sankt Peter",
@@ -226,7 +236,8 @@ CITIES = {
     ),
 }
 CITY_SETTINGS = ('CITY_NAME', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
-                 'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS')
+                 'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
+                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY')
 # Vienna's values, so that setup() always sets all of them: a Vienna map built after a Graz map
 # in the same process (as in the tests) gets Vienna's again.
 CITIES["wien"] = {k: globals()[k] for k in CITY_SETTINGS}
@@ -235,7 +246,7 @@ PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'T
 __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLEAR', 'OTHER_COST',
 'FONT', 'FONT_FILE', 'LINE_W', 'CASING_W', 'CASING', 'SHARED_DIST', 'SHARED_MIN', 'SHARED_FADE',
 'PARALLEL_GAP', 'BESIDE', 'BESIDE_MIN', 'ON_TOP', 'LABEL_LEFT', 'POSTER_LEFT_SIDE',
-'POSTER_LABEL_AT', 'POSTER_BREAKS', 'TRAM_COLOR', 'TRAM_CASING', 'TRAM_STOP_R', 'TRAM_END_R',
+'POSTER_LABEL_AT', 'POSTER_BREAKS', 'TRAM_STOP_R', 'TRAM_END_R',
 'TRAM_APART', 'BB_COLOR', 'BB_CASING', 'BB_DASH', 'CUT', 'CUT_LABEL', 'STOP_ALIAS', 'LOOP_TUNNEL',
 'NUMBERS_LEFT', 'NUMBERS_LEFT_R', 'LOOP_CLOSE', 'LOOP_SIDE', 'LOOP_MAX',
 'LOOP_STEP', 'LOOP_SMOOTH', 'TRAM_BRANCH_MIN', 'BUS_BRANCH_GAP', 'TRAM_BESIDE_MIN',

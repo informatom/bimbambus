@@ -21,6 +21,9 @@ class Steps(unittest.TestCase):
     def test_s_graz(self):  # Graz: another city, from the same code (2026-12-19)
         self.check("s-graz-a4")
 
+    def test_s_tram_graz(self):  # Graz trams: from OSM, green, with line numbers, portrait A2 (2026-12-19)
+        self.check("s-tram-graz-a2")
+
 
 if __name__ == "__main__":
     unittest.main()

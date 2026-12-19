@@ -322,7 +322,7 @@
   }
  },
  "metro_labels": {
-  "svg": "513751471d3e3b49",
+  "svg": "4daa538cd2e903c8",
   "ctx": {
    "buses": "d3cca28df0a4b4d4",
    "city": "ce9ec78a5090708e",
@@ -351,11 +351,11 @@
   "result": {
    "close": "d607dafcdce85427",
    "problems": "94f7b692bb2fe203",
-   "taken": "66d2773697de7fa2"
+   "taken": "f9d684032d8bb248"
   }
  },
  "tram_names": {
-  "svg": "513751471d3e3b49",
+  "svg": "4daa538cd2e903c8",
   "ctx": {
    "buses": "d3cca28df0a4b4d4",
    "city": "ce9ec78a5090708e",
@@ -383,11 +383,11 @@
   },
   "result": {
    "name_boxes": "d3cca28df0a4b4d4",
-   "taken": "66d2773697de7fa2"
+   "taken": "f9d684032d8bb248"
   }
  },
  "finish": {
-  "svg": "e78d79c9f13513dd",
+  "svg": "4529f4c789434a8e",
   "ctx": {
    "buses": "d3cca28df0a4b4d4",
    "city": "ce9ec78a5090708e",

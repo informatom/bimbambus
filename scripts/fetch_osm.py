@@ -38,6 +38,9 @@ def layers(city):
     "subway": AREA + 'way(area.a)[railway=subway][!service];out geom;',
     # All tram and Badner Bahn tracks, including the turning loops.
     "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
+    # Tram route relations with a member in the city, with all their ways and member nodes
+    # (stops and platforms, with names): Graz's trams, from OSM (extract_tram_osm.py).
+    "tram_routes": AREA + 'rel(area.a)[route=tram]->.r;.r out body;way(r.r);out geom;node(r.r);out;',
     # S-Bahn route relations (S, S1 ... S80), with their ways (geometry and
     # tunnel/bridge tags) and member nodes (stops and platforms, with names).
     "sbahn": AREA + f'rel(area.a)[route=train][network="{network}"][ref~"^S"]->.r;.r out body;'
