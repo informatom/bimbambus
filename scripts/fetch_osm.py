@@ -21,11 +21,15 @@ import requests
 URL = "https://overpass-api.de/api/interpreter"
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
-# Each city's OSM relation, and the network tag of its S-Bahn relations.
+# Each city's OSM relation, the network tag of its S-Bahn relations and, where buses come from OSM,
+# which bus relations are the city's lines (network, and a pattern for ref).
 CITIES = {
     "wien": {"relation": 109166, "sbahn": "VOR"},
     # Graz is a statutory city: the city and the district are one area (admin_level 6).
-    "graz": {"relation": 34719, "sbahn": "S-Bahn Steiermark"},
+    # Its city buses have two-digit numbers, with variants such as 31E or 48S (user, 2026-12-20:
+    # all of them); regional buses have three digits or X, night buses N.
+    "graz": {"relation": 34719, "sbahn": "S-Bahn Steiermark",
+             "buses": ("Verkehrsverbund Steiermark", "^[0-9]{2}[A-Z]?$")},
 }
 
 
@@ -39,7 +43,7 @@ def layers(city):
     # All tram and Badner Bahn tracks, including the turning loops.
     "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
     # Tram route relations with a member in the city, with all their ways and member nodes
-    # (stops and platforms, with names): Graz's trams, from OSM (extract_tram_osm.py).
+    # (stops and platforms, with names): Graz's trams, from OSM (extract_osm_routes.py).
     "tram_routes": AREA + 'rel(area.a)[route=tram]->.r;.r out body;way(r.r);out geom;node(r.r);out;',
     # S-Bahn route relations (S, S1 ... S80), with their ways (geometry and
     # tunnel/bridge tags) and member nodes (stops and platforms, with names).
@@ -54,7 +58,10 @@ def layers(city):
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
     "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    }
+    } | ({  # the city's bus route relations, as tram_routes (extract_osm_routes.py ... bus)
+    "bus_routes": AREA + f'rel(area.a)[route=bus][network="{buses[0]}"][ref~"{buses[1]}"]->.r;.r out body;'
+                         'way(r.r);out geom;node(r.r);out;',
+    } if (buses := CITIES[city].get("buses")) else {})
 
 
 def fetch(query):

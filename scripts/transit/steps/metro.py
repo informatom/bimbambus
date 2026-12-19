@@ -218,7 +218,8 @@ def metro_labels(ctx, page, station_set, rail_net):
         boxes = [box(bx, by, bx + w, by + 30) for by in (b.bounds[1] - 34, b.bounds[3] + 4)]
         if poster:
             top = b.centroid.y - 15
-            boxes += [box(x, top, x + w, top + 30) for x in (b.bounds[2] + 4 + off, b.bounds[0] - (w + 4) - off)]
+            # Left of the name, a row still reads in line order, ending 4 px before the name.
+            boxes += [box(x, top, x + w, top + 30) for x in (b.bounds[2] + 4 + off, b.bounds[0] - 4 - row + off)]
         elif rapid:  # right beside the name; a badge that's already there makes it not free
             top = b.centroid.y - 15
             boxes += [box(x, top, x + w, top + 30) for x in (b.bounds[2] + 4, b.bounds[0] - (w + 4))]
@@ -255,11 +256,16 @@ def metro_labels(ctx, page, station_set, rail_net):
         place["label"] = place_one(stop)
         b = place["label"][-1]
         # A station's badges stay together: the first position where all of them are free (Graz
-        # Hauptbahnhof, 2026-12-19: S7, the fourth, went elsewhere, beside another station's name).
+        # Hauptbahnhof, 2026-12-19: S7, the fourth, went elsewhere, beside another station's name);
+        # if none is, the one where the row covers least, never split (on the bus map, 2026-12-20).
         all_options = [badge_boxes(b, j, place["ends"]) for j in range(len(place["ends"]))]
-        together = next((k for k in range(len(all_options[0])) if all(free(o[k]) and not o[k].intersects(b)
-                                                                      for o in all_options)), None) \
-            if len(place["ends"]) > 1 else None
+        rows = [k for k in range(len(all_options[0])) if not any(o[k].intersects(b) for o in all_options)] \
+            if len(place["ends"]) > 1 else []
+        together = None
+        if rows:
+            together = next((k for k in rows if all(free(o[k]) for o in all_options)), None)
+            if together is None:
+                together = min(rows, key=lambda k: sum(badge_cost(o[k]) for o in all_options))
         for j, n in enumerate(place["ends"]):
             options = all_options[j]
             fallback = min(options, key=badge_cost) if poster or rapid else options[0]
@@ -298,14 +304,16 @@ def metro_labels(ctx, page, station_set, rail_net):
     # Where S-Bahn lines and the Badner Bahn leave the city: "S2 nach Mödling".
     if sbahn:
         exits = []
+        # Exits close together share one label, but only of one kind: a bus that leaves near an
+        # S-Bahn line has its own, where it leaves (Graz 32 and 78, user 2026-12-20).
         for q, n, dest in rapid_exits:
-            p = Point(px((q.x, q.y)))
-            group = next((g for g in exits if g[0].distance(p) < 500 * S.PX_PER_M), None)
+            p, bus = Point(px((q.x, q.y))), n in ctx.buses
+            group = next((g for g in exits if g[2] == bus and g[0].distance(p) < 500 * S.PX_PER_M), None)
             if group is None:
-                exits.append(group := (p, {}))
+                exits.append(group := (p, {}, bus))
             group[1].setdefault(dest, set()).add(n)
         exit_boxes = []
-        for at, rows_ in exits:
+        for at, rows_, _ in exits:
             refs = sorted(((sorted(v, key=lambda n: (n == "BB", int(n[1:]) if n[1:].isdigit() else 0)), dest)
                            for dest, v in rows_.items()), key=lambda r: r[0][0])
             text = [", ".join(v) + " nach " + dest for v, dest in refs]

@@ -110,7 +110,7 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
              + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
     if spec.crop:
         ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * S.PX_PER_M,
-                                          report, width, height, spec.legend_scale)
+                                          report, width, height, spec.legend_scale, spec.paper_down)
     lf = frame_scale * spec.legend_scale
     legend_box = box(ox, oy, ox + (legend_w + 80) * lf, oy + (legend_h + 70) * lf)
     frame = box(ox, oy, ox + width, oy + height)

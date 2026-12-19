@@ -151,12 +151,16 @@ def turning_loop(tracks, arrive, depart, s, t, tunnel=None):
 def tram_route(data, tracks, name):
     """The main line, a line for each stretch where direction 1 takes another
     route, and the turning loops as (line, tunnel flags, follows OSM, end stop).
-    Without tracks (buses), there are no loops."""
-    d0, d1 = (data["directions"][d]["line"] for d in ("0", "1"))
+    Without tracks (buses), there are no loops. A bus line that runs one way only (Graz 48S) has
+    one direction, which then stands for both."""
+    dirs = data["directions"]
+    d0, d1 = (dirs.get(d, dirs["0"])["line"] for d in ("0", "1"))
     ranges, loops = {"0": [0, d0.length], "1": [0, d1.length]}, []
     for x, y, arrive, depart in (("0", "1", d0, d1), ("1", "0", d1, d0)):
-        stop = data["directions"][x]["stops"][-1]["name"]
-        if stop == CUT.get(name) or tracks is None:
+        if tracks is None:
+            continue
+        stop = dirs[x]["stops"][-1]["name"]
+        if stop == CUT.get(name):
             continue
         s, t = split_point(arrive, depart) or (arrive.length, 0)
         loop = turning_loop(tracks, arrive, depart, s, t, name in LOOP_TUNNEL[stop] if stop in LOOP_TUNNEL else None)
@@ -379,19 +383,26 @@ def crossing_stops(trams):
     return [s for s in lines_at if len(lines_at[s]) >= TRAM_NAME_LINES and len(next_to[s]) >= 3]
 
 
-def bus_s_top(q, s_real, bus_real, s_level, rails, roads):
+def bus_s_top(q, s_real, bus_real, s_level, rails, roads, bus_ways=None):
     """Which is on top where a bus crosses the S-Bahn at q (real routes): ("S" or "bus", why),
-    or (None, "unclear"). A bridge only counts if it crosses the other one there."""
+    or (None, "unclear"). A bridge only counts if it crosses the other one there.
+    bus_ways: the bus routes' own OSM ways, where buses come from OSM (Graz). Their bridges and
+    tunnels count like main roads', and a way that shares a point with the railway there is a level
+    crossing, where the S-Bahn is drawn on top (user, 2026-12-20)."""
     around = q.buffer(30)
     for g, tags in rails.near(q, 30):
         if track_level(tags) > 0 and g.intersection(around).intersects(bus_real):
             return "S", "railway bridge"
-    for g, tags in roads.near(q, 15):
+    for g, tags in roads.near(q, 15) + (bus_ways.near(q, 15) if bus_ways else []):
         if g.intersection(around).intersects(s_real.buffer(15)):
             if track_level(tags) > 0:
                 return "bus", "road bridge"
             if track_level(tags) < 0:
                 return "S", "road tunnel"
+    if bus_ways:
+        rail_points = {c for g, _ in rails.near(q, 30) for c in g.coords}
+        if any(c in rail_points for g, _ in bus_ways.near(q, 30) for c in g.coords):
+            return "S", "level crossing"
     if s_level < 0:
         return "bus", "S-Bahn in a tunnel"
     if any(tags.get("cutting") not in (None, "no") for _, tags in rails.near(q, 20)):

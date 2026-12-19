@@ -125,7 +125,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 junctions, walks = list(own), []
                 for n, part in zip(names_, parts_):
                     steps = np.arange(0, part.length, 2.0)
-                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=1.5)
+                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=HINT_TOGETHER)
                     sets_ = [set() for _ in steps]
                     for i, j in zip(pi, gi):
                         sets_[i].add(names_[j])
@@ -228,9 +228,14 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                 on_numbers = sum(shape.intersection(o).area for o in near_numbers.values())
                                 if on_numbers > HINT_ON_NUMBERS:  # not much on other numbers: rather none (user: don't force them in)
                                     continue
+                                # Names placed before (stations, their badges): like numbers, touched a
+                                # little at most (Graz bus map, 2026-12-20: "1 6 16" through HAUPTBAHNHOF).
+                                on_names = sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
+                                if on_names > HINT_ON_NUMBERS:
+                                    continue
                                 cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
                                            if piece_line[k] not in on)
-                                cost += 10 * sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
+                                cost += 10 * on_names
                                 cost += 10 * on_numbers
                                 cost += 0.01 * abs(pos - target)
                                 if best is None or cost < best[0]:
@@ -303,9 +308,11 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                f'text-anchor="{anchor}">{spans}</text>')
             return b
 
-        def add_numbers(stop, label, numbers, fill=S.TRAM_COLOR, gaps=(3,), left=None):
+        def add_numbers(stop, label, numbers, fill=S.TRAM_COLOR, gaps=(3,), left=None, beside=None):
             """Place one label with all line numbers beside a name, in one to three rows.
             gaps: px from the name or dot, tried in this order (further only if better).
+            beside: the box of another label of numbers at this name (a tram end's, for the buses
+            ending there): right or left of it, as one group, are tried first.
             left: "below" or "above": only left of the stop's tram dot (its loop), as close to it as it's
             free (NUMBERS_LEFT); "above" also only above the dot."""
             f, row_h = font(S.TRAM_NUMBER_SIZE, True), S.TRAM_NUMBER_SIZE + 2
@@ -324,6 +331,9 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 spots = ((mid, y0_ - gap - h), (mid, y1_ + gap), (x0_, y0_ - gap - h), (x1_ - w, y0_ - gap - h),
                          (x0_, y1_ + gap), (x1_ - w, y1_ + gap), (x1_ + gap, (y0_ + y1_ - h) / 2),
                          (x0_ - gap - w, (y0_ + y1_ - h) / 2))
+                if beside is not None:
+                    bx0, by0, bx1, by1 = beside.bounds
+                    spots = ((bx1 + 4, by0), (bx1 + 4, by1 - h), (bx0 - 4 - w, by0), (bx0 - 4 - w, by1 - h)) + spots
                 if left:  # nearest to the dot first, all of the label left of it
                     q = tram_point(stop)
                     r_ = NUMBERS_LEFT_R * S.PX_PER_M
@@ -389,28 +399,39 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
 
         for station, numbers in groups.items():
             add_all_numbers(station, places[station]["label"][-1], numbers)
-        end_labels = {}
+        end_labels, end_badge = {}, {}
         for s, station in at_metro.items():
             if not station:
                 end_labels[s] = add_name(s, True)
                 add_all_numbers(s, end_labels[s], tram_ends[s])
+                end_badge[s] = taken[-1]
         # Bus ends: the line numbers go beside the end's own dot (user: as on the Stuttgart map,
         # each badge where its line ends); lines that end at the same dot share one. The name only
         # if no U-Bahn station, tram end or other bus end nearby shows it already. Ends right at a
         # U-Bahn station share one label beside its name instead (user: at hubs, badges at every
         # dot crowd the station).
-        at_dot, hubs, rest = {}, {}, []
+        # On a map without U-Bahn, tram ends with a name of their own are the hubs too (Graz:
+        # Jakominiplatz had four bus badges round its dot).
+        at_dot, hubs, tram_hubs, rest = {}, {}, {}, []
         for (n, s), q in bus_end_at.items():
             at_dot.setdefault((s, round(q.x, 1), round(q.y, 1)), [s, Point(px((q.x, q.y))), set()])[2].add(n)
         for s, q, ns in sorted(at_dot.values(), key=lambda v: (v[0], v[1].x, v[1].y)):
             station = metro_station(s, q)
+            tram_end = None if metro.lines else next(
+                (e for e in end_labels if name_parts(e) & name_parts(s)
+                 and tram_point(e).distance(q) < BUS_HUB * S.PX_PER_M), None)
             if station and places[station]["marker"].distance(q) < BUS_HUB * S.PX_PER_M:
                 hubs.setdefault(station, [0, set()])[1].update(ns)
                 hubs[station][0] += 1
+            elif tram_end:
+                tram_hubs.setdefault(tram_end, [0, set()])[1].update(ns)
+                tram_hubs[tram_end][0] += 1
             else:
                 rest.append((s, q, ns, station))
         for station, (_, ns) in sorted(hubs.items()):
             add_numbers(station, places[station]["label"][-1], sorted(ns, key=bus_order), BUS_COLOR)
+        for e, (_, ns) in sorted(tram_hubs.items()):
+            add_numbers(e, end_labels[e], sorted(ns, key=bus_order), BUS_COLOR, beside=end_badge[e])
         bus_named, kinds = [], {"U": 0, "T": 0, "B": 0, "badge": 0}
         for s, q, ns, station in rest:
             dot = q.buffer(BUS_END_R + 1)
@@ -428,7 +449,10 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             add_numbers(s, dot, sorted(ns, key=bus_order), BUS_COLOR, BUS_BADGE_GAPS)
         if buses:
             report.append(f"bus end dots: {sum(v[0] for v in hubs.values())} at {len(hubs)} U-Bahn stations "
-                          f"(one label beside the name), {kinds['U']} near a U-Bahn name, {kinds['T']} at tram ends, "
+                          f"(one label beside the name), "
+                          + (f"{sum(v[0] for v in tram_hubs.values())} at {len(tram_hubs)} tram ends with a name "
+                             f"({', '.join(tram_hubs)}; the same), " if tram_hubs else "")
+                          + f"{kinds['U']} near a U-Bahn name, {kinds['T']} at tram ends, "
                           f"{kinds['B']} with their own name, {kinds['badge']} sharing another bus end's name")
         if poster:
             # All other names at once. Dots with the same name that are close together share one.

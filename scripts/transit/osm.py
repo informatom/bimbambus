@@ -66,9 +66,10 @@ class Ways:
         return [self.items[i] for i in self.tree.query(q.buffer(d))]
 
 
-def load_tram(n):
-    """A tram line with its directions as lines in metres, cut off and renamed as set above."""
-    data = json.loads(Path(S.LINES_DIR, f"{n}.json").read_text())
+def load_tram(n, folder=None):
+    """A tram line with its directions as lines in metres, cut off and renamed as set above.
+    folder: where the line is, if not in LINES_DIR (buses: BUS_DIR)."""
+    data = json.loads(Path(folder or S.LINES_DIR, f"{n}.json").read_text())
     for d, v in data["directions"].items():
         v["line"] = LineString(metres(v["shape"]))
         names = [s["name"] for s in v["stops"]]
@@ -172,13 +173,16 @@ def cut_at_city(data, city):
 
 
 def all_buses():
-    """All bus lines that extract_line.py buses wrote (called a number and a letter)."""
-    return sorted((f.stem for f in Path(S.LINES_DIR).glob("*.json") if re.fullmatch(r"\d+[A-Z]", f.stem)),
+    """All bus lines in the city's bus folder (BUS_DIR) whose name looks like a bus line (BUS_NAME):
+    in Vienna what extract_line.py buses wrote, a number and a letter."""
+    return sorted((f.stem for f in Path(S.BUS_DIR).glob("*.json") if re.fullmatch(S.BUS_NAME, f.stem)),
                   key=bus_order)
 
 
 def bus_order(name):
-    return int(name[:-1]), name[-1]
+    """By number, then letter: 13A before 13B before 14A; in Graz 31 before 31E."""
+    m = re.fullmatch(r"(\d+)(.*)", name)
+    return int(m[1]), m[2]
 
 
 def line_order(name):

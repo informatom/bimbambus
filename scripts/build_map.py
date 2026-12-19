@@ -72,6 +72,7 @@ class Spec:
     crop: bool = False       # the page cropped to the lines and stops, not the city (crop_page)
     districts: bool = False  # district boundaries and numbers (district_numbers)
     legend_scale: float = 1  # the legend only, on top of frame_scale (Graz on A4: smaller, user 2026-12-19)
+    paper_down: bool = False  # a taller page grows down, not up, beyond what the legend needs (see crop_page)
     out: str = None         # None for a test map in work/
 
 
@@ -91,6 +92,9 @@ MAPS = {
     "s-tram-graz-a2": Spec(city="graz", metro=(), trams=tuple("1 3 4 5 6 7 16 17 23".split()), sbahn=True,
                            poster="A2", hints=True, full_legend=True, crop=True, districts=True,
                            out="output/s-tram-graz-a2.svg"),
+    "s-tram-bus-graz-a1": Spec(city="graz", metro=(), trams=tuple("1 3 4 5 6 7 16 17 23".split()), sbahn=True,
+                               poster="A1-hoch", buses=("all",), hints=True, full_legend=True, crop=True,
+                               districts=True, paper_down=True, out="output/s-tram-bus-graz-a1.svg"),
     "u-s-tram-bus-wien-a0": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
                                  full_legend=True, crop=True, districts=True, out="output/u-s-tram-bus-wien-a0.svg"),
 }
@@ -131,7 +135,7 @@ def build(spec, osm, after=lambda step, result, ctx: None):
     after("tram_routes", routes, ctx)
     bus_net = draw_buses(ctx, metro, rail_net, routes)
     after("draw_buses", bus_net, ctx)
-    tram_drawn = draw_trams(ctx, routes, metro, rail_net)
+    tram_drawn = draw_trams(ctx, routes, metro, rail_net, bus_net)
     after("draw_trams", tram_drawn, ctx)
     station_set = station_places(ctx, metro, rail_net)
     after("station_places", station_set, ctx)

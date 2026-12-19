@@ -29,12 +29,14 @@ def draw_buses(ctx, metro, rail_net, routes):
         earlier, bus_moved, bus_x = [], {}, {"U-Bahn bridge": [], "S-Bahn on top": [], "bus on top": [],
                                              "decided by the user": [], "unclear, bus on top": []}
         rail_ways, road_ways = Ways(osm, "rail"), Ways(osm, "roads")
+        # Buses from OSM (Graz) bring their own ways, with bridges, tunnels and level crossings.
+        bus_ways = Ways(osm, "bus_routes") if (osm / "bus_routes.json").exists() else None
         bus_seen = set()  # each crossing once; lines on one path come in the order of S_LINES, the Stammstrecke first
         far_out = []
         for n in buses:
-            data_n = bus_data[n] = load_tram(n)
+            data_n = bus_data[n] = load_tram(n, S.BUS_DIR)
             color[n] = BUS_COLOR
-            if n in BUS_EXIT:
+            if n in S.BUS_EXIT:
                 cut = cut_at_city(data_n, city)
             else:
                 cut = {d: (False, False) for d in data_n["directions"]}
@@ -59,7 +61,7 @@ def draw_buses(ctx, metro, rail_net, routes):
                     if cut[d][k] and d == "0":  # where it leaves the city
                         tip = Point(v["line"].coords[-k])
                         main = pieces[0][1]
-                        rapid_exits.append((main.interpolate(main.project(tip)), n, BUS_EXIT[n]))
+                        rapid_exits.append((main.interpolate(main.project(tip)), n, S.BUS_EXIT[n]))
             # Stops on a path shared with an earlier line use its dot.
             for s, q in tram_stops(data_n, pieces, BUS_STOP_MERGE):
                 if not any(q.distance(q2) < 60 and min(g.distance(q2) for _, g in pieces) < 5
@@ -103,7 +105,7 @@ def draw_buses(ctx, metro, rail_net, routes):
                         xy = np.array(vr["real"].coords)
                         high = vr["flags"][int(np.argmin(np.hypot(*(xy - [qr.x, qr.y]).T)))][1]
                         near = min(vr["stops"], key=lambda s: abs(s[0] - vr["real"].project(qr)), default=(0, "?"))[1]
-                        top, why = bus_s_top(qr, vr["real"], real_g, high, rail_ways, road_ways)
+                        top, why = bus_s_top(qr, vr["real"], real_g, high, rail_ways, road_ways, bus_ways)
                         if top is None and (n, near) in BUS_CROSSING:
                             top, why = BUS_CROSSING[n, near], "user"
                         if top == "S":

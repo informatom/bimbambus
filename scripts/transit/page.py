@@ -73,12 +73,15 @@ def district_numbers(districts, reach, labels, frame, report):
             f'letter-spacing="{DISTRICT_SPACING}em">' + "".join(out) + "</g>")
 
 
-def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1):
+def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1, down=False):
     """The page around the lines and stops (reach, in px), with MARGIN for names at the edge and a
     strip below for the credits. The legend panel (legend units, enlarged by fs, from 50 to 50 + its
     size) needs a clear top left corner and the scale bar a clear bottom right one: the page grows
     to the left and up, and to the right and down, as little as it can for them. On a poster, the
     page then grows to the paper's shape on the legend's side. ls: the legend's own scale, on top of fs.
+    down: a taller page grows up only as far as the legend needs, and the rest down, where the city
+    goes on (Graz with buses, user 2026-12-20: "push Graz upwards, it is cut at the bottom anyway"),
+    if the scale bar is clear there too.
     Returns x, y, width, height in px."""
     tree = shapely.STRtree(reach)
     x0, y0, x1, y1 = (f(v) for f, v in zip((min, min, max, max), np.array(shapely.bounds(reach)).T))
@@ -102,18 +105,25 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
                     best = (bx, by)
                 break
     x1, y1 = best
+    bar_x = x1
+
+    def bar_free(by):
+        return free(box(bar_x - 75 * fs - 5 * km, by - 110 * fs, bar_x - 45 * fs, by - 55 * fs))
+
     best = None
     lf = fs * ls
     for dx in np.arange(0, (legend_w + 100) * lf, step):  # the legend, at the top left
         for dy in np.arange(0, (legend_h + 100) * lf, step):
-            ax, ay = x0 - dx, y0 - dy
-            w, h = x1 - ax, y1 - ay
+            ax, ay, by = x0 - dx, y0 - dy, y1
+            w, h = x1 - ax, by - ay
             if page_mm:  # the paper's shape
                 if w / h < page_mm[0] / page_mm[1]:
                     ax -= h * page_mm[0] / page_mm[1] - w
+                elif down and bar_free(by + w * page_mm[1] / page_mm[0] - h):
+                    by += w * page_mm[1] / page_mm[0] - h
                 else:
                     ay -= w * page_mm[1] / page_mm[0] - h
-            w, h = x1 - ax, y1 - ay
+            w, h = x1 - ax, by - ay
             if best is not None and size(w, h) >= best[0]:
                 break  # the page only grows from here on
             if free(box(ax + 50 * lf, ay + 50 * lf, ax + (50 + legend_w) * lf, ay + (50 + legend_h) * lf)):

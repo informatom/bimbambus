@@ -133,7 +133,8 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 # Graz's S-Bahn and trams on A3 (2026-12-19): the city at 1.6x the A3 map's scale fills the page,
 # with text about as large on paper as on Vienna's A1 posters.
 POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
-           "A2": ((420, 594), 2.65, 1)}  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt  # page in mm, zoom, frame_scale
+           "A2": ((420, 594), 2.65, 1),  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt
+           "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large  # page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
 NAME_CLOSER = 5          # px, ... and so are names that aren't this much closer to their own
@@ -155,6 +156,7 @@ HINT_GAP = "\u00a0\u00a0"  # between the numbers, where the line shows (user: "t
 HINT_ONE_WAY = 25        # m, a direction runs along a stretch if its shape is this close
 HINT_ARROW = (8, 9)      # px, width and height of the triangle that shows a one-way line (user: ▶ ◀, the line is its pole)
 HINT_MIN_RUN = 12        # px, shorter changes of the lines on a path are where lines cross
+HINT_TOGETHER = 2.5      # px, lines this close run together: less than a line width apart, they look like one (1.5 until 2026-12-20, when 1 and 6 16 split for 28 px before Köflacher Gasse in Graz)
 NAME_ROUNDS, NAME_SEEDS = 400, (1, 2, 3)  # rounds of looking for the best combination, once per seed
 # Schnellverbindungen (`schnell`): U-Bahn, S-Bahn (OSM, see extract_sbahn.py) and Badner Bahn.
 # Lines in this order; later ones go on the path of earlier ones where they share track.
@@ -208,6 +210,8 @@ SPREAD_ROUNDS, SPREAD_SEEDS = 60, range(1, 21)  # local search for spread_colour
 # settings above and these:
 CITY_NAME = "Wien"       # the legend's title, and taken off station names ("Wien Mitte")
 LINES_DIR = "work/lines"  # where extract_line.py and extract_sbahn.py wrote the lines
+BUS_DIR = "work/lines"    # where the bus lines are, and what their names look like (all_buses())
+BUS_NAME = r"\d+[A-Z]"   # Vienna: a number and a letter (13A)
 S_STRIPED = {"S45"}      # S-Bahn lines in S_COLOR that are striped where they share a path with a line in another colour
 DISTRICT_NUMBERS = {}    # district name -> number, where OSM has no ref (Vienna's districts have one)
 TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
@@ -220,6 +224,12 @@ CITIES = {
     # and S7 on S61's where they share track.
     "graz": dict(
         CITY_NAME="Graz", LINES_DIR="work/lines-graz",
+        # Buses apart from the trams, as their numbers look alike (30, 31E: extract_osm_routes.py ... bus)
+        BUS_DIR="work/lines-graz/bus", BUS_NAME=r"\d+[A-Z]?",
+        # Lines that run on beyond the city, from the names of their relations. 72 leaves the city
+        # through Raaba and comes back, so it isn't cut (cut_at_city() keeps one piece).
+        BUS_EXIT={"32": "Seiersberg", "48": "Thal", "48S": "Thal", "53": "Stattegg", "58": "Ragnitz",
+                  "78": "Gedersberg", "80": "Feldkirchen"},
         S_LINES="S1 S3 S6 S61 S7".split(),
         S_COLOR={"S1": "#00983a", "S3": "#e6007e", "S6": "#f39200", "S61": "#f39200", "S7": "#be1622"},
         S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
@@ -237,7 +247,7 @@ CITIES = {
 }
 CITY_SETTINGS = ('CITY_NAME', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
                  'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
-                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY')
+                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT')
 # Vienna's values, so that setup() always sets all of them: a Vienna map built after a Graz map
 # in the same process (as in the tests) gets Vienna's again.
 CITIES["wien"] = {k: globals()[k] for k in CITY_SETTINGS}
@@ -253,11 +263,11 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'TRAM_SHARED_MIN', 'OWN_W', 'OWN_CASING_W', 'OWN_EPS', 'OWN_MIN', 'OWN_KEEP', 'OWN_LOOK', 'OWN_END',
 'OWN_SMOOTH', 'OWN_NEXT_MIN', 'OWN_TWICE', 'TRAM_TUNNEL_MATCH', 'BUS_COLOR', 'BUS_CASING', 'BUS_W',
 'BUS_CASING_W', 'BUS_STOP_R', 'BUS_END_R', 'BUS_BESIDE_MIN', 'BUS_STOP_MERGE', 'BUS_BADGE_GAPS',
-'BUS_HUB', 'BUS_EXIT', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
+'BUS_HUB', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
 'TRAM_NAME_LINES', 'SAME_STATION', 'FINAL_TRAMS', 'POSTER_TRAM_SIZES', 'ROW_NUMBERS', 'POSTERS',
 'NAME_GAPS', 'NAME_CLEAR', 'NAME_CLOSER', 'NAME_WRONG_STOP', 'NAME_SPACE', 'NAME_CLUSTER',
 'NAME_KEEP', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_TURN', 'HINT_BEND', 'HINT_ON_NUMBERS',
-'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'NAME_ROUNDS', 'NAME_SEEDS',
+'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'HINT_TOGETHER', 'NAME_ROUNDS', 'NAME_SEEDS',
 'S_BLUE', 'S_PINK', 'S_GREEN', 'S_APART', 'S_OUTSIDE_MIN', 'S_SHARED', 'S_SHARED_MIN',
 'S_SHARED_BLUE', 'S_BLUE_BRIDGE', 'S_BLUE_FADE', 'STAMM_MIN',
 'S_SAME', 'RAPID_CHECK', 'BB_STOP_R', 'RAPID_BB_W',

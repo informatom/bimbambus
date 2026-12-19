@@ -10,7 +10,7 @@ from transit import settings as S
 from transit.colours import darker, lighter
 from transit.osm import line_order, load, load_tram, track_level, way
 from transit.own import own_tracks, spread_colours
-from transit.trams import attach, follow, in_parts, move_beside, Tracks, tram_route, tram_stops
+from transit.trams import around_line, attach, follow, in_parts, move_beside, Tracks, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
 
 
@@ -139,9 +139,10 @@ def tram_routes(ctx, metro, rail_net):
 
 
 
-def draw_trams(ctx, routes, metro, rail_net):
+def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
     """The tram lines (and the Badner Bahn with them), with their stops and the pieces of
-    U-Bahn and S-Bahn drawn again on top where those are higher."""
+    U-Bahn and S-Bahn drawn again on top where those are higher. bus_net: buses cross tram
+    tunnels above them (user, 2026-12-20: 52 and 52Z east of Graz Hauptbahnhof)."""
     trams, report, colored, path, svg, px = ctx.trams, ctx.report, ctx.colored, ctx.path, ctx.svg, ctx.px
     tram_lines, tram_flags, rails, loops_drawn, loops_open, raised, raised_s, tram_points, tram_marks, tram_ends = routes.tram_lines, routes.tram_flags, routes.rails, routes.loops_drawn, routes.loops_open, routes.raised, routes.raised_s, routes.tram_points, routes.tram_marks, routes.tram_ends
     stroke = metro.stroke
@@ -181,6 +182,31 @@ def draw_trams(ctx, routes, metro, rail_net):
             return [f'<path d="{path(substring(g, a + j * dash, a + (j + 1) * dash))}" '
                     f'stroke="{fill}" stroke-width="{S.TRAM_W}"/>' for j in range(1, count, 2)]
 
+        def buses_over(tunnels):
+            """The pieces of bus lines that cross tram tunnels, drawn again above them (and
+            below the trams on the surface). The outline is a little shorter, as on other
+            pieces drawn again, so that it leaves no seam."""
+            if not tunnels:
+                return []
+            under = unary_union(tunnels)
+            inset = 2 / S.PX_PER_M
+            out_c, out_f = [], []
+            for pieces in bus_net.bus_lines.values():
+                for _, drawn in pieces:
+                    if not drawn.intersects(under):
+                        continue
+                    hit = drawn.intersection(under.buffer(0.01))
+                    for q in (hit.geoms if hasattr(hit, "geoms") else [hit]):
+                        q = q.representative_point()
+                        a, b = around_line(drawn, q, under, S.TRAM_CASING_W)
+                        if b - a <= 2 * inset:
+                            continue
+                        out_c.append(f'<path d="{path(substring(drawn, a + inset, b - inset))}" stroke="{BUS_CASING}" '
+                                     f'stroke-width="{BUS_CASING_W}" stroke-linecap="butt"/>')
+                        out_f.append(f'<path d="{path(substring(drawn, a, b))}" stroke="{BUS_COLOR}" '
+                                     f'stroke-width="{BUS_W}" stroke-linecap="butt"/>')
+            return out_c + out_f
+
         # Tunnels first, so that they never cover tracks above them. In each layer,
         # all outlines come first, so that lines join up. Coloured lines go above red ones.
         svg.append('<g id="trams" fill="none" stroke-linejoin="round">')
@@ -214,6 +240,8 @@ def draw_trams(ctx, routes, metro, rail_net):
                                 fills.append(f'<path d="{d}" stroke="{fill}" stroke-width="{S.TRAM_W}" '
                                              f'stroke-linecap="{cap}"/>')
             svg += outlines + fills + colour_fills + stripes
+            if layer and bus_net is not None and bus_net.bus_lines:
+                svg += buses_over([g for n in trams for v in parts[n] for g, t in v if t])
         if "BB" in trams and not colored:
             report.append(f"Badner Bahn striped: {striped:.0f} m")
         svg.append('</g><g id="raised" fill="none" stroke-linejoin="round">')

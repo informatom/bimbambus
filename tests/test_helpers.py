@@ -86,6 +86,8 @@ class Order(unittest.TestCase):
     def test_bus_lines(self):
         self.assertEqual(sorted(["13B", "2A", "13A", "100A", "14A"], key=bus_order),
                          ["2A", "13A", "13B", "14A", "100A"])
+        self.assertEqual(sorted(["31E", "4", "31", "30", "48S"], key=bus_order),  # Graz: plain numbers too
+                         ["4", "30", "31", "31E", "48S"])
 
 
 class TrackLevel(unittest.TestCase):

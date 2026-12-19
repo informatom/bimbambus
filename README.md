@@ -1,6 +1,6 @@
 # Vienna transit maps, drawn by script
 
-Geographic maps of Vienna's public transport (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), and since December 2026 of Graz (S-Bahn and trams), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of Vienna's public transport (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), and since December 2026 of Graz (S-Bahn, trams and buses), generated entirely from open data. No line, label or loop is placed by hand.
 
 The style follows the [map of the Stuttgart Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker: lines follow their real routes on a quiet map background, rather than the straight lines of a schematic diagram. The question behind the project was whether a map like that, which was drawn by hand, can be made by a program and still look good.
 
@@ -17,6 +17,7 @@ All maps are in [`output/`](output/), as SVG and as print-ready PDF (exact paper
 | `…-schwedenplatz-a4.pdf` | A4 | excerpts of the two posters at their print scale, for test prints |
 | `s-graz-a4.svg` / `.pdf` | A4 | **Graz:** the S-Bahn, each line in its own colour |
 | `s-tram-graz-a2.svg` / `.pdf` | A2 (portrait) | **Graz:** the S-Bahn and all trams in green, with line numbers along the lines |
+| `s-tram-bus-graz-a1.svg` / `.pdf` | A1 (portrait) | **Graz:** S-Bahn, trams and the 39 city bus lines in blue |
 
 The names say what's on each map, then the city and the paper size. The Badner Bahn is on all of Vienna's. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
 
@@ -31,16 +32,19 @@ The names say what's on each map, then the city and the paper size. The Badner B
 
 ## Another city: Graz
 
-The same code draws Graz. What makes a city different is in one place, `CITIES` in `scripts/transit/settings.py`: its lines and their colours, the folder of its extracted lines, district numbers where OSM has none, and the rules for single places (in Vienna, for example, which line is on top at a crossing). The Graz maps use only OSM data: Graz has no GTFS feed in this repository. Its trams come from OSM's route relations (`scripts/extract_tram_osm.py`).
+The same code draws Graz. What makes a city different is in one place, `CITIES` in `scripts/transit/settings.py`: its lines and their colours, the folder of its extracted lines, district numbers where OSM has none, and the rules for single places (in Vienna, for example, which line is on top at a crossing). The Graz maps use only OSM data: Graz has no GTFS feed in this repository. Its trams and buses come from OSM's route relations (`scripts/extract_osm_routes.py`).
 
 ```sh
 python3 -I scripts/fetch_osm.py assets/osm/graz-<YYYY-MM-DD> --city graz
 python3 -I scripts/extract_sbahn.py assets/osm/graz-<YYYY-MM-DD> work/lines-graz
 python3 -I scripts/build_map.py s-graz-a4 assets/osm/graz-<YYYY-MM-DD>
 python3 -I scripts/tools/fit_pdf.py output/s-graz-a4.svg A4 output/s-graz-a4.pdf
-python3 -I scripts/extract_tram_osm.py assets/osm/graz-<YYYY-MM-DD> work/lines-graz
+python3 -I scripts/extract_osm_routes.py assets/osm/graz-<YYYY-MM-DD> work/lines-graz
 python3 -I scripts/build_map.py s-tram-graz-a2 assets/osm/graz-<YYYY-MM-DD>
 inkscape output/s-tram-graz-a2.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-graz-a2.pdf
+python3 -I scripts/extract_osm_routes.py assets/osm/graz-<YYYY-MM-DD> work/lines-graz/bus bus
+python3 -I scripts/build_map.py s-tram-bus-graz-a1 assets/osm/graz-<YYYY-MM-DD>
+inkscape output/s-tram-bus-graz-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-bus-graz-a1.pdf
 ```
 
 ## Building the maps
