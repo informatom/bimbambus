@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-Usage: python3 -I scripts/fetch_osm.py assets/osm/<YYYY-MM-DD> [layer ...]
+Usage: python3 -I scripts/fetch_osm.py assets/osm/<YYYY-MM-DD> [--city graz] [layer ...]
 
 Each layer becomes <dir>/<layer>.json. Layers already on disk are skipped, so
-reruns use the same data. Each download stops at MAX_MB.
+reruns use the same data. Each download stops at MAX_MB. The city is Vienna
+unless --city says otherwise (CITIES).
+
+If Overpass fails for the boundary, it comes from the OSM API (relation/<id>/full)
+and is saved in Overpass's "out geom" form. On 2026-12-05, overpass-api.de answered
+every query for Graz's relation with error 502 (from ../osm-graz).
 """
 import json
 import sys
@@ -16,18 +21,26 @@ import requests
 URL = "https://overpass-api.de/api/interpreter"
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
-# 109166 is the OSM relation for the city of Vienna.
-AREA = "area(3600109166)->.a;"
+# Each city's OSM relation, and the network tag of its S-Bahn relations.
+CITIES = {
+    "wien": {"relation": 109166, "sbahn": "VOR"},
+    # Graz is a statutory city: the city and the district are one area (admin_level 6).
+    "graz": {"relation": 34719, "sbahn": "S-Bahn Steiermark"},
+}
 
-LAYERS = {
-    "boundary": "rel(109166);out geom;",
+
+def layers(city):
+    rel, network = CITIES[city]["relation"], CITIES[city]["sbahn"]
+    AREA = f"area({3600000000 + rel})->.a;"
+    return {
+    "boundary": f"rel({rel});out geom;",
     "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level=9];out geom;',
     "subway": AREA + 'way(area.a)[railway=subway][!service];out geom;',
     # All tram and Badner Bahn tracks, including the turning loops.
     "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
     # S-Bahn route relations (S, S1 ... S80), with their ways (geometry and
     # tunnel/bridge tags) and member nodes (stops and platforms, with names).
-    "sbahn": AREA + 'rel(area.a)[route=train][network=VOR][ref~"^S"]->.r;.r out body;'
+    "sbahn": AREA + f'rel(area.a)[route=train][network="{network}"][ref~"^S"]->.r;.r out body;'
                     'way(r.r);out geom;node(r.r);out;',
     # Main-line tracks (no sidings) and stations, to fill in the closed Stammstrecke.
     # While it's being repaired, its tracks are tagged railway=construction.
@@ -38,7 +51,7 @@ LAYERS = {
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
     "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-}
+    }
 
 
 def fetch(query):
@@ -59,11 +72,36 @@ def fetch(query):
     return bytes(buf), len(data["elements"])
 
 
+def fetch_boundary(rel):
+    """The city relation from the OSM API, with each way's geometry, like Overpass's out geom."""
+    r = requests.get(f"https://api.openstreetmap.org/api/0.6/relation/{rel}/full.json", headers=HEADERS, timeout=120)
+    r.raise_for_status()
+    elements = r.json()["elements"]
+    nodes = {e["id"]: e for e in elements if e["type"] == "node"}
+    ways = {e["id"]: e for e in elements if e["type"] == "way"}
+    city = next(e for e in elements if e["type"] == "relation" and e["id"] == rel)
+    members = []
+    for m in city["members"]:
+        if m["type"] == "way":
+            m = dict(m, geometry=[{"lat": nodes[n]["lat"], "lon": nodes[n]["lon"]} for n in ways[m["ref"]]["nodes"]])
+        members.append(m)
+    data = {"generator": f"api.openstreetmap.org relation/{rel}/full, as Overpass out geom",
+            "elements": [{"type": "relation", "id": rel, "members": members, "tags": city["tags"]}]}
+    return json.dumps(data).encode(), len(members)
+
+
 def main():
-    out = Path(sys.argv[1])
+    args = sys.argv[1:]
+    city = "wien"
+    if "--city" in args:
+        i = args.index("--city")
+        city = args[i + 1]
+        del args[i:i + 2]
+    LAYERS = layers(city)
+    out = Path(args[0])
     out.mkdir(parents=True, exist_ok=True)
     failed = []
-    for name in sys.argv[2:] or LAYERS:
+    for name in args[1:] or LAYERS:
         query = LAYERS[name]
         path = out / f"{name}.json"
         if path.exists():
@@ -79,7 +117,16 @@ def main():
                 print(f"{name}: attempt {attempt + 1} failed: {e}", flush=True)
                 time.sleep(15)
         else:
-            failed.append(name)
+            if name != "boundary":
+                failed.append(name)
+            else:
+                try:
+                    raw, n = fetch_boundary(CITIES[city]["relation"])
+                    path.write_bytes(raw)
+                    print(f"{name}: {n} members from the OSM API, {len(raw) / 1e6:.1f} MB", flush=True)
+                except (requests.RequestException, StopIteration, KeyError) as e:
+                    print(f"{name}: OSM API failed too: {e}", flush=True)
+                    failed.append(name)
         time.sleep(3)
     if failed:
         sys.exit("Missing layers: " + ", ".join(failed))

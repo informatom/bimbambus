@@ -13,7 +13,7 @@ from transit.page import crop_page, full_legend
 from transit.settings import *  # noqa: F403
 
 
-def legend_rows(ctx, metro, tram_drawn):
+def legend_rows(ctx, metro, tram_drawn, rail_net):
     """The legend: its rows and title, and its size (the page is cropped around it)."""
     names, rapid, trams, sbahn, buses, color, colored, tint, spec = ctx.names, ctx.rapid, ctx.trams, ctx.sbahn, ctx.buses, ctx.color, ctx.colored, ctx.tint, ctx.spec
     stops = metro.stops
@@ -21,7 +21,7 @@ def legend_rows(ctx, metro, tram_drawn):
     legend_svg = None  # only set for some maps
     listed = sorted(names)  # names itself is in drawing order
     # The legend, here because the page is cropped around it and names keep clear of it.
-    title = f"U-Bahn-Linie {names[0]}" if len(names) == 1 else \
+    title = "S-Bahn" if not names else f"U-Bahn-Linie {names[0]}" if len(names) == 1 else \
         "U-Bahn-Linien " + ", ".join(listed[:-1]) + " und " + listed[-1]
     if rapid:
         title = "U-Bahn, S-Bahn und Badner Bahn"
@@ -62,12 +62,27 @@ def legend_rows(ctx, metro, tram_drawn):
                  + ([TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
                  + ([BB_CASING] if rapid else []), "im Tunnel"))
     legend_w, legend_h = 640, 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
+    s_rows, exit_, s_tunnel = (), None, True
+    if sbahn and not names:  # no U-Bahn (Graz): each S-Bahn line in its colour, from where to where
+        s_lines = rail_net.s_lines
+        s_rows = []
+        for n in S.S_LINES:
+            ends = [s_lines[n]["stops"][k][1] for k in (0, -1)]
+            ends = [x if x else e for x, e in zip(s_lines[n]["exits"], ends)]
+            if ends[1].startswith(S.CITY_NAME + " "):  # the city's station first, named as on the map
+                ends = ends[::-1]
+            ends[0] = ends[0].removeprefix(S.CITY_NAME + " ")
+            s_rows.append((S.S_COLOR[n], f"{n}  {ends[0]} – {ends[1]}"))
+        exit_ = min(((n, x, S.S_COLOR[n]) for n in S.S_LINES for x in s_lines[n]["exits"] if x),
+                    key=lambda e: len(e[1]))  # the shortest fits
+        s_tunnel = any(v["tunnels"] for v in s_lines.values())
     if spec.full_legend:  # each map with only what it shows (user, 2026-12-15)
         legend_svg, legend_w, legend_h = full_legend(
             title, [(n, color[n], CASING[n], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed],
-            LEGEND_STAND, sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
+            S.LEGEND_STAND, sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
             colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
-            short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße")
+            short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
+            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel)
         legend_h -= 50  # like the old panel's height, which starts at 50
     return SimpleNamespace(legend_h=legend_h, legend_svg=legend_svg, legend_w=legend_w, listed=listed, rows=rows, title=title, title_size=title_size)
 
@@ -92,8 +107,9 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
              + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
     if spec.crop:
         ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * S.PX_PER_M,
-                                          report, width, height)
-    legend_box = box(ox, oy, ox + (legend_w + 80) * frame_scale, oy + (legend_h + 70) * frame_scale)
+                                          report, width, height, spec.legend_scale)
+    lf = frame_scale * spec.legend_scale
+    legend_box = box(ox, oy, ox + (legend_w + 80) * lf, oy + (legend_h + 70) * lf)
     frame = box(ox, oy, ox + width, oy + height)
     if spec.crop:  # names keep clear of the legend too
         frame = frame.difference(legend_box)

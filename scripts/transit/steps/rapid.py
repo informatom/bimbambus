@@ -23,29 +23,29 @@ def draw_rapid(ctx, metro):
     s_lines, bb_pieces, bb_parts, rapid_stops, rapid_exits, closure, closure_at = {}, [], [], [], [], None, None
     if sbahn:
         earlier = []
-        for n in S_LINES:
+        for n in S.S_LINES:
             v = load_sbahn(n, city)
             drawn, moved = move_beside(v["line"], lines, CASING_W)
             v["real"], v["drawn"] = follow((v["line"], drawn), [(q, S_SHARED) for q in earlier], S_SHARED_MIN)
-            if n in S_FOLLOW:  # the user's corridors, on tracks further apart
-                m, limit, between = S_FOLLOW[n]
+            if n in S.S_FOLLOW:  # the user's corridors, on tracks further apart
+                m, limit, between = S.S_FOLLOW[n]
                 at = sorted(pos for pos, name, _ in v["stops"] if name in between)
                 v["drawn"] = follow((v["real"], v["drawn"]), [((s_lines[m]["real"], s_lines[m]["drawn"]), limit)],
                                     S_SHARED_MIN, S_BLUE_BRIDGE, S_BLUE_FADE, (at[0], at[-1]))[1]
-                if n in S_EASE:  # curve into the other line where it joins it
-                    stop, length = S_EASE[n]
+                if n in S.S_EASE:  # curve into the other line where it joins it
+                    stop, length = S.S_EASE[n]
                     pos = next(pos for pos, name, _ in v["stops"] if name == stop)
                     cum_r, cum_d = cumulative(v["real"]), cumulative(v["drawn"])
                     j = float(np.interp(pos, cum_r, cum_d))
                     own = 1 if at[-1] <= pos + 1 else -1  # which side of the station has its own track
                     v["drawn"] = ease_join(v["drawn"], *sorted((j, j + own * length)))
-            if n not in S_COLOR:  # blue lines on tracks side by side: one blue line (user)
-                blue_before = [(q, S_SHARED_BLUE) for m, q in zip(s_lines, earlier) if m not in S_COLOR]
+            if n not in S.S_COLOR:  # blue lines on tracks side by side: one blue line (user)
+                blue_before = [(q, S_SHARED_BLUE) for m, q in zip(s_lines, earlier) if m not in S.S_COLOR]
                 v["drawn"] = follow((v["real"], v["drawn"]), blue_before, S_SHARED_MIN, S_BLUE_BRIDGE, S_BLUE_FADE)[1]
-            if n in STAMM_LINES:  # also short stretches, where the relations end differently (Praterstern)
+            if n in S.STAMM_LINES:  # also short stretches, where the relations end differently (Praterstern)
                 v["drawn"] = follow((v["real"], v["drawn"]), [(earlier[0], S_SHARED)], STAMM_MIN)[1]
             earlier.append((v["real"], v["drawn"]))
-            v["color"] = color[n] = S_COLOR.get(n, S_BLUE)
+            v["color"] = color[n] = S.S_COLOR.get(n, S_BLUE)
             s_lines[n] = v
             report.append(f"{n}: {v['drawn'].length:.0f} m, stops up to {max(s[2] for s in v['stops']):.1f} m "
                           f"from the line, leaves the city towards {[x for x in v['exits'] if x] or 'none'}, "
@@ -118,20 +118,25 @@ def draw_rapid(ctx, metro):
 
         # Blue lines first, then the green and the pink one on top. Where S45 shares
         # track with a blue line, it's striped.
-        order_s = sorted(s_lines, key=lambda n: (n in S_COLOR, n == "S"))
-        blue = unary_union([v["drawn"] for n, v in s_lines.items() if n not in S_COLOR])
+        order_s = sorted(s_lines, key=lambda n: (n in S.S_COLOR, n == "S"))
+        blue = unary_union([v["drawn"] for n, v in s_lines.items() if n not in S.S_COLOR])
         stripes = {}
-        for n in S_COLOR:
+        # Graz (2026-12-19): every line has its own colour, so a line is striped wherever it's on the
+        # path of a line drawn before it in another colour. In Vienna, that's S45 on the blue lines.
+        has_blue = not set(S.S_COLOR) >= set(S.S_LINES)
+        for n in S.S_COLOR:
             g, runs = s_lines[n]["drawn"], []
+            under = unary_union([s_lines[m]["drawn"] for m in order_s[:order_s.index(n)]
+                                 if s_lines[m]["color"] != s_lines[n]["color"]]) if n in S.S_STRIPED else blue
             k = max(round(g.length / 5), 1)
             for i in range(k):
-                same = g.interpolate((i + 0.5) / k, normalized=True).distance(blue) < 2.5
+                same = g.interpolate((i + 0.5) / k, normalized=True).distance(under) < 2.5
                 if runs and runs[-1][2] == same:
                     runs[-1][1] = (i + 1) / k * g.length
                 else:
                     runs.append([i / k * g.length, (i + 1) / k * g.length, same])
-            stripes[n] = [(a, b) for a, b, same in runs if same and b - a >= 100] if n == "S45" else []
-            report.append(f"{n} on the same path as a blue line: {[(round(a), round(b)) for a, b, s in runs if s and b - a >= 20] or 'none'}"
+            stripes[n] = [(a, b) for a, b, same in runs if same and b - a >= 100] if n in S.S_STRIPED else []
+            report.append(f"{n} on the same path as {'a blue line' if has_blue else 'a line in another colour'}: {[(round(a), round(b)) for a, b, s in runs if s and b - a >= 20] or 'none'}"
                           + (" (striped)" if stripes[n] else ""))
         svg.append('<g id="s-bahn" fill="none" stroke-linejoin="round">')
         for n in order_s:
@@ -152,7 +157,7 @@ def draw_rapid(ctx, metro):
         # Lines on the same track are on almost the same path: draw each closed stretch
         # once, or the dashes of several lines would run into each other.
         closure = []
-        for n in S_LINES:
+        for n in S.S_LINES:
             for a, b in s_lines[n]["closed"]:
                 g = substring(s_lines[n]["drawn"], a, b)
                 if closure:
@@ -177,7 +182,7 @@ def draw_rapid(ctx, metro):
         svg.append("</g>")
 
         # Crossings: U-Bahn below S-Bahn below Badner Bahn, unless OSM's tracks say otherwise.
-        u_tracks = [(LineString(way(e)), e["tags"]) for e in load(osm, "subway") if len(way(e)) >= 2]
+        u_tracks = [(LineString(way(e)), e["tags"]) for e in (load(osm, "subway") if names else []) if len(way(e)) >= 2]
 
         def u_level(m, q):
             return track_level(min((t for t in u_tracks if m in (t[1].get("ref"), t[1].get("name"))),

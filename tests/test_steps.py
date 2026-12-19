@@ -18,6 +18,9 @@ class Steps(unittest.TestCase):
     def test_trams_a3(self):
         self.check("trams-a3")
 
+    def test_s_graz(self):  # Graz: another city, from the same code (2026-12-19)
+        self.check("s-graz-a4")
+
 
 if __name__ == "__main__":
     unittest.main()

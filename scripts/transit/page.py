@@ -73,12 +73,13 @@ def district_numbers(districts, reach, labels, frame, report):
             f'letter-spacing="{DISTRICT_SPACING}em">' + "".join(out) + "</g>")
 
 
-def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h):
+def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1):
     """The page around the lines and stops (reach, in px), with MARGIN for names at the edge and a
     strip below for the credits. The legend panel (legend units, enlarged by fs, from 50 to 50 + its
     size) needs a clear top left corner and the scale bar a clear bottom right one: the page grows
     to the left and up, and to the right and down, as little as it can for them. On a poster, the
-    page then grows to the paper's shape on the legend's side. Returns x, y, width, height in px."""
+    page then grows to the paper's shape on the legend's side. ls: the legend's own scale, on top of fs.
+    Returns x, y, width, height in px."""
     tree = shapely.STRtree(reach)
     x0, y0, x1, y1 = (f(v) for f, v in zip((min, min, max, max), np.array(shapely.bounds(reach)).T))
     x0, y0, x1, y1 = x0 - MARGIN, y0 - MARGIN, x1 + MARGIN, y1 + MARGIN + 50 * fs
@@ -102,8 +103,9 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h):
                 break
     x1, y1 = best
     best = None
-    for dx in np.arange(0, (legend_w + 100) * fs, step):  # the legend, at the top left
-        for dy in np.arange(0, (legend_h + 100) * fs, step):
+    lf = fs * ls
+    for dx in np.arange(0, (legend_w + 100) * lf, step):  # the legend, at the top left
+        for dy in np.arange(0, (legend_h + 100) * lf, step):
             ax, ay = x0 - dx, y0 - dy
             w, h = x1 - ax, y1 - ay
             if page_mm:  # the paper's shape
@@ -114,7 +116,7 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h):
             w, h = x1 - ax, y1 - ay
             if best is not None and size(w, h) >= best[0]:
                 break  # the page only grows from here on
-            if free(box(ax + 50 * fs, ay + 50 * fs, ax + (50 + legend_w) * fs, ay + (50 + legend_h) * fs)):
+            if free(box(ax + 50 * lf, ay + 50 * lf, ax + (50 + legend_w) * lf, ay + (50 + legend_h) * lf)):
                 best = (size(w, h), ax, ay, w, h)
                 break
     _, ax, ay, w, h = best
@@ -124,7 +126,7 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h):
 
 
 def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams=0, colored=(), buses=0,
-                hints=False, caps=True, short="g. = gasse, str. = straße"):
+                hints=False, caps=True, short="g. = gasse, str. = straße", s_rows=(), exit_=None, tunnel=True):
     """The legend with samples that are small pieces of map (user, 2026-12-14, after the Wiener
     Linien network map): what lines, stops, ends, badges and line numbers look like, in sections.
     German only. Each map gets only what it shows (user: on all maps).
@@ -134,6 +136,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     no trams. trams: number of red tram lines; colored: (colours, casings, text) for each group of
     lines in one colour (colour poster). buses: number of bus lines. hints: line numbers along the
     lines. caps: U-Bahn and S-Bahn names in capitals. short: the abbreviations.
+    Without metro_rows (no U-Bahn: Graz, 2026-12-19), s_rows: (colour, text) for each S-Bahn line,
+    exit_: (line, destination, colour) for the sample of a line that leaves the city, tunnel: a tunnel sample.
     Returns the SVG (in legend units) and the panel's width and height."""
     out, sw = [], 190  # legend units: the width of a sample
     compact = not (trams or colored or buses)  # A3: narrow, to fit the corner over the Wienerwald
@@ -222,6 +226,37 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     def space(h):
         return (h, lambda x, y: None)
 
+    if not metro_rows:  # no U-Bahn: the S-Bahn's lines, each in its colour (Graz)
+        c0 = exit_[2]  # the samples in the colour of the line they name
+        cs0 = darker(c0)
+        c1 = next((c for c, _ in s_rows if c != c0), c0)
+        n_d = int(L // DASH)
+        only_s = [heading("Linien"),
+                  block(95, lambda h: (55, stroke(f"M0 0H{L - 20:.1f}", c0, cs0, LINE_W, CASING_W)
+                                       + f'<circle cx="{L * 0.3:.1f}" cy="0" r="4.8" fill="#fff" stroke="#000" stroke-width="2"/>'
+                                       + name(L * 0.3, 30, up("Station"), 17, anchor="middle")
+                                       + f'<circle cx="{L - 20:.1f}" cy="0" r="8.5" fill="#fff" stroke="#000" stroke-width="3"/>'
+                                       + name(L - 20, -16, up("Endstation"), 25, True, "end")
+                                       + badge(L - 20, 14, exit_[0], c0)),
+                        ["S-Bahn mit Station", "und Endstation"])]
+        only_s += [bar(c, darker(c), LINE_W, CASING_W, label) for c, label in s_rows] + [space(15)]
+        only_s.append(block(50, lambda h: (h / 2, f'<path d="M0 0H{n_d * DASH}" stroke="{cs0}" stroke-width="{CASING_W}"/>'
+                                           + "".join(f'<path d="M{j * DASH:.1f} 0h{DASH}" stroke="{(c0, c1)[j % 2]}" '
+                                                     f'stroke-width="{LINE_W}"/>' for j in range(n_d))),
+                            ["Linien auf demselben Gleis"]))
+        only_s.append(block(60, lambda h: (h / 2, stroke(f"M{L * 0.68:.1f} 0H{L:.1f}", c0, cs0, LINE_W, CASING_W)
+                            + f'<text x="{L * 0.65:.1f}" y="6" font-size="{EXIT_SIZE}" text-anchor="end" stroke="#fff" '
+                            f'stroke-width="3" paint-order="stroke"><tspan font-weight="700" fill="{darker(c0, 0.7)}">'
+                            f'{escape(exit_[0])}</tspan> nach {escape(exit_[1])}</text>'), ["Linie verlässt die Stadt"]))
+        if tunnel:
+            only_s.append(block(50, lambda h: (h / 2, stroke(f"M0 0H{L / 2:.1f}", c0, cs0, LINE_W, CASING_W)
+                                               + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(c0), cs0, LINE_W, CASING_W)),
+                                ["im Tunnel: heller"], 10))
+        only_names = [heading("Namen")] + [
+            (42, lambda x, y, svg_=svg_, label=label: (sample(x, y + 32, svg_), text(x + x_text, y + 32, label)))
+            for svg_, label in ((name(0, 0, up("Don Bosco"), 17), "Station"),
+                                (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation"))]
+        metro_rows = [("", c0, cs0, "")]  # for the samples below, which this map doesn't show
     u1, u1c = metro_rows[0][1], metro_rows[0][2]
     bb_w, bb_cw = (RAPID_BB_W, RAPID_BB_CASING_W) if rapid else (S.TRAM_W if not colored else OWN_W, S.TRAM_CASING_W if not colored else OWN_CASING_W)
     metro = [heading("Schnellverbindungen"),
@@ -232,7 +267,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                                   + name(L - 20, -16, up("Endstation"), 25, True, "end") + badge(L - 20, 14, metro_rows[0][0], u1)),
                    ["U-Bahn mit Station", "und Endstation"])]
     metro += [bar(c, cs, LINE_W, CASING_W, label) for _, c, cs, label in metro_rows] + [space(15)]
-    (a, ac), (b, bc) = [(r[1], r[2]) for r in metro_rows[1:2] + metro_rows[3:4]]
+    (a, ac), (b, bc) = [(r[1], r[2]) for r in metro_rows[1:2] + metro_rows[3:4]] or [(u1, u1c)] * 2
     metro.append(block(70, lambda h: (h / 2, stroke(f"M0 {-PARALLEL_GAP / 2}H{L:.1f}", a, ac, LINE_W, CASING_W)
                                       + stroke(f"M0 {PARALLEL_GAP / 2}H{L:.1f}", b, bc, LINE_W, CASING_W)
                                       + "".join(f'<path d="M{L * 0.5:.1f} {-PARALLEL_GAP / 2}V{PARALLEL_GAP / 2}" stroke="{c_}" '
@@ -361,7 +396,9 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         names.append((42 + (len(label) - 1) * body * 1.25, lambda x, y, svg_=svg_, label=label: (
             sample(x, y + 32, svg_), [text(x + x_text, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
 
-    if local:
+    if s_rows:
+        columns = [only_s + [space(25)] + only_names]
+    elif local:
         columns = [metro + s_bars + rail, local + names]
     else:  # A3: narrow, so that it keeps clear of "S40 nach St. Pölten"
         columns = [metro + s_bars, rail + [space(25)] + names]
@@ -374,7 +411,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             y += h
         bottoms.append(y)
     height = max(bottoms) + 40
-    width = 2 * col_w + gap_x + 2 * (x0 - 50)
+    width = len(columns) * col_w + (len(columns) - 1) * gap_x + 2 * (x0 - 50)
     f, foot = font(small, False), []
     for s in stand:  # each item on a new line, wrapped to the panel
         words = s.split(" ")
@@ -388,7 +425,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         text(x0, height + j * small * 1.3, s, small, fill="#555")
     height += len(foot) * small * 1.3 + 15
     head_svg = (f'<rect x="50" y="50" width="{width}" height="{height - 50}" rx="24" fill="#fff"/>'
-                f'<text x="{x0}" y="150" font-size="90" font-weight="700">Wien</text>'
+                f'<text x="{x0}" y="150" font-size="90" font-weight="700">{S.CITY_NAME}</text>'
                 f'<text x="{x0}" y="205" font-size="30">{escape(title)}</text>'
                 f'<path d="M{x0} 232H{50 + width - (x0 - 50)}" stroke="#000" stroke-width="1.5"/>')
     return head_svg + "".join(out), width, height

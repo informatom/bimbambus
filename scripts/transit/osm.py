@@ -8,6 +8,7 @@ import shapely
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import polygonize, substring, unary_union
 
+from transit import settings as S
 from transit.geometry import smooth
 from transit.settings import *  # noqa: F403
 
@@ -67,7 +68,7 @@ class Ways:
 
 def load_tram(n):
     """A tram line with its directions as lines in metres, cut off and renamed as set above."""
-    data = json.loads(Path(f"work/lines/{n}.json").read_text())
+    data = json.loads(Path(S.LINES_DIR, f"{n}.json").read_text())
     for d, v in data["directions"].items():
         v["line"] = LineString(metres(v["shape"]))
         names = [s["name"] for s in v["stops"]]
@@ -89,7 +90,7 @@ def load_sbahn(n, city):
     (tunnel, level, closed) at each vertex, its stops as (position, name, distance
     from the line), and where it leaves the city ([at start, at end], with the
     destination there or None)."""
-    data = json.loads(Path(f"work/lines/{n}.json").read_text())
+    data = json.loads(Path(S.LINES_DIR, f"{n}.json").read_text())
     near = city.buffer(500)
     dirs, segs, attrs = [], [], []
 
@@ -172,7 +173,7 @@ def cut_at_city(data, city):
 
 def all_buses():
     """All bus lines that extract_line.py buses wrote (called a number and a letter)."""
-    return sorted((f.stem for f in Path("work/lines").glob("*.json") if re.fullmatch(r"\d+[A-Z]", f.stem)),
+    return sorted((f.stem for f in Path(S.LINES_DIR).glob("*.json") if re.fullmatch(r"\d+[A-Z]", f.stem)),
                   key=bus_order)
 
 

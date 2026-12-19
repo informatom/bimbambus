@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, "scripts")
 from pyproj import Transformer  # noqa: E402
 from transit.osm import all_buses, area, bus_order, cut_at_city, load, load_sbahn, load_tram, track_level, way  # noqa: E402
-from transit.settings import BUS_EXIT, S_LINES  # noqa: E402
+from transit.settings import BUS_EXIT, S_LINES  # noqa: E402  (S_LINES: Vienna's, a city setting)
 from transit.trams import tram_route  # noqa: E402
 osm = Path("assets/osm/2026-12-01")
 city = area(load(osm, "boundary")[0])

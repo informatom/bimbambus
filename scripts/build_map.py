@@ -7,6 +7,7 @@ Finished maps (from the project folder), one of the names in MAPS:
   python3 -I scripts/build_map.py u-s-tram-wien-a1 assets/osm/<YYYY-MM-DD>         # output/u-s-tram-wien-a1.svg
   python3 -I scripts/build_map.py u-s-tram-wien-a1-farben assets/osm/<YYYY-MM-DD>  # output/u-s-tram-wien-a1-farben.svg
   python3 -I scripts/build_map.py u-s-tram-bus-wien-a0 assets/osm/<YYYY-MM-DD>     # output/u-s-tram-bus-wien-a0.svg
+  python3 -I scripts/build_map.py s-graz-a4 assets/osm/graz-<YYYY-MM-DD>            # output/s-graz-a4.svg (Graz)
 
 ubahn is the five U-Bahn lines alone, to check that the U-Bahn doesn't change.
 The names say what's on the map (U-Bahn, S-Bahn, trams, buses; the Badner Bahn
@@ -57,6 +58,7 @@ from transit.settings import *  # noqa: E402,F403
 @dataclass
 class Spec:
     """What a map shows, on which page, and where it goes."""
+    city: str = "wien"       # a city in CITIES (settings.py)
     metro: tuple = ("U1", "U3", "U2", "U4", "U6")  # in drawing order
     mode: str = "parallel"   # how U-Bahn lines that run together are drawn
     trams: tuple = ()        # tram lines, and BB for the Badner Bahn drawn with them
@@ -69,6 +71,7 @@ class Spec:
     full_legend: bool = False  # the legend with pieces of map as samples (full_legend), with only what the map shows
     crop: bool = False       # the page cropped to the lines and stops, not the city (crop_page)
     districts: bool = False  # district boundaries and numbers (district_numbers)
+    legend_scale: float = 1  # the legend only, on top of frame_scale (Graz on A4: smaller, user 2026-12-19)
     out: str = None         # None for a test map in work/
 
 
@@ -79,6 +82,10 @@ MAPS = {
                              districts=True, out="output/u-s-tram-wien-a1.svg"),
     "u-s-tram-wien-a1-farben": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A1", colored=True, full_legend=True,
                                     crop=True, districts=True, out="output/u-s-tram-wien-a1-farben.svg"),
+    # Graz (2026-12-19, user: one code base; the city's rules are in CITIES in settings.py): the S-Bahn
+    # alone, on A4 (fit_pdf.py); the legend at 80 %, so that its text is as large as the names (user).
+    "s-graz-a4": Spec(city="graz", metro=(), sbahn=True, full_legend=True, crop=True, districts=True,
+                      legend_scale=0.8, out="output/s-graz-a4.svg"),
     "u-s-tram-bus-wien-a0": Spec(trams=tuple(FINAL_TRAMS), sbahn=True, poster="A0", buses=("all",), hints=True,
                                  full_legend=True, crop=True, districts=True, out="output/u-s-tram-bus-wien-a0.svg"),
 }
@@ -123,7 +130,7 @@ def build(spec, osm, after=lambda step, result, ctx: None):
     after("draw_trams", tram_drawn, ctx)
     station_set = station_places(ctx, metro, rail_net)
     after("station_places", station_set, ctx)
-    legend = legend_rows(ctx, metro, tram_drawn)
+    legend = legend_rows(ctx, metro, tram_drawn, rail_net)
     after("legend_rows", legend, ctx)
     page = crop(ctx, station_set, routes, bus_net, legend, tram_drawn)
     after("crop", page, ctx)

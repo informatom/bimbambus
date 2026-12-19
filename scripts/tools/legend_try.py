@@ -33,7 +33,7 @@ title = {"u-s-wien-a3": "U-Bahn, S-Bahn und Badner Bahn", "u-s-tram-wien-a1": "U
 args = {"u-s-wien-a3": dict(rapid=True, caps=False, short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße"),
         "u-s-tram-wien-a1": dict(trams=sum(t != "BB" for t in bm.FINAL_TRAMS), hints=True),
         "u-s-tram-bus-wien-a0": dict(trams=sum(t != "BB" for t in bm.FINAL_TRAMS), buses=118, hints=True)}[kind]
-body, w, h = full_legend(title, rows, bm.LEGEND_STAND, **args)
+body, w, h = full_legend(title, rows, S.LEGEND_STAND, **args)
 s = open(svg).read()
 i, j = s.index('<g id="legend"'), s.index('<g id="scale"')
 tag = re.match(r'<g id="legend"[^>]*>', s[i:])[0]

@@ -28,6 +28,8 @@ class Context(SimpleNamespace):
 def setup(spec, osm):
     """The page and its background: the settings for this map, the city, px() and path(), the OSM
     background and the district lines. Returns the context that all other steps share."""
+    for k, v in S.CITIES[spec.city].items():  # what makes this city different (before anything reads it)
+        setattr(S, k, v)
     names, mode, trams = list(spec.metro), spec.mode, list(spec.trams)
     buses = all_buses() if spec.buses == ("all",) else list(spec.buses)
     rapid, sbahn, poster = spec.rapid, spec.sbahn, spec.poster is not None
@@ -46,7 +48,7 @@ def setup(spec, osm):
     S.PX_PER_M, S.SMOOTH, S.BESIDE_DIST = S.PX_PER_M * zoom, S.SMOOTH / zoom, S.BESIDE_DIST / zoom
     if len(names) > 1 and mode not in ("stripes", "parallel"):
         sys.exit("Several lines need a last argument: stripes or parallel")
-    data = {n: json.loads(Path(f"work/lines/{n}.json").read_text()) for n in names}
+    data = {n: json.loads(Path(S.LINES_DIR, f"{n}.json").read_text()) for n in names}
     color = {n: data[n]["color"] for n in names}
     tint = {n: "#" + "".join(f"{round(int(c[i:i + 2], 16) * .5 + 255 * .5):02x}" for i in (1, 3, 5))
             for n, c in color.items()}
@@ -100,7 +102,8 @@ def setup(spec, osm):
         svg.append(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="{w}"/>')
     districts = []
     if spec.districts:  # the lines between districts, thinner than the city's (user, 2026-12-16)
-        districts = [(int(e["tags"]["ref"]), area(e).intersection(city)) for e in load(osm, "districts")]
+        districts = [(int(e["tags"].get("ref") or S.DISTRICT_NUMBERS[e["tags"]["name"]]), area(e).intersection(city))
+                     for e in load(osm, "districts")]
         inner = unary_union([d.boundary for _, d in districts]).difference(city.boundary.buffer(1))
         svg.append(f'<path d="{path(inner.simplify(5 / zoom))}" fill="none" stroke="{DISTRICT_COLOR}" '
                    f'stroke-width="{DISTRICT_W}" stroke-linejoin="round"/>')
@@ -124,7 +127,8 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
         svg.insert(numbers_at, district_numbers([(n, shapely.ops.transform(lambda x, y: px((x, y)), d)) for n, d in districts],
                                                 reach, taken + name_boxes + [v["label"][-1] for v in places.values() if "label" in v],
                                                 frame, report))
-    enlarge = " ".join(([f"translate({ox:.1f},{oy:.1f})"] if spec.crop else []) + ([f"scale({frame_scale})"] if frame_scale > 1 else []))
+    lf = frame_scale * spec.legend_scale
+    enlarge = " ".join(([f"translate({ox:.1f},{oy:.1f})"] if spec.crop else []) + ([f"scale({lf:.4g})"] if lf != 1 else []))
     enlarge = f' transform="{enlarge}"' if enlarge else ""
     if spec.full_legend:
         svg.append(f'<g id="legend"{enlarge}>{legend_svg}')
@@ -133,7 +137,7 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
         sbahn_row = sbahn
         svg.append(f'<g id="legend"{enlarge}><rect x="50" y="50" width="640" height="{legend_h}" '
                    'rx="24" fill="#fff"/>'
-                   '<text x="370" y="150" font-size="90" font-weight="700" text-anchor="middle">Wien</text>'
+                   f'<text x="370" y="150" font-size="90" font-weight="700" text-anchor="middle">{S.CITY_NAME}</text>'
                    f'<text x="370" y="205" font-size="{title_size:.3g}" text-anchor="middle">{title}</text>'
                    '<path d="M90 232H650" stroke="#000" stroke-width="1.5"/>')
     for k, row in enumerate(rows):
@@ -166,7 +170,12 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
                    f'fill="{"#000" if k % 2 == 0 else "#fff"}" stroke="#000"/>')
     svg.append(f'<text x="{sx:.1f}" y="{sy - 10 * frame_scale}">0</text><text x="{sx + 2.5 * km:.1f}" y="{sy - 10 * frame_scale}">Kilometer</text>'
                f'<text x="{sx + 5 * km:.1f}" y="{sy - 10 * frame_scale}">5</text></g>')
-    svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
+    if not (names or trams or buses or rapid):  # all from OSM (Graz's S-Bahn, 2026-12-19)
+        svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
+                   'Hintergrund, Linien, Stationen und Tunnel: © OpenStreetMap contributors (ODbL), '
+                   'https://www.openstreetmap.org/copyright</text></svg>')
+    else:
+        svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
                + ('Hintergrund, Tunnel, Wendeschleifen und S-Bahn' if trams and sbahn else
                   'Hintergrund, Tunnel und Wendeschleifen' if trams else
                   'Hintergrund, Tunnel, S-Bahn und Wendeschleife' if rapid else 'Hintergrund und Tunnel') +

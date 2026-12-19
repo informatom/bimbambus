@@ -27,7 +27,8 @@ import numpy as np  # noqa: E402
 import shapely  # noqa: E402
 
 OSM = "assets/osm/2026-12-01"
-QUICK = ["ubahn", "trams-a3"]  # about 15 s and 20 s
+OSM_OF = {"s-graz-a4": "assets/osm/graz-2026-12-19"}  # maps of other cities
+QUICK = ["ubahn", "trams-a3", "s-graz-a4"]  # about 15 s, 20 s and 5 s
 DATA = ROOT / "tests" / "data"
 
 
@@ -78,7 +79,7 @@ def spec_of(bm, name):
     if name == "trams-a3":
         spec, osm = bm.parse_args(["U1,U3,U2,U4,U6", OSM, "parallel", "1,2,71,D"])
     else:
-        spec, osm = bm.MAPS[name], Path(OSM)
+        spec, osm = bm.MAPS[name], Path(OSM_OF.get(name, OSM))
     return dataclasses.replace(spec, out=f"work/test-{name}.svg"), osm
 
 

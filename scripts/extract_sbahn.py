@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Extract the S-Bahn lines from OSM's route relations.
 
-Usage (from the project folder): python3 -I scripts/extract_sbahn.py assets/osm/<YYYY-MM-DD>
+Usage (from the project folder): python3 -I scripts/extract_sbahn.py assets/osm/<YYYY-MM-DD> [OUT]
 
-Needs the layers sbahn and rail (fetch_osm.py). Writes work/lines/<ref>.json for
-every S-Bahn line (S for the Stammstrecke, S1 ... S80), with both directions.
+Needs the layers sbahn and rail (fetch_osm.py). Writes OUT/<ref>.json (OUT is work/lines,
+or another city's folder, such as work/lines-graz) for every S-Bahn line (in Vienna:
+S for the Stammstrecke, S1 ... S80), with both directions.
 
 Each direction's ways are chained in the order of the relation. Where the chain
 has a gap (the closed central section of the Stammstrecke, which the relations
@@ -184,11 +185,12 @@ def main():
         line["directions"][str(len(line["directions"]))] = direction
         print(f"{ref:4} {name[:50]:50} {len(coords):5} points, filled: "
               f"{[round(c) for c, _ in filled] or 'none'} m, stations added: {added or 'none'}")
-    Path("work/lines").mkdir(parents=True, exist_ok=True)
+    folder = Path(sys.argv[2] if len(sys.argv) > 2 else "work/lines")
+    folder.mkdir(parents=True, exist_ok=True)
     for ref, line in out.items():
         if len(line["directions"]) != 2:
             sys.exit(f"{ref}: {len(line['directions'])} directions")
-        Path(f"work/lines/{ref}.json").write_text(json.dumps(line, ensure_ascii=False))
+        (folder / f"{ref}.json").write_text(json.dumps(line, ensure_ascii=False))
     print("lines:", " ".join(sorted(out)))
 
 

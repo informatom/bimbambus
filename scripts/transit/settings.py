@@ -200,7 +200,38 @@ OWN_PALETTE = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948",
                "#9c755f", "#bab0ac"]
 SPREAD_ROUNDS, SPREAD_SEEDS = 60, range(1, 21)  # local search for spread_colours(), once per seed
 
-PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE', 'TRAM_NUMBER_SIZE', 'TRAM_W', 'TRAM_CASING_W')
+# Cities (user, 2026-12-19: one code base, with what makes each city different here). Spec.city
+# picks one; setup() sets its values, so they're in PER_MAP and read as S.NAME. Vienna's are the
+# settings above and these:
+CITY_NAME = "Wien"       # the legend's title, and taken off station names ("Wien Mitte")
+LINES_DIR = "work/lines"  # where extract_line.py and extract_sbahn.py wrote the lines
+S_STRIPED = {"S45"}      # S-Bahn lines in S_COLOR that are striped where they share a path with a line in another colour
+DISTRICT_NUMBERS = {}    # district name -> number, where OSM has no ref (Vienna's districts have one)
+CITIES = {
+    "wien": {},  # filled in below, from the settings above
+    # Graz (2026-12-19): S-Bahn from OSM (no GTFS yet), each line in its colour from OSM
+    # (S-Bahn Steiermark, user: "their S-Bahn colors"). Lines in this order: S6 goes on S1's path
+    # and S7 on S61's where they share track.
+    "graz": dict(
+        CITY_NAME="Graz", LINES_DIR="work/lines-graz",
+        S_LINES="S1 S3 S6 S61 S7".split(),
+        S_COLOR={"S1": "#00983a", "S3": "#e6007e", "S6": "#f39200", "S61": "#f39200", "S7": "#be1622"},
+        S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
+        S_STRIPED={"S1", "S3", "S6", "S61", "S7"},
+        LEGEND_STAND=["Datenstand: OpenStreetMap vom 19. 12. 2026"],
+        # Graz's districts in OSM have no ref: their official numbers, I to XVII.
+        DISTRICT_NUMBERS={name: k + 1 for k, name in enumerate(
+            ["Innere Stadt", "Sankt Leonhard", "Geidorf", "Lend", "Gries", "Jakomini", "Liebenau", "Sankt Peter",
+             "Waltendorf", "Ries", "Mariatrost", "Andritz", "Gösting", "Eggenberg", "Wetzelsdorf", "Straßgang", "Puntigam"])},
+    ),
+}
+CITY_SETTINGS = ('CITY_NAME', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
+                 'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS')
+# Vienna's values, so that setup() always sets all of them: a Vienna map built after a Graz map
+# in the same process (as in the tests) gets Vienna's again.
+CITIES["wien"] = {k: globals()[k] for k in CITY_SETTINGS}
+PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE',
+           'TRAM_NUMBER_SIZE', 'TRAM_W', 'TRAM_CASING_W') + CITY_SETTINGS
 __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLEAR', 'OTHER_COST',
 'FONT', 'FONT_FILE', 'LINE_W', 'CASING_W', 'CASING', 'SHARED_DIST', 'SHARED_MIN', 'SHARED_FADE',
 'PARALLEL_GAP', 'BESIDE', 'BESIDE_MIN', 'ON_TOP', 'LABEL_LEFT', 'POSTER_LEFT_SIDE',
@@ -211,14 +242,14 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'TRAM_SHARED_MIN', 'OWN_W', 'OWN_CASING_W', 'OWN_EPS', 'OWN_MIN', 'OWN_KEEP', 'OWN_LOOK', 'OWN_END',
 'OWN_SMOOTH', 'OWN_NEXT_MIN', 'OWN_TWICE', 'TRAM_TUNNEL_MATCH', 'BUS_COLOR', 'BUS_CASING', 'BUS_W',
 'BUS_CASING_W', 'BUS_STOP_R', 'BUS_END_R', 'BUS_BESIDE_MIN', 'BUS_STOP_MERGE', 'BUS_BADGE_GAPS',
-'LEGEND_STAND', 'BUS_HUB', 'BUS_EXIT', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
+'BUS_HUB', 'BUS_EXIT', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
 'TRAM_NAME_LINES', 'SAME_STATION', 'FINAL_TRAMS', 'POSTER_TRAM_SIZES', 'ROW_NUMBERS', 'POSTERS',
 'NAME_GAPS', 'NAME_CLEAR', 'NAME_CLOSER', 'NAME_WRONG_STOP', 'NAME_SPACE', 'NAME_CLUSTER',
 'NAME_KEEP', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_TURN', 'HINT_BEND', 'HINT_ON_NUMBERS',
-'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'NAME_ROUNDS', 'NAME_SEEDS', 'S_LINES',
-'S_BLUE', 'S_PINK', 'S_GREEN', 'S_COLOR', 'S_APART', 'S_OUTSIDE_MIN', 'S_SHARED', 'S_SHARED_MIN',
-'S_SHARED_BLUE', 'S_BLUE_BRIDGE', 'S_BLUE_FADE', 'S_EASE', 'S_FOLLOW', 'STAMM_LINES', 'STAMM_MIN',
-'S_SAME', 'RAPID_LABEL_AT', 'RAPID_SAME', 'RAPID_CHECK', 'BB_STOP_R', 'RAPID_BB_W',
+'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'NAME_ROUNDS', 'NAME_SEEDS',
+'S_BLUE', 'S_PINK', 'S_GREEN', 'S_APART', 'S_OUTSIDE_MIN', 'S_SHARED', 'S_SHARED_MIN',
+'S_SHARED_BLUE', 'S_BLUE_BRIDGE', 'S_BLUE_FADE', 'STAMM_MIN',
+'S_SAME', 'RAPID_CHECK', 'BB_STOP_R', 'RAPID_BB_W',
 'RAPID_BB_CASING_W', 'CLOSED_FILL', 'CLOSED_DASH', 'CLOSED_MIN', 'EXIT_SIZE', 'DISTRICT_COLOR',
 'DISTRICT_W', 'DISTRICT_SIZE', 'DISTRICT_SPACING', 'DISTRICT_CLEAR', 'DASH', 'BASE', 'OUTSIDE',
 'GREEN', 'WATER', 'ROADS', 'TO_M', 'OWN_PALETTE', 'SPREAD_ROUNDS', 'SPREAD_SEEDS']

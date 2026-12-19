@@ -16,6 +16,19 @@ from transit.osm import bus_order, line_order, track_level
 from transit.page import crop_page, roman
 
 
+class Cities(unittest.TestCase):
+    """What makes a city different (CITIES): every city sets every city setting, and no module can
+    keep one from `from transit.settings import *` (2026-12-19: S_LINES and S_COLOR were left out of
+    CITY_SETTINGS, so a Vienna map built after the Graz map kept Graz's S-Bahn lines)."""
+    def test_every_city_sets_all(self):
+        for city, values in S.CITIES.items():
+            self.assertEqual(set(values), set(S.CITY_SETTINGS), city)
+
+    def test_not_exported(self):
+        self.assertEqual([k for k in S.CITY_SETTINGS if k in S.__all__], [])
+        self.assertTrue(set(S.CITY_SETTINGS) <= set(S.PER_MAP))
+
+
 class Roman(unittest.TestCase):
     def test_districts(self):
         expected = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII".split()

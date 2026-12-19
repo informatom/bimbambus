@@ -122,7 +122,7 @@ def station_places(ctx, metro, rail_net):
     merged, bb_dots = [], []
     if sbahn:
         def name_set(s):
-            s = abbreviate(s).removeprefix("Wien ").removeprefix("Bahnhof ")
+            s = abbreviate(s).removeprefix(S.CITY_NAME + " ").removeprefix("Bahnhof ")
             return {v.strip() for v in (s, *s.split("/"))}
 
         metro_places, place_names_seen = set(places), set()
@@ -135,14 +135,14 @@ def station_places(ctx, metro, rail_net):
                 return min(math.dist(p, r) for r in places[s]["points"]) / S.PX_PER_M
 
             same = [s for s in places if (name_set(s) & name_set(name) or name in places[s]["names"]
-                                          or RAPID_SAME.get(name) == s) and dist(s) < S_SAME]
+                                          or S.RAPID_SAME.get(name) == s) and dist(s) < S_SAME]
             target = min(same, key=dist, default=None)
             if n == "BB":  # its stops are like tram stops: dots, which only share the name
                 bb_dots.append((name, q))
                 if target is None:
                     continue
             if target is None:
-                target = name.removeprefix("Wien ")
+                target = name.removeprefix(S.CITY_NAME + " ")
                 if target in places:
                     sys.exit(f"Two stations called {target}, {dist(target):.0f} m apart")
                 places[target] = {"points": [], "lines": [], "ends": [], "names": set()}
@@ -159,7 +159,8 @@ def station_places(ctx, metro, rail_net):
                 place["ends"].append(n)
     for place in places.values():
         # Large markers and names where U-Bahn lines end. S-Bahn and Badner Bahn ends only get a badge.
-        place["big"] = any(n in CASING for n in place["ends"]) if sbahn else bool(place["ends"])
+        place["big"] = (any(n in CASING for n in place["ends"]) or (not names and bool(place["ends"]))) if sbahn \
+            else bool(place["ends"])  # without a U-Bahn, S-Bahn ends are large (Graz Hauptbahnhof, user 2026-12-19)
         place["r"] = r = 8.5 if place["big"] else 4.8
         pts = place["points"]
         if sbahn:  # many lines stop at the same point
@@ -235,8 +236,8 @@ def metro_labels(ctx, page, station_set, rail_net):
             more = {"left_side": stop in POSTER_LEFT_SIDE, "gaps": (*LABEL_GAPS, 24, 32),
                     "extra": lambda b: sum(min(map(badge_cost, badge_boxes(b, j, place["ends"])))
                                            for j in range(len(place["ends"])))}
-        if rapid and stop in RAPID_LABEL_AT:
-            more["only"] = RAPID_LABEL_AT[stop]
+        if rapid and stop in S.RAPID_LABEL_AT:
+            more["only"] = S.RAPID_LABEL_AT[stop]
         if poster and stop in POSTER_LABEL_AT:
             more["only"] = POSTER_LABEL_AT[stop]
         others = [v["marker"] for s, v in places.items() if s != stop] + bb_marks
