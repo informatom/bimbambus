@@ -240,7 +240,7 @@ def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
                                 fills.append(f'<path d="{d}" stroke="{fill}" stroke-width="{S.TRAM_W}" '
                                              f'stroke-linecap="{cap}"/>')
             svg += outlines + fills + colour_fills + stripes
-            if layer and bus_net is not None and bus_net.bus_lines:
+            if layer and S.BUSES_OVER_TUNNELS and bus_net is not None and bus_net.bus_lines:  # Graz only
                 svg += buses_over([g for n in trams for v in parts[n] for g, t in v if t])
         if "BB" in trams and not colored:
             report.append(f"Badner Bahn striped: {striped:.0f} m")

@@ -62,8 +62,11 @@ class Names(unittest.TestCase):
             self.assertEqual(split_name("Burggasse-Stadthalle"), ["Burggasse-", "Stadthalle"])
             self.assertEqual(split_name("Museumsquartier"), ["Museumsquartier"])  # nowhere to split
             self.assertEqual(split_name("Johnstraße Nord"), ["Johnstr. Nord"])  # short once abbreviated
+        with per_map(SHORT_GASSE=False, SHORT_PLATZ=False, SPLIT_SLASH_FIRST=True):  # Graz
             self.assertEqual(split_name("Smart City/Peter-Tunner-Gasse"),  # "/" before "-" and " "
                              ["Smart City/", "Peter-Tunner-Gasse"])
+        with per_map(SHORT_GASSE=False, SHORT_PLATZ=False, SPLIT_SLASH_FIRST=False):  # Vienna
+            self.assertEqual(split_name("Smart City/Peter-Tunner-Gasse"), ["Smart City/Peter-", "Tunner-Gasse"])
 
     def test_tram_text(self):
         with per_map(SHORT_GASSE=True, SHORT_PLATZ=False):

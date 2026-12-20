@@ -213,13 +213,15 @@ def metro_labels(ctx, page, station_set, rail_net):
         w, off = badge_w(ends[j]), sum(badge_w(m) + 6 for m in ends[:j])
         # Above or below the name: one badge starts at its middle, a row of them is centred on it
         # (user, 2026-12-19: at Graz Hauptbahnhof, S3 S6 S61 S7 started "way too far to the right").
+        # Only in Graz (BADGE_ROWS); in Vienna each starts at the middle.
         row = sum(badge_w(m) + 6 for m in ends) - 6
-        bx = b.centroid.x + (-22 if len(ends) == 1 else -row / 2) + off
+        bx = b.centroid.x + (-22 if len(ends) == 1 or not S.BADGE_ROWS else -row / 2) + off
         boxes = [box(bx, by, bx + w, by + 30) for by in (b.bounds[1] - 34, b.bounds[3] + 4)]
         if poster:
             top = b.centroid.y - 15
             # Left of the name, a row still reads in line order, ending 4 px before the name.
-            boxes += [box(x, top, x + w, top + 30) for x in (b.bounds[2] + 4 + off, b.bounds[0] - 4 - row + off)]
+            left = b.bounds[0] - 4 - row + off if S.BADGE_ROWS else b.bounds[0] - (w + 4) - off
+            boxes += [box(x, top, x + w, top + 30) for x in (b.bounds[2] + 4 + off, left)]
         elif rapid:  # right beside the name; a badge that's already there makes it not free
             top = b.centroid.y - 15
             boxes += [box(x, top, x + w, top + 30) for x in (b.bounds[2] + 4, b.bounds[0] - (w + 4))]
@@ -260,7 +262,7 @@ def metro_labels(ctx, page, station_set, rail_net):
         # if none is, the one where the row covers least, never split (on the bus map, 2026-12-20).
         all_options = [badge_boxes(b, j, place["ends"]) for j in range(len(place["ends"]))]
         rows = [k for k in range(len(all_options[0])) if not any(o[k].intersects(b) for o in all_options)] \
-            if len(place["ends"]) > 1 else []
+            if len(place["ends"]) > 1 and S.BADGE_ROWS else []  # Graz only (BADGE_ROWS)
         together = None
         if rows:
             together = next((k for k in rows if all(free(o[k]) for o in all_options)), None)
@@ -307,7 +309,7 @@ def metro_labels(ctx, page, station_set, rail_net):
         # Exits close together share one label, but only of one kind: a bus that leaves near an
         # S-Bahn line has its own, where it leaves (Graz 32 and 78, user 2026-12-20).
         for q, n, dest in rapid_exits:
-            p, bus = Point(px((q.x, q.y))), n in ctx.buses
+            p, bus = Point(px((q.x, q.y))), S.EXITS_BY_KIND and n in ctx.buses
             group = next((g for g in exits if g[2] == bus and g[0].distance(p) < 500 * S.PX_PER_M), None)
             if group is None:
                 exits.append(group := (p, {}, bus))

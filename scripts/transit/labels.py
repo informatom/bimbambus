@@ -32,9 +32,9 @@ def split_name(name):
     name = abbreviate(name)
     if len(name) <= 13:
         return [name]
-    # A "/" joins two names, so cut there first (user, 2026-12-19: "Smart City/" over "Peter-Tunner-G."),
-    # then at a hyphen, then at a space.
-    cuts = next(([i + 1 for i, c in enumerate(name) if c == sep] for sep in "/- "
+    # At a hyphen, else at a space; in Graz first after a "/", which joins two names (user, 2026-12-19:
+    # "Smart City/" over "Peter-Tunner-G."; SPLIT_SLASH_FIRST).
+    cuts = next(([i + 1 for i, c in enumerate(name) if c == sep] for sep in ("/- " if S.SPLIT_SLASH_FIRST else "- ")
                  if sep in name), [])
     if not cuts:
         return [name]

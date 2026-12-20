@@ -125,7 +125,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 junctions, walks = list(own), []
                 for n, part in zip(names_, parts_):
                     steps = np.arange(0, part.length, 2.0)
-                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=HINT_TOGETHER)
+                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=S.HINT_TOGETHER)
                     sets_ = [set() for _ in steps]
                     for i, j in zip(pi, gi):
                         sets_[i].add(names_[j])
@@ -160,6 +160,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 def shared_end(q, on):
                     """Lines that end here leave on several tracks (user, 2026-12-20: "lines from Schottentor
                     take either of several tracks"): where a stretch starts, others that end here aren't on it."""
+                    if not S.HINT_SHARED_ENDS:
+                        return False
                     ending = {m for m in lines_ if ends[m].distance(q) <= end_px}
                     return bool(ending & set(on)) and bool(ending - set(on))
 
@@ -238,7 +240,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                 # Names placed before (stations, their badges): like numbers, touched a
                                 # little at most (Graz bus map, 2026-12-20: "1 6 16" through HAUPTBAHNHOF).
                                 on_names = sum(shape.intersection(taken[k]).area for k in fixed_tree.query(shape))
-                                if on_names > HINT_ON_NUMBERS:
+                                if S.HINT_ON_NAMES and on_names > HINT_ON_NUMBERS:  # Graz only
                                     continue
                                 cost = sum(shape.intersection(pieces_[k]).area for k in piece_tree.query(shape)
                                            if piece_line[k] not in on)

@@ -18,9 +18,9 @@ The session ended because the Graz rules broke Vienna's maps (user: "this sessio
 3. **Tests in both:** each project's slow maps become a test that has to pass before code is committed (a full build, only when the user allows), and the quick test maps should cover line numbers, buses and badges.
 4. Not worth it (user): switching to another language for speed.
 
-**Uncommitted state (git status on 2026-12-20)**
-- `scripts/transit/settings.py`, `labels.py`, `steps/metro.py`, `steps/names.py`, `steps/trams.py`, `tests/test_helpers.py`: **the city-settings attempt**, not tested, not built. New settings in `CITY_SETTINGS`, off for Vienna, on for Graz: `BADGE_ROWS`, `SPLIT_SLASH_FIRST`, `EXITS_BY_KIND`, `HINT_ON_NAMES`, `BUSES_OVER_TUNNELS`, `HINT_TOGETHER` (Vienna 1.5, Graz 2.5); `HINT_SHARED_ENDS` off in both (so that both cities' approved maps stay). To be discarded, as Vienna goes back to `7cddf81` (`git checkout` those files).
-- `output/s-tram-bus-graz-a1.svg`: rebuilt with the shared-ends rule on; **not checked by the user**. The approved one is in git (`git checkout output/s-tram-bus-graz-a1.svg` puts it back).
+**State at the end of the session (all committed on 2026-12-20, at the user's "commit")**
+- `scripts/transit/settings.py`, `labels.py`, `steps/metro.py`, `steps/names.py`, `steps/trams.py`, `tests/test_helpers.py`: **the city-settings attempt**, committed but not tested and not built. New settings in `CITY_SETTINGS`, off for Vienna, on for Graz: `BADGE_ROWS`, `SPLIT_SLASH_FIRST`, `EXITS_BY_KIND`, `HINT_ON_NAMES`, `BUSES_OVER_TUNNELS`, `HINT_TOGETHER` (Vienna 1.5, Graz 2.5); `HINT_SHARED_ENDS` off in both (so that both cities' approved maps stay). To be discarded, as Vienna goes back to `7cddf81`.
+- `output/s-tram-bus-graz-a1.svg`: rebuilt with the shared-ends rule on, committed; **not checked by the user**. The approved one is in commit `ca0e277`.
 - Committed on 2026-12-20 (with this handover): `CLAUDE.md`, `backlog.md` and `docs/media/schottentor-nummern.png` (the picture for the site section "Der Teufel steckt im Detail", from a rebuilt A0 poster that was discarded).
 - `output/` for Vienna: the approved maps from git (put back on 2026-12-20); their PDFs and the site's downloads match them.
 
