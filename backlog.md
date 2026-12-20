@@ -4,7 +4,7 @@ Open items for every city, as of 2026-12-20. Each city's own items are in its fo
 
 ## Every city
 
-- **The map's own date on the legend** (user): besides "Datenstand", the date the map was made. In each city's copy separately.
+- **The map's own date on the legend** (user): besides "Datenstand", the date the map was made. In each city's copy separately. **Typed by hand, in the settings like `LEGEND_STAND`** (user, 2026-12-20), not the build day from the clock: a rebuild from the same data would otherwise show a new date, and the step fingerprints would change every day.
 
 ## maps.mittenin.at (Claude writes, saves versions; publishing is the user's)
 

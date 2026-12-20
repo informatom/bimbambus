@@ -30,7 +30,7 @@ This file holds what's true for every city. Each city has its own folder with it
 
 - **Assets belong in git**, but whatever can be downloaded again can stay out of it, replaced by a link and instructions to make it again: Vienna's GTFS feed (262 MB; one file is over GitHub's 100 MB limit), the Stuttgart metadata, Wiener Linien's network plan. **"Again" means the same kind of data, not the same data** (user: "maps only represent a certain time in history"): a new download makes new maps and new fingerprints, which the user checks.
 - **The OSM extracts stay in git** (user): they're small, and Overpass often refuses requests.
-- **Every map says its date:** the legend's "Datenstand" (`LEGEND_STAND`). The map's own date is to be added (see backlog).
+- **Every map says its date:** the legend's "Datenstand" (`LEGEND_STAND`). The map's own date is to be added, typed by hand (user, 2026-12-20; see backlog).
 - Don't bulk-download map tiles from openstreetmap.org (its tile policy forbids this). Ask before large downloads, such as a full OSM extract of Austria, and say how big they are.
 
 ## Decisions (user)
