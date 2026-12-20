@@ -8,7 +8,8 @@ test_steps.py compares a new build with them.
     python3 -I tests/steps.py check [MAP ...]    # compare, and say which step and field changed first
     python3 -I tests/steps.py update [MAP ...]   # save new fingerprints, after a change you meant
 
-MAP is a name from MAPS in build_map.py, or trams-a3 (the A3 tram test map with 1, 2, 71 and D).
+MAP is a name from MAPS in build_map.py, trams-a3 (the A3 tram test map with 1, 2, 71 and D) or
+places-a1 (the red A1 poster's rules, with buses, at the places that broke on 2026-12-20; see PLACES).
 Without MAP: the quick ones (QUICK). The maps are written to work/test-<map>.svg, never to output/.
 """
 import contextlib
@@ -28,7 +29,16 @@ import shapely  # noqa: E402
 
 OSM = "assets/osm/2026-12-01"
 OSM_OF = {}  # maps with another OSM folder (none: Graz has its own folder, ../graz, since 2026-12-20)
-QUICK = ["ubahn", "trams-a3"]  # about 15 s and 20 s
+QUICK = ["ubahn", "trams-a3", "places-a1"]  # about 15 s, 20 s and (to be measured) places-a1
+
+# places-a1 (user, 2026-12-20): the quick maps had no line numbers, buses or poster badges, so the
+# Graz rules changed Vienna's posters while every test passed. This map has the red A1 poster's
+# rules, and buses, with only the lines at the places that broke then: Schottentor and the Ring
+# ("37 38 40 41 42", "1 71 D"; 1A, 40A), Alserbachstr. ("37 38" by 5 and 12), the Oper (1's loop),
+# Hütteldorf (U4 and S45 badges, 49), Kagran (bus numbers at a hub). It isn't a real poster: its
+# fingerprints only show that something changed there; then look at the map.
+PLACES_TRAMS = ("1", "2", "5", "12", "37", "38", "40", "41", "42", "43", "44", "49", "71", "D")
+PLACES_BUSES = ("1A", "40A", "26A", "27A", "27B", "93A", "94A")
 DATA = ROOT / "tests" / "data"
 
 
@@ -78,6 +88,9 @@ def digest(v):
 def spec_of(bm, name):
     if name == "trams-a3":
         spec, osm = bm.parse_args(["U1,U3,U2,U4,U6", OSM, "parallel", "1,2,71,D"])
+    elif name == "places-a1":
+        spec, osm = bm.Spec(trams=PLACES_TRAMS, sbahn=True, poster="A1", buses=PLACES_BUSES, hints=True,
+                            full_legend=True, crop=True), Path(OSM)
     else:
         spec, osm = bm.MAPS[name], Path(OSM_OF.get(name, OSM))
     return dataclasses.replace(spec, out=f"work/test-{name}.svg"), osm
