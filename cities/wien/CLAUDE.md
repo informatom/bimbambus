@@ -58,7 +58,7 @@ python3 -I scripts/build_map.py u-s-wien-a3 assets/osm/2026-12-01  # about 40 s;
 
 `scripts/check_subway_shapes.py` compares the lines' shapes and checks U4's stops.
 
-**A4 excerpts at true size** (user, 2026-12-14): `scripts/excerpt.py` cuts an A4 page (landscape; `portrait` as a last argument) out of a finished poster, centred on a U-Bahn station, at the poster's print scale, and repeats its credit line at the bottom. The user approved both Schwedenplatz excerpts, which are in `output/` (since 2026-12-16; made again after the crop and printed by the user the same day; the A0 one "is good, when printed high quality", so the big posters need no changes to be printed):
+**A4 excerpts at true size** (user, 2026-12-14): `scripts/excerpt.py` cuts an A4 page (landscape; `portrait` as a last argument) out of a finished poster, centred on a U-Bahn station, at the poster's print scale, and repeats its credit line at the bottom. No date (user, 2026-12-20: the excerpts don't need one). The user approved both Schwedenplatz excerpts, which are in `output/` (since 2026-12-16; made again after the crop and printed by the user the same day; the A0 one "is good, when printed high quality", so the big posters need no changes to be printed):
 
 ```sh
 python3 -I scripts/excerpt.py output/u-s-tram-wien-a1.svg Schwedenplatz output/u-s-tram-wien-a1-schwedenplatz-a4.pdf          # red A1 poster
@@ -108,7 +108,7 @@ Settings are in `scripts/transit/settings.py`, the steps in the modules beside i
 **Decisions (user):**
 - **Colours:** S-Bahn blue, with pink for the Stammstrecke and green for S45, the two busiest corridors. The colours are OSM's (`#159dd9`, `#fd8fb4`, `#bdd542`).
 - **One stroke per corridor:** one pink Stammstrecke, and one blue line where several lines run together. S1–S4 and S7 are under the pink line on the Stammstrecke. S60 runs under it from Meidling to Südtiroler Platz ("the blue tracks there can go"), and S60 and S80 are one line from there to Grillgasse. S60 curves into the pink line at Südtiroler Platz; the user approved the curve (`S_EASE`).
-- **Closure:** the Stammstrecke is closed for repairs (Praterstern–Hauptbahnhof, and S7's track to St. Marx). It's drawn in yellow and black with a crossed circle, as on the Stuttgart map, and the legend says "gesperrt (Bauarbeiten)". Remove this when it reopens (see backlog).
+- **Closure:** the Stammstrecke is closed for repairs (Praterstern–Hauptbahnhof, and S7's track to St. Marx). It's drawn in yellow and black with a crossed circle, as on the Stuttgart map, and the legend says "gesperrt (Bauarbeiten)". Remove this when it reopens (in about a year, user, 2026-12-13): OSM's relations will then have no gap, so `extract_sbahn.py` marks nothing as closed; check the stops at Wien Mitte, Rennweg and Quartier Belvedere.
 - **Shared stations use the U-Bahn's marker and name**, even where the names differ: Wien Mitte is "Mitte-Landstr." and Wien Hauptbahnhof is "Südtiroler Pl. - Hbf." (`RAPID_SAME`). Other names match without "Wien " or "Bahnhof ".
 - **Abbreviations on this map:** "gasse" to "g.", "platz" to "pl." and "bahnhof" to "bf." (Westbf. and Franz-Josefs-Bf.; the user confirmed both).
 - **Badner Bahn stops stay without names** (user, 2026-12-03): dots, like tram stops on A3.
