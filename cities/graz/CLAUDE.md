@@ -18,7 +18,11 @@ This folder is **Graz's own copy** of the code, data and maps: since 2026-12-20,
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .` (Python's own `unittest`): the helpers on made-up inputs, and every step of the quick maps `s-graz-a4` and `s-tram-graz-a2` against the fingerprints in `tests/data/` (`tests/steps.py`). `s-tram-bus-graz-a1` is slow, like Vienna's posters: `python3 -I tests/steps.py check s-tram-bus-graz-a1`. After a change you meant: look at the map, then `python3 -I tests/steps.py update [MAP ...]`.
+`python3 -I -m unittest discover -s tests -t .` (Python's own `unittest`): the helpers on made-up inputs, and every step of the quick maps `s-graz-a4`, `s-tram-graz-a2` and `places-a1` against the fingerprints in `tests/data/` (`tests/steps.py`).
+
+**`places-a1`** (user, 2026-12-20; 19 s): the bus map's rules (A1 portrait, extra height below, line numbers, legend, cropped page; no districts) with all trams and 11 buses at the places of its rules (`PLACES_BUSES` in `tests/steps.py`): Jakominiplatz as a hub ("32 33" beside the tram badge "23"; 34 and 40 at their own dots), 52 and 52Z over the tram tunnel east of Hauptbahnhof, "32 nach Seiersberg" and "78 nach Gedersberg" apart from the S-Bahn's exit labels, the level crossing at Wetzelsdorf (S-Bahn on top; 31, 65, 74 brought in for the crossings), 62's tunnel at Schwarzer Weg. Before it, the quick maps had no buses, so the bus map's rules were only checked by its slow build. It isn't a real map: a change of its fingerprints only says to look at it (`work/test-places-a1.svg`).
+
+`s-tram-bus-graz-a1` is slow, like Vienna's posters: `python3 -I tests/steps.py check s-tram-bus-graz-a1`. After a change you meant: look at the map, then `python3 -I tests/steps.py update [MAP ...]`.
 
 ## Graz (2026-12-19)
 

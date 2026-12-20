@@ -8,7 +8,8 @@ test_steps.py compares a new build with them.
     python3 -I tests/steps.py check [MAP ...]    # compare, and say which step and field changed first
     python3 -I tests/steps.py update [MAP ...]   # save new fingerprints, after a change you meant
 
-MAP is a name from MAPS in build_map.py, or trams-a3 (the A3 tram test map with 1, 2, 71 and D).
+MAP is a name from MAPS in build_map.py, trams-a3 (Vienna's A3 tram test map, a leftover here) or
+places-a1 (the bus map's rules with some of its buses, at the places of its rules; see PLACES_BUSES).
 Without MAP: the quick ones (QUICK). The maps are written to work/test-<map>.svg, never to output/.
 """
 import contextlib
@@ -28,7 +29,17 @@ import shapely  # noqa: E402
 
 OSM = "assets/osm/graz-2026-12-19"
 OSM_OF = {}  # maps with another OSM folder (none: Vienna has its own folder, ../wien, since 2026-12-20)
-QUICK = ["s-graz-a4", "s-tram-graz-a2"]  # about 5 s and 12 s
+QUICK = ["s-graz-a4", "s-tram-graz-a2", "places-a1"]  # about 5 s, 12 s and (to be measured) places-a1
+
+# places-a1 (user, 2026-12-20): the quick maps have no buses, so the rules found on the bus map were
+# only checked by its slow build. This map has the bus map's rules (A1 portrait, extra height below,
+# line numbers, legend, cropped page), all trams and the buses at the places of those rules:
+# Jakominiplatz as a hub for bus ends (32, 33, 34, 40), exits only sharing a label within one kind
+# (32 nach Seiersberg, 78 nach Gedersberg), buses over the tram tunnel east of Hauptbahnhof and a
+# badge row there (52, 52Z), a bus tunnel from OSM (62 at Schwarzer Weg) and level crossings, S-Bahn
+# on top (31, 65, 74). It isn't a real map: its fingerprints only show that something changed there.
+PLACES_TRAMS = tuple("1 3 4 5 6 7 16 17 23".split())
+PLACES_BUSES = ("31", "32", "33", "34", "40", "52", "52Z", "62", "65", "74", "78")
 DATA = ROOT / "tests" / "data"
 
 
@@ -78,6 +89,9 @@ def digest(v):
 def spec_of(bm, name):
     if name == "trams-a3":
         spec, osm = bm.parse_args(["U1,U3,U2,U4,U6", OSM, "parallel", "1,2,71,D"])
+    elif name == "places-a1":
+        spec, osm = bm.Spec(city="graz", metro=(), trams=PLACES_TRAMS, sbahn=True, poster="A1-hoch",
+                            buses=PLACES_BUSES, hints=True, full_legend=True, crop=True, paper_down=True), Path(OSM)
     else:
         spec, osm = bm.MAPS[name], Path(OSM_OF.get(name, OSM))
     return dataclasses.replace(spec, out=f"work/test-{name}.svg"), osm

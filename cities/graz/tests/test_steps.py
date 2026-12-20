@@ -1,4 +1,4 @@
-"""Every step of the quick maps (tests/steps.py, QUICK) against the saved fingerprints. About 35 s.
+"""Every step of the quick maps (tests/steps.py, QUICK) against the saved fingerprints. About 40 s (places-a1 alone 19 s).
 
 A failure names the first step that changed and its fields. If the change was meant, look at the
 map, then save the new fingerprints: python3 -I tests/steps.py update."""
@@ -17,6 +17,10 @@ class Steps(unittest.TestCase):
 
     def test_s_tram_graz(self):  # Graz trams: from OSM, green, with line numbers, portrait A2 (2026-12-19)
         self.check("s-tram-graz-a2")
+
+    def test_places_a1(self):
+        """The bus map's rules with some of its buses, at the places of its rules (steps.PLACES_BUSES)."""
+        self.check("places-a1")
 
 
 if __name__ == "__main__":
