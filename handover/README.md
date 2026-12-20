@@ -1,6 +1,6 @@
 # Handover: starting a new city
 
-For the next city after Vienna and Graz, and for anyone (Claude included) who starts one. Read this before writing any code. The rules for every city are in [../CLAUDE.md](../CLAUDE.md); what went wrong so far, and what was learnt, is in [lessons.md](lessons.md). The **rule register** (which rule holds for every map, for one city, for one place) is still to be written (see ../backlog.md, step 4b); until it exists, use the notes below and both cities' `CLAUDE.md`.
+For the next city after Vienna and Graz, and for anyone (Claude included) who starts one. Read this before writing any code. The rules for every city are in [../CLAUDE.md](../CLAUDE.md); what went wrong so far, and what was learnt, is in [lessons.md](lessons.md). The **rule register**, [rules.md](rules.md), says which rule holds for every map, for one city, for one place, and where it is in the code.
 
 ## Which city to copy
 
@@ -16,7 +16,7 @@ As a first guess: most mid-sized Austrian cities are like Graz on all three; a l
 1. **Copy** the chosen folder to `cities/<name>/`; delete its `output/`, its fingerprints (`tests/data/`), its `work/` and its OSM folders. Commit, naming the source.
 2. **Its own `CLAUDE.md` and `backlog.md`**: what this city is, what it was copied from, how to run it.
 3. **Data**: fetch OSM (`fetch_osm.py` has a `CITIES` filter per city: area, S-Bahn network, route patterns); a GTFS feed if there is one (out of git, with its link and how to unpack it; check its licence and credit text). Ask before large downloads.
-4. **Clear out the source city's rules** (until the register exists, look for them in `settings.py` and in the steps):
+4. **Clear out the source city's rules** (rules.md lists them all):
    - **Place rules**: everything that names a place or a line (`BESIDE`, `ON_TOP`, `LABEL_LEFT`, `POSTER_*`, `LOOP_TUNNEL`, `NUMBERS_LEFT`, `TRAM_CROSSING`, `BUS_CROSSING`, `CUT`, `STOP_ALIAS`, `S_FOLLOW`, `S_EASE`, `RAPID_SAME`, `RAPID_LABEL_AT`, `BUS_EXIT`, `MAIN`, `SHORTENED`, ...): remove all, collect the new city's own as the user decides them.
    - **City values** (`CITIES` and `CITY_SETTINGS`): replace.
    - **Things written into the code**: in Vienna's code, the Badner Bahn (`"BB"`, about 40 places), legend texts with Vienna's names, the U-Bahn order in `Spec`, the projection `EPSG:31256` (Austria east: fine for Graz, less accurate further west, wrong outside Austria), German abbreviations ("g.", "str.").
