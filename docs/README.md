@@ -1,14 +1,22 @@
-# Documentation drafts
+# Pictures for the websites
 
-Drafts of the two places where the project is described, written here first so that Stefan can check them, then moved over.
+This folder holds the pictures that describe the project on its two websites. The pages themselves aren't here: they live on the sites, and the sites are their source.
 
-**Readers** (Stefan, 2026-12-16): people who like maps and are interested in them, not particularly technical; maybe young people who want to learn about map making. So: plain words, one picture per idea, technical terms only where they help, and explained the first time.
+- **[maps.mittenin.at](https://maps.mittenin.at/)**: the maps' own website (BimBamBus), in German and English, in `/daten/DATA/rust/sites/maps.mittenin.at`. Its `CLAUDE.md` says how to work on it.
+- **[ki.mittenin.at](https://ki.mittenin.at/)**: one project page about the maps (`pages/projekte/oeffi-karten.md`), in `/daten/DATA/rust/sites/ki.mittenin.at`. Claude changes it only after asking.
 
-- `ki.mittenin.at/`: **moved to the site on 2026-12-16** (`pages/projekte/oeffi-karten.md` and `.en.md`, picture `media/projekt-oeffi-karten.png`, tilted with the site's `assets/tilt.sh` like the other project pictures); from now on the site is the source. The project is also in "Neu gebaut" on the start page; it stays off the timeline (Stefan, 2026-12-16).
-- `maps.mittenin.at/`: **moved to the site on 2026-12-16**, with English versions, a footer and small changes (the A3/A1/A0 maps as subheadings, two pictures instead of a gallery); from now on the site is the source, these files are only the first drafts. It was the longer site of its own, a qed site like ki.mittenin.at, for `/daten/DATA/rust/sites/maps.mittenin.at`. `site.toml` (the maps' own colours and font) and five pages in German: `index` (the maps, with downloads), `entstehung` (how they're made), `aussehen` (the design story), `schwierig` (what was hard) and `mit-ki` (working with AI).
-- `media/`: the pictures, rendered from the maps in `output/` and, for the before/after pictures, from older maps in git (`scripts/tools/crop.py`). On the site, pictures are in `media/` and the maps to download in `assets/`.
+The first drafts of both were written in this folder and moved to the sites on 2026-12-16. They were deleted here on 2026-12-20; they're in the git history before that date.
 
-Not decided yet:
-- the GitHub repository's name (the drafts use `informatom/vienna-transit-maps`, as suggested);
-- the project card's position on ki.mittenin.at (`weight = 45`, between q.e.d. and Another Game Of Life);
-- the A3 map has no print PDF yet, and its SVG shows its text right only where Ubuntu Sans is installed, so the download should be a PDF made like the posters' (`index.md` offers the SVG for now).
+## `media/`
+
+- **Close-ups of the maps**, made from the maps in `cities/wien/output/` and `cities/graz/output/` with `cities/<city>/scripts/tools/crop.py` (run from the city's folder). The before-and-after pictures come from older maps in the git history, and the two raw-data pictures (`daten-roh.png`, `daten-karte.png`) from a one-off script that drew the OSM tracks and GTFS shapes in the A1 poster's frame. Each one is on maps.mittenin.at under the same name, as an identical copy: a new version goes into both places (on the site through its qed server, `import_file`).
+- **`projekt-oeffi-karten.png`**: the project's picture on ki.mittenin.at; the site tilts it with its own `assets/tilt.sh`, like its other project pictures.
+- **The mascot Bimbam**:
+  - `mascot.jpg`: the first version, kept for a T-shirt or so.
+  - `mascot2.jpg`: made from it with Google Gemini (Nano Banana).
+  - `mascot2.png`: cut out from that, transparent and trimmed. It's at the top of the README, and at the top of the site's start page as `bimbam.png`.
+- **Favicon**: `favicon.ico` (16 to 256 px; the site's tab icon) and `favicon.png` (512 px, the source): Bimbam's face, cut from `mascot2.png`, with rounded corners.
+
+## `todo/`
+
+Pictures for a bigger "Der Teufel steckt im Detail" section on maps.mittenin.at (see `backlog.md`). They come from the rebuilds of 2026-12-20, when Vienna's maps were built with the rules found on the Graz maps, and show what went wrong at places such as Schottentor, Hütteldorf, Karlsplatz and the hubs at Heiligenstadt, Kagran, Liesing and Reumannplatz. Delete each one once it's on the site or no longer needed.
