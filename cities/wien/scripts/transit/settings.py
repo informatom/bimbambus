@@ -146,7 +146,8 @@ NAME_KEEP = 130          # the best positions for each name to choose from
 # Line numbers along the lines (user, 2026-12-13), trams and buses: next to every junction where
 # someone following a line could take a wrong turn: where a line turns while another goes straight on,
 # or where lines join or split. Not at plain crossings of trams (but of buses), and not where a line
-# only ends (its end label shows it). A stretch gets its numbers once in the middle if it's short, else close to each such end.
+# only ends (its end label shows it), unless lines that end there leave on several tracks (user, 2026-12-20:
+# "lines from Schottentor take either of several tracks"). A stretch gets its numbers once in the middle if it's short, else close to each such end.
 HINT_NEAR = 400          # m, numbers go this close to the junction (about 15 mm on A0)
 HINT_END = 300           # m, a line that joins or leaves this close to one of its ends only ends there
 HINT_BUS_CROSSINGS = True  # plain crossings of buses count as junctions too (user, rule B plus these)
