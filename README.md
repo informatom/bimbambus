@@ -1,5 +1,7 @@
 # Transit maps of Vienna and Graz, drawn by script
 
+<img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
+
 Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn) and Graz (S-Bahn, trams and buses), generated entirely from open data. No line, label or loop is placed by hand.
 
 The style follows the [map of the Stuttgart Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker: lines follow their real routes on a quiet map background, rather than the straight lines of a schematic diagram. The question behind the project was whether a map like that, which was drawn by hand, can be made by a program and still look good. The maps, and how they were made, are also on [maps.mittenin.at](https://maps.mittenin.at/) (in German and English).
@@ -96,4 +98,5 @@ The project was developed with Claude Code. The design decisions, with the reaso
 - **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all of Graz's lines come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
+- **Mascot** (`docs/media/mascot*`): Bimbam, made with Google Gemini (Nano Banana).
 - **Style reference:** the Stuttgart map by Maximilian Dörrbecker (CC BY-SA 2.0) was used only as a model for the style. Nothing was traced or copied from it, and it isn't part of this repository.
