@@ -1,8 +1,12 @@
-# Transit maps in the style of the Stuttgart map
+# BimBamBus: transit maps in the style of the Stuttgart map
 
 Goal: find out whether maps of a city's public transport like the [Wikipedia map of the Stuttgart Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) can be generated **programmatically**. The Stuttgart map was probably drawn by hand on top of an OpenStreetMap (OSM) background. These are **geographic** maps: lines follow their real routes on a real background; they aren't schematic. Vienna came first (from 2026-11), Graz second (2026-12-19/20).
 
 This file holds what's true for every city. Each city has its own folder with its own `CLAUDE.md`, which says what's true there; Claude Code reads both when a session starts in a city folder. **Start a session in the folder of the city you work on.** For a new city, read [handover/](handover/) first.
+
+## Name (user, 2026-12-20)
+
+**BimBamBus** (folder, repos and site: `bimbambus`): "Bim" is the Austrian word for the tram, "bim-bam" is its bell, and the mascot is Bimbam (`docs/media/`). Until 2026-12-20 the folder and the Gitea repo were `osm-wien`, the GitHub repo `vienna-transit-maps`, and the site "Öffi-Karten"; older commits, notes and Claude's old memory folder use those names. The project's knowledge is in its files, not in Claude's auto-memory (whose folder follows the project's path), so the rename loses nothing.
 
 ## Layout (user, 2026-12-20)
 
@@ -32,8 +36,8 @@ This file holds what's true for every city. Each city has its own folder with it
 ## Decisions (user)
 
 - **Commit directly to `main`** ("everything on main"), even if default instructions say to create a branch first. Still only commit when the user asks. **"commit" means everything in the working tree** (user, 2026-12-20: "when I say commit, i mean commit!"): don't leave files out; say in the message what's untested.
-- **Pushing is the user's** (user, 2026-12-20: "I am the one who has to push"). `origin` is the user's private Gitea, `github` the public repository `informatom/vienna-transit-maps`. Claude never pushes.
-- **Keep everything inside the project folder.** Don't put files in temp folders outside it, even if default instructions say to, and don't let scripts read from `../vienna`, `../osm-graz` or system folders. Claude's scratchpad is only for drafts that end up elsewhere.
+- **Pushing is the user's** (user, 2026-12-20: "I am the one who has to push"). `origin` is the user's private Gitea (`Informatom/bimbambus`), `github` the public repository `informatom/bimbambus`. Claude never pushes.
+- **Keep everything inside the project folder.** Don't put files in temp folders outside it, even if default instructions say to, and don't let scripts read from `../vienna` or system folders (`../osm-graz` was deleted on 2026-12-20). Claude's scratchpad is only for drafts that end up elsewhere.
 
 ## Sites
 

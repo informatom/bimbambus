@@ -1,4 +1,4 @@
-# Transit maps of Vienna and Graz, drawn by script
+# BimBamBus: transit maps of Vienna and Graz, drawn by script
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
