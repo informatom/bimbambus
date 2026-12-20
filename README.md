@@ -4,7 +4,9 @@
 
 Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn) and Graz (S-Bahn, trams and buses), generated entirely from open data. No line, label or loop is placed by hand.
 
-The style follows the [map of the Stuttgart Stadtbahn](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker: lines follow their real routes on a quiet map background, rather than the straight lines of a schematic diagram. The question behind the project was whether a map like that, which was drawn by hand, can be made by a program and still look good. The maps, and how they were made, are also on [maps.mittenin.at](https://maps.mittenin.at/) (in German and English).
+**See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
+
+The style follows a hand-drawn map of the Stuttgart Stadtbahn by Maximilian Dörrbecker: lines follow their real routes on a quiet map background, rather than the straight lines of a schematic diagram. The question behind the project was whether a map like that can be made by a program and still look good.
 
 ## How this repository is organised
 
@@ -99,4 +101,4 @@ The project was developed with Claude Code. The design decisions, with the reaso
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
 - **Mascot** (`docs/media/mascot*`): Bimbam, made with Google Gemini (Nano Banana).
-- **Style reference:** the Stuttgart map by Maximilian Dörrbecker (CC BY-SA 2.0) was used only as a model for the style. Nothing was traced or copied from it, and it isn't part of this repository.
+- **Style reference:** the [Stuttgart map](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker (CC BY-SA 2.0) was used only as a model for the style. Nothing was traced or copied from it, and it isn't part of this repository.
