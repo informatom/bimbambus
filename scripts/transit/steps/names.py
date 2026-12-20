@@ -157,13 +157,20 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 def at_junction(q):
                     return len(junction_tree.query(q, predicate="dwithin", distance=10)) > 0
 
+                def shared_end(q, on):
+                    """Lines that end here leave on several tracks (user, 2026-12-20: "lines from Schottentor
+                    take either of several tracks"): where a stretch starts, others that end here aren't on it."""
+                    ending = {m for m in lines_ if ends[m].distance(q) <= end_px}
+                    return bool(ending & set(on)) and bool(ending - set(on))
+
                 todo = []
                 for n, part, runs in walks:
                     for on, a, b in runs:
                         if on[0] != n:  # each stretch once, by the first of its lines
                             continue
                         edge = substring(part, a, min(b + 2, part.length))
-                        first, last = at_junction(Point(edge.coords[0])), at_junction(Point(edge.coords[-1]))
+                        first, last = (at_junction(Point(edge.coords[k])) or shared_end(Point(edge.coords[k]), on)
+                                       for k in (0, -1))
                         L = edge.length
                         if first and last and L <= 2 * near_px:
                             todo.append((on, edge, 0, L, L / 2, None))  # once, in the middle
