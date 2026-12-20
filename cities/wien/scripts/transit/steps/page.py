@@ -79,7 +79,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
     if spec.full_legend:  # each map with only what it shows (user, 2026-12-15)
         legend_svg, legend_w, legend_h = full_legend(
             title, [(n, color[n], CASING[n], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed],
-            S.LEGEND_STAND, sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
+            [*S.LEGEND_STAND, S.LEGEND_MADE], sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
             colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
             short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
             s_rows=s_rows, exit_=exit_, tunnel=s_tunnel)

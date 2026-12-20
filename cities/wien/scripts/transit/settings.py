@@ -91,6 +91,9 @@ BUS_BADGE_GAPS = (3, 9)  # px, a badge at a bus end's own dot tries these distan
 # The full legend's data dates (full_legend); update them with a new feed or OSM download.
 LEGEND_STAND = ["Datenstand: Fahrplan der Wiener Linien vom 14. 12. 2026, Linien und Haltestellen wie am Dienstag, 12. 1. 2027;",
                 "S-Bahn und Hintergrund: OpenStreetMap vom 1. und 2. 12. 2026"]
+# The map's own date, the last line of the legend (user, 2026-12-20): typed by hand, not the build
+# day, so that a rebuild from the same data gives the same map. Change it when the maps change.
+LEGEND_MADE = "Karte vom 20. 12. 2026"
 BUS_HUB = 100            # m, bus ends this close to a U-Bahn station have their numbers beside its name (user)
 # Bus lines that leave the city are cut at its limits, like the S-Bahn: "71A nach Schwechat".
 BUS_EXIT = {"26A": "Groß-Enzersdorf", "70A": "Kledering", "71A": "Schwechat"}
