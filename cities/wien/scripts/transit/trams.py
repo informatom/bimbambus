@@ -183,7 +183,7 @@ def tram_route(data, tracks, name):
             runs.append([s, s])
     branches, ends = [], bus_loop_ends(d0, d1) if tracks is None else (False, False)
     for s, e in runs:
-        if e - s >= TRAM_BRANCH_MIN or (ends[0] and s <= BUS_LOOP_END) or (ends[1] and e >= d1.length - BUS_LOOP_END):
+        if e - s >= (TRAM_BRANCH_MIN if tracks is None else TRAM_SPLIT_MIN) or (ends[0] and s <= BUS_LOOP_END) or (ends[1] and e >= d1.length - BUS_LOOP_END):
             s, e = max(s - 40, 0), min(e + 40, d1.length)
             mid = [d1.interpolate(x) for x in np.arange(s, e, STEP)]
             mid = [line.interpolate(line.project(mid[0])), *mid, line.interpolate(line.project(mid[-1]))]

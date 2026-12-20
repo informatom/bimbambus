@@ -62,7 +62,8 @@ NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
 LOOP_CLOSE, LOOP_SIDE = 10, 60  # m: directions this close for this long count as side by side
 LOOP_MAX = 1500          # m, how far from an end to look for that
 LOOP_STEP, LOOP_SMOOTH = 4, 4  # m, finer than for lines, because loops are small
-TRAM_BRANCH_MIN = 150    # m, ... if that goes on for at least this long
+TRAM_BRANCH_MIN = 150    # m, ... if that goes on for at least this long (buses)
+TRAM_SPLIT_MIN = 40      # m, the same for trams: their shorter splits go round a building (user, 2026-12-20: tram 25 round the U1 station at Kagran, and five more)
 BUS_BRANCH_GAP = 60      # m, a bus's other direction that comes this close to the main line for a shorter stretch only crosses it
 BUS_LOOP_END = 60        # m, at a bus end where both directions have a side of the loop starting this close, both are drawn however short (57A at Burgring, user)
 TRAM_BESIDE_MIN = 300    # m, trams covering a U-Bahn line for this long are moved beside it
@@ -239,7 +240,7 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'POSTER_LABEL_AT', 'POSTER_BREAKS', 'TRAM_COLOR', 'TRAM_CASING', 'TRAM_STOP_R', 'TRAM_END_R',
 'TRAM_APART', 'BB_COLOR', 'BB_CASING', 'BB_DASH', 'CUT', 'CUT_LABEL', 'STOP_ALIAS', 'LOOP_TUNNEL',
 'NUMBERS_LEFT', 'NUMBERS_LEFT_R', 'LOOP_CLOSE', 'LOOP_SIDE', 'LOOP_MAX',
-'LOOP_STEP', 'LOOP_SMOOTH', 'TRAM_BRANCH_MIN', 'BUS_BRANCH_GAP', 'BUS_LOOP_END', 'TRAM_BESIDE_MIN',
+'LOOP_STEP', 'LOOP_SMOOTH', 'TRAM_BRANCH_MIN', 'TRAM_SPLIT_MIN', 'BUS_BRANCH_GAP', 'BUS_LOOP_END', 'TRAM_BESIDE_MIN',
 'TRAM_SHARED_MIN', 'OWN_W', 'OWN_CASING_W', 'OWN_EPS', 'OWN_MIN', 'OWN_KEEP', 'OWN_LOOK', 'OWN_END',
 'OWN_SMOOTH', 'OWN_NEXT_MIN', 'OWN_TWICE', 'TRAM_TUNNEL_MATCH', 'BUS_COLOR', 'BUS_CASING', 'BUS_W',
 'BUS_CASING_W', 'BUS_STOP_R', 'BUS_END_R', 'BUS_BESIDE_MIN', 'BUS_STOP_MERGE', 'BUS_BADGE_GAPS',
