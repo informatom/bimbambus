@@ -275,8 +275,8 @@
    "width": "d0ab864a17dbd8a0"
   },
   "result": {
-   "legend_h": "277fe6a35fba404e",
-   "legend_svg": "e0254131d3954c2c",
+   "legend_h": "432fb847b92c5dbc",
+   "legend_svg": "a73d171f207a705d",
    "legend_w": "f89f8d0e735a91c5",
    "listed": "d3cca28df0a4b4d4",
    "rows": "478555050585777f",
@@ -312,8 +312,8 @@
    "width": "b3d7d3e3523e71b0"
   },
   "result": {
-   "frame": "19282f4e466aa268",
-   "legend_box": "755178fabde5ae30",
+   "frame": "96eb6c7ff0d1a035",
+   "legend_box": "c9f7a42e52fd1050",
    "name_boxes": "d3cca28df0a4b4d4",
    "ox": "1d0df0fb796ddacb",
    "oy": "b1936447085b3e92",
@@ -387,7 +387,7 @@
   }
  },
  "finish": {
-  "svg": "5bf6333f943ae9ca",
+  "svg": "c7613a1ccdcc049d",
   "ctx": {
    "buses": "d3cca28df0a4b4d4",
    "city": "dd3c9f96e58484ae",
