@@ -117,7 +117,7 @@ Found on the Graz maps (2026-12-19/20). With them, Vienna's maps got worse (user
 | Bus routes stop to stop along the relation's own ways, one-way streets respected; directions from plain relation pairs | Claude and user, 2026-12-20 | `extract_osm_routes.py` |
 | The legend without U-Bahn with trams in a second column | 2026-12-19 | `full_legend()` in `transit/page.py` |
 
-The shared-ends rule (commit `19c9c41`: line numbers where lines end together but leave on several tracks) is in neither copy; for Vienna it's parked (see `cities/wien/backlog.md`).
+The shared-ends rule (commit `19c9c41`: line numbers where lines end together but leave on several tracks, `shared_end()` in `transit/steps/names.py`) is in Vienna's copy since 2026-12-20 (user: right at the bus hubs; scope "every map" in Vienna, not in Graz's copy).
 
 ## Leftovers of the other city
 
