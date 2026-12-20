@@ -20,7 +20,7 @@ class Client:
                                   stdout=subprocess.PIPE, text=True, encoding="utf-8")
         self.n = 0
         self.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
-                                    "clientInfo": {"name": "osm-wien", "version": "1"}})
+                                    "clientInfo": {"name": "bimbambus", "version": "1"}})
         self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     def send(self, msg):
