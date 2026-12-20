@@ -181,14 +181,27 @@ def tram_route(data, tracks, name):
             runs[-1][1] = s
         else:
             runs.append([s, s])
-    branches = []
+    branches, ends = [], bus_loop_ends(d0, d1) if tracks is None else (False, False)
     for s, e in runs:
-        if e - s >= TRAM_BRANCH_MIN:
+        if e - s >= TRAM_BRANCH_MIN or (ends[0] and s <= BUS_LOOP_END) or (ends[1] and e >= d1.length - BUS_LOOP_END):
             s, e = max(s - 40, 0), min(e + 40, d1.length)
             mid = [d1.interpolate(x) for x in np.arange(s, e, STEP)]
             mid = [line.interpolate(line.project(mid[0])), *mid, line.interpolate(line.project(mid[-1]))]
             branches.append(smooth([(p.x, p.y) for p in mid]))
     return line, branches, loops
+
+
+def bus_loop_ends(d0, d1):
+    """Whether a bus turns in a loop at direction 1's start and at its end: both directions
+    meet there, and direction 0 has a side of its own there, further than TRAM_APART from
+    direction 1. Then direction 1's side is drawn however short, so that the loop is closed
+    (57A at Burgring, user); before, it needed TRAM_BRANCH_MIN. Not where a line was cut at
+    the city limits: its directions end there apart, or on one street."""
+    far = [i * STEP for i in range(int(d0.length // STEP) + 1) if d0.interpolate(i * STEP).distance(d1) > TRAM_APART]
+    meet_start = Point(d1.coords[0]).distance(Point(d0.coords[-1])) <= TRAM_APART
+    meet_end = Point(d1.coords[-1]).distance(Point(d0.coords[0])) <= TRAM_APART
+    return (meet_start and any(s >= d0.length - BUS_LOOP_END for s in far),
+            meet_end and any(s <= BUS_LOOP_END for s in far))
 
 
 def move_beside(line, metros, width=None, under=None, min_length=TRAM_BESIDE_MIN):

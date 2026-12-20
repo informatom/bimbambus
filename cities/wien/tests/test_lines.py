@@ -12,7 +12,7 @@ from transit import settings as S
 from transit.labels import place_label, place_together
 from transit.metro import join_shared, shared_runs
 from transit.own import own_tracks
-from transit.trams import Tracks, attach, follow, move_beside, split_point, turning_loop
+from transit.trams import Tracks, attach, follow, move_beside, split_point, tram_route, turning_loop
 
 
 def dense(*points, step=10):
@@ -151,6 +151,30 @@ class Attach(unittest.TestCase):
         new = attach(loop, line, ends_only=True)
         self.assertEqual(new.coords[0], (1000, 0))
         self.assertEqual(new.coords[-1], (1000, 0))
+
+
+class BusLoop(unittest.TestCase):
+    """A bus that turns in a loop at its end, as 57A at Burgring: direction 0 leaves the
+    stop (0, 0) round one side (100 m west), direction 1 comes back down the street
+    (x = 0), only 50 m of it further than TRAM_APART from direction 0."""
+    D0 = dense((0, 0), (-100, 0), (-100, 100), (0, 100), (0, 2000))
+
+    def route(self, d1):
+        stops = [{"name": "A"}, {"name": "B"}]
+        data = {"directions": {"0": {"line": self.D0, "stops": stops}, "1": {"line": d1, "stops": stops[::-1]}}}
+        return tram_route(data, None, "57A")
+
+    def test_both_sides_drawn(self):
+        line, branches, _ = self.route(dense((0, 2000), (0, 100), (0, 0)))
+        self.assertEqual(len(branches), 1)  # before 2026-12-20, none: 50 m < TRAM_BRANCH_MIN
+        b = branches[0]
+        self.assertLess(b.distance(Point(0, 50)), 1)  # along the street
+        self.assertLess(Point(b.coords[-1]).distance(Point(line.coords[0])), 1e-6)  # closed at the stop
+
+    def test_not_where_they_end_apart(self):
+        # As at Kagran: the platforms are 40 m apart, so the directions don't meet.
+        _, branches, _ = self.route(dense((0, 2000), (0, 100), (0, -40)))
+        self.assertEqual(branches, [])
 
 
 def track_elements(loop_tags=None, levels=False):
