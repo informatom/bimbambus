@@ -6,7 +6,7 @@ This file holds what's true for every city. Each city has its own folder with it
 
 ## Name (user, 2026-12-20)
 
-**BimBamBus** (folder, repos and site: `bimbambus`): "Bim" is the Austrian word for the tram, "bim-bam" is its bell, and the mascot is Bimbam (`docs/media/`). Until 2026-12-20 the folder and the Gitea repo were `osm-wien`, the GitHub repo `vienna-transit-maps`, and the site "Öffi-Karten"; older commits, notes and Claude's old memory folder use those names. The project's knowledge is in its files, not in Claude's auto-memory (whose folder follows the project's path), so the rename loses nothing.
+**BimBamBus** (folder, repos and site: `bimbambus`): "Bim" is the Austrian word for the tram, "bim-bam" is its bell, and the mascot is Bimbam (`docs/media/`). Until 2026-12-20 the folder and the Gitea repo were `osm-wien`, the GitHub repo `vienna-transit-maps`, and the site "Öffi-Karten"; older commits, notes and Claude's old memory folder use those names. The project's knowledge is in its files, not in Claude's auto-memory (whose folder follows the project's path), so the rename loses nothing. Claude Code's session transcripts follow the path too: those before the move are in `~/.claude/projects/-daten-DATA-svg-osm-wien/` (the Graz maps and the review of their rules on Vienna, night of 2026-12-19/20: `969eeb00-…`; the split and the rename: `74020bc1-…`). Read them only for details the files lack, and write what's found into the files.
 
 ## Layout (user, 2026-12-20)
 
@@ -70,7 +70,7 @@ By Maximilian Dörrbecker (Chumwa), 2806 × 2713 px PNG; the style model for eve
 
 ## Licences
 
-- **For publication (user, 2026-12-16):** `README.md` (for GitHub visitors, in English) and `LICENSE`. **Code: MIT** (`LICENSE`, only the MIT text, so GitHub recognises it). **Maps in each city's `output/`: CC BY-SA 4.0**, said in the README. The README also lists the data licences (OSM: ODbL, also for the extracts in each city's `assets/osm/`; GTFS: CC BY 4.0, the feed isn't in git; Ubuntu Sans: Ubuntu Font Licence 1.0, full text in each city's `assets/fonts/UbuntuSans-copyright.txt`) and says the Stuttgart map was only a style model. Keep the README's build steps and file names in step with the scripts.
+- **For publication (user, 2026-12-16):** `README.md` (for GitHub visitors, in English) and `LICENSE`. **Code: MIT** (`LICENSE`, only the MIT text, so GitHub recognises it). **Maps in each city's `output/`: CC BY-SA 4.0**, said in the README. The README also lists the data licences (OSM: ODbL, also for the extracts in each city's `assets/osm/`; GTFS: CC BY 4.0, the feed isn't in git; Ubuntu Sans: Ubuntu Font Licence 1.0, full text in each city's `assets/fonts/UbuntuSans-copyright.txt`) and says the Stuttgart map was only a style model. Keep the README's build steps and file names in step with the scripts. Its first link is maps.mittenin.at, right below the opening sentence; the Stuttgart map is linked only under Licences (user, 2026-12-20: on GitHub it stood out, "the least important of them all").
 
 - OSM data is under the ODbL. Any map that uses it must visibly credit "© OpenStreetMap contributors".
 - Commons lists the Stuttgart map as CC BY-SA 2.0. It's our style reference: **don't trace it or copy parts of it.** If we ever use any of it, we have to credit the author and follow the licence.
