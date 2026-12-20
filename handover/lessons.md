@@ -1,0 +1,49 @@
+# Lessons so far
+
+What went wrong, and what was learnt, while making the maps of Vienna (from 2026-11) and Graz (2026-12-19/20). For the next city; see also [README.md](README.md).
+
+## The Graz rules broke Vienna's maps (2026-12-20)
+
+- **One code base for both cities:** rules found while building the Graz maps (badge rows never split, names split after "/", exits grouped by kind, `HINT_TOGETHER` 2.5, line numbers may only touch names and markers, buses drawn over tram tunnels) also changed Vienna's maps. Rebuilt and checked with the user place by place, Vienna's maps got worse (user: "basically any change was a change for the worse", "the new rules are unusable for vienna"). A rule that's right for a city of few big hubs can be wrong for a meshed one.
+- **The user had offered a copy of the code per city** when Graz started; Claude argued for one code base, because an older copy (`../osm-graz`) had drifted apart, and the user agreed. A copy would have prevented all of this. Now each city has its own copy, side by side in one repo, so drift stays visible (see ../CLAUDE.md, Layout).
+- **The tests didn't catch it:** the step tests only built the quick maps, which had no line numbers, buses or poster badges, and Claude had updated their fingerprints to the new output after the Graz maps. Passing tests said nothing about Vienna's posters (user: the unit tests "are useless"). Now: quick test maps should cover every kind of thing on the finished maps, and the slow maps are a gate before code commits (see ../backlog.md, Tests).
+- **Rebuilding without asking, with times too low:** Claude rebuilt more than once without asking and gave estimates far below what the user saw (up to 15 minutes). Now: rebuild, also the tests, only when the user allows it, and give the times measured last.
+- **One rule was right and still couldn't stay:** the shared-ends rule (Schottentor's "37 38 40 41 42") was right (user), but it was only needed because a Graz rule had made the numbers disappear. In Vienna's copy, without the Graz rule, it's parked.
+- **Pictures of what went wrong** are in `../docs/todo/`.
+
+## Look at the map
+
+- **No overlaps doesn't mean the names are right.** The first U3 map had "Schweglerstr." under the Johnstraße dot; it touched nothing, so the program was content. Later "Blechturmgasse" landed next to Laurenzgasse. Only looking at the map showed both. Every such find became a rule (a name must be clearly closer to its own stop).
+- **A data check isn't a look.** In `../vienna`, the Karlsplatz error passed the data check and was only visible in the drawing.
+- **The user spots errors by eye** and knows the network: show pictures, side by side, and ask about crossing levels right away.
+- **Fix one problem at a time**, then see what's left; when checking a rebuild, only changes of 10 px or more matter (user).
+
+## Placing names
+
+- The search (many candidate positions, penalty points, simulated annealing: a lot of chance first, then less and less) is the standard method, and good enough for both cities. A solver would find the best placement for the given rules, and prove it, but the mistakes were in the rules, not in the search (see the site's page "Die beste Lösung ausrechnen?").
+- Corrections for single places go into settings (such as `LABEL_LEFT`, `POSTER_LABEL_AT`), never into the generated map, so they survive every build.
+
+## Speed (2026-12-16)
+
+- Nearly all the time was inside shapely (the C library GEOS), not in Python: the same question asked hundreds of thousands of times, one point at a time. Asked in one go with a spatial index, the maps came out byte-identical and about twice as fast. Profile first (`cProfile`, with a timer as the build's step hook); see `cities/wien/CLAUDE.md`, Speed.
+- **Not worth it** (user, 2026-12-20): another language (Rust) for speed; most of the time already runs in compiled code. A geo database or a cache of step results wouldn't help either: the time goes into computing, the data is small, and name placement depends on almost everything before it.
+
+## What is likely to be hard
+
+The background and the line routes come from data. The difficult parts are the choices a mapmaker makes by hand:
+
+1. **One clean stroke per route:** merge both directions, parallel tracks, route variants and lines that share track, without changing the route or making false connections.
+2. **Shared sections:** work out which lines use each section, for the two-colour strokes and line numbers.
+3. **Label placement:** place station names, line numbers and badges without overlaps, especially in the centre. Expect to need a way to correct positions by hand. Keep corrections in a file, so they survive regeneration; never edit the generated map.
+4. **Simplifying:** smooth the lines and reduce background detail to suit the map's scale.
+5. **Grouping lines into colours:** Stuttgart's line groups have no obvious equivalent in Vienna or Graz; Vienna uses the U-Bahn's colours and one colour per mode, Graz the S-Bahn's own colours.
+
+## From `../vienna` (the schematic maps)
+
+`../vienna/CLAUDE.md` has the details. Don't change anything in that project from here. Its LOOM layout steps make schematic maps, so they don't automatically suit these. These points may still help:
+- **False merges:** processing U-Bahn and tram track together created a false U3 detour at Schweglerstraße. Processing each type separately fixed it.
+- **Trips:** depot runs and short turns clutter the map. `loom/filter_gtfs.py` keeps one weekday and only trips between a line's two most frequent endpoints. Check that this suits each line, including any branches.
+- **Duplicate track:** sidings and one-way tracks show up as double lines (see `loom/debubble.py`).
+- **Labels:** text widths measured from the real font file work better than estimates. A grid index keeps the overlap checks fast (`loom/geom.py`).
+
+Its design choices (colours, abbreviations, label position order, ending the Badner Bahn after Schönbrunner Allee) were made for those maps. Don't assume they apply here.
