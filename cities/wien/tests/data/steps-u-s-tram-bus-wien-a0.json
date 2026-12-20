@@ -122,7 +122,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "e300b8dc15d47fc1",
+   "report": "88b77f3e82fc985f",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -133,18 +133,18 @@
    "loops_drawn": "3e1e967e9b793e90",
    "loops_open": "d3cca28df0a4b4d4",
    "rails": "8f0442953db525cb",
-   "raised": "40e9fb694a09fc54",
+   "raised": "be34af0168216207",
    "raised_s": "ef746e4762ac67c6",
    "tram_data": "4dd1f275dc69543d",
    "tram_ends": "8b70200b861088db",
-   "tram_flags": "cbd8b40b596b14df",
-   "tram_lines": "7835a1edf224951f",
-   "tram_marks": "55abae2c2e8f715e",
-   "tram_points": "bdfd777df39a0c9f"
+   "tram_flags": "b4efa318370fc020",
+   "tram_lines": "ba8b23cd7f472b84",
+   "tram_marks": "cde8aaa408fec522",
+   "tram_points": "86b3594a5ccce449"
   }
  },
  "draw_buses": {
-  "svg": "3bf5d3f347764ef5",
+  "svg": "f1e283a40a75032e",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -163,7 +163,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "226da659fae0f70a",
+   "report": "dd94116a762df47e",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -172,13 +172,13 @@
   },
   "result": {
    "bus_data": "c692261562bf53e9",
-   "bus_end_at": "0a81cd4a462f9367",
-   "bus_lines": "8dd044d7d0192801",
-   "bus_points": "ed13418ebb04b7dd"
+   "bus_end_at": "9a723a8ff253c488",
+   "bus_lines": "164abb536698c563",
+   "bus_points": "d2dcfc854d59ed41"
   }
  },
  "draw_trams": {
-  "svg": "d25c09ca51c2a337",
+  "svg": "3450eef76b3f8222",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -197,7 +197,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "e2ce89637a1782f5",
+   "report": "0cb5f75b44371652",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -205,13 +205,13 @@
    "width": "41779f79394476a8"
   },
   "result": {
-   "all_pieces": "db3f5f953d6ffc3c",
+   "all_pieces": "6f7d886edbc0b839",
    "bb_tint": "11e1e0ccd6eade58",
    "tram_tint": "5a60d645c14b453e"
   }
  },
  "station_places": {
-  "svg": "d25c09ca51c2a337",
+  "svg": "3450eef76b3f8222",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -230,7 +230,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "e2ce89637a1782f5",
+   "report": "0cb5f75b44371652",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -248,7 +248,7 @@
   }
  },
  "legend_rows": {
-  "svg": "d25c09ca51c2a337",
+  "svg": "3450eef76b3f8222",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -267,7 +267,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "e2ce89637a1782f5",
+   "report": "0cb5f75b44371652",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -275,8 +275,8 @@
    "width": "41779f79394476a8"
   },
   "result": {
-   "legend_h": "f05978e4e8256525",
-   "legend_svg": "550114c4dc7311d8",
+   "legend_h": "8090c028788630b0",
+   "legend_svg": "68f032f56e805f60",
    "legend_w": "c73c63198a1338f0",
    "listed": "a4c39cc53bbfd0c5",
    "rows": "ce7b3d4404af218f",
@@ -285,7 +285,7 @@
   }
  },
  "crop": {
-  "svg": "d25c09ca51c2a337",
+  "svg": "3450eef76b3f8222",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -304,7 +304,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "78b228e8bd240482",
+   "report": "d5c4da52f91a32d1",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -312,17 +312,17 @@
    "width": "61e3022a5baa0742"
   },
   "result": {
-   "frame": "7c9e3fd7ccfcfd0c",
-   "legend_box": "bcf43c333da21e70",
+   "frame": "7aa9f899764ab49f",
+   "legend_box": "b669c2abc4684488",
    "name_boxes": "d3cca28df0a4b4d4",
    "ox": "eee6405a9a0e48f5",
    "oy": "d385a48adc575c8c",
-   "reach": "a9e3ee4f31f6bb5e",
-   "route": "87376251cf646a4c"
+   "reach": "923bf30983e4d61f",
+   "route": "d1860a20c0eb9726"
   }
  },
  "metro_labels": {
-  "svg": "679a1fc66058abb9",
+  "svg": "13e00c9e28c8f6b2",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -341,7 +341,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "78b228e8bd240482",
+   "report": "d5c4da52f91a32d1",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -350,12 +350,12 @@
   },
   "result": {
    "close": "d3cca28df0a4b4d4",
-   "problems": "e541834070a6f093",
+   "problems": "579c2ad5f2447348",
    "taken": "16e17288d283fbb7"
   }
  },
  "tram_names": {
-  "svg": "d79f2b9f3f61fe4d",
+  "svg": "2b3bce4f23bebde7",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -374,7 +374,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "6626820509bb5d1f",
+   "report": "66becc2a2f43fc82",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
@@ -382,12 +382,12 @@
    "width": "61e3022a5baa0742"
   },
   "result": {
-   "name_boxes": "afb82b7c17c26f2c",
-   "taken": "963b893ee8187aab"
+   "name_boxes": "619a4b83bafceb24",
+   "taken": "7f0b0b8e94f7bbfe"
   }
  },
  "finish": {
-  "svg": "279dbd8a6d2c1c76",
+  "svg": "9c04caa44dc77bf7",
   "ctx": {
    "buses": "b5078fcfb99d3c96",
    "city": "ce9ec78a5090708e",
@@ -406,7 +406,7 @@
    "poster": "b5bea41b6c623f7c",
    "px": "8f54e61f24576574",
    "rapid": "fcbcf165908dd18a",
-   "report": "6a7f6634b7bd33b3",
+   "report": "6292649b2b5e6dd7",
    "sbahn": "b5bea41b6c623f7c",
    "spec": "f2c4df0869bf04cd",
    "tint": "fe3c6ee91dc366f2",
