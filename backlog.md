@@ -12,7 +12,5 @@ Quick tests after every change, extended with small test maps that have line num
 
 ## maps.mittenin.at (Claude writes, saves versions; publishing is the user's)
 
-- **Publish together** (ready since 2026-12-20): `loesung.md` ("Die beste Lösung ausrechnen?", now in the menu, after "Was schwierig war"; the menu is a sidebar since 2026-12-20) and the rewritten `stadt.md` ("Was Graz Wien nicht lehren konnte": each Graz rule, and why it doesn't suit Vienna; it links `loesung.md`). Both are saved as versions; the user publishes.
-- **"Der Teufel steckt im Detail"** (on "Was schwierig war"; user): don't hold it back; rewrite it and make it bigger (user: "I learned how big the devil is"). The shared-ends rule was found and is right at Schottentor, but it isn't on the poster: it came with the Graz rules, which made Vienna worse, and that led to one copy of the code per city. Pictures: `docs/todo/`. Its last sentence, "Jetzt stehen sie mit Grund dort", and the picture `schottentor-nummern.png` show a poster that can't be downloaded.
 - **The in-memory spatial index** (user): explain it for map lovers (the speed-up of 2026-12-16: asking shapely once with an index instead of hundreds of thousands of single questions; the same maps, about twice as fast).
 - **A page about rules** (user), from the rule register: what kinds of rules a map like this has (for every map, for one city, for one place), with examples from Vienna and Graz. After the register; `stadt.md` already explains the Graz-only rules (2026-12-20), so link it rather than repeat it.
