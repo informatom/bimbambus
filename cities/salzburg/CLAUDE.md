@@ -4,7 +4,7 @@ This folder is **Salzburg's own copy** of the code, data and maps: started on 20
 
 **Inherited:** how lines, stations, labels, line numbers, loops, page and legend are drawn is described in [../wien/CLAUDE.md](../wien/CLAUDE.md), and Graz's differences in [../graz/CLAUDE.md](../graz/CLAUDE.md), both as of the copy. What's written here wins for this folder. Taken out at the start: every rule that names a place or line of Vienna or Graz, and their map types. Still here but unused: the code for the U-Bahn, the Badner Bahn and own tracks, `extract_line.py` (GTFS) and some tools.
 
-**Status (2026-12-21):** three maps are done and **approved by the user**, as SVG and PDF: `output/s-salzburg-a4` (S-Bahn and Lokalbahn, A4 portrait; builds in 1.5 s) and `output/s-obus-salzburg-a2` (with the O-Bus, A2 portrait; 16 s; "I like it a lot") and `output/s-obus-bus-salzburg-a1` (with the city buses, A1 portrait; 35 s; "I am happy with it"). Next: the new documentation (backlog). Not yet on the site.
+**Status (2026-12-21):** three maps are done and **approved by the user**, as SVG and PDF: `output/s-salzburg-a4` (S-Bahn and Lokalbahn, A4 portrait; builds in 1.5 s) and `output/s-obus-salzburg-a2` (with the O-Bus, A2 portrait; 16 s; "I like it a lot") and `output/s-obus-bus-salzburg-a1` (with the city buses, A1 portrait; 35 s; "I am happy with it"). On the site since 2026-12-21 (page "Salzburg"; saved in the site's history, the user publishes).
 
 ## S-Bahn and Lokalbahn (`s-salzburg-a4`, 2026-12-21)
 
