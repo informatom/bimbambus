@@ -118,4 +118,5 @@ The project was developed with Claude Code. The design decisions, with the reaso
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
 - **Mascots** (`docs/media/mascot*`, `surri*`, `tutti*`, `wuschl*`, `group*`): Bimbam, Surri, Tutti and Wuschl, made with Google Gemini (Nano Banana).
+- **Song** (`docs/media/Bim-Bam Goes the Tram.mp3`): lyrics by Claude, music and singing made with Suno.
 - **Style reference:** the [Stuttgart map](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker (CC BY-SA 2.0) was used only as a model for the style. Nothing was traced or copied from it, and it isn't part of this repository.
