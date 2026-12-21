@@ -56,6 +56,12 @@ How it's made (user's decisions are marked, the rest is Claude's, approved with 
 - **Where 14 turns round at Polizeidirektion** the user doesn't know; at Alpensiedlung P+R they remember strange routes: both stay as drawn.
 - **Level crossings** with S1 at Itzling (6): **S1 on top** (user, 2026-12-21; `LEVEL_S_TOP`), as for Graz's buses.
 
+**Compared with Wikipedia's O-Bus map** (user, "just out of curiosity"; done 2026-12-21): ["Map of the Salzburg trolleybus"](https://commons.wikimedia.org/wiki/File:Map_of_the_Salzburg_trolleybus.png) by Maximilian Dörrbecker (Chumwa), the author of the Stuttgart map; state January 2018, CC BY-SA 2.0, in `assets/reference/` (not in git). Only looked at, nothing copied.
+- **The same:** all 12 lines, nearly the same routes, the tunnels under the airport and through the Mönchsberg, and the one-way loops at Alpensiedlung P+R that the user remembered as strange.
+- **Changed since 2018:** 5 ended at Birkensiedlung and Hauptbahnhof (now Grödig and Itzling Pflanzmann), 10 mostly at Himmelreich (now Walserfeld); about ten stops have new names (Moosstr. is Quartier Riedenburg).
+- **He does differently:** thicker lines and larger text; numbers beside the lines, fewer, once for both banks of the Salzach, none on the Staatsbrücke; arrows apart from the numbers; a thin line from a crowded stop to its name in free space (Hanuschplatz, Karajanplatz); white badges where only some trips end (we don't mark those); buildings, streets and the runway in the background.
+- **Where 14 turns:** his map has the depot (Betriebshof) right at Polizeidirektion. 14 may turn there; not checked.
+
 ## S-Bahn, O-Bus and buses (`s-obus-bus-salzburg-a1`, approved by the user on 2026-12-21)
 
 ```sh
