@@ -68,6 +68,12 @@ MAPS = {
     "s-obus-salzburg-a2": Spec(sbahn=True, trams=tuple("1 2 3 4 5 6 7 8 9 10 12 14".split()), poster="A2", hints=True,
                                full_legend=True, crop=True, legend_low=True,
                                insets=("s-obus-salzburg-zentrum", "s-obus-salzburg-bruecke"), out="output/s-obus-salzburg-a2.svg"),
+    # With the city buses, on A1 portrait as Graz's (approved by the user, 2026-12-21). Without 35 and 37,
+    # which are almost only outside the city (540 m and 91 m inside).
+    "s-obus-bus-salzburg-a1": Spec(sbahn=True, trams=tuple("1 2 3 4 5 6 7 8 9 10 12 14".split()), poster="A1-salzburg",
+                                   buses=tuple("11 17 21 22 23 24 25 27 28 32 34 36".split()), hints=True, full_legend=True,
+                                   crop=True, legend_low=True, names_below=("Ferdinand-Hanusch-Platz",),
+                                   insets=("s-obus-bus-salzburg-zentrum",), out="output/s-obus-bus-salzburg-a1.svg"),
 }
 
 
@@ -78,6 +84,11 @@ for name, window, title, below in (("zentrum", (13.0421, 47.8025, 715, 715, 3), 
                                    ("bruecke", (13.0542, 47.7976, 715, 715, 4.8), "Karolinenbrücke", ())):
     MAPS[f"s-obus-salzburg-{name}"] = replace(MAPS["s-obus-salzburg-a2"], insets=(), window=window, inset_title=title,
                                               names_below=below, out=f"work/s-obus-salzburg-{name}.svg")
+
+# On the bus map one is enough (2026-12-21): the same part, as wide as the legend. The labels over the
+# river, up to six in a stack on the big map, are only on it.
+MAPS["s-obus-bus-salzburg-zentrum"] = replace(MAPS["s-obus-bus-salzburg-a1"], insets=(), window=(13.0421, 47.8025, 1076, 1076, 2.4),
+                                              inset_title="Zentrum", out="work/s-obus-bus-salzburg-zentrum.svg")
 
 
 def parse_args(args):

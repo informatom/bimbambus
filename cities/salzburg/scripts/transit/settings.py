@@ -13,6 +13,7 @@ SMOOTH = 30              # m, sigma of the smoothing along the line
 TUNNEL_MATCH = 40        # m, how close an OSM track must be
 MIN_RUN = 100            # m, shorter tunnel or open sections are absorbed
 LABEL_GAPS = (5, 10, 16)  # px from the marker, tried in this order
+NAME_BELOW_GAPS = (3, 8, 14, 20, 26, 32, 38, 44, 50)  # px, the same for a bold name that only goes south of its stop (Spec.names_below)
 OTHER_CLEAR = 12         # px, a label closer than this to another station is misleading
 OTHER_COST = 15          # px² of overlap that each px too close counts as
 FONT = "Ubuntu Sans"
@@ -106,6 +107,9 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 # with text about as large on paper as on Vienna's A1 posters.
 POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
            "A2": ((420, 594), 2.65, 1),  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt
+           # Salzburg with buses (2026-12-21): the map larger instead of the names, which are 5.6 pt, as
+           # on Graz's A2 and Vienna's red A1: more room in the centre.
+           "A1-salzburg": ((594, 841), 4.65, 1),
            "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large  # page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
@@ -202,6 +206,8 @@ LOOP_TURN = 70           # degrees, the sharpest turn on the tracks
 LEVEL_S_TOP = False      # at level crossings with trams, the S-Bahn is on top
 TRAM_EXIT = {}           # tram lines cut at the city limits, like the S-Bahn (line: destination)
 TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
+LEGEND_BUS_NUMBERS = ("13A", ("13A", "14A"))  # the same for buses: an end, a fork
+HINT_LABEL_RIGHT = ()  # labels beside a stretch (HINT_LABEL_MIN) that only go right of it
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
@@ -209,7 +215,9 @@ CITIES = {
     # Lines in this order: S3 goes on S2's path where they share track (Hauptbahnhof - Freilassing).
     "salzburg": dict(
         CITY_NAME="Salzburg", LINES_DIR="work/lines",
-        BUS_DIR="work/lines/bus", BUS_NAME=r"\d{2}", BUS_EXIT={},
+        BUS_DIR="work/lines/bus", BUS_NAME=r"\d{2}",
+        # Far outside the limits; 21 at both ends (first where direction 0 starts). 27, 28 and 32 are drawn whole.
+        BUS_EXIT={"21": ("Fürstenbrunn", "Bergheim"), "24": "Freilassing", "25": "Grödig", "36": "Wals"},
         S_LINES="S1 S2 S3".split(),
         S_COLOR={"S1": "#b72841", "S2": "#0072bc", "S3": "#22b24c"},  # OSM's colours, as in Graz
         S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
@@ -225,13 +233,14 @@ CITIES = {
         TRAM_EXIT={"5": "Grödig"},
         LOOP_TURN=120,  # the O-Bus turns at street corners
         LEVEL_S_TOP=True,  # user, 2026-12-21 (6 and S1 in Itzling), as for Graz's buses
-        LEGEND_TRAM_NUMBERS=("4", ("7", "8"), "2"), OSM_ONLY=True,
+        LEGEND_TRAM_NUMBERS=("4", ("7", "8"), "2"), LEGEND_BUS_NUMBERS=("23", ("21", "22")), OSM_ONLY=True,
+        HINT_LABEL_RIGHT=("17 21 22 23 27",),  # at Ferdinand-Hanusch-Platz, over the river as the next one (user, 2026-12-21)
         DISTRICT_NUMBERS={},  # OSM has 27 districts without numbers
     ),
 }
 CITY_SETTINGS = ('CITY_NAME', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
                  'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
-                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES',
+                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'LEGEND_BUS_NUMBERS', 'HINT_LABEL_RIGHT', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES',
                  'TRAM_WORD', 'TRAM_LAYERS', 'TRAM_EXIT', 'LEVEL_S_TOP',
                  'LOOP_TURN')
 PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE',
@@ -249,7 +258,7 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'BUS_HUB', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
 'TRAM_NAME_LINES', 'SAME_STATION', 'FINAL_TRAMS', 'POSTER_TRAM_SIZES', 'ROW_NUMBERS', 'POSTERS',
 'NAME_GAPS', 'NAME_CLEAR', 'NAME_CLOSER', 'NAME_WRONG_STOP', 'NAME_SPACE', 'NAME_CLUSTER',
-'NAME_KEEP', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_TURN', 'HINT_BEND', 'HINT_ON_NUMBERS',
+'NAME_KEEP', 'NAME_BELOW_GAPS', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_TURN', 'HINT_BEND', 'HINT_ON_NUMBERS',
 'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'HINT_LABEL_MIN', 'HINT_LABEL_AGAIN', 'HINT_LABEL_GAPS', 'HINT_LEADER', 'HINT_ARROW_GAP', 'HINT_TOGETHER', 'NAME_ROUNDS', 'NAME_SEEDS',
 'S_BLUE', 'S_PINK', 'S_GREEN', 'S_APART', 'S_OUTSIDE_MIN', 'S_SHARED', 'S_SHARED_MIN',
 'S_SHARED_BLUE', 'S_BLUE_BRIDGE', 'S_BLUE_FADE', 'STAMM_MIN',

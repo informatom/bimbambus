@@ -6,7 +6,8 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Point, box
 
-from tests import per_map
+from tests import per_map  # first: it adds scripts/ to the path
+from extract_osm_routes import in_order
 from transit import settings as S
 from transit.colours import darker, from_oklab, lighter, oklab
 from transit.geometry import (cumulative, displace, distances, flag_runs, left_normal, overlap_sum, points_along,
@@ -50,6 +51,21 @@ class RunsInside(unittest.TestCase):
     def test_leaves_and_comes_back(self):
         line = LineString([(200, 0), (200, 300), (600, 300), (600, 0)])
         self.assertEqual(runs_inside(line, self.city), [(0, 100), (900, 1000)])
+
+
+class StopOrder(unittest.TestCase):
+    """Stops from OSM's relations (extract_osm_routes.py)."""
+
+    STOPS = [("A", (0, 0)), ("B", (100, 0)), ("D", (300, 0)), ("End", (400, 0))]
+
+    def test_late_stop_goes_back(self):  # bus 11, Karl-Höller-Straße after Salzburgarena
+        stops, late = in_order([*self.STOPS, ("C", (200, 10))], "End")
+        self.assertEqual([s[0] for s in stops], ["A", "B", "C", "D", "End"])
+        self.assertEqual(late, ["C"])
+
+    def test_others_stay(self):
+        for last in ("End", "Elsewhere", "A"):  # also where the terminus has another name, or it's a loop
+            self.assertEqual(in_order(self.STOPS, last), (self.STOPS, []))
 
 
 class Roman(unittest.TestCase):

@@ -57,12 +57,13 @@ def split_name(name):
 
 
 def place_label(marker, lines, size, bold, route, taken, frame, others, left_only=False,
-                gaps=LABEL_GAPS, extra=None, left_side=False, only=None):
+                gaps=LABEL_GAPS, extra=None, left_side=False, below=False):
     """Try eight positions around the marker, then the same ones further away.
 
     Besides overlaps, being close to another station's marker (others) counts
     against a position, because the label would seem to belong there.
     extra(box) can add to the cost, such as for a badge beside the label.
+    below: only positions south of the marker (Spec.names_below).
     Returns (cost, overlap, anchor, x, top, box).
     """
     f = font(size, bold)
@@ -87,8 +88,8 @@ def place_label(marker, lines, size, bold, route, taken, frame, others, left_onl
                    ("middle", x, y - v - h), ("middle", x, y + v)]
         if left_side:
             options = [o for o in options if o[0] == "end"]
-        if only is not None:  # numbers in the list above
-            options = [options[k] for k in only]
+        if below:  # only south of the marker, also shifted sideways
+            options = [("middle", x + dx, y + v) for dx in (0, 8, -8, 16, -16, 24, -24, 32, -32)]
         for anchor, ax, top in options[1:2] if left_only else options:
             left = {"start": ax, "end": ax - w, "middle": ax - w / 2}[anchor]
             b = box(left, top, left + w, top + h)

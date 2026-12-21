@@ -33,8 +33,11 @@ MAIN = {}
 def clean(name):
     """Stop names as on the map: without the platform's letter ("Quartier Riedenburg (A)"), and named
     like the S-Bahn station there ("Aigen S-Bahn" -> "Aigen", "Salzburg Gnigl S-Bahn" -> "Gnigl"), so
-    that they share its name. Only Salzburg Süd keeps the city's name."""
+    that they share its name. Only Salzburg Süd keeps the city's name. Names that OSM
+    spells in two ways get one spelling (buses 21, 23, 27, 34), or the stop is on the map twice."""
     name = re.sub(r" \([A-Z]\)$", "", name).removesuffix(" S-Bahn")
+    name = name.replace("Viehausen", "Viehhausen").replace("Christian Doppler Klinik (Kehre)", "Christian-Doppler-Klinik")
+    name = name.replace("strasse", "straße").replace("Poschinger Straße", "Poschingerstraße")
     return name if name == "Salzburg Süd" else name.removeprefix("Salzburg ")
 
 
@@ -55,6 +58,22 @@ def stop_nodes(rel, nodes):
         if found:
             return found
     return []
+
+
+def in_order(stops, last):
+    """The stops with those listed after the line's last one put where they make the smallest detour:
+    OSM has 11 to Salzburgarena with Karl-Höller-Straße at the very end, so its route went on from the
+    terminus, 5 km back (user, 2026-12-21). stops: (name, (x, y)) and anything after that; last: the
+    terminus's name. Returns (stops, names of the moved ones)."""
+    ends_ = [i for i, s in enumerate(stops) if i and s[0] == last]
+    if not ends_:
+        return stops, []
+    out, late = list(stops[:ends_[-1] + 1]), stops[ends_[-1] + 1:]
+    for s in late:
+        def detour(i):
+            return math.dist(out[i - 1][1], s[1]) + math.dist(s[1], out[i][1]) - math.dist(out[i - 1][1], out[i][1])
+        out.insert(min(range(1, len(out)), key=detour), s)
+    return out, [s[0] for s in late]
 
 
 def bus_route(rel, ways, stops):
@@ -167,7 +186,11 @@ def main():
         result = {"line": line, "color": rels[ids[0]]["tags"].get("colour", "").lower(), "directions": {}}
         for d, rid in enumerate(ids):
             rel = rels[rid]
-            found = stop_nodes(rel, nodes)
+            found, late = in_order([(clean(n["tags"]["name"]), TO_M.transform(n["lon"], n["lat"]), n)
+                                    for n in stop_nodes(rel, nodes)], clean(ends(rel)[1]))
+            found = [v[2] for v in found]
+            if late:
+                print(f"  {line} {d}: listed after the last stop, put back in their place: {late}")
             stops = [{"name": clean(n["tags"]["name"]), "lon": n["lon"], "lat": n["lat"]} for n in found]
             pts, gaps = bus_route(rel, ways, found)
             if gaps:

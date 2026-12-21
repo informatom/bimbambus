@@ -61,7 +61,8 @@ def draw_buses(ctx, metro, rail_net, routes):
                     if cut[d][k] and d == "0":  # where it leaves the city
                         tip = Point(v["line"].coords[-k])
                         main = pieces[0][1]
-                        rapid_exits.append((main.interpolate(main.project(tip)), n, S.BUS_EXIT[n]))
+                        rapid_exits.append((main.interpolate(main.project(tip)), n,
+                                            S.BUS_EXIT[n] if isinstance(S.BUS_EXIT[n], str) else S.BUS_EXIT[n][k]))
             # Stops on a path shared with an earlier line use its dot.
             for s, q in tram_stops(data_n, pieces, BUS_STOP_MERGE):
                 if not any(q.distance(q2) < 60 and min(g.distance(q2) for _, g in pieces) < 5

@@ -60,6 +60,8 @@ def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report)
         routes_ = all_routes.intersection(near)
         others = routes_.difference(own)
         near_taken = [o for o in blocked if o.intersects(near)]
+        taken = np.array(near_taken, dtype=object)
+        taken_box = shapely.bounds(taken).reshape(-1, 4)  # their boxes, as most of them are nowhere near a label
         best = None
         for at in np.linspace(0.1, 0.9, max(3, min(15, int(edge.length // 6)))):
             p = edge.interpolate(at, normalized=True)
@@ -68,23 +70,28 @@ def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report)
                     break
                 for k in range(24):
                     c, s = math.cos(k * math.pi / 12), math.sin(k * math.pi / 12)
+                    if name_ in S.HINT_LABEL_RIGHT and c < 0.5:
+                        continue
                     r = gap + width / 2
                     x = p.x + r * c + w / 2 * max(-1, min(1, 1.5 * c))
                     y = p.y + r * s + h / 2 * max(-1, min(1, 1.5 * s))
                     shape = box(x - w / 2 - 1, y - h * 0.42, x + w / 2 + 1, y + h * 0.42)
-                    covers = (shape.intersection(routes_).area + sum(shape.intersection(o).area for o in near_taken)
-                              + shape.difference(frame).area)
+                    x0, y0, x1, y1 = shape.bounds
+                    hit = taken[(taken_box[:, 0] < x1) & (taken_box[:, 2] > x0) & (taken_box[:, 1] < y1) & (taken_box[:, 3] > y0)]
+                    covers = sum(shape.intersection(o).area for o in hit)
+                    if covers <= HINT_ON_NUMBERS / 2:  # else it's out already
+                        covers += shape.intersection(routes_).area + shape.difference(frame).area
                     if covers > HINT_ON_NUMBERS / 2:
                         continue
                     cost = gap + 2 * covers + 6 * abs(at - 0.5)
                     # Not so close to a name that it seems to belong to it
-                    cost += 2 * max(0, 8 - min((shape.distance(o) for o in near_taken), default=8))
+                    cost += 2 * max(0, 8 - shapely.distance(shape, taken).min(initial=8))
                     q = nearest_points(shape, p)[0]
                     leader = LineString([p, q])
                     leader = substring(leader, min(width / 2, leader.length), leader.length)  # from the line's edge
                     if gap >= HINT_LEADER:  # the thin line must not lead across anything else
                         cost += 5 + 8 * leader.intersection(others).length
-                        cost += 4 * sum(leader.intersection(o).length for o in near_taken)
+                        cost += 4 * sum(shapely.length(shapely.intersection(leader, taken)))
                     else:  # without it, no other stretch may be as close
                         cost += 8 * max(0, shape.distance(edge) + 4 - shape.distance(others))
                     if best is None or cost < best[0]:
@@ -417,8 +424,9 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             if marker is None:
                 marker = mark_shape(next(i for i, p in enumerate(tram_points) if p[0] == stop), TRAM_END_R if end else TRAM_STOP_R)
             text = split_name(stop)
+            below = {"below": True, "gaps": NAME_BELOW_GAPS} if stop in spec.names_below else {}
             _, overlap, anchor, ax, top, b = place_label(marker, text, size, end, all_routes, taken,
-                                                         frame, metro_markers)
+                                                         frame, metro_markers, **below)
             taken.append(b)
             if overlap > 0.01:
                 problems.append(f"tram stop {stop} ({overlap:.0f} px²)")

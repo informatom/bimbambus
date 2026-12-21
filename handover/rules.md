@@ -133,7 +133,11 @@ The shared-ends rule (commit `19c9c41`: line numbers where lines end together bu
 | Line numbers with no room on their stretch become a horizontal label beside it, with intervals ("1–4 6"; never over a missing number) | user, 2026-12-21 | `segment_labels()` in `transit/steps/names.py`, `with_ranges()` |
 | An arrow right behind a number is only for that line; with a space, for all of them (`HINT_ARROW_GAP`) | user, 2026-12-21 | `transit/steps/names.py`, `transit/page.py` |
 | The most crowded places as enlarged cut-outs above the legend (`Spec.insets`), if the page has an empty corner; the labels above only on them there | user, 2026-12-21 | `scripts/build_map.py`, `transit/page.py` |
-| A stop's name forced south of its stop (`Spec.names_below`; Ferdinand-Hanusch-Platz on the cut-out; place) | user, 2026-12-21 | `scripts/build_map.py` |
+| A stop's name forced south of its stop (`Spec.names_below`; Ferdinand-Hanusch-Platz on the cut-out and on the bus map; place) | user, 2026-12-21 | `scripts/build_map.py` |
+| A label beside its stretch forced to the right of it (`HINT_LABEL_RIGHT`; "17 21 22 23 27" at Ferdinand-Hanusch-Platz; place) | user, 2026-12-21 | `CITIES["salzburg"]`, `segment_labels()` |
+| Stops that OSM lists after a line's terminus go back in their place on the route (bus 11) | user (found it), 2026-12-21 | `in_order()` in `extract_osm_routes.py` |
+| On the bus map, the legend's columns only as wide as their longest text, so that the map gets larger | user, 2026-12-21 | `full_legend()` in `transit/page.py` (`tight`) |
+| Bus lines that are almost only outside the city are left out (35, 37; place) | Claude, confirmed by the user, 2026-12-21 | `scripts/build_map.py` |
 | S3's relation pair to Saalfelden (`MAIN`; place) | user, 2026-12-21 | `extract_sbahn.py` |
 | The legend at the bottom left, where the lines leave room there (`Spec.legend_low`) | user, 2026-12-21 | `crop_page()`, `legend_top()` in `transit/page.py` |
 | The S-Bahn map on A4 portrait, the page in the paper's shape without a poster's rules (`Spec.paper`) | user, 2026-12-21 | `build_map.py`, `transit/steps/base.py` |
