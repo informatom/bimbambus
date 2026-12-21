@@ -20,7 +20,14 @@ The first drafts of both were written in this folder and moved to the sites on 2
 - **The mascot Bimbam**:
   - `mascot.jpg`: the first version, kept for a T-shirt or so.
   - `mascot2.jpg`: made from it with Google Gemini (Nano Banana).
-  - `mascot2.png`: cut out from that, transparent and trimmed. It's at the top of the README, and at the top of the site's start page as `bimbam.png`.
+  - `mascot2.png`: cut out from that, transparent and trimmed. It's at the top of the README; until 2026-12-21 it was also at the top of the site's start page.
+- **Surri, Bimbam's friend from Salzburg** (2026-12-21): an O-Bus, named after its hum ("surrt") as Bimbam is after its bell; turquoise, with two trolley poles, rubber tyres and a Mozart wig under the same cap. Made with Google Gemini (Nano Banana), with `mascot2.jpg` as the model:
+  - `surri.jpg`, and `surri.png`, cut out from it, transparent and trimmed; on the site's Salzburg page.
+  - `surri+bimbam.jpg`, the two giving each other a high five, and `surri-bimbam.png`, cut out from it (no "+", as it's awkward in web addresses).
+- **Tutti, the S-Bahn, and Wuschl, the U-Bahn** (2026-12-21), also made with Google Gemini (Nano Banana), named after the horn ("tut-tut"; "tutti" is also "all together" in music) and the wind from the tunnel ("wusch", which leaves the hair "verwuschelt"):
+  - `tutti.png`: Tutti on white, as generated; the second carriage is cut off at the picture's right edge, so the cut-out of Tutti alone, `tutti-graz.png`, ends after the first one. It's on the site's Graz page (as `tutti.png`).
+  - `wuschl.jpg`, and `wuschl.png`, cut out from it, transparent and trimmed. For Vienna (user), once the site has a Vienna page.
+- **The four together**: `group.png` (transparent, 2379 px wide): Tutti, Wuschl, and Surri and Bimbam's high five, put together from the single pictures, not generated; Wuschl hides Tutti's cut-off end. At the top of the site's start page (as `bimbam-gruppe.png`, 1800 px).
 - **Favicon**: `favicon.ico` (16 to 256 px; the site's tab icon) and `favicon.png` (512 px, the source): Bimbam's face, cut from `mascot2.png`, with rounded corners.
 
 ## `todo/`
