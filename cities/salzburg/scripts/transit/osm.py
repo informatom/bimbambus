@@ -85,6 +85,12 @@ def load_tram(n, folder=None):
     return data
 
 
+def out_to(line, a, b, points):
+    """The stretch a to b of the line, longer if needed to reach each of these points."""
+    at = [line.project(p) for p in points]
+    return min([a, *at]), max([b, *at])
+
+
 def load_sbahn(n, city):
     """An S-Bahn line in the city: both directions averaged where they're close,
     smoothed and cut off at the city limits. Returns its line, the track's
@@ -140,6 +146,8 @@ def load_sbahn(n, city):
         i = j
     full = smooth(pts)
     a, b, pieces = span(full, city)
+    kept = [Point(s["x"], s["y"]) for d, _ in dirs for s in d["stops"] if s["name"] in S.S_OUTSIDE]
+    a, b = out_to(full, a, b, kept)  # stations outside the limits that are drawn anyway
     line = substring(full, a, b)
     nearest = shapely.STRtree(segs).nearest([Point(c) for c in line.coords])
     flags = [attrs[k] for k in nearest]
@@ -147,7 +155,7 @@ def load_sbahn(n, city):
     for d, _ in dirs:
         for s in d["stops"]:
             p = Point(s["x"], s["y"])
-            if zone.contains(p):
+            if zone.contains(p) or s["name"] in S.S_OUTSIDE:
                 by_name.setdefault(s["name"], []).append(p)
     stops = []
     for name, ps in by_name.items():

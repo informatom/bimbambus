@@ -1,8 +1,8 @@
-# BimBamBus: transit maps of Vienna and Graz, drawn by script
+# BimBamBus: transit maps of Vienna, Graz and Salzburg, drawn by script
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
-Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn) and Graz (S-Bahn, trams and buses), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses) and Salzburg (so far the S-Bahn), generated entirely from open data. No line, label or loop is placed by hand.
 
 **See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
 
@@ -11,13 +11,14 @@ The style follows a hand-drawn map of the Stuttgart Stadtbahn by Maximilian Dör
 ## How this repository is organised
 
 ```
-cities/wien/    Vienna: code, data, maps, tests
-cities/graz/    Graz: the same, its own copy
-handover/       notes for starting the next city
-docs/           pictures for the website
+cities/wien/      Vienna: code, data, maps, tests
+cities/graz/      Graz: the same, its own copy
+cities/salzburg/  Salzburg: the same, its own copy
+handover/         notes for starting the next city
+docs/             pictures for the website
 ```
 
-**Each city has its own complete copy of the code.** Graz started from Vienna's code, and for a while both cities shared one code base, with what makes a city different kept in one settings table. It didn't work: rules that made the Graz maps better made almost every Vienna map worse, because a city with a few big hubs needs different rules from a meshed one. So each city now has its own folder, and a change moves from one city to another only after someone has checked it there. Both copies stay in one repository and one history, so it's easy to see how they differ.
+**Each city has its own complete copy of the code.** Graz started from Vienna's code, and for a while both cities shared one code base, with what makes a city different kept in one settings table. It didn't work: rules that made the Graz maps better made almost every Vienna map worse, because a city with a few big hubs needs different rules from a meshed one. So each city now has its own folder, and a change moves from one city to another only after someone has checked it there. All copies stay in one repository and one history, so it's easy to see how they differ.
 
 Run every command below from inside a city's folder.
 
@@ -35,12 +36,13 @@ Each city's maps are in its `output/` folder, as SVG and as print-ready PDF (exa
 | `cities/graz/output/s-graz-a4` | A4 | the S-Bahn, each line in its own colour |
 | `cities/graz/output/s-tram-graz-a2` | A2 (portrait) | the S-Bahn and all trams in green, with line numbers along the lines |
 | `cities/graz/output/s-tram-bus-graz-a1` | A1 (portrait) | S-Bahn, trams and the 39 city bus lines in blue |
+| `cities/salzburg/output/s-salzburg-a4` | A4 (portrait) | the S-Bahn, with the Lokalbahn (S1) |
 
 The names say what's on each map, then the city and the paper size. Each map's legend gives the date of its data. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
 
 ## What the scripts do
 
-- **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in Graz. Where the directions use different streets, both are drawn.
+- **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in Graz and Salzburg. Where the directions use different streets, both are drawn.
 - **Lines that run together:** U-Bahn lines that run side by side are drawn side by side. Trams and buses on the same street share one path; on Vienna's colour poster, each tram line gets its own track beside the others, and lines only swap sides where they have to.
 - **Turning loops:** every tram end is a closed loop, found by following OSM's tram tracks in the direction of travel.
 - **Levels:** tunnels are lighter; where lines cross, bridges and tunnels from OSM decide which is drawn on top.
@@ -85,6 +87,17 @@ inkscape output/s-tram-bus-graz-a1.svg --export-type=pdf --export-text-to-path -
 
 The S-Bahn map's page is cropped to its lines: `python3 -I scripts/tools/fit_pdf.py output/s-graz-a4.svg A4 output/s-graz-a4.pdf`.
 
+### Salzburg (`cd cities/salzburg`)
+
+All from OSM, so far the S-Bahn:
+
+```sh
+python3 -I scripts/fetch_osm.py assets/osm/salzburg-<YYYY-MM-DD> --curl            # only for newer data: prints curl commands
+python3 -I scripts/extract_sbahn.py assets/osm/salzburg-2026-12-21 work/lines
+python3 -I scripts/build_map.py s-salzburg-a4 assets/osm/salzburg-2026-12-21
+inkscape output/s-salzburg-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/s-salzburg-a4.pdf
+```
+
 ### Tests
 
 In each city's folder: `python3 -I -m unittest discover -s tests -t .` (under a minute). They check the helpers on small made-up networks and compare every build step of the city's quick maps with saved fingerprints; `python3 -I tests/steps.py check MAP` does the same for any map, also the slow ones.
@@ -97,7 +110,7 @@ The project was developed with Claude Code. The design decisions, with the reaso
 
 - **Code** (`cities/*/scripts/`, `cities/*/tests/`): MIT, see [`LICENSE`](LICENSE).
 - **Maps** (`cities/*/output/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each map carries the credits for its data; keep them when you use a map.
-- **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all of Graz's lines come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
+- **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all of Graz's and Salzburg's lines come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
 - **Mascot** (`docs/media/mascot*`): Bimbam, made with Google Gemini (Nano Banana).

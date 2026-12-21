@@ -142,7 +142,7 @@ def station_places(ctx, metro, rail_net):
                 if target is None:
                     continue
             if target is None:
-                target = name.removeprefix(S.CITY_NAME + " ")
+                target = name if name in S.FULL_NAMES else name.removeprefix(S.CITY_NAME + " ")
                 if target in places:
                     sys.exit(f"Two stations called {target}, {dist(target):.0f} m apart")
                 places[target] = {"points": [], "lines": [], "ends": [], "names": set()}

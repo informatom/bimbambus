@@ -4,8 +4,8 @@
 Usage (from the project folder): python3 -I scripts/extract_sbahn.py assets/osm/<YYYY-MM-DD> [OUT]
 
 Needs the layers sbahn and rail (fetch_osm.py). Writes OUT/<ref>.json (OUT is work/lines,
-or another city's folder, such as work/lines-graz) for every S-Bahn line (in Vienna:
-S for the Stammstrecke, S1 ... S80), with both directions.
+or another folder) for every S-Bahn line (S1, the Lokalbahn, S2 and S3), with both
+directions.
 
 Each direction's ways are chained in the order of the relation. Where the chain
 has a gap (the closed central section of the Stammstrecke, which the relations
@@ -27,6 +27,16 @@ STATION_NEAR = 60    # m, stations this close to a filled-in piece are its stops
 MAX_FILL = 8000      # m, longer gaps are a mistake in the data, not a closure
 MAX_BACK = 1000      # m, how far back along the route to look for a way on
 MAX_TURN = 45        # degrees, sharper turns between two pieces of track aren't possible
+
+
+# Lines with more than two relations: the two to use. S3 has a pair to Schwarzach-St. Veit too (318856,
+# 3481264), with gaps in OSM; in the city, both take the same tracks. The end only shows in the exit label (user, 2026-12-21: Saalfelden).
+MAIN = {"S3": (8192939, 8192938)}  # Saalfelden - Bad Reichenhall
+
+
+def clean(name):
+    """The Lokalbahn's stop at Hauptbahnhof is "Salzburg Hauptbahnhof (S-Bahn)" in OSM: one station on the map."""
+    return name.removesuffix(" (S-Bahn)")
 
 
 def level(tags):
@@ -92,6 +102,8 @@ def main():
     for r in (e for e in sb if e["type"] == "relation"):
         t = r["tags"]
         ref = t["ref"]
+        if ref in MAIN and r["id"] not in MAIN[ref]:
+            continue
         members = [ways[m["ref"]]["nodes"] for m in r["members"] if m["type"] == "way" and m["role"] == ""]
         # Orient each way so that it continues the one before, and join them into
         # pieces without gaps.
@@ -155,7 +167,7 @@ def main():
             if m["type"] == "node" and m["role"].startswith("stop") and m["ref"] in nodes:
                 n = nodes[m["ref"]]
                 if n.get("tags", {}).get("name"):
-                    stops.append({"name": n["tags"]["name"], "x": xy.get(n["id"], TO_M.transform(n["lon"], n["lat"]))})
+                    stops.append({"name": clean(n["tags"]["name"]), "x": xy.get(n["id"], TO_M.transform(n["lon"], n["lat"]))})
         names = {s["name"] for s in stops}
         added = []
         for _, path in filled:
@@ -174,7 +186,7 @@ def main():
         name = t.get("name", "")
         ends = [v.strip() for v in name.split(":", 1)[-1].split("=>")]
         direction = {
-            "relation": r["id"], "name": name, "from": ends[0], "to": ends[-1],
+            "relation": r["id"], "name": name, "from": clean(ends[0]), "to": clean(ends[-1]),
             "coords": [[round(a, 2), round(b, 2)] for a, b in coords],
             "tunnel": [f.get("tunnel") == "yes" for f in flags],  # not building_passage, as at Franz-Josefs-Bahnhof
             "level": [level(f) for f in flags],

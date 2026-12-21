@@ -73,7 +73,13 @@ def district_numbers(districts, reach, labels, frame, report):
             f'letter-spacing="{DISTRICT_SPACING}em">' + "".join(out) + "</g>")
 
 
-def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1, down=False):
+def legend_top(bottom, fs, lf, legend_h):
+    """Where the legend starts (y of its units' zero) if its panel ends above the scale bar and the
+    credits at the bottom of the page (y of the page's lower edge)."""
+    return bottom - 125 * fs - (50 + legend_h) * lf
+
+
+def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1, down=False, low=False):
     """The page around the lines and stops (reach, in px), with MARGIN for names at the edge and a
     strip below for the credits. The legend panel (legend units, enlarged by fs, from 50 to 50 + its
     size) needs a clear top left corner and the scale bar a clear bottom right one: the page grows
@@ -82,6 +88,8 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
     down: a taller page grows up only as far as the legend needs, and the rest down, where the city
     goes on (Graz with buses, user 2026-12-20: "push Graz upwards, it is cut at the bottom anyway"),
     if the scale bar is clear there too.
+    low: the legend at the bottom left, above the scale bar and the credits (Salzburg's S-Bahn, user
+    2026-12-21): the page grows to the left and down for it.
     Returns x, y, width, height in px."""
     tree = shapely.STRtree(reach)
     x0, y0, x1, y1 = (f(v) for f, v in zip((min, min, max, max), np.array(shapely.bounds(reach)).T))
@@ -114,19 +122,22 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
     lf = fs * ls
     for dx in np.arange(0, (legend_w + 100) * lf, step):  # the legend, at the top left
         for dy in np.arange(0, (legend_h + 100) * lf, step):
-            ax, ay, by = x0 - dx, y0 - dy, y1
+            ax, ay, by = (x0 - dx, y0, y1 + dy) if low else (x0 - dx, y0 - dy, y1)
+            if low and not bar_free(by):
+                continue
             w, h = x1 - ax, by - ay
             if page_mm:  # the paper's shape
                 if w / h < page_mm[0] / page_mm[1]:
                     ax -= h * page_mm[0] / page_mm[1] - w
-                elif down and bar_free(by + w * page_mm[1] / page_mm[0] - h):
+                elif (down or low) and bar_free(by + w * page_mm[1] / page_mm[0] - h):
                     by += w * page_mm[1] / page_mm[0] - h
                 else:
                     ay -= w * page_mm[1] / page_mm[0] - h
             w, h = x1 - ax, by - ay
             if best is not None and size(w, h) >= best[0]:
                 break  # the page only grows from here on
-            if free(box(ax + 50 * lf, ay + 50 * lf, ax + (50 + legend_w) * lf, ay + (50 + legend_h) * lf)):
+            ly = legend_top(by, fs, lf, legend_h) if low else ay
+            if free(box(ax + 50 * lf, ly + 50 * lf, ax + (50 + legend_w) * lf, ly + (50 + legend_h) * lf)):
                 best = (size(w, h), ax, ay, w, h)
                 break
     _, ax, ay, w, h = best
@@ -136,7 +147,8 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
 
 
 def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams=0, colored=(), buses=0,
-                hints=False, caps=True, short="g. = gasse, str. = straße", s_rows=(), exit_=None, tunnel=True):
+                hints=False, caps=True, short="g. = gasse, str. = straße", s_rows=(), exit_=None, tunnel=True,
+                shared=None):
     """The legend with samples that are small pieces of map (user, 2026-12-14, after the Wiener
     Linien network map): what lines, stops, ends, badges and line numbers look like, in sections.
     German only. Each map gets only what it shows (user: on all maps).
@@ -147,7 +159,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     lines in one colour (colour poster). buses: number of bus lines. hints: line numbers along the
     lines. caps: U-Bahn and S-Bahn names in capitals. short: the abbreviations.
     Without metro_rows (no U-Bahn: Graz, 2026-12-19), s_rows: (colour, text) for each S-Bahn line,
-    exit_: (line, destination, colour) for the sample of a line that leaves the city, tunnel: a tunnel sample.
+    exit_: (line, destination, colour) for the sample of a line that leaves the city, tunnel: a tunnel sample,
+    shared: the colour of a line on the same track as exit_'s, for the stripes (None: no such sample).
     Returns the SVG (in legend units) and the panel's width and height."""
     out, sw = [], 190  # legend units: the width of a sample
     compact = not (trams or colored or buses)  # A3: narrow, to fit the corner over the Wienerwald
@@ -239,7 +252,6 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     if not metro_rows:  # no U-Bahn: the S-Bahn's lines, each in its colour (Graz)
         c0 = exit_[2]  # the samples in the colour of the line they name
         cs0 = darker(c0)
-        c1 = next((c for c, _ in s_rows if c != c0), c0)
         n_d = int(L // DASH)
         only_s = [heading("Linien"),
                   block(95, lambda h: (55, stroke(f"M0 0H{L - 20:.1f}", c0, cs0, LINE_W, CASING_W)
@@ -250,10 +262,11 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                                        + badge(L - 20, 14, exit_[0], c0)),
                         ["S-Bahn mit Station", "und Endstation"])]
         only_s += [bar(c, darker(c), LINE_W, CASING_W, label) for c, label in s_rows] + [space(15)]
-        only_s.append(block(50, lambda h: (h / 2, f'<path d="M0 0H{n_d * DASH}" stroke="{cs0}" stroke-width="{CASING_W}"/>'
-                                           + "".join(f'<path d="M{j * DASH:.1f} 0h{DASH}" stroke="{(c0, c1)[j % 2]}" '
-                                                     f'stroke-width="{LINE_W}"/>' for j in range(n_d))),
-                            ["Linien auf demselben Gleis"]))
+        if shared:
+            only_s.append(block(50, lambda h: (h / 2, f'<path d="M0 0H{n_d * DASH}" stroke="{cs0}" stroke-width="{CASING_W}"/>'
+                                               + "".join(f'<path d="M{j * DASH:.1f} 0h{DASH}" stroke="{(c0, shared)[j % 2]}" '
+                                                         f'stroke-width="{LINE_W}"/>' for j in range(n_d))),
+                                ["Linien auf demselben Gleis"]))
         only_s.append(block(60, lambda h: (h / 2, stroke(f"M{L * 0.68:.1f} 0H{L:.1f}", c0, cs0, LINE_W, CASING_W)
                             + f'<text x="{L * 0.65:.1f}" y="6" font-size="{EXIT_SIZE}" text-anchor="end" stroke="#fff" '
                             f'stroke-width="3" paint-order="stroke"><tspan font-weight="700" fill="{darker(c0, 0.7)}">'
@@ -262,7 +275,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             only_s.append(block(50, lambda h: (h / 2, stroke(f"M0 0H{L / 2:.1f}", c0, cs0, LINE_W, CASING_W)
                                                + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(c0), cs0, LINE_W, CASING_W)),
                                 ["im Tunnel: heller"], 10))
-        named = [(name(0, 0, up("Don Bosco"), 17), "S-Bahn-Station" if trams else "Station"),
+        named = [(name(0, 0, up("Aiglhof"), 17), "S-Bahn-Station" if trams else "Station"),
                  (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation der S-Bahn" if trams else "Endstation")]
         if trams:
             named += [(name(0, 0, "Jakominiplatz", S.TRAM_NAME_SIZE), "Haltestelle"),

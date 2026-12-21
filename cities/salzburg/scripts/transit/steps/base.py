@@ -11,6 +11,7 @@ from shapely.geometry import LineString, MultiLineString
 from shapely.ops import linemerge, unary_union
 
 from transit import settings as S
+from transit.labels import font
 from transit.osm import all_buses, area, background_area, load, way
 from transit.page import district_numbers
 from transit.settings import *  # noqa: F403
@@ -60,7 +61,8 @@ def setup(spec, osm):
     width, height = (round((b - a) * S.PX_PER_M + 2 * MARGIN) for a, b in ((x0, x1), (y0, y1)))
 
     left, upper_edge, paper = MARGIN, MARGIN, f'width="{width}" height="{height}"'
-    if poster:  # centre the city on the page
+    page_mm = page_mm or spec.paper
+    if page_mm:  # centre the city on the page
         page = max(width / page_mm[0], height / page_mm[1])  # px per mm
         page_w, page_h = (round(page * mm) for mm in page_mm)
         left, upper_edge = left + (page_w - width) / 2, upper_edge + (page_h - height) / 2
@@ -128,7 +130,7 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
                                                 reach, taken + name_boxes + [v["label"][-1] for v in places.values() if "label" in v],
                                                 frame, report))
     lf = frame_scale * spec.legend_scale
-    enlarge = " ".join(([f"translate({ox:.1f},{oy:.1f})"] if spec.crop else []) + ([f"scale({lf:.4g})"] if lf != 1 else []))
+    enlarge = " ".join(([f"translate({ox:.1f},{page.legend_y:.1f})"] if spec.crop else []) + ([f"scale({lf:.4g})"] if lf != 1 else []))
     enlarge = f' transform="{enlarge}"' if enlarge else ""
     if spec.full_legend:
         svg.append(f'<g id="legend"{enlarge}>{legend_svg}')
@@ -171,10 +173,13 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
     svg.append(f'<text x="{sx:.1f}" y="{sy - 10 * frame_scale}">0</text><text x="{sx + 2.5 * km:.1f}" y="{sy - 10 * frame_scale}">Kilometer</text>'
                f'<text x="{sx + 5 * km:.1f}" y="{sy - 10 * frame_scale}">5</text></g>')
     if S.OSM_ONLY or not (names or trams or buses or rapid):  # all from OSM (Graz, 2026-12-19)
-        svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
-                   + ('Hintergrund, Linien, Haltestellen, Tunnel und Wendeschleifen' if trams else
-                      'Hintergrund, Linien, Stationen und Tunnel') +
-                   ': © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright</text></svg>')
+        credits = (('Hintergrund, Linien, Haltestellen, Tunnel und Wendeschleifen' if trams else
+                    'Hintergrund, Linien, Stationen und Tunnel') +
+                   ': © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright')
+        # At most as wide as the page (Salzburg on A4 portrait, 2026-12-21: it ran off the edge)
+        size = min(20 * frame_scale, (width - 100 * frame_scale) / (font(100, False).getlength(credits) / 1000))
+        svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" '
+                   f'font-size="{size:.4g}" fill="#333">{credits}</text></svg>')
     else:
         svg.append(f'<text id="credits" x="{ox + 50 * frame_scale:.6g}" y="{oy + height - 25 * frame_scale:.6g}" font-size="{20 * frame_scale}" fill="#333">'
                + ('Hintergrund, Tunnel, Wendeschleifen und S-Bahn' if trams and sbahn else
@@ -198,7 +203,7 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
         suffix += "-hints" if spec.hints else ""
         out = Path("work") / ("-".join(listed).lower() + suffix + ".svg")
     if spec.crop:
-        paper = f'width="{page_mm[0]}mm" height="{page_mm[1]}mm"' if poster else f'width="{width:.0f}" height="{height:.0f}"'
+        paper = f'width="{page_mm[0]}mm" height="{page_mm[1]}mm"' if page_mm else f'width="{width:.0f}" height="{height:.0f}"'
         svg[0] = re.sub(r'width="[^"]*" height="[^"]*" viewBox="[^"]*"',
                         f'{paper} viewBox="{ox:.1f} {oy:.1f} {width:.1f} {height:.1f}"', svg[0])
         svg[1] = f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{width:.1f}" height="{height:.1f}" fill="{OUTSIDE}"/>'

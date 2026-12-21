@@ -23,20 +23,16 @@ SHARED_DIST = 25         # m, lines closer than this count as running together .
 SHARED_MIN = 200         # m, ... if it goes on for at least this long
 SHARED_FADE = 250        # m, over which lines return to their own route
 PARALLEL_GAP = 10.5      # px between the middles of parallel lines
-# Exceptions at single stations, decided by the user.
-# Lines that run beside each other there, although further apart than SHARED_DIST:
-BESIDE = [("U2", "U4", "Karlsplatz")]
+# Exceptions at single places. Vienna's and Graz's were taken out on 2026-12-21 (what each was for is in
+# ../../handover/rules.md); Salzburg's own come here as the user decides them.
+# Lines that run beside each other at a station, although further apart than SHARED_DIST: (line, line, station)
+BESIDE = []
 BESIDE_DIST, BESIDE_MIN = 90, 100  # m, used there instead of SHARED_DIST and SHARED_MIN
-# (upper line, lower line, station), where the order of the lines is the other way round:
-ON_TOP = [("U1", "U2", "Praterstern")]
-# Labels that always go to the left of their station on A3; the others make room for them:
-LABEL_LEFT = {"Museumsquartier", "Burggasse-Stadthalle"}
-# On posters, these names can be left, top left or bottom left of their station:
-POSTER_LEFT_SIDE = {"Karlsplatz"}
-# On posters, these names go only at these positions (numbers in place_label's list):
-POSTER_LABEL_AT = {"Gersthof": (5,)}  # bottom left: on the left (A1), Schöffelg. had to go on the line (colour poster)
-# On posters, these U-Bahn names are split like this:
-POSTER_BREAKS = {"Museumsquartier": ["Museums-", "quartier"]}
+ON_TOP = []              # (upper line, lower line, station), where the order of the lines is the other way round
+LABEL_LEFT = set()       # labels that always go to the left of their station on maps without a poster page
+POSTER_LEFT_SIDE = set()  # on posters, these names can be left, top left or bottom left of their station
+POSTER_LABEL_AT = {}     # on posters, these names go only at these positions (numbers in place_label's list)
+POSTER_BREAKS = {}       # on posters, these station names are split like this
 # Trams: one colour for all lines, thinner than the U-Bahn.
 TRAM_COLOR, TRAM_CASING = "#C00808", "#5e0404"
 TRAM_W, TRAM_CASING_W = 4, 5.5
@@ -45,19 +41,10 @@ TRAM_END_SIZE, TRAM_NAME_SIZE, TRAM_NUMBER_SIZE = 13, 11, 12  # px
 TRAM_APART = 25          # m, directions further apart than this are drawn separately ...
 BB_COLOR, BB_CASING = "#0A295D", "#04122b"  # Badner Bahn, colour from the feed
 BB_DASH = 8              # px, length of each stripe where it shares track with trams
-CUT = {"BB": "Schönbrunner Allee"}         # last stop drawn; the line then leaves the city
-CUT_LABEL = {"BB": "BB nach Baden"}
-STOP_ALIAS = {("BB", "Oper"): "Oper/Karlsplatz"}  # the same stop, but with another name
-# From the user. Loops on two levels are too close together to tell apart by distance:
-# at these ends, these lines turn in the tunnel and all others above ground.
-LOOP_TUNNEL = {"Schottentor": {"37", "38", "40", "41", "42"}}
-# With one end label per level (hints), these lines' label goes to the nearest free spot left of the
-# stop's tram dot, "below" or "above" it, instead of beside the name (user: 43 and 44 below U2, beside
-# their loop; that leaves room below the name for the tunnel lines' label in two rows). On A0, the
-# tunnel lines' label also goes left of the dot, above it, closer to the stop (user: Landesgerichtsstraße
-# moves left to make room); on A1 it stays beside the name (user: "perfect"). (page, stop): {lines: where}
-_43, _TUNNEL = frozenset({"43", "44"}), frozenset({"37", "38", "40", "41", "42"})
-NUMBERS_LEFT = {("A1", "Schottentor"): {_43: "below"}, ("A0", "Schottentor"): {_43: "below", _TUNNEL: "above"}}
+CUT, CUT_LABEL = {}, {}  # line: last stop drawn, and its exit label
+STOP_ALIAS = {}          # (line, stop): the same stop's name on other lines
+LOOP_TUNNEL = {}         # end: the lines that turn in the tunnel there, where all others turn above ground
+NUMBERS_LEFT = {}        # (page, stop): {lines: "below" or "above" the stop's dot}, for one end label per level
 NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
 LOOP_CLOSE, LOOP_SIDE = 10, 60  # m: directions this close for this long count as side by side
 LOOP_MAX = 1500          # m, how far from an end to look for that
@@ -91,36 +78,17 @@ LEGEND_STAND = ["Datenstand: Fahrplan der Wiener Linien vom 14. 12. 2026, Linien
                 "S-Bahn und Hintergrund: OpenStreetMap vom 1. und 2. 12. 2026"]
 # The map's own date, the last line of the legend (user, 2026-12-20): typed by hand, not the build
 # day, so that a rebuild from the same data gives the same map. Change it when the maps change.
-LEGEND_MADE = "Karte vom 20. 12. 2026"
+LEGEND_MADE = "Karte vom 21. 12. 2026"
 BUS_HUB = 100            # m, bus ends this close to a U-Bahn station have their numbers beside its name (user)
-# Bus lines that leave the city are cut at its limits, like the S-Bahn: "71A nach Schwechat".
-BUS_EXIT = {"26A": "Groß-Enzersdorf", "70A": "Kledering", "71A": "Schwechat"}
+# Bus lines that leave the city are cut at its limits, like the S-Bahn (line: destination).
+BUS_EXIT = {}
 BUS_OUTSIDE = 150        # m, stops further out than this are listed, if the line isn't in BUS_EXIT
-# Tram/S-Bahn crossings where OSM's levels are wrong, from the user (2026-12-13; they confirmed all
-# others): (tram line, S-Bahn line, nearest S-Bahn station) -> "S" or "tram".
-TRAM_CROSSING = {
-    ("1", "S", "Wien Mitte"): "tram",
-    ("2", "S45", "Wien Ottakring"): "S",
-    # New feed of 2026-12-14: 25, 26 and 27 pass under S1 between Hoßplatz and Floridsdorf (user, 2026-12-15)
-    ("25", "S1", "Wien Floridsdorf"): "S",
-    ("26", "S1", "Wien Floridsdorf"): "S",
-    ("27", "S1", "Wien Floridsdorf"): "S",
-}
-# Bus/S-Bahn crossings where OSM doesn't say which is on top (see bus_s_top): (bus line,
-# nearest S-Bahn station) -> "S" or "bus", from the user. Not listed: the bus is drawn on top.
-BUS_CROSSING = {
-    ("12A", "Wien Westbahnhof"): "bus",
-    ("42A", "Wien Gersthof"): "bus",
-    ("47A", "Wien Penzing"): "S",
-    ("47A", "Wien Hütteldorf"): "S",
-    ("5B", "Wien Heiligenstadt"): "S",    # 5B and 11A pass under S40 and S45 at the bus station
-    ("11A", "Wien Heiligenstadt"): "S",
-    ("95A", "Wien Aspern Nord"): "bus",
-}
+# Crossings where OSM's levels are wrong or missing, from the user:
+TRAM_CROSSING = {}       # (tram line, S-Bahn line, nearest S-Bahn station) -> "S" or "tram"
+BUS_CROSSING = {}        # (bus line, nearest S-Bahn station) -> "S" or "bus"; not listed: the bus is on top
 TRAM_NAME_LINES = 3      # this many lines must meet at a stop for it to get a name
 SAME_STATION = 300       # m, how close a tram stop must be to a U-Bahn station to use its name
-# All tram lines that run on REF_DATE (see extract_line.py), and the Badner Bahn; "all" stands for these.
-FINAL_TRAMS = ("1 2 5 6 9 10 11 12 18 25 26 27 30 31 37 38 40 41 42 43 44 46 49 52 60 62 71 D O BB").split()
+FINAL_TRAMS = ()         # Vienna's list of tram lines; not used here
 SHORT_GASSE = False      # posters set this: also shorten gasse to g.
 SHORT_PLATZ = False      # schnell sets this and SHORT_GASSE: also platz to pl. and bahnhof to bf. (user)
 POSTER_TRAM_SIZES = (19, 17, 16)  # like TRAM_END_SIZE, TRAM_NAME_SIZE and TRAM_NUMBER_SIZE; 17 px is 4.7 pt on A1
@@ -208,52 +176,42 @@ OWN_PALETTE = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948",
                "#9c755f", "#bab0ac"]
 SPREAD_ROUNDS, SPREAD_SEEDS = 60, range(1, 21)  # local search for spread_colours(), once per seed
 
-# Cities (user, 2026-12-19: one code base, with what makes each city different here). Spec.city
-# picks one; setup() sets its values, so they're in PER_MAP and read as S.NAME. Vienna's are the
-# settings above and these:
+# The city's values: setup() sets them from CITIES before anything reads them, so they're in PER_MAP
+# and read as S.NAME. The ones here are still the defaults from Vienna's copy; Salzburg's are in CITIES.
 CITY_NAME = "Wien"       # the legend's title, and taken off station names ("Wien Mitte")
 LINES_DIR = "work/lines"  # where extract_line.py and extract_sbahn.py wrote the lines
 BUS_DIR = "work/lines"    # where the bus lines are, and what their names look like (all_buses())
 BUS_NAME = r"\d+[A-Z]"   # Vienna: a number and a letter (13A)
 S_STRIPED = {"S45"}      # S-Bahn lines in S_COLOR that are striped where they share a path with a line in another colour
+S_OUTSIDE = set()        # S-Bahn stations outside the city limits that are drawn anyway (less than 500 m outside)
+FULL_NAMES = set()       # station names that keep the city's name in front
 DISTRICT_NUMBERS = {}    # district name -> number, where OSM has no ref (Vienna's districts have one)
 TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
-    "wien": {},  # filled in below, from the settings above
-    # Graz (2026-12-19): S-Bahn from OSM (no GTFS yet), each line in its colour from OSM
-    # (S-Bahn Steiermark, user: "their S-Bahn colors"). Lines in this order: S6 goes on S1's path
-    # and S7 on S61's where they share track.
-    "graz": dict(
-        CITY_NAME="Graz", LINES_DIR="work/lines-graz",
-        # Buses apart from the trams, as their numbers look alike (30, 31E: extract_osm_routes.py ... bus)
-        BUS_DIR="work/lines-graz/bus", BUS_NAME=r"\d+[A-Z]?",
-        # Lines that run on beyond the city, from the names of their relations. 72 leaves the city
-        # through Raaba and comes back, so it isn't cut (cut_at_city() keeps one piece).
-        BUS_EXIT={"32": "Seiersberg", "48": "Thal", "48S": "Thal", "53": "Stattegg", "58": "Ragnitz",
-                  "78": "Gedersberg", "80": "Feldkirchen"},
-        S_LINES="S1 S3 S6 S61 S7".split(),
-        S_COLOR={"S1": "#00983a", "S3": "#e6007e", "S6": "#f39200", "S61": "#f39200", "S7": "#be1622"},
+    # Salzburg (2026-12-21): all lines from OSM. The Lokalbahn is the S-Bahn's S1 (Salzburg AG).
+    # Lines in this order: S3 goes on S2's path where they share track (Hauptbahnhof - Freilassing).
+    "salzburg": dict(
+        CITY_NAME="Salzburg", LINES_DIR="work/lines",
+        BUS_DIR="work/lines/bus", BUS_NAME=r"\d{2}", BUS_EXIT={},
+        S_LINES="S1 S2 S3".split(),
+        S_COLOR={"S1": "#b72841", "S2": "#0072bc", "S3": "#22b24c"},  # OSM's colours, as in Graz
         S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
-        S_STRIPED={"S1", "S3", "S6", "S61", "S7"},
-        LEGEND_STAND=["Datenstand: OpenStreetMap vom 19. 12. 2026"],
-        # Trams: all in one green, Styria's colour (user), a little darker than its flag's, so that it
-        # stands out from the pale green parks and woods (Claude's choice, to be seen).
-        TRAM_COLOR="#00843d", TRAM_CASING="#003a1b", TRAM_COLOR_WORD="Grün",
-        LEGEND_TRAM_NUMBERS=("4", ("7", "17"), "23"), OSM_ONLY=True,
-        # Graz's districts in OSM have no ref: their official numbers, I to XVII.
-        DISTRICT_NUMBERS={name: k + 1 for k, name in enumerate(
-            ["Innere Stadt", "Sankt Leonhard", "Geidorf", "Lend", "Gries", "Jakomini", "Liebenau", "Sankt Peter",
-             "Waltendorf", "Ries", "Mariatrost", "Andritz", "Gösting", "Eggenberg", "Wetzelsdorf", "Straßgang", "Puntigam"])},
+        S_STRIPED={"S1", "S2", "S3"},
+        # Salzburg Süd is 101 m outside the city limits, but drawn (user, 2026-12-21), and with its whole
+        # name, as "Süd" alone isn't one (Claude).
+        S_OUTSIDE={"Salzburg Süd"}, FULL_NAMES={"Salzburg Süd"},
+        LEGEND_STAND=["Datenstand: OpenStreetMap vom 21. 12. 2026"],
+        # O-Bus: drawn like trams, in the red of Vienna's trams (user, 2026-12-21).
+        TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
+        LEGEND_TRAM_NUMBERS=("4", ("7", "8"), "2"), OSM_ONLY=True,
+        DISTRICT_NUMBERS={},  # OSM has 27 districts without numbers
     ),
 }
 CITY_SETTINGS = ('CITY_NAME', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
                  'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
-                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT')
-# Vienna's values, so that setup() always sets all of them: a Vienna map built after a Graz map
-# in the same process (as in the tests) gets Vienna's again.
-CITIES["wien"] = {k: globals()[k] for k in CITY_SETTINGS}
+                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES')
 PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE',
            'TRAM_NUMBER_SIZE', 'TRAM_W', 'TRAM_CASING_W') + CITY_SETTINGS
 __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLEAR', 'OTHER_COST',

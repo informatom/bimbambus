@@ -71,7 +71,7 @@ def draw_rapid(ctx, metro):
                 if dest and n != "S":
                     rapid_exits.append((Point(v["drawn"].coords[at]), n, dest))
 
-        rails = Tracks(osm)
+        rails = Tracks(osm) if ctx.trams or rapid else None  # Salzburg has no tram tracks (2026-12-21)
     if rapid:  # on A1, the Badner Bahn is drawn with the trams
         bb = load_tram("BB")
         bb_line, branches, loops = tram_route(bb, rails, "BB")

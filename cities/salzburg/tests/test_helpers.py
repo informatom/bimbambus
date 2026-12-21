@@ -12,8 +12,8 @@ from transit.colours import darker, from_oklab, lighter, oklab
 from transit.geometry import (cumulative, displace, distances, flag_runs, left_normal, overlap_sum, points_along,
                               short_pieces, smooth, smooth_along, turn)
 from transit.labels import abbreviate, font, split_name, tram_text
-from transit.osm import bus_order, line_order, track_level
-from transit.page import crop_page, roman
+from transit.osm import bus_order, line_order, out_to, track_level
+from transit.page import crop_page, legend_top, roman
 
 
 class Cities(unittest.TestCase):
@@ -27,6 +27,15 @@ class Cities(unittest.TestCase):
     def test_not_exported(self):
         self.assertEqual([k for k in S.CITY_SETTINGS if k in S.__all__], [])
         self.assertTrue(set(S.CITY_SETTINGS) <= set(S.PER_MAP))
+
+
+class Outside(unittest.TestCase):
+    def test_out_to(self):
+        """A line cut at the city limits goes on to a station outside that's drawn (Salzburg Süd)."""
+        line = LineString([(0, 0), (1000, 0)])
+        self.assertEqual(out_to(line, 100, 800, []), (100, 800))
+        self.assertEqual(out_to(line, 100, 800, [Point(900, 5)]), (100, 900))
+        self.assertEqual(out_to(line, 100, 800, [Point(40, 5), Point(500, 0)]), (40, 800))
 
 
 class Roman(unittest.TestCase):
@@ -240,6 +249,15 @@ class CropPage(unittest.TestCase):
         self.assertGreaterEqual(x + w, 1000 + S.MARGIN)
         self.assertGreaterEqual(y + h, 800 + S.MARGIN + 50)  # and the credits below
         self.assertIn("larger on paper", report[0])
+
+    def test_legend_at_the_bottom_left(self):
+        """Salzburg's S-Bahn on A4 portrait: the panel clear of the lines, above the scale bar and credits."""
+        x, y, w, h = crop_page(self.reach, 1, (210, 297), 300, 200, self.km, [], 2000, 1600, low=True)
+        self.assertAlmostEqual(w / h, 210 / 297, places=3)
+        top = legend_top(y + h, 1, 1, 200)
+        panel = box(x + 50, top + 50, x + 350, top + 250)
+        self.assertGreaterEqual(min(panel.distance(g) for g in self.reach), 12)
+        self.assertLessEqual(top + 250, y + h - 110)
 
     def test_legend_and_scale_bar_are_clear(self):
         x, y, w, h, _ = self.crop()

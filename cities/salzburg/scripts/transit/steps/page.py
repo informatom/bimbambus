@@ -9,7 +9,7 @@ from transit import settings as S
 from transit.colours import darker, lighter
 from transit.labels import font
 from transit.osm import line_order
-from transit.page import crop_page, full_legend
+from transit.page import crop_page, full_legend, legend_top
 from transit.settings import *  # noqa: F403
 
 
@@ -65,7 +65,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
                  + ([S.TRAM_CASING] if trams else []) + ([BB_CASING] if "BB" in trams else [])
                  + ([BB_CASING] if rapid else []), "im Tunnel"))
     legend_w, legend_h = 640, 230 + 50 * (len(rows) + sbahn)  # the last row is the closure
-    s_rows, exit_, s_tunnel = (), None, True
+    s_rows, exit_, s_tunnel, shared = (), None, True, None
     if sbahn and not names:  # no U-Bahn (Graz): each S-Bahn line in its colour, from where to where
         s_lines = rail_net.s_lines
         s_rows = []
@@ -78,6 +78,10 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
             s_rows.append((S.S_COLOR[n], f"{n}  {ends[0]} – {ends[1]}"))
         exit_ = min(((n, x, S.S_COLOR[n]) for n in S.S_LINES for x in s_lines[n]["exits"] if x),
                     key=lambda e: len(e[1]))  # the shortest fits
+        # The stripes in the legend: exit_'s line and one that really is on its path (Salzburg: S3 and S2).
+        mine = s_lines[exit_[0]]
+        shared = next((v["color"] for v in s_lines.values() if v["color"] != mine["color"]
+                       and mine["drawn"].intersection(v["drawn"].buffer(2.5)).length > 100), None)
         s_tunnel = any(v["tunnels"] for v in s_lines.values())
     if spec.full_legend:  # each map with only what it shows (user, 2026-12-15)
         legend_svg, legend_w, legend_h = full_legend(
@@ -85,7 +89,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
             [*S.LEGEND_STAND, S.LEGEND_MADE], sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
             colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
             short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
-            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel)
+            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared)
         legend_h -= 50  # like the old panel's height, which starts at 50
     return SimpleNamespace(legend_h=legend_h, legend_svg=legend_svg, legend_w=legend_w, listed=listed, rows=rows, title=title, title_size=title_size)
 
@@ -110,9 +114,10 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
              + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
     if spec.crop:
         ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * S.PX_PER_M,
-                                          report, width, height, spec.legend_scale, spec.paper_down)
+                                          report, width, height, spec.legend_scale, spec.paper_down, spec.legend_low)
     lf = frame_scale * spec.legend_scale
-    legend_box = box(ox, oy, ox + (legend_w + 80) * lf, oy + (legend_h + 70) * lf)
+    legend_y = legend_top(oy + height, frame_scale, lf, legend_h) if spec.legend_low else oy
+    legend_box = box(ox, legend_y + (30 * lf if spec.legend_low else 0), ox + (legend_w + 80) * lf, legend_y + (legend_h + 70) * lf)
     frame = box(ox, oy, ox + width, oy + height)
     if spec.crop:  # names keep clear of the legend too
         frame = frame.difference(legend_box)
@@ -139,4 +144,4 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
         route = unary_union([route, bus_route])
     ctx.height = height
     ctx.width = width
-    return SimpleNamespace(frame=frame, legend_box=legend_box, name_boxes=name_boxes, ox=ox, oy=oy, reach=reach, route=route)
+    return SimpleNamespace(frame=frame, legend_box=legend_box, legend_y=legend_y, name_boxes=name_boxes, ox=ox, oy=oy, reach=reach, route=route)

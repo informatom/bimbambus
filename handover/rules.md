@@ -119,6 +119,20 @@ Found on the Graz maps (2026-12-19/20). With them, Vienna's maps got worse (user
 
 The shared-ends rule (commit `19c9c41`: line numbers where lines end together but leave on several tracks, `shared_end()` in `transit/steps/names.py`) is in Vienna's copy since 2026-12-20 (user: right at the bus hubs; scope "every map" in Vienna, not in Graz's copy).
 
+## Rules only in Salzburg's copy
+
+`cities/salzburg/` started on 2026-12-21 as a copy of Graz's, so it has Graz's rules above; the place rules of Vienna and Graz were emptied. All "city" for Salzburg until the user decides otherwise.
+
+| Rule | Origin | Where (Salzburg's copy) |
+|---|---|---|
+| A station outside the limits that's drawn anyway: Salzburg Süd, 101 m outside (`S_OUTSIDE`; place) | user, 2026-12-21 | `CITIES["salzburg"]`, `load_sbahn()` in `transit/osm.py` |
+| Its name keeps the city's name in front (`FULL_NAMES`; place) | Claude, 2026-12-21 | `CITIES["salzburg"]`, `transit/steps/metro.py` |
+| S3's relation pair to Saalfelden (`MAIN`; place) | user, 2026-12-21 | `extract_sbahn.py` |
+| The legend at the bottom left, where the lines leave room there (`Spec.legend_low`) | user, 2026-12-21 | `crop_page()`, `legend_top()` in `transit/page.py` |
+| The S-Bahn map on A4 portrait, the page in the paper's shape without a poster's rules (`Spec.paper`) | user, 2026-12-21 | `build_map.py`, `transit/steps/base.py` |
+| The legend's stripes in the colours of two lines that really share track | user (the wrong colours), 2026-12-21 | `transit/steps/page.py` |
+| The credit line never wider than the page | Claude, 2026-12-21 | `finish()` in `transit/steps/base.py` |
+
 ## Leftovers of the other city
 
 Harmless, but they can go once the user agrees (each a commit of one city):

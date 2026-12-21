@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-Usage: python3 -I scripts/fetch_osm.py assets/osm/<YYYY-MM-DD> [--city graz] [layer ...]
+    python3 -I scripts/fetch_osm.py assets/osm/salzburg-<YYYY-MM-DD> --curl [layer ...]   # the way to start
+    python3 -I scripts/fetch_osm.py assets/osm/salzburg-<YYYY-MM-DD> [layer ...]
 
-Each layer becomes <dir>/<layer>.json. Layers already on disk are skipped, so
-reruns use the same data. Each download stops at MAX_MB. The city is Vienna
-unless --city says otherwise (CITIES).
+--curl downloads nothing: it checks the layers already there and prints one curl command for each
+layer that's missing or broken, PAUSE apart, for the user to run (2026-12-21: Overpass refused
+several of Claude's requests, 12 s apart; the user's first curl went through, the second got a 502
+too, so rerun it for what's missing). Without --curl, the script
+downloads them itself. Each layer becomes <dir>/<layer>.json; layers already there are skipped, so
+reruns use the same data. Each download stops at MAX_MB.
 
-If Overpass fails for the boundary, it comes from the OSM API (relation/<id>/full)
-and is saved in Overpass's "out geom" form. On 2026-12-05, overpass-api.de answered
-every query for Graz's relation with error 502 (from ../osm-graz).
+If Overpass fails for the boundary, the script takes it from the OSM API (relation/<id>/full) and
+saves it in Overpass's "out geom" form (needed for Graz on 2026-12-05).
 """
 import json
 import sys
@@ -21,36 +24,16 @@ import requests
 URL = "https://overpass-api.de/api/interpreter"
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
-# Each city's OSM relation, the network tag of its S-Bahn relations and, where buses come from OSM,
-# which bus relations are the city's lines (network, and a pattern for ref).
-CITIES = {
-    "wien": {"relation": 109166, "sbahn": "VOR"},
-    # Graz is a statutory city: the city and the district are one area (admin_level 6).
-    # Its city buses have two-digit numbers, with variants such as 31E or 48S (user, 2026-12-20:
-    # all of them); regional buses have three digits or X, night buses N.
-    "graz": {"relation": 34719, "sbahn": "S-Bahn Steiermark",
-             "buses": ("Verkehrsverbund Steiermark", "^[0-9]{2}[A-Z]?$")},
-}
-
-
-def layers(city):
-    rel, network = CITIES[city]["relation"], CITIES[city]["sbahn"]
-    AREA = f"area({3600000000 + rel})->.a;"
-    return {
-    "boundary": f"rel({rel});out geom;",
-    "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level=9];out geom;',
-    "subway": AREA + 'way(area.a)[railway=subway][!service];out geom;',
-    # All tram and Badner Bahn tracks, including the turning loops.
-    "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
-    # Tram route relations with a member in the city, with all their ways and member nodes
-    # (stops and platforms, with names): Graz's trams, from OSM (extract_osm_routes.py).
-    "tram_routes": AREA + 'rel(area.a)[route=tram]->.r;.r out body;way(r.r);out geom;node(r.r);out;',
-    # S-Bahn route relations (S, S1 ... S80), with their ways (geometry and
-    # tunnel/bridge tags) and member nodes (stops and platforms, with names).
-    "sbahn": AREA + f'rel(area.a)[route=train][network="{network}"][ref~"^S"]->.r;.r out body;'
-                    'way(r.r);out geom;node(r.r);out;',
-    # Main-line tracks (no sidings) and stations, to fill in the closed Stammstrecke.
-    # While it's being repaired, its tracks are tagged railway=construction.
+PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
+RELATION, NETWORK = 86538, "Salzburger Verkehrsverbund"  # the city (admin_level 6), and its lines' network tag
+AREA = f"area({3600000000 + RELATION})->.a;"
+WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
+LAYERS = {
+    # S1 (the Lokalbahn), S2 and S3, also outside the city
+    "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S"]' + WITH_WAYS,
+    "boundary": f"rel({RELATION});out geom;",
+    "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level=10];out geom;',
+    # Main-line and Lokalbahn tracks (no sidings) and stations
     "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
                    'node(area.a)[railway~"^(station|halt)$"];);out geom;',
     "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
@@ -58,14 +41,42 @@ def layers(city):
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
     "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    } | ({  # the city's bus route relations, as tram_routes (extract_osm_routes.py ... bus)
-    "bus_routes": AREA + f'rel(area.a)[route=bus][network="{buses[0]}"][ref~"{buses[1]}"]->.r;.r out body;'
-                         'way(r.r);out geom;node(r.r);out;',
-    } if (buses := CITIES[city].get("buses")) else {})
+    # O-Bus: 1-10, 12, 14. City buses: two digits (11 ... 37); regional buses have three (user, 2026-12-21).
+    "obus_routes": AREA + f'rel(area.a)[route=trolleybus][network="{NETWORK}"]' + WITH_WAYS,
+    "bus_routes": AREA + f'rel(area.a)[route=bus][network="{NETWORK}"][ref~"^[0-9][0-9]$"]' + WITH_WAYS,
+}
+
+
+def ask(query):
+    return "[out:json][timeout:120];" + query
+
+
+def problem(path):
+    """What's wrong with a downloaded layer, or None. Overpass reports timeouts in "remark" with
+    HTTP 200 and partial data."""
+    try:
+        data = json.loads(path.read_text())
+    except ValueError:
+        return "not JSON"
+    return data.get("remark") or (None if data.get("elements") else "no elements")
+
+
+def print_curl(out, names):
+    """A curl command for each layer that's missing or broken, with PAUSE between them."""
+    todo = []
+    for name in names:
+        path = out / f"{name}.json"
+        wrong = problem(path) if path.exists() else "missing"
+        print(f"# {name}: {wrong or f'fine, {path.stat().st_size / 1e6:.1f} MB'}")
+        if wrong:
+            todo.append(f"curl -f --max-time 180 --create-dirs -A '{HEADERS['User-Agent']}' -o {path} \\\n"
+                        f"  -w '{name}: HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\\n"
+                        f"  --data-urlencode 'data={ask(LAYERS[name])}' \\\n  {URL}")
+    print(f"\nsleep {PAUSE}\n".join(todo))
 
 
 def fetch(query):
-    with requests.post(URL, data={"data": "[out:json][timeout:120];" + query},
+    with requests.post(URL, data={"data": ask(query)},
                        headers=HEADERS, stream=True, timeout=150) as r:
         r.raise_for_status()
         buf = bytearray()
@@ -102,13 +113,11 @@ def fetch_boundary(rel):
 
 def main():
     args = sys.argv[1:]
-    city = "wien"
-    if "--city" in args:
-        i = args.index("--city")
-        city = args[i + 1]
-        del args[i:i + 2]
-    LAYERS = layers(city)
+    curl = "--curl" in args
+    args = [a for a in args if a != "--curl"]
     out = Path(args[0])
+    if curl:
+        return print_curl(out, args[1:] or LAYERS)
     out.mkdir(parents=True, exist_ok=True)
     failed = []
     for name in args[1:] or LAYERS:
@@ -131,13 +140,13 @@ def main():
                 failed.append(name)
             else:
                 try:
-                    raw, n = fetch_boundary(CITIES[city]["relation"])
+                    raw, n = fetch_boundary(RELATION)
                     path.write_bytes(raw)
                     print(f"{name}: {n} members from the OSM API, {len(raw) / 1e6:.1f} MB", flush=True)
                 except (requests.RequestException, StopIteration, KeyError) as e:
                     print(f"{name}: OSM API failed too: {e}", flush=True)
                     failed.append(name)
-        time.sleep(3)
+        time.sleep(PAUSE)
     if failed:
         sys.exit("Missing layers: " + ", ".join(failed))
 
