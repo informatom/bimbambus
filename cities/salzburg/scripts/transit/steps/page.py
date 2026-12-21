@@ -9,7 +9,7 @@ from transit import settings as S
 from transit.colours import darker, lighter
 from transit.labels import font
 from transit.osm import line_order
-from transit.page import crop_page, full_legend, legend_top
+from transit.page import crop_page, full_legend, legend_top, inset_places, window_box
 from transit.settings import *  # noqa: F403
 
 
@@ -32,7 +32,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
     if trams and sbahn and buses:
         title = "U-Bahn, S-Bahn, Straßenbahn, Bus und Badner Bahn"
     if not names:  # no U-Bahn (Graz): what the map has
-        kinds = ["S-Bahn"] * sbahn + ["Straßenbahn"] * bool(trams) + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams)
+        kinds = ["S-Bahn"] * sbahn + [S.TRAM_WORD] * bool(trams) + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams)
         title = " und ".join([", ".join(kinds[:-1]), kinds[-1]]) if len(kinds) > 1 else kinds[0]
     title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
     rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
@@ -89,13 +89,13 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
             [*S.LEGEND_STAND, S.LEGEND_MADE], sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
             colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
             short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
-            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared)
+            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared, tram_tunnel=tram_drawn.tunnels)
         legend_h -= 50  # like the old panel's height, which starts at 50
     return SimpleNamespace(legend_h=legend_h, legend_svg=legend_svg, legend_w=legend_w, listed=listed, rows=rows, title=title, title_size=title_size)
 
 
 
-def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
+def crop(ctx, station_set, routes, bus_net, legend, tram_drawn, insets=()):
     """The page cropped to the lines and stops (crop_page), and the frame names stay in."""
     px, spec, frame_scale, page_mm, report, width, height, sbahn, poster, trams, buses = ctx.px, ctx.spec, ctx.frame_scale, ctx.page_mm, ctx.report, ctx.width, ctx.height, ctx.sbahn, ctx.poster, ctx.trams, ctx.buses
     route, places, bb_marks, metro_places, merged, bb_dots = station_set.route, station_set.places, station_set.bb_marks, station_set.metro_places, station_set.merged, station_set.bb_dots
@@ -112,6 +112,20 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
                         for _, g in pieces]
              + [v["marker"] for v in places.values()] + bb_marks
              + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
+    if spec.window:  # only this part, and only the stations and ends in it are named
+        shown = window_box(spec.window, S.PX_PER_M)
+        (ox, _), (_, oy) = px(shown.bounds[:2]), px(shown.bounds[2:])
+        ctx.width, ctx.height = width, height = spec.window[2:4]
+        frame = box(ox, oy, ox + width, oy + height)
+        for s in [s for s, v in places.items() if not v["marker"].within(frame)]:
+            del places[s]
+        for s in [s for s in routes.tram_ends
+                  if not any(frame.contains(Point(px((q.x, q.y)))) for t, q, _ in tram_points if t == s)]:
+            del routes.tram_ends[s]
+        route = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(S.TRAM_CASING_W / 2 + 1)
+                                       for _, g in all_pieces]).intersection(frame)
+        return SimpleNamespace(frame=frame, legend_box=Point(ox, oy), legend_y=oy, name_boxes=[], ox=ox, oy=oy,
+                               reach=reach, route=route, panels=[], shown=[])
     if spec.crop:
         ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * S.PX_PER_M,
                                           report, width, height, spec.legend_scale, spec.paper_down, spec.legend_low)
@@ -121,6 +135,15 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
     frame = box(ox, oy, ox + width, oy + height)
     if spec.crop:  # names keep clear of the legend too
         frame = frame.difference(legend_box)
+    # The cut-outs: their panels above the legend, and the parts they show (px on this map)
+    white = box(ox + 50 * lf, legend_y + 50 * lf, ox + (50 + legend_w) * lf, legend_y + (50 + legend_h) * lf)
+    panels = inset_places([s.window for s in insets], white)
+    shown = []
+    for s in insets:
+        x0, y0, x1, y1 = window_box(s.window, S.PX_PER_M * s.window[4]).bounds
+        shown.append(box(*px((x0, y1)), *px((x1, y0))))
+    for panel in panels:
+        frame = frame.difference(panel)
     if sbahn:  # to check: other stations close to a U-Bahn station
         for s, v in places.items():
             if s not in metro_places:
@@ -144,4 +167,4 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn):
         route = unary_union([route, bus_route])
     ctx.height = height
     ctx.width = width
-    return SimpleNamespace(frame=frame, legend_box=legend_box, legend_y=legend_y, name_boxes=name_boxes, ox=ox, oy=oy, reach=reach, route=route)
+    return SimpleNamespace(frame=frame, legend_box=legend_box, legend_y=legend_y, name_boxes=name_boxes, ox=ox, oy=oy, reach=reach, route=route, panels=panels, shown=shown)

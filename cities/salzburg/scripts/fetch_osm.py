@@ -43,6 +43,8 @@ LAYERS = {
     "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
     # O-Bus: 1-10, 12, 14. City buses: two digits (11 ... 37); regional buses have three (user, 2026-12-21).
     "obus_routes": AREA + f'rel(area.a)[route=trolleybus][network="{NETWORK}"]' + WITH_WAYS,
+    # Every road with trolley wires, also a little outside the city: the turning loops, which the routes lack
+    "obus_wires": "way[trolley_wire=yes][highway](47.74,12.97,47.86,13.14);out geom;",
     "bus_routes": AREA + f'rel(area.a)[route=bus][network="{NETWORK}"][ref~"^[0-9][0-9]$"]' + WITH_WAYS,
 }
 

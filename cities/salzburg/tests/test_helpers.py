@@ -11,9 +11,10 @@ from transit import settings as S
 from transit.colours import darker, from_oklab, lighter, oklab
 from transit.geometry import (cumulative, displace, distances, flag_runs, left_normal, overlap_sum, points_along,
                               short_pieces, smooth, smooth_along, turn)
-from transit.labels import abbreviate, font, split_name, tram_text
-from transit.osm import bus_order, line_order, out_to, track_level
-from transit.page import crop_page, legend_top, roman
+from transit.labels import abbreviate, font, place_together, split_name, tram_text, with_ranges
+from transit.osm import bus_order, line_order, out_to, runs_inside, track_level
+from transit.page import crop_page, inset_places, legend_top, roman
+from transit.steps.names import segment_labels
 
 
 class Cities(unittest.TestCase):
@@ -36,6 +37,19 @@ class Outside(unittest.TestCase):
         self.assertEqual(out_to(line, 100, 800, []), (100, 800))
         self.assertEqual(out_to(line, 100, 800, [Point(900, 5)]), (100, 900))
         self.assertEqual(out_to(line, 100, 800, [Point(40, 5), Point(500, 0)]), (40, 800))
+
+
+class RunsInside(unittest.TestCase):
+    city = box(0, -100, 1000, 100)
+
+    def test_out_and_back_on_the_same_road(self):
+        """A line that turns into a side road and comes back is one run (O-Bus 5 at Birkensiedlung)."""
+        line = LineString([(1500, 0), (500, 0), (500, 50), (500, 0), (0, 0)])
+        self.assertEqual(runs_inside(line, self.city), [(500, 1600)])
+
+    def test_leaves_and_comes_back(self):
+        line = LineString([(200, 0), (200, 300), (600, 300), (600, 0)])
+        self.assertEqual(runs_inside(line, self.city), [(0, 100), (900, 1000)])
 
 
 class Roman(unittest.TestCase):
@@ -269,6 +283,61 @@ class CropPage(unittest.TestCase):
     def test_poster_has_the_papers_shape(self):
         x, y, w, h, _ = self.crop(page_mm=(841, 594))
         self.assertAlmostEqual(w / h, 841 / 594, places=6)
+
+
+class NumbersBesideTheLine(unittest.TestCase):
+    """Line numbers with no room on their stretch become a label beside it (user, 2026-12-21)."""
+
+    def test_intervals(self):
+        self.assertEqual(with_ranges("1 2 3 4 6".split()), ["1–4", "6"])
+        self.assertEqual(with_ranges("3 5 6 7 8 9 10 12 14".split()), ["3", "5–10", "12", "14"])  # 12–14 would mean 13 too
+        self.assertEqual(with_ranges("1 2 9".split()), ["1", "2", "9"])  # two aren't an interval
+        self.assertEqual(with_ranges("13A 14A 15A".split()), ["13A", "14A", "15A"])
+
+    def labels(self, forward=None, blocked=(), shown=()):
+        edge, report = LineString([(100, 100), (130, 100)]), []
+        out = segment_labels([(tuple("1236"), edge, forward or {}, "#c00", 5.5)], [], list(blocked),
+                             edge.buffer(3), box(0, 0, 300, 200), shown, report)
+        return "".join(out), report
+
+    def test_label_beside_a_short_stretch(self):
+        svg, _ = self.labels()
+        self.assertIn(">1–3<", svg)
+        self.assertNotIn("rotate", svg)  # both ways: no arrow
+
+    def test_one_arrow_if_all_go_one_way(self):
+        svg, _ = self.labels({n: False for n in "1236"})
+        self.assertEqual(svg.count("rotate(180.0)"), 1)
+
+    def test_an_arrow_for_one_line_has_no_space(self):
+        """User, 2026-12-21: "1 3 ↙" reads as both, so an arrow for 3 only stands right behind it."""
+        def gap(forward):  # from the end of the 6 to the start of its arrow
+            svg, _ = self.labels(forward)
+            six = float(svg.split('">6<')[0].rsplit('x="', 1)[1].split('"')[0])
+            arrow = float(svg.rsplit("translate(", 1)[1].split(",")[0]) - 7
+            return arrow - six - font(S.TRAM_NUMBER_SIZE, True).getlength("6") / 10
+        self.assertLess(gap({"6": True}), 3)
+        self.assertGreater(gap({n: True for n in "1236"}), 8)
+
+    def test_rather_none_than_on_something_else(self):
+        svg, report = self.labels(blocked=[box(0, 0, 300, 200)])
+        self.assertEqual(svg, "")
+        self.assertIn("1 2 3 6", report[-1])
+
+    def test_only_on_the_cut_out(self):
+        self.assertEqual(self.labels(shown=[box(50, 50, 200, 150)])[0], "")
+
+    def test_name_only_south_of_its_stop(self):
+        stop, wall = Point(100, 100), box(60, 103, 200, 200)  # south is taken, and yet
+        for below, south in ((("Rathaus",), True), ((), False)):
+            *_, top, _, _, _ = place_together([("Rathaus", [stop])], 17, box(0, 99, 300, 101), [wall],
+                                              [("Rathaus", stop)], box(0, 0, 300, 300), below)[0]
+            self.assertEqual(top >= 100, south)
+
+    def test_cut_outs_are_as_wide_as_the_legend(self):
+        a, b = inset_places([(0, 0, 715, 715, 3), (0, 0, 715, 715, 4.8)], box(50, 1000, 1590, 2000))
+        self.assertEqual((a.bounds[0], b.bounds[2]), (50, 1590))
+        self.assertLess(a.bounds[3], 1000)
 
 
 if __name__ == "__main__":

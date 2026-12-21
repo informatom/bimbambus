@@ -307,10 +307,12 @@ def metro_labels(ctx, page, station_set, rail_net):
         # Exits close together share one label, but only of one kind: a bus that leaves near an
         # S-Bahn line has its own, where it leaves (Graz 32 and 78, user 2026-12-20).
         for q, n, dest in rapid_exits:
-            p, bus = Point(px((q.x, q.y))), n in ctx.buses
-            group = next((g for g in exits if g[2] == bus and g[0].distance(p) < 500 * S.PX_PER_M), None)
+            if ctx.spec.window and not frame.contains(Point(px((q.x, q.y)))):
+                continue
+            p, kind = Point(px((q.x, q.y))), "bus" if n in ctx.buses else "tram" if n in trams else "S"
+            group = next((g for g in exits if g[2] == kind and g[0].distance(p) < 500 * S.PX_PER_M), None)
             if group is None:
-                exits.append(group := (p, {}, bus))
+                exits.append(group := (p, {}, kind))
             group[1].setdefault(dest, set()).add(n)
         exit_boxes = []
         for at, rows_, _ in exits:

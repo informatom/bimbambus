@@ -15,16 +15,24 @@ from transit import settings as S
 
 
 class Tracks:
-    """OSM's tram tracks as a network that can only be used in the direction of travel."""
+    """OSM's tram tracks as a network that can only be used in the direction of travel. For the
+    O-Bus, the roads its routes run on (S.TRAM_LAYERS), where buses keep to one-way streets and
+    roundabouts, unless they may go both ways (oneway:bus or oneway:psv = no)."""
 
     def __init__(self, osm):
         self.edges, points, self.out = [], {}, {}
-        for w in load(osm, "tram_tracks"):
-            tags, ids = w["tags"], w["nodes"]
+        ways = [w for layer in S.TRAM_LAYERS if osm is None or (osm / f"{layer}.json").exists() for w in load(osm, layer)]
+        for w in {w.get("id", k): w for k, w in enumerate(ways)}.values():  # a way can be in two layers
+            tags, ids = w.get("tags", {}), w.get("nodes")
+            if not ids or not ("railway" in tags or tags.get("highway", "platform") != "platform"):
+                continue  # the route relations, their stops and platforms
             points.update(zip(ids, metres((q["lon"], q["lat"]) for q in w["geometry"])))
             preferred = tags.get("railway:preferred_direction")
-            one_way = tags.get("oneway") == "yes" or preferred in ("forward", "backward")
-            backward = one_way and tags.get("oneway") != "yes" and preferred == "backward"
+            one_way = (tags.get("oneway") in ("yes", "-1") or preferred in ("forward", "backward")
+                       or tags.get("junction") in ("roundabout", "circular"))
+            if "no" in (tags.get("oneway:bus"), tags.get("oneway:psv")):
+                one_way = False
+            backward = one_way and (tags.get("oneway") == "-1" or tags.get("oneway") != "yes" and preferred == "backward")
             for a, b in zip(ids, ids[1:]):
                 if a != b and not backward:
                     self.edges.append((a, b, tags))
@@ -60,7 +68,7 @@ class Tracks:
             for m in self.out.get(self.edges[k][1], ()):
                 if avoid and avoid(m):
                     continue
-                if m in done or self.edges[m][1] == self.edges[k][0] or turn(self.angle[m], self.angle[k]) > math.radians(70):
+                if m in done or self.edges[m][1] == self.edges[k][0] or turn(self.angle[m], self.angle[k]) > math.radians(S.LOOP_TURN):
                     continue
                 g = self.lines[m]
                 away = min(g.interpolate(0.5, normalized=True).distance(guide), 30) if guide else 0
@@ -125,6 +133,10 @@ def turning_loop(tracks, arrive, depart, s, t, tunnel=None):
         if third and first[0] + second[0] + third[0] < best:
             best = first[0] + second[0] + third[0]
             path_ = first[1] + second[1][1:] + third[1][1:]
+    # O-Buses also run on batteries (user, 2026-12-21), so where they turn may have no wires, and the
+    # way round along the wires can be a long detour (14 at Polizeidirektion: 2.4 km).
+    if path_ and sum(tracks.lines[k].length for k in path_) > way_in.length + way_out.length + LOOP_DETOUR:
+        path_ = None
     if path_:
         coords = [tracks.lines[path_[0]].coords[0]] + [tracks.lines[k].coords[1] for k in path_]
         raw = LineString(coords)
@@ -148,11 +160,12 @@ def turning_loop(tracks, arrive, depart, s, t, tunnel=None):
     return line, flags, True
 
 
-def tram_route(data, tracks, name):
+def tram_route(data, tracks, name, cut=None):
     """The main line, a line for each stretch where direction 1 takes another
     route, and the turning loops as (line, tunnel flags, follows OSM, end stop).
     Without tracks (buses), there are no loops. A bus line that runs one way only (Graz 48S) has
-    one direction, which then stands for both."""
+    one direction, which then stands for both. cut: cut_at_city()'s result, for a line that leaves the
+    city: no loop where it's cut."""
     dirs = data["directions"]
     d0, d1 = (dirs.get(d, dirs["0"])["line"] for d in ("0", "1"))
     ranges, loops = {"0": [0, d0.length], "1": [0, d1.length]}, []
@@ -160,7 +173,7 @@ def tram_route(data, tracks, name):
         if tracks is None:
             continue
         stop = dirs[x]["stops"][-1]["name"]
-        if stop == CUT.get(name):
+        if stop == CUT.get(name) or cut and cut[x][1]:
             continue
         s, t = split_point(arrive, depart) or (arrive.length, 0)
         loop = turning_loop(tracks, arrive, depart, s, t, name in LOOP_TUNNEL[stop] if stop in LOOP_TUNNEL else None)
@@ -225,6 +238,18 @@ def move_beside(line, metros, width=None, under=None, min_length=TRAM_BESIDE_MIN
             line = smooth([tuple(q) for q in displace(line, s, e, target).coords])
             moved.append(f"{round(s)}-{round(e)} m beside {name}")
     return line, moved
+
+
+def real_crossing(q, real, s_lines, limit=250):
+    """Where a tram or bus really crosses the S-Bahn, for a crossing q of the drawn lines: the crossing
+    of the real routes closest to q, with the S-Bahn line there, or (None, None) if none is within
+    limit. Drawn lines are moved beside each other, so q can be some way off."""
+    found = []
+    for v in s_lines.values():
+        x = real.intersection(v["real"])
+        found += [] if x.is_empty else [(c.centroid, v) for c in getattr(x, "geoms", [x])]
+    at, v = min(found, key=lambda c: q.distance(c[0]), default=(None, None))
+    return (at, v) if at is not None and at.distance(q) < limit else (None, None)
 
 
 def around_line(line, q, other, width):

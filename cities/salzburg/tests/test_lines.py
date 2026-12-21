@@ -12,7 +12,7 @@ from transit import settings as S
 from transit.labels import place_label, place_together
 from transit.metro import join_shared, shared_runs
 from transit.own import own_tracks
-from transit.trams import Tracks, attach, follow, move_beside, split_point, turning_loop
+from transit.trams import Tracks, attach, follow, move_beside, real_crossing, split_point, turning_loop
 
 
 def dense(*points, step=10):
@@ -151,6 +151,31 @@ class Attach(unittest.TestCase):
         new = attach(loop, line, ends_only=True)
         self.assertEqual(new.coords[0], (1000, 0))
         self.assertEqual(new.coords[-1], (1000, 0))
+
+
+class LongWayRound(unittest.TestCase):
+    def test_detour_is_not_the_loop(self):
+        """A way round of over LOOP_DETOUR isn't where the bus turns (O-Bus 14 at Polizeidirektion)."""
+        for side, follows in ((100, True), (600, False)):
+            ring = [(0, 0), (1000, 0), (1000 + side, 0), (1000 + side, 40), (1000, 40), (0, 40)]
+            elements = [{"tags": {"highway": "primary", "oneway": "yes"}, "nodes": list(range(6)),
+                         "geometry": [{"lon": x, "lat": y} for x, y in ring]}]
+            with mock.patch("transit.trams.load", lambda osm, name: elements), \
+                    mock.patch("transit.trams.metres", lambda points: [tuple(p) for p in points]), per_map(LOOP_TURN=120):
+                arrive, depart = LineString([(0, 0), (1000, 0)]), LineString([(1000, 40), (0, 40)])
+                loop = turning_loop(Tracks(None), arrive, depart, 1000, 0)
+            self.assertEqual(loop[2], follows, side)
+
+
+class RealCrossing(unittest.TestCase):
+    def test_closest_real_crossing(self):
+        """The levels count where the real routes cross, not where the moved lines do."""
+        rail = {"S3": {"real": LineString([(0, 0), (1000, 0)])}}
+        bus = LineString([(100, 50), (100, -50), (900, -50), (900, 50)])
+        at, v = real_crossing(Point(150, 5), bus, rail)
+        self.assertEqual((at.x, at.y), (100, 0))
+        self.assertIs(v, rail["S3"])
+        self.assertEqual(real_crossing(Point(500, 0), bus, rail), (None, None))
 
 
 def track_elements(loop_tags=None, levels=False):

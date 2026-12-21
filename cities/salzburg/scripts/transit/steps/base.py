@@ -13,7 +13,7 @@ from shapely.ops import linemerge, unary_union
 from transit import settings as S
 from transit.labels import font
 from transit.osm import all_buses, area, background_area, load, way
-from transit.page import district_numbers
+from transit.page import district_numbers, inset_panel, window_box
 from transit.settings import *  # noqa: F403
 
 
@@ -40,6 +40,8 @@ def setup(spec, osm):
     # Colours are chosen once the lines are on their own tracks (spread_colours).
     colored = {n: None for n in FINAL_TRAMS if n != "BB"} if spec.colored else {}
     page_mm, zoom, frame_scale = POSTERS[spec.poster] if poster else (None, 1, 1)
+    if spec.window:  # the page's shape doesn't matter: crop() cuts the window out
+        zoom *= spec.window[4]
     if colored:  # every line on its own track, so they're thinner
         S.TRAM_W, S.TRAM_CASING_W = OWN_W, OWN_CASING_W
     if poster:
@@ -82,6 +84,9 @@ def setup(spec, osm):
                 out.append("M" + pts + ("Z" if g.geom_type == "Polygon" else ""))
         return "".join(out)
 
+    whole = city
+    if spec.window:  # only the window's background, and a bit around it, so that its cut edge doesn't show
+        city = city.intersection(window_box(spec.window, S.PX_PER_M).buffer(100))
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" {paper} '
            f'viewBox="0 0 {width} {height}" font-family="\'{FONT}\', Ubuntu, sans-serif">',
            f'<rect width="100%" height="100%" fill="{OUTSIDE}"/>',
@@ -96,7 +101,7 @@ def setup(spec, osm):
     drawn = []
     for cls, w in ROADS:
         merged = unary_union(by_class.get(cls, [])).intersection(city)
-        parts = [g for g in getattr(merged, "geoms", [merged]) if g.geom_type == "LineString"]
+        parts = [g for g in getattr(merged, "geoms", [merged]) if g.geom_type == "LineString" and not g.is_empty]
         drawn.append((path(linemerge(MultiLineString(parts)).simplify(5 / zoom)), w))
     for d, w in drawn:
         svg.append(f'<path d="{d}" fill="none" stroke="#d9d4cc" stroke-width="{w + 1:.1f}"/>')
@@ -110,13 +115,14 @@ def setup(spec, osm):
         svg.append(f'<path d="{path(inner.simplify(5 / zoom))}" fill="none" stroke="{DISTRICT_COLOR}" '
                    f'stroke-width="{DISTRICT_W}" stroke-linejoin="round"/>')
     svg.append(f'<path d="{path(city.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/></g>')
+    city = whole
     numbers_at = len(svg)  # district numbers go here, under the lines, once these are drawn
     report = []
     return Context(spec=spec, osm=osm, buses=buses, city=city, color=color, colored=colored, data=data, districts=districts, frame_scale=frame_scale, height=height, mode=mode, names=names, numbers_at=numbers_at, page_mm=page_mm, path=path, poster=poster, px=px, rapid=rapid, sbahn=sbahn, svg=svg, tint=tint, trams=trams, width=width, report=report)
 
 
 
-def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
+def finish(ctx, page, tram_text, station_set, legend, metro, metro_names, insets=()):
     """District numbers, legend, scale bar and credits; writes the map and prints the report."""
     districts, svg, numbers_at, px, report, spec, frame_scale, sbahn, colored, width, height, trams, rapid, names, mode, poster, buses, page_mm = ctx.districts, ctx.svg, ctx.numbers_at, ctx.px, ctx.report, ctx.spec, ctx.frame_scale, ctx.sbahn, ctx.colored, ctx.width, ctx.height, ctx.trams, ctx.rapid, ctx.names, ctx.mode, ctx.poster, ctx.buses, ctx.page_mm
     reach, frame, ox, oy = page.reach, page.frame, page.ox, page.oy
@@ -129,6 +135,25 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names):
         svg.insert(numbers_at, district_numbers([(n, shapely.ops.transform(lambda x, y: px((x, y)), d)) for n, d in districts],
                                                 reach, taken + name_boxes + [v["label"][-1] for v in places.values() if "label" in v],
                                                 frame, report))
+    if spec.window:  # a part for another map: nothing around it
+        svg[0] = re.sub(r'width="[^"]*" height="[^"]*" viewBox="[^"]*"', f'width="{width}" height="{height}" '
+                        f'viewBox="{ox:.1f} {oy:.1f} {width} {height}"', svg[0])
+        svg[1] = f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{width}" height="{height}" fill="{OUTSIDE}"/>'
+        svg.append("</svg>")
+        Path(spec.out).write_text("\n".join(svg))
+        # In a file too: when it's built as a part of the big map, nobody sees what it prints.
+        text = "\n".join([f"{spec.out}: {width} x {height} px", *report, f"overlaps: {problems or 'none'}",
+                          f"labels close to another station: {close or 'none'}"])
+        Path(spec.out).with_suffix(".txt").write_text(text + "\n")
+        print(text)
+        return
+    for s, panel, shown in zip(insets, page.panels, page.shown):
+        key = Path(s.out).stem.split("-")[-1]
+        mark, svg_ = inset_panel(key, Path(s.out).read_text(), s.inset_title, s.window[4], panel, shown)
+        svg.insert(numbers_at, mark)
+        svg.append(svg_)
+        under = [g for g in reach if g.intersects(panel)]
+        report.append(f"cut-out {s.inset_title}: {'covers ' + str(len(under)) + ' lines or stops' if under else 'covers nothing'}")
     lf = frame_scale * spec.legend_scale
     enlarge = " ".join(([f"translate({ox:.1f},{page.legend_y:.1f})"] if spec.crop else []) + ([f"scale({lf:.4g})"] if lf != 1 else []))
     enlarge = f' transform="{enlarge}"' if enlarge else ""

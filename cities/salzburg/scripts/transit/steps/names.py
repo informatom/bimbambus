@@ -6,15 +6,112 @@ from types import SimpleNamespace
 import numpy as np
 import shapely.affinity
 from shapely.geometry import LineString, Point, box
-from shapely.ops import substring, unary_union
+from shapely.ops import nearest_points, substring, unary_union
 
 from transit import settings as S
 from transit.colours import oklab
 from transit.geometry import heading, overlap_sum, turn
-from transit.labels import font, place_label, place_together, split_name
+from transit.labels import font, place_label, place_together, split_name, with_ranges
 from transit.osm import bus_order, line_order, metres
 from transit.trams import crossing_stops
 from transit.settings import *  # noqa: F403
+
+
+def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report):
+    """The numbers that had no room on their stretch, as horizontal labels beside it, with intervals
+    (see HINT_LABEL_MIN). Placed last, in the room that's left, so that no name moves for them; rather
+    none than one that covers something. homeless: (lines, stretch in px, which of them run one way
+    here and whether along it, colour, line width); on_line: (lines, shape) of the numbers on the lines;
+    blocked: names, dots and numbers so far. shown: the parts of the map that a cut-out shows larger: their
+    labels are only on the cut-out (user, 2026-12-21). Returns SVG elements."""
+    f, h = font(S.TRAM_NUMBER_SIZE, True), S.TRAM_NUMBER_SIZE
+    space = f.getlength(" ") / 10 * 1.5
+    blocked = list(blocked)
+    out, done, without = [], list(on_line), []
+    for on, edge, forward, fill, width in sorted(homeless, key=lambda v: -v[1].length):
+        name_, long_ = " ".join(on), edge.length / S.PX_PER_M
+        if any(v.contains(edge.interpolate(0.5, normalized=True)) for v in shown):
+            continue
+        if long_ < HINT_LABEL_MIN or any(o == on and g.distance(edge) < HINT_LABEL_AGAIN * S.PX_PER_M for o, g in done):
+            continue
+        # Lines with the same direction next to each other form a group, which can have intervals.
+        groups_ = []
+        for m in on:
+            if groups_ and groups_[-1][0] == forward.get(m):
+                groups_[-1][1].append(m)
+            else:
+                groups_.append((forward.get(m), [m]))
+        tokens = []
+        for way, ms in groups_:
+            for t in with_ranges(ms):
+                tokens += [t] if way is None or len(groups_) == 1 else [t, way]
+            if way is not None and len(groups_) == 1:  # all one way: one triangle
+                tokens.append(way)
+        a, b = edge.coords[0], edge.coords[-1]
+        angle = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        c, s = abs(math.cos(math.radians(angle))), abs(math.sin(math.radians(angle)))
+        sizes = [max(14 * c, 9 * s) if isinstance(t, bool) else f.getlength(t) / 10 for t in tokens]
+        for_all = len(groups_) == 1 and len(on) > 1  # one arrow for all of them, with a space (HINT_ARROW_GAP)
+        after = [0 if i == len(tokens) - 1 else space if not isinstance(tokens[i + 1], bool)
+                 else 2 * space if for_all else HINT_ARROW_GAP for i in range(len(tokens))]
+        w = sum(sizes) + sum(after)
+        near = edge.buffer(HINT_LABEL_GAPS[-1] + w + h)
+        own = edge.buffer(width / 2 + 1.5)
+        routes_ = all_routes.intersection(near)
+        others = routes_.difference(own)
+        near_taken = [o for o in blocked if o.intersects(near)]
+        best = None
+        for at in np.linspace(0.1, 0.9, max(3, min(15, int(edge.length // 6)))):
+            p = edge.interpolate(at, normalized=True)
+            for gap in HINT_LABEL_GAPS:
+                if best is not None and best[0] < gap:  # further away only gets worse
+                    break
+                for k in range(24):
+                    c, s = math.cos(k * math.pi / 12), math.sin(k * math.pi / 12)
+                    r = gap + width / 2
+                    x = p.x + r * c + w / 2 * max(-1, min(1, 1.5 * c))
+                    y = p.y + r * s + h / 2 * max(-1, min(1, 1.5 * s))
+                    shape = box(x - w / 2 - 1, y - h * 0.42, x + w / 2 + 1, y + h * 0.42)
+                    covers = (shape.intersection(routes_).area + sum(shape.intersection(o).area for o in near_taken)
+                              + shape.difference(frame).area)
+                    if covers > HINT_ON_NUMBERS / 2:
+                        continue
+                    cost = gap + 2 * covers + 6 * abs(at - 0.5)
+                    # Not so close to a name that it seems to belong to it
+                    cost += 2 * max(0, 8 - min((shape.distance(o) for o in near_taken), default=8))
+                    q = nearest_points(shape, p)[0]
+                    leader = LineString([p, q])
+                    leader = substring(leader, min(width / 2, leader.length), leader.length)  # from the line's edge
+                    if gap >= HINT_LEADER:  # the thin line must not lead across anything else
+                        cost += 5 + 8 * leader.intersection(others).length
+                        cost += 4 * sum(leader.intersection(o).length for o in near_taken)
+                    else:  # without it, no other stretch may be as close
+                        cost += 8 * max(0, shape.distance(edge) + 4 - shape.distance(others))
+                    if best is None or cost < best[0]:
+                        best = (cost, x, y, shape, leader if gap >= HINT_LEADER else None)
+        if best is None or best[0] > 120:
+            without.append(f"{name_} ({long_:.0f} m" + (f", best {best[0]:.0f})" if best else ")"))
+            continue
+        cost, x, y, shape, leader = best
+        blocked.append(shape)
+        done.append((on, edge))
+        if leader is not None:
+            blocked.append(leader.buffer(1.5))
+            d = "M{:.1f},{:.1f}L{:.1f},{:.1f}".format(*leader.coords[0], *leader.coords[1])
+            out.append(f'<path d="{d}" fill="none" stroke-width="3.6"/><path d="{d}" fill="none" '
+                       f'stroke="{fill}" stroke-width="1.4"/>')
+        items_, left = [], x - w / 2
+        for t, size_, after_ in zip(tokens, sizes, after):
+            if isinstance(t, bool):  # where the line goes: with a shaft, as a turned triangle doesn't show it
+                items_.append(f'<path transform="translate({left + size_ / 2:.1f},{y:.1f}) rotate({angle + (0 if t else 180):.1f})" '
+                              f'd="M-7 -1.2H0V-4.5L7 0L0 4.5V1.2H-7Z"/>')
+            else:
+                items_.append(f'<text x="{left:.1f}" y="{y + 0.36 * h:.1f}">{t}</text>')
+            left += size_ + after_
+        out.append(f'<g font-size="{h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
+        report.append(f"  label beside the stretch: {name_} ({long_:.0f} m) at {x:.0f}, {y:.0f} px, cost {cost:.0f}")
+    report.append(f"stretches without numbers, though long enough: {without or 'none'}")
+    return out
 
 
 def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn, metro, rail_net):
@@ -44,11 +141,17 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
         all_routes = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(S.TRAM_CASING_W / 2 + 1)
                                             for _, g in all_pieces])
         metro_markers = [v["marker"] for v in places.values()]
+        homeless, on_line = [], []  # numbers with no room on their stretch, and those with room (for segment_labels)
+
         def line_hints():
             """Line numbers along the lines, next to junctions where one could take a wrong turn (see
             HINT_NEAR). Placed before all names, so that the names avoid them. Returns SVG elements."""
             hint_font, hint_h = font(S.TRAM_NUMBER_SIZE, True), S.TRAM_NUMBER_SIZE
             gap = hint_font.getlength(HINT_GAP) / 10
+            # On an enlarged part, lines run together as far apart in metres as on its big map (Salzburg,
+            # line 1 at Rathaus, a few metres beside 8 and 10), but at most a line's width: further, they show as two.
+            larger = spec.window[4] if spec.window else 1
+            together, min_run = min(HINT_TOGETHER * larger, S.TRAM_CASING_W) if spec.window else HINT_TOGETHER, HINT_MIN_RUN * larger
             near_px, end_px = HINT_NEAR * S.PX_PER_M, HINT_END * S.PX_PER_M
 
             # Everything drawn, in short pieces, to find what numbers would cover.
@@ -93,9 +196,15 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 for n, pieces in lines_.items():
                     g = unary_union([LineString([px(c) for c in d.coords]) for _, d in pieces])
                     for part in getattr(g, "geoms", [g]):
-                        if part.geom_type == "LineString" and part.length > 0:
+                        if part.geom_type == "LineString" and part.length > 0 and spec.window is None:
                             names_.append(n)
                             parts_.append(part)
+                        elif part.geom_type == "LineString":  # only what the window shows
+                            inside = part.intersection(frame)
+                            for p in getattr(inside, "geoms", [inside]):
+                                if p.geom_type == "LineString" and p.length > 0:
+                                    names_.append(n)
+                                    parts_.append(p)
                 if not parts_:
                     continue
                 tree = shapely.STRtree(parts_)
@@ -125,7 +234,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 junctions, walks = list(own), []
                 for n, part in zip(names_, parts_):
                     steps = np.arange(0, part.length, 2.0)
-                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=HINT_TOGETHER)
+                    pi, gi = tree.query(shapely.line_interpolate_point(part, steps), predicate="dwithin", distance=together)
                     sets_ = [set() for _ in steps]
                     for i, j in zip(pi, gi):
                         sets_[i].add(names_[j])
@@ -135,7 +244,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                             runs[-1][2] = t
                         else:
                             runs.append([on, t, t])
-                    runs = [r for r in runs if r[2] - r[1] >= HINT_MIN_RUN]
+                    runs = [r for r in runs if r[2] - r[1] >= min_run]
                     cuts = sorted(part.project(own[k]) for k in own_tree.query(part, predicate="dwithin", distance=2))
                     split_ = []
                     for on, a, b in runs:  # stretches end where the directions split, meet or cross
@@ -155,7 +264,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 junction_tree = shapely.STRtree(junctions)
 
                 def at_junction(q):
-                    return len(junction_tree.query(q, predicate="dwithin", distance=10)) > 0
+                    return len(junction_tree.query(q, predicate="dwithin", distance=10 * larger)) > 0
 
                 todo = []
                 for n, part, runs in walks:
@@ -182,7 +291,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                         ways = [LineString([px(c) for c in v["line"].coords]) for v in data_[m]["directions"].values()]
                         ways = [g for g in ways if all(g.distance(q) < HINT_ONE_WAY * S.PX_PER_M for q in samples)]
                         if len(ways) == 1:
-                            forward[m] = ways[0].project(samples[0]) < ways[0].project(samples[-1])
+                            forward[m] = bool(ways[0].project(samples[0]) < ways[0].project(samples[-1]))
 
                     def hint_tokens(along):
                         """Numbers and triangles in reading order; along: the text reads the way the stretch runs."""
@@ -191,12 +300,20 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                         return [v for m in on for v in ([m] if m not in forward
                                                         else [m, "▶"] if forward[m] == along else ["◀", m])]
 
+                    for_all = len(on) > 1 and len(forward) == len(on) and len(set(forward.values())) == 1
+
+                    def gap_after(tokens, i):  # a triangle for one line only stands right beside its number
+                        if i == len(tokens) - 1:
+                            return 0
+                        return HINT_ARROW_GAP if not for_all and (tokens[i + 1] == "▶" or tokens[i] == "◀") else gap
+
                     tokens = hint_tokens(True)
                     sizes = [HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10 for t in tokens]
-                    w = sum(sizes) + gap * (len(tokens) - 1) + 4
+                    w = sum(sizes) + sum(gap_after(tokens, i) for i in range(len(tokens))) + 4
                     label_ = " ".join(on)
                     if hi - lo < w + 8:
-                        no_room.append((label_, "short", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
+                        no_room.append((label_, f"short (needs {(w + 8) / S.PX_PER_M:.0f} m)", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
+                        homeless.append((on, substring(edge, lo, hi), forward, fill, width))
                         continue
                     best = None
                     for lo_, hi_ in [(lo, hi)] + ([wider] if wider and wider != (lo, hi) else []):
@@ -209,10 +326,11 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                             a, b = edge.interpolate(s0), edge.interpolate(s1)
                             along = -90 <= math.degrees(math.atan2(b.y - a.y, b.x - a.x)) <= 90  # reads the way the stretch runs
                             laid, k = [], 0.0
-                            for t in hint_tokens(along):
+                            tokens = hint_tokens(along)
+                            for i, t in enumerate(tokens):
                                 size_ = HINT_ARROW[0] if t in "▶◀" else hint_font.getlength(t) / 10
                                 m0, m1 = (s0 + k, s0 + k + size_) if along else (s1 - k - size_, s1 - k)
-                                k += size_ + gap
+                                k += size_ + gap_after(tokens, i)
                                 p0, p1 = edge.interpolate(m0), edge.interpolate(m1)
                                 if shapely.distance(LineString([p0, p1]), shapely.points(substring(edge, m0, m1).coords)).max() > HINT_BEND:
                                     break
@@ -242,11 +360,13 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                                     best = (cost, laid, shape, on_numbers)
                     if best is None:
                         no_room.append((label_, "curved", edge.length, hi - lo, edge.interpolate((lo + hi) / 2)))
+                        homeless.append((on, substring(edge, lo, hi), forward, fill, width))
                         continue
                     cost, laid, shape, on_numbers = best
                     if on_numbers > 0:
                         on_other.append(f"{label_} ({on_numbers:.0f} px²)")
                     taken.append(shape)
+                    on_line.append((on, shape))
                     for cell in cells(shape):
                         grid.setdefault(cell, []).append(shape)
                     placed_n += 1
@@ -465,6 +585,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                     clusters.append((s, [q]))
                 else:
                     group.append(q)
+            if spec.window:  # stops outside aren't named, only kept clear of
+                clusters = [(s, inside) for s, c in clusters if (inside := [q for q in c if frame.contains(q)])]
             items, at_station, at_bus_end = [], set(), set()
             for s, c in clusters:
                 parts = name_parts(s)
@@ -501,7 +623,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                         bus_items.append((s, c))
                 items += bus_items
             placed = place_together(items, S.TRAM_NAME_SIZE, all_routes, taken + [legend_box],
-                                    all_dots + [(s, v["marker"]) for s, v in places.items()] + bus_dots, frame)
+                                    all_dots + [(s, v["marker"]) for s, v in places.items()] + bus_dots, frame, spec.names_below)
             named, covered, unclear = [s for s, _ in items], [], []
             name_boxes = [b for *_, b, _ in placed]
             every_dot = all_dots + bus_dots
@@ -514,6 +636,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                             default=(math.inf, ""))
                 if other[0] < own + 1:
                     unclear.append(f"{s} ({own:.0f} px, {other[1]} {other[0]:.0f} px)")
+            if homeless:
+                hint_labels += segment_labels(homeless, on_line, taken + name_boxes + [legend_box], all_routes, frame, page.shown, report)
             report.append(f"names closer to another stop: {unclear or 'none'}")
             for s, anchor, ax, top, text, b, over in placed:
                 if over > 2:

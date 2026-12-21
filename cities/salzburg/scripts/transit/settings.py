@@ -48,6 +48,7 @@ NUMBERS_LEFT = {}        # (page, stop): {lines: "below" or "above" the stop's d
 NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
 LOOP_CLOSE, LOOP_SIDE = 10, 60  # m: directions this close for this long count as side by side
 LOOP_MAX = 1500          # m, how far from an end to look for that
+LOOP_DETOUR = 500        # m, a way round this much longer than the ways to and from the stops isn't the real one
 LOOP_STEP, LOOP_SMOOTH = 4, 4  # m, finer than for lines, because loops are small
 TRAM_BRANCH_MIN = 150    # m, ... if that goes on for at least this long
 BUS_BRANCH_GAP = 60      # m, a bus's other direction that comes this close to the main line for a shorter stretch only crosses it
@@ -126,6 +127,15 @@ HINT_BEND = 3            # px, the line may curve this far from straight under o
 HINT_GAP = "\u00a0\u00a0"  # between the numbers, where the line shows (user: "the line is it"); no-break, so SVG keeps both
 HINT_ONE_WAY = 25        # m, a direction runs along a stretch if its shape is this close
 HINT_ARROW = (8, 9)      # px, width and height of the triangle that shows a one-way line (user: ▶ ◀, the line is its pole)
+# Numbers with no room on their stretch go beside it, as a horizontal label with intervals (user, 2026-12-21,
+# Salzburg: "allow a hint to become a label for a segment"; not smaller gaps between numbers on the line).
+HINT_LABEL_MIN = 40      # m, shorter stretches get none
+HINT_LABEL_AGAIN = 150   # m, nor do stretches this close to the same numbers
+HINT_LABEL_GAPS = (3, 6, 10, 15, 21, 28, 36, 46, 58)  # px from the stretch; from HINT_LEADER on with a thin line to it
+HINT_LEADER = 6
+# An arrow right behind a number (or an interval) is only for that one: "1 3↙". With a space, it's for all of
+# them: "1 3 ↙" (user, 2026-12-21, who read it that way; until then each arrow had a space).
+HINT_ARROW_GAP = 2       # px between a number and its own arrow
 HINT_MIN_RUN = 12        # px, shorter changes of the lines on a path are where lines cross
 HINT_TOGETHER = 2.5      # px, lines this close run together: less than a line width apart, they look like one (1.5 until 2026-12-20, when 1 and 6 16 split for 28 px before Köflacher Gasse in Graz)
 NAME_ROUNDS, NAME_SEEDS = 400, (1, 2, 3)  # rounds of looking for the best combination, once per seed
@@ -186,6 +196,11 @@ S_STRIPED = {"S45"}      # S-Bahn lines in S_COLOR that are striped where they s
 S_OUTSIDE = set()        # S-Bahn stations outside the city limits that are drawn anyway (less than 500 m outside)
 FULL_NAMES = set()       # station names that keep the city's name in front
 DISTRICT_NUMBERS = {}    # district name -> number, where OSM has no ref (Vienna's districts have one)
+TRAM_WORD = "Straßenbahn"  # what the trams are called in the title and the legend
+TRAM_LAYERS = ("tram_tracks",)  # the OSM layers with the ways that the trams run on (Tracks)
+LOOP_TURN = 70           # degrees, the sharpest turn on the tracks
+LEVEL_S_TOP = False      # at level crossings with trams, the S-Bahn is on top
+TRAM_EXIT = {}           # tram lines cut at the city limits, like the S-Bahn (line: destination)
 TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
@@ -205,13 +220,20 @@ CITIES = {
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 21. 12. 2026"],
         # O-Bus: drawn like trams, in the red of Vienna's trams (user, 2026-12-21).
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
+        TRAM_WORD="O-Bus", TRAM_LAYERS=("obus_routes", "obus_wires"),
+        # Grödig is 3 km outside the limits; 1, 2, 4 and 10 end less than 500 m outside and are drawn whole.
+        TRAM_EXIT={"5": "Grödig"},
+        LOOP_TURN=120,  # the O-Bus turns at street corners
+        LEVEL_S_TOP=True,  # user, 2026-12-21 (6 and S1 in Itzling), as for Graz's buses
         LEGEND_TRAM_NUMBERS=("4", ("7", "8"), "2"), OSM_ONLY=True,
         DISTRICT_NUMBERS={},  # OSM has 27 districts without numbers
     ),
 }
 CITY_SETTINGS = ('CITY_NAME', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
                  'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
-                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES')
+                 'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES',
+                 'TRAM_WORD', 'TRAM_LAYERS', 'TRAM_EXIT', 'LEVEL_S_TOP',
+                 'LOOP_TURN')
 PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE',
            'TRAM_NUMBER_SIZE', 'TRAM_W', 'TRAM_CASING_W') + CITY_SETTINGS
 __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLEAR', 'OTHER_COST',
@@ -219,7 +241,7 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'PARALLEL_GAP', 'BESIDE', 'BESIDE_MIN', 'ON_TOP', 'LABEL_LEFT', 'POSTER_LEFT_SIDE',
 'POSTER_LABEL_AT', 'POSTER_BREAKS', 'TRAM_STOP_R', 'TRAM_END_R',
 'TRAM_APART', 'BB_COLOR', 'BB_CASING', 'BB_DASH', 'CUT', 'CUT_LABEL', 'STOP_ALIAS', 'LOOP_TUNNEL',
-'NUMBERS_LEFT', 'NUMBERS_LEFT_R', 'LOOP_CLOSE', 'LOOP_SIDE', 'LOOP_MAX',
+'NUMBERS_LEFT', 'NUMBERS_LEFT_R', 'LOOP_CLOSE', 'LOOP_SIDE', 'LOOP_MAX', 'LOOP_DETOUR',
 'LOOP_STEP', 'LOOP_SMOOTH', 'TRAM_BRANCH_MIN', 'BUS_BRANCH_GAP', 'TRAM_BESIDE_MIN',
 'TRAM_SHARED_MIN', 'OWN_W', 'OWN_CASING_W', 'OWN_EPS', 'OWN_MIN', 'OWN_KEEP', 'OWN_LOOK', 'OWN_END',
 'OWN_SMOOTH', 'OWN_NEXT_MIN', 'OWN_TWICE', 'TRAM_TUNNEL_MATCH', 'BUS_COLOR', 'BUS_CASING', 'BUS_W',
@@ -228,7 +250,7 @@ __all__ = ['MARGIN', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLE
 'TRAM_NAME_LINES', 'SAME_STATION', 'FINAL_TRAMS', 'POSTER_TRAM_SIZES', 'ROW_NUMBERS', 'POSTERS',
 'NAME_GAPS', 'NAME_CLEAR', 'NAME_CLOSER', 'NAME_WRONG_STOP', 'NAME_SPACE', 'NAME_CLUSTER',
 'NAME_KEEP', 'HINT_NEAR', 'HINT_END', 'HINT_BUS_CROSSINGS', 'HINT_TURN', 'HINT_BEND', 'HINT_ON_NUMBERS',
-'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'HINT_TOGETHER', 'NAME_ROUNDS', 'NAME_SEEDS',
+'HINT_GAP', 'HINT_ONE_WAY', 'HINT_ARROW', 'HINT_MIN_RUN', 'HINT_LABEL_MIN', 'HINT_LABEL_AGAIN', 'HINT_LABEL_GAPS', 'HINT_LEADER', 'HINT_ARROW_GAP', 'HINT_TOGETHER', 'NAME_ROUNDS', 'NAME_SEEDS',
 'S_BLUE', 'S_PINK', 'S_GREEN', 'S_APART', 'S_OUTSIDE_MIN', 'S_SHARED', 'S_SHARED_MIN',
 'S_SHARED_BLUE', 'S_BLUE_BRIDGE', 'S_BLUE_FADE', 'STAMM_MIN',
 'S_SAME', 'RAPID_CHECK', 'BB_STOP_R', 'RAPID_BB_W',

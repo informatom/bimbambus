@@ -165,15 +165,32 @@ def load_sbahn(n, city):
     return {"line": line, "flags": flags, "stops": sorted(stops), "exits": exits, "pieces": pieces}
 
 
+def runs_inside(line, city):
+    """Where the line runs inside the city, as (start, end) along it. Segment by segment, as
+    shapely's intersection splits a line where it comes back on itself (O-Bus 5 turns into
+    Birkensiedlung and out again on the same road, 2026-12-21)."""
+    runs, at, xy = [], 0.0, list(line.coords)
+    for p, q in zip(xy, xy[1:]):
+        seg = LineString([p, q])
+        inside = seg.intersection(city)
+        for g in getattr(inside, "geoms", [inside]):
+            if g.geom_type != "LineString" or not g.length:
+                continue
+            a, b = sorted(at + seg.project(Point(g.coords[k])) for k in (0, -1))
+            if runs and a - runs[-1][1] < 0.1:
+                runs[-1][1] = b
+            else:
+                runs.append([a, b])
+        at += seg.length
+    return [tuple(r) for r in runs]
+
+
 def cut_at_city(data, city):
     """Cut each direction of a line where it leaves the city, keeping its longest piece
     inside and the stops there. Returns, per direction, whether its start and end were cut."""
     cut = {}
     for d, v in data["directions"].items():
-        inside = v["line"].intersection(city)
-        piece = max((g for g in getattr(inside, "geoms", [inside]) if g.geom_type == "LineString"),
-                    key=lambda g: g.length)
-        a, b = v["line"].project(Point(piece.coords[0])), v["line"].project(Point(piece.coords[-1]))
+        a, b = max(runs_inside(v["line"], city), key=lambda r: r[1] - r[0])
         cut[d] = (a > 1, b < v["line"].length - 1)
         v["line"] = substring(v["line"], a, b)
         v["stops"] = [s for s in v["stops"] if city.contains(Point(metres([(s["lon"], s["lat"])])[0]))]

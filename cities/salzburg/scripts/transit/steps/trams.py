@@ -8,9 +8,9 @@ from shapely.ops import substring, unary_union
 
 from transit import settings as S
 from transit.colours import darker, lighter
-from transit.osm import line_order, load, load_tram, track_level, way
+from transit.osm import cut_at_city, line_order, load, load_tram, track_level, way
 from transit.own import own_tracks, spread_colours
-from transit.trams import around_line, attach, follow, in_parts, move_beside, Tracks, tram_route, tram_stops
+from transit.trams import around_line, attach, follow, in_parts, move_beside, real_crossing, Tracks, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
 
 
@@ -51,19 +51,22 @@ def tram_routes(ctx, metro, rail_net):
         # The S-Bahn: trams are above it, unless OSM says it's higher. Lines on one
         # path are checked once.
         for m, v in s_lines.items():
-            for _, g in pieces:
+            for real_g, g in pieces:
                 x = g.intersection(v["drawn"])
                 for q in [] if x.is_empty else [c.centroid for c in getattr(x, "geoms", [x])]:
                     key = (n, round(q.x / 30), round(q.y / 30))
                     if key in seen:
                         continue
                     seen.add(key)
-                    xy = np.array(v["drawn"].coords)
-                    high = v["flags"][int(np.argmin(np.hypot(*(xy - [q.x, q.y]).T)))][1]
-                    low = track_level(rails.edges[int(rails.tree.nearest(q))][2])
+                    # The levels where the real routes cross (O-Bus 7 under S3 at Aigner Straße, 2026-12-21)
+                    at, vr = real_crossing(q, real_g, s_lines)
+                    at, xy, flags = (at, vr["real"].coords, vr["flags"]) if at is not None else (q, v["drawn"].coords, v["flags"])
+                    high = flags[int(np.argmin(np.hypot(*(np.array(xy) - [at.x, at.y]).T)))][1]
+                    low = track_level(rails.edges[int(rails.tree.nearest(at))][2])
                     near = min(v["stops"], key=lambda s: abs(s[0] - v["real"].project(q)), default=(0, "?"))[1]
                     user = TRAM_CROSSING.get((n, m, near))
-                    if user == "S" if user else high > low:
+                    level = high == low and S.LEVEL_S_TOP  # a level crossing
+                    if user == "S" if user else high > low or level:
                         pos = v["drawn"].project(q)
                         a = b = pos
                         clear = ((CASING_W + S.TRAM_CASING_W) / 2 + 1) / S.PX_PER_M
@@ -75,6 +78,7 @@ def tram_routes(ctx, metro, rail_net):
                     where = (f"{'tram' if user == 'tram' else m} above (user; OSM: {m} {high}, tram {low}; at %.0f, %.0f px)" % px((q.x, q.y)) if user else
                              f"{m} higher ({high} over {low}), drawn above" if high > low else
                              f"tram higher ({low} over {high}), tram above" if low > high else
+                             f"same level ({low}), {m} above" if level else
                              f"SAME LEVEL ({low}), tram above")
                     report.append(f"  crossing: {n} and {m} near {near}: {where}")
 
@@ -84,7 +88,8 @@ def tram_routes(ctx, metro, rail_net):
         rails = Tracks(osm)
     for n in trams:
         before = [(piece, flags is None) for m in tram_lines for piece, flags in zip(tram_lines[m], tram_flags[m])]
-        line, branches, loops = tram_route(tram_data[n], rails, n)
+        cut = cut_at_city(tram_data[n], ctx.city) if n in S.TRAM_EXIT else None
+        line, branches, loops = tram_route(tram_data[n], rails, n, cut)
         drawn, moved = move_beside(line, {**lines, **{m: v["drawn"] for m, v in s_lines.items()}})
         # Loops follow single tracks, so they have to be closer to count as the same track.
         main_piece = follow((line, drawn), [(q, TRAM_APART if is_line else 8) for q, is_line in before])
@@ -103,7 +108,13 @@ def tram_routes(ctx, metro, rail_net):
         tram_lines[n], tram_flags[n] = pieces, flags
         for d in ("0", "1"):
             names_d = [s["name"] for s in tram_data[n]["directions"][d]["stops"]]
-            for s in (names_d[0], names_d[-1]):
+            for k, s in enumerate((names_d[0], names_d[-1])):
+                if cut and cut[d][k]:  # it goes on, so that's no end
+                    if d == "0":
+                        tip = Point(tram_data[n]["directions"][d]["line"].coords[-k])
+                        ctx.color[n] = S.TRAM_COLOR
+                        rail_net.rapid_exits.append((main_piece[1].interpolate(main_piece[1].project(tip)), n, S.TRAM_EXIT[n]))
+                    continue
                 if n not in tram_ends.setdefault(s, []):
                     tram_ends[s].append(n)
         # Stops on track shared with an earlier line use its marker.
@@ -264,4 +275,5 @@ def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
                 svg.append(f'<path d="{d}" stroke="#333" stroke-width="{2 * r + 1.2}" stroke-linecap="round"/>'
                            f'<path d="{d}" stroke="#fff" stroke-width="{2 * r - 1.2}" stroke-linecap="round"/>')
         svg.append("</g>")
-    return SimpleNamespace(all_pieces=all_pieces, bb_tint=bb_tint, tram_tint=tram_tint)
+    tunnels = bool(trams) and any(t for v in parts.values() for q in v for _, t in q)  # for the legend
+    return SimpleNamespace(all_pieces=all_pieces, bb_tint=bb_tint, tram_tint=tram_tint, tunnels=tunnels)

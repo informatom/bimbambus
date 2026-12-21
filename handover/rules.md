@@ -127,6 +127,13 @@ The shared-ends rule (commit `19c9c41`: line numbers where lines end together bu
 |---|---|---|
 | A station outside the limits that's drawn anyway: Salzburg Süd, 101 m outside (`S_OUTSIDE`; place) | user, 2026-12-21 | `CITIES["salzburg"]`, `load_sbahn()` in `transit/osm.py` |
 | Its name keeps the city's name in front (`FULL_NAMES`; place) | Claude, 2026-12-21 | `CITIES["salzburg"]`, `transit/steps/metro.py` |
+| Trolley buses are drawn like trams, but may turn at street corners (`LOOP_TURN` 120° instead of 70°); a turning loop with a detour of over 500 m is a simple turn at the stop (`LOOP_DETOUR`) | user (like trams) and Claude, 2026-12-21 | `transit/trams.py` |
+| At level crossings, the S-Bahn is on top (`LEVEL_S_TOP`) | user, 2026-12-21 | `transit/steps/trams.py` |
+| A tram line that goes far outside is cut at the limits, with its destination (`TRAM_EXIT`; 5 to Grödig; place) | Claude, 2026-12-21 | `CITIES["salzburg"]`, `transit/steps/trams.py` |
+| Line numbers with no room on their stretch become a horizontal label beside it, with intervals ("1–4 6"; never over a missing number) | user, 2026-12-21 | `segment_labels()` in `transit/steps/names.py`, `with_ranges()` |
+| An arrow right behind a number is only for that line; with a space, for all of them (`HINT_ARROW_GAP`) | user, 2026-12-21 | `transit/steps/names.py`, `transit/page.py` |
+| The most crowded places as enlarged cut-outs above the legend (`Spec.insets`), if the page has an empty corner; the labels above only on them there | user, 2026-12-21 | `scripts/build_map.py`, `transit/page.py` |
+| A stop's name forced south of its stop (`Spec.names_below`; Ferdinand-Hanusch-Platz on the cut-out; place) | user, 2026-12-21 | `scripts/build_map.py` |
 | S3's relation pair to Saalfelden (`MAIN`; place) | user, 2026-12-21 | `extract_sbahn.py` |
 | The legend at the bottom left, where the lines leave room there (`Spec.legend_low`) | user, 2026-12-21 | `crop_page()`, `legend_top()` in `transit/page.py` |
 | The S-Bahn map on A4 portrait, the page in the paper's shape without a poster's rules (`Spec.paper`) | user, 2026-12-21 | `build_map.py`, `transit/steps/base.py` |

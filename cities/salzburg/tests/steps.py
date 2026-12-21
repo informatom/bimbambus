@@ -28,7 +28,7 @@ import shapely  # noqa: E402
 
 OSM = "assets/osm/salzburg-2026-12-21"
 # The maps test_steps.py checks: all approved ones that build quickly.
-QUICK = ["s-salzburg-a4"]  # about 2 s
+QUICK = ["s-salzburg-a4", "s-obus-salzburg-a2"]  # about 2 s and 17 s
 DATA = ROOT / "tests" / "data"
 
 

@@ -18,6 +18,20 @@ def font(size, bold):
     return f
 
 
+def with_ranges(numbers):
+    """Line numbers with three or more in a row as an interval (user, 2026-12-21): 1 2 3 4 6 -> 1–4 6.
+    Only if no number is missing: 12 14 stays. Names such as 13A stay too."""
+    out, k = [], 0
+    while k < len(numbers):
+        j = k
+        while j + 1 < len(numbers) and numbers[j].isdigit() and numbers[j + 1].isdigit() \
+                and int(numbers[j + 1]) == int(numbers[j]) + 1:
+            j += 1
+        out += [f"{numbers[k]}–{numbers[j]}"] if j - k >= 2 else numbers[k:j + 1]
+        k = j + 1
+    return out
+
+
 def abbreviate(name):
     name = name.replace("straße", "str.").replace("Straße", "Str.")
     if S.SHORT_GASSE:
@@ -104,7 +118,7 @@ def tram_text(name):
     return options or [[s]]
 
 
-def place_together(items, size, routes, fixed, dots, frame):
+def place_together(items, size, routes, fixed, dots, frame, below=()):
     """Choose positions for many names at once.
 
     items: (name, [its dots]); fixed: shapes to keep free; dots: (name, point)
@@ -113,6 +127,7 @@ def place_together(items, size, routes, fixed, dots, frame):
     and being close to another stop. Starting with a lot of randomness and
     ending with none, each name in turn moves to a cheap position. This is done
     once per seed, and the best result is kept. It's always the same.
+    below: names that only go south of their stop.
     Returns (name, anchor, x, top, lines, box, overlap with names and fixed shapes) per item.
     """
     f = font(size, False)
@@ -137,6 +152,8 @@ def place_together(items, size, routes, fixed, dots, frame):
                     for v in (0.8, 0.2, 1, 0):  # shifted up and down, on both sides
                         spots += [("start", q.x + g, q.y - h * v), ("end", q.x - g, q.y - h * v)]
                     for j, (anchor, ax, top) in enumerate(spots):
+                        if name in below and top < q.y:
+                            continue
                         left = {"start": ax, "end": ax - w, "middle": ax - w / 2}[anchor]
                         # Slightly prefer few lines of text, then positions close to the dot
                         # and earlier in the list.

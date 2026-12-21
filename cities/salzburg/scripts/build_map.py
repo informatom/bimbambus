@@ -13,8 +13,9 @@ helpers and the settings are in transit/ (settings.py, osm.py, metro.py, trams.p
 
 Needs work/lines/<line>.json from extract_sbahn.py.
 """
+import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # transit/ (python3 -I leaves the script's folder out)
@@ -49,6 +50,11 @@ class Spec:
     legend_scale: float = 1  # the legend only, on top of frame_scale (Graz on A4: smaller, user 2026-12-19)
     legend_low: bool = False  # the legend at the bottom left instead of the top left
     paper_down: bool = False  # a taller page grows down, not up, beyond what the legend needs (see crop_page)
+    window: tuple = None     # only a part of the city, to put into another map: (lon, lat of its middle, width and
+                             # height in px, how many times larger than on that map); no legend, scale bar or credits
+    inset_title: str = ""    # its title there
+    insets: tuple = ()       # maps in MAPS with a window, shown in panels side by side above the legend (inset_panel)
+    names_below: tuple = ()  # stops whose names only go south of them, to leave room north of them
     out: str = None         # None for a test map in work/
 
 
@@ -57,7 +63,21 @@ MAPS = {
     # taller than wide (approved by the user, 2026-12-21).
     "s-salzburg-a4": Spec(sbahn=True, full_legend=True, crop=True, paper=(210, 297),
                           legend_low=True, legend_scale=0.8, out="output/s-salzburg-a4.svg"),
+    # S-Bahn and O-Bus, with line numbers along the lines, on A2 portrait as Graz's trams
+    # (approved by the user, 2026-12-21).
+    "s-obus-salzburg-a2": Spec(sbahn=True, trams=tuple("1 2 3 4 5 6 7 8 9 10 12 14".split()), poster="A2", hints=True,
+                               full_legend=True, crop=True, legend_low=True,
+                               insets=("s-obus-salzburg-zentrum", "s-obus-salzburg-bruecke"), out="output/s-obus-salzburg-a2.svg"),
 }
+
+
+# The two places on the O-Bus map with the most line numbers and the least room, as square cut-outs side by
+# side above the legend, as wide as it is (user's ideas, 2026-12-21). Names and lines are as large as there.
+# Ferdinand-Hanusch-Platz goes south of its stop (user), so that the numbers of the bridge have room.
+for name, window, title, below in (("zentrum", (13.0421, 47.8025, 715, 715, 3), "Zentrum", ("Ferdinand-Hanusch-Platz",)),
+                                   ("bruecke", (13.0542, 47.7976, 715, 715, 4.8), "Karolinenbrücke", ())):
+    MAPS[f"s-obus-salzburg-{name}"] = replace(MAPS["s-obus-salzburg-a2"], insets=(), window=window, inset_title=title,
+                                              names_below=below, out=f"work/s-obus-salzburg-{name}.svg")
 
 
 def parse_args(args):
@@ -73,6 +93,9 @@ def build(spec, osm, after=lambda step, result, ctx: None):
     (a SimpleNamespace of what later steps use). A step only sets what its map has: on maps without
     trams, for example, tram_routes() gives empty lines. after(step, result, ctx) is called after
     each step (tests/steps.py uses it to check every step)."""
+    # The cut-outs are maps of their own: built at the same time, each in its own process.
+    insets = [(MAPS[n], subprocess.Popen([sys.executable, "-I", str(Path(__file__).resolve()), n, str(osm)],
+                                         stdout=subprocess.DEVNULL)) for n in spec.insets]
     ctx = setup(spec, osm)
     after("setup", None, ctx)
     metro = draw_metro(ctx)
@@ -89,13 +112,16 @@ def build(spec, osm, after=lambda step, result, ctx: None):
     after("station_places", station_set, ctx)
     legend = legend_rows(ctx, metro, tram_drawn, rail_net)
     after("legend_rows", legend, ctx)
-    page = crop(ctx, station_set, routes, bus_net, legend, tram_drawn)
+    page = crop(ctx, station_set, routes, bus_net, legend, tram_drawn, [s for s, _ in insets])
     after("crop", page, ctx)
     metro_names = metro_labels(ctx, page, station_set, rail_net)
     after("metro_labels", metro_names, ctx)
     tram_text = tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn, metro, rail_net)
     after("tram_names", tram_text, ctx)
-    finish(ctx, page, tram_text, station_set, legend, metro, metro_names)
+    for s, p in insets:
+        if p.wait():
+            sys.exit(f"The cut-out {s.inset_title} failed")
+    finish(ctx, page, tram_text, station_set, legend, metro, metro_names, [s for s, _ in insets])
     after("finish", None, ctx)
 
 

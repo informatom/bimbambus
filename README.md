@@ -2,7 +2,7 @@
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
-Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses) and Salzburg (so far the S-Bahn), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses) and Salzburg (S-Bahn and O-Bus, the trolley buses), generated entirely from open data. No line, label or loop is placed by hand.
 
 **See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
 
@@ -37,6 +37,7 @@ Each city's maps are in its `output/` folder, as SVG and as print-ready PDF (exa
 | `cities/graz/output/s-tram-graz-a2` | A2 (portrait) | the S-Bahn and all trams in green, with line numbers along the lines |
 | `cities/graz/output/s-tram-bus-graz-a1` | A1 (portrait) | S-Bahn, trams and the 39 city bus lines in blue |
 | `cities/salzburg/output/s-salzburg-a4` | A4 (portrait) | the S-Bahn, with the Lokalbahn (S1) |
+| `cities/salzburg/output/s-obus-salzburg-a2` | A2 (portrait) | the same with the O-Bus, and two enlarged cut-outs |
 
 The names say what's on each map, then the city and the paper size. Each map's legend gives the date of its data. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
 
@@ -94,8 +95,10 @@ All from OSM, so far the S-Bahn:
 ```sh
 python3 -I scripts/fetch_osm.py assets/osm/salzburg-<YYYY-MM-DD> --curl            # only for newer data: prints curl commands
 python3 -I scripts/extract_sbahn.py assets/osm/salzburg-2026-12-21 work/lines
+python3 -I scripts/extract_osm_routes.py assets/osm/salzburg-2026-12-21 work/lines obus
 python3 -I scripts/build_map.py s-salzburg-a4 assets/osm/salzburg-2026-12-21
-inkscape output/s-salzburg-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/s-salzburg-a4.pdf
+python3 -I scripts/build_map.py s-obus-salzburg-a2 assets/osm/salzburg-2026-12-21
+inkscape output/s-salzburg-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/s-salzburg-a4.pdf   # and the same for the other map
 ```
 
 ### Tests
