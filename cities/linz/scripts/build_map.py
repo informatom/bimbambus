@@ -55,6 +55,7 @@ class Spec:
     inset_title: str = ""    # its title there
     insets: tuple = ()       # maps in MAPS with a window, shown in panels side by side above the legend (inset_panel)
     names_below: tuple = ()  # stops whose names only go south of them, to leave room north of them
+    badges_below: tuple = ()  # stations whose end badges go below the name, free or not (Linz's bus map, user 2026-12-22)
     out: str = None         # None for a test map in work/
 
 
@@ -67,6 +68,11 @@ MAPS = {
     # as Salzburg's O-Bus map (2026-12-22).
     "s-tram-obus-linz-a2": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A2",
                                 hints=True, full_legend=True, crop=True, out="output/s-tram-obus-linz-a2.svg"),
+    # With Linz Linien's buses, the Stadtteillinien too (user, 2026-12-22), on A1 portrait as Graz's bus map:
+    # A2 × √2, so the names are as large on paper as on the A2 map.
+    "s-tram-obus-bus-linz-a1": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A1-hoch",
+                                    buses=("all",), hints=True, full_legend=True, crop=True, badges_below=("Hauptbahnhof",),
+                                    out="output/s-tram-obus-bus-linz-a1.svg"),
 }
 
 

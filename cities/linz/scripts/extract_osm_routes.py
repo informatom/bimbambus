@@ -36,7 +36,7 @@ def clean(name):
     (P+R)", "Neue Heimat (Hauptfahrbahn)"), and without the name of a town outside in front ("Traun
     Stadtfriedhof Linz", as on Linz AG's map). "Hauptplatz Traun" keeps it: Linz has a Hauptplatz too."""
     name = re.sub(r"\s*\([^)]*\)$", "", name)
-    for town in ("Traun ", "Pasching "):
+    for town in ("Linz ", "Traun ", "Pasching "):  # "Linz Fernheizkraftwerk", as the S-Bahn's "Linz Oed"
         name = name.removeprefix(town)
     return name.replace("Sankt ", "St. ")
 
@@ -51,13 +51,11 @@ def ends(rel):
 
 
 def stop_nodes(rel, nodes):
-    """The relation's stops in order: its stop positions, or its platforms if it has none."""
-    for role in ("stop", "platform"):
-        found = [nodes[m["ref"]] for m in rel["members"] if m["type"] == "node" and m["role"].startswith(role)
-                 and m["ref"] in nodes and "name" in nodes[m["ref"]].get("tags", {})]
-        if found:
-            return found
-    return []
+    """The relation's stops in order: its stop positions or its platforms, whichever names more stops
+    (stop positions if as many). Linz's 108 has only its first stop position named, its platforms all."""
+    found = [[nodes[m["ref"]] for m in rel["members"] if m["type"] == "node" and m["role"].startswith(role)
+              and m["ref"] in nodes and "name" in nodes[m["ref"]].get("tags", {})] for role in ("stop", "platform")]
+    return max(found, key=len)
 
 
 def in_order(stops, last):
@@ -81,17 +79,25 @@ def on_route(tags):
     return tags.get("highway", "platform") != "platform" or tags.get("railway") in ("tram", "light_rail", "narrow_gauge", "rail")
 
 
-def bus_route(rel, ways, stops):
+def bus_route(rel, ways, stops, spare=(), borrowed=None):
     """The route from stop to stop, each time the shortest way along the relation's own
     ways, so that their order doesn't matter (some relations list them out of order, enter
     roundabouts halfway or join ways in their middle). One-way streets and roundabouts are driven
     their way unless buses may go both ways (oneway:bus or oneway:psv = no); if that finds nothing,
     either way. A stop beside the road (a platform) counts at the nearest point of the ways. Where
-    the ways don't connect, the gap is bridged straight and listed. Returns (points (lon, lat), gaps in m)."""
-    members = [ways[m["ref"]] for m in rel["members"] if m["type"] == "way" and m["ref"] in ways
-               and m["role"] in ("", "forward", "backward") and on_route(ways[m["ref"]].get("tags", {}))]
-    at, xy, edges, both = {}, {}, {}, {}
-    for w in members:
+    the ways don't connect, the ways of spare (the members of the line's other relations) are tried,
+    either way, and only there (Linz's express buses: one direction's relation doesn't connect on the
+    motorway, the other's carriageway is a few metres beside it; their length goes into borrowed);
+    else the gap is bridged straight and listed. Returns (points (lon, lat), gaps in m)."""
+    def route_ways(ms):
+        return [ways[m["ref"]] for m in ms if m["type"] == "way" and m["ref"] in ways
+                and m["role"] in ("", "forward", "backward") and on_route(ways[m["ref"]].get("tags", {}))]
+    members = route_ways(rel["members"])
+    at, xy, edges, both, wider = {}, {}, {}, {}, {}
+    for w in members + [None] + route_ways(spare):
+        if w is None:  # the rest are spare: only in wider, and stops don't snap to them
+            own = set(xy)
+            continue
         t = w["tags"]
         one = t.get("oneway") in ("yes", "1", "-1") or t.get("junction") in ("roundabout", "circular")
         if t.get("oneway:bus") == "no" or t.get("oneway:psv") == "no":
@@ -103,16 +109,16 @@ def bus_route(rel, ways, stops):
             at[n], xy[n] = g, TO_M.transform(*g)
         for a, b in zip(ids, ids[1:]):
             d = math.dist(xy[a], xy[b])
-            for graph, directed in ((edges, one), (both, False)):
+            for graph, directed in ((edges, one), (both, False), (wider, False)) if w in members else ((wider, False),):
                 graph.setdefault(a, {})[b] = d
                 if not directed:
                     graph.setdefault(b, {})[a] = d
 
     def nearest(stop):
-        if stop["id"] in xy:
+        if stop["id"] in own:
             return stop["id"]
         p = TO_M.transform(stop["lon"], stop["lat"])
-        return min(xy, key=lambda n: math.dist(xy[n], p))
+        return min(own, key=lambda n: math.dist(xy[n], p))
 
     def shortest(graph, a, b):
         dist, prev, todo = {a: 0}, {}, [(0, a)]
@@ -131,7 +137,7 @@ def bus_route(rel, ways, stops):
                     heapq.heappush(todo, (d + e, m))
         return None
 
-    if not xy:
+    if not own:
         raise ValueError(f"{rel['tags'].get('name')}: no roads")
     seq = [nearest(s) for s in stops]
     path, gaps = [seq[0]], []
@@ -139,6 +145,10 @@ def bus_route(rel, ways, stops):
         if a == b:
             continue
         step = shortest(edges, a, b) or shortest(both, a, b)
+        if step is None and spare:
+            step = shortest(wider, a, b)
+            if step is not None and borrowed is not None:
+                borrowed.append(round(sum(math.dist(xy[c], xy[e]) for c, e in zip(step, step[1:]))))
         if step is None:
             gaps.append(round(math.dist(xy[a], xy[b])))
             step = [a, b]
@@ -196,7 +206,10 @@ def main():
             if late:
                 print(f"  {line} {d}: listed after the last stop, put back in their place: {late}")
             stops = [{"name": clean(n["tags"]["name"]), "lon": n["lon"], "lat": n["lat"]} for n in found]
-            pts, gaps = bus_route(rel, ways, found)
+            borrowed = []
+            pts, gaps = bus_route(rel, ways, found, [m for i in by_line[line] if i != rid for m in rels[i]["members"]], borrowed)
+            if borrowed:
+                print(f"  {line} {d}: not connected, routed along the other relations' ways: {borrowed} m")
             if gaps:
                 print(f"  {line} {d}: gaps bridged straight: {gaps} m")
             g = LineString([TO_M.transform(*p) for p in pts])

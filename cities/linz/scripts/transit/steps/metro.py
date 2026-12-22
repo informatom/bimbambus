@@ -270,7 +270,9 @@ def metro_labels(ctx, page, station_set, rail_net):
         rows = [k for k in range(len(all_options[0])) if not any(o[k].intersects(b) for o in all_options)] \
             if len(place["ends"]) > 1 else []
         together = None
-        if rows:
+        if rows and stop in ctx.spec.badges_below:  # below the name, as the map says (Linz's bus map)
+            together = 1
+        elif rows:
             together = next((k for k in rows if all(free(o[k]) for o in all_options)), None)
             if together is None:
                 together = min(rows, key=lambda k: sum(badge_cost(o[k]) for o in all_options))
