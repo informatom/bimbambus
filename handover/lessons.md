@@ -1,6 +1,6 @@
 # Lessons so far
 
-What went wrong, and what was learnt, while making the maps of Vienna (from 2026-11) and Graz (2026-12-19/20). For the next city; see also [README.md](README.md).
+What went wrong, and what was learnt, while making the maps of Vienna (from 2026-11), Graz (2026-12-19/20), Salzburg (2026-12-21) and Linz (2026-12-22). For the next city; see also [README.md](README.md).
 
 ## The Graz rules broke Vienna's maps (2026-12-20)
 
@@ -18,6 +18,13 @@ What went wrong, and what was learnt, while making the maps of Vienna (from 2026
 - **A data check isn't a look.** In `../vienna`, the Karlsplatz error passed the data check and was only visible in the drawing.
 - **The user spots errors by eye** and knows the network: show pictures, side by side, and ask about crossing levels right away.
 - **Fix one problem at a time**, then see what's left; when checking a rebuild, only changes of 10 px or more matter (user).
+
+## Linz (2026-12-22)
+
+- **The closest city by shape and data** (Salzburg: OSM only, portrait, a Lokalbahn) was the right start: three maps in a day, as in Salzburg. The new things were about the city, not the drawing: a second town (Leonding), trams and trolleybuses side by side, an operator map to check the lines against.
+- **Two tram-like kinds:** the trolleybuses go through the tram code as a second kind (`OBUS_LINES` in `cities/linz`), the way Vienna's Badner Bahn does: own colour, own routing layers, sharing a path only with their own kind, moved beside the trams. Before choosing colours, list the ones taken (S-Bahn from OSM, trams, buses, boundaries) and avoid red beside green. Light colours need darker text (`on_white`) and black on their boxes (`ink_on`).
+- **Cropping depends on the lines' spread:** in Linz the S-Bahn leaves at the city's western and eastern edges, so cropping gained only 7-11%; on A4 it even cut off the north. Compare the print size (pt, mm, scale) with the other cities' maps before choosing paper.
+- **OSM's relations are uneven:** S2's members out of order far outside the city (only member ways near it count), 108 with unnamed stop positions (take stops or platforms, whichever names more), express buses whose relation breaks off on the motorway (route the gap along the line's other relations), a stale mirror. The extraction lists each case; look at the list before the map.
 
 ## Placing names
 
