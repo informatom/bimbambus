@@ -1,6 +1,6 @@
 # The prompt for Juchu
 
-The prompt that worked in Google Gemini (Nano Banana) on 2026-12-22, with `mascot2.jpg` and `surri.jpg` attached as style references. It made `media/juchu.jpg`.
+The prompt that worked in Google Gemini (Nano Banana) on 2026-12-22, with `mascot2.jpg` and `surri.jpg` attached as style references. It made the first `media/juchu.jpg`; an edit (below) gave it the right current collector.
 
 **Why the first tries failed:** Gemini answered every earlier prompt with "The content did not pass generation review", even a short one without pictures. The words "same artist" made it fear a copy of a real artist's style (the user found this). This prompt asks for "a brand-new, original" character "in the exact illustration style of the attached reference images" instead, and lists the style's features (outlines, shading, eyes, gloves). For the next mascot: describe the style, don't name an artist, not even "the same" one.
 
@@ -19,4 +19,10 @@ Pose & Composition:
 • Tilted uphill on a short, steep section of narrow-gauge railway track, climbing happily.
 • One white-gloved cartoon hand tips the straw hat in greeting, while the other hand holds a folded paper city map.
 • Isolated on a completely flat, solid pure white (#FFFFFF) background with no shadows, no ground plane, and no gradients. Leave a clean white margin around the entire character and track. No text other than "JUCHU".
+```
+
+**The edit** (2026-12-22): the first picture had a modern pantograph on the roof (user). This edit, in the same conversation with the picture attached, replaced it and left the rest unchanged:
+
+```text
+Keep this exact character, pose, colours and style unchanged. Change only the current collector on the roof: replace the modern pantograph with a single long, thin, old-fashioned trolley pole, mounted at the middle of the roof and angled backwards and upwards, with a small grooved wheel at its tip. Keep the background pure white (#FFFFFF), no shadows, and no text except "JUCHU".
 ```
