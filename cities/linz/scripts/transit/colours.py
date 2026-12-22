@@ -28,6 +28,16 @@ def lighter(c):
     return "#" + "".join(f"{round(int(c[i:i + 2], 16) * .5 + 255 * .5):02x}" for i in (1, 3, 5))
 
 
+def on_white(color):
+    """A line's colour for text on white: darker if it's light (Linz's amber O-Bus), else itself."""
+    return darker(color, 0.7) if oklab(color)[0] > 0.72 else color
+
+
+def ink_on(color):
+    """Text on a box of this colour: black if it's light, else white."""
+    return "#000" if oklab(color)[0] > 0.72 else "#fff"
+
+
 def darker(color, by=0.45):
     lab = oklab(color)
     return from_oklab(np.array([lab[0] * by, lab[1] * by, lab[2] * by]))

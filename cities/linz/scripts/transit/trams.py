@@ -14,14 +14,19 @@ from transit.settings import *  # noqa: F403
 from transit import settings as S
 
 
+def tram_colors(n):
+    """A tram-like line's colour and outline: the trams', or the O-Bus's where a city has both (Linz)."""
+    return (S.OBUS_COLOR, S.OBUS_CASING) if n in S.OBUS_LINES else (S.TRAM_COLOR, S.TRAM_CASING)
+
+
 class Tracks:
     """OSM's tram tracks as a network that can only be used in the direction of travel. For the
     O-Bus, the roads its routes run on (S.TRAM_LAYERS), where buses keep to one-way streets and
     roundabouts, unless they may go both ways (oneway:bus or oneway:psv = no)."""
 
-    def __init__(self, osm):
+    def __init__(self, osm, layers=None):
         self.edges, points, self.out = [], {}, {}
-        ways = [w for layer in S.TRAM_LAYERS if osm is None or (osm / f"{layer}.json").exists() for w in load(osm, layer)]
+        ways = [w for layer in layers or S.TRAM_LAYERS if osm is None or (osm / f"{layer}.json").exists() for w in load(osm, layer)]
         for w in {w.get("id", k): w for k, w in enumerate(ways)}.values():  # a way can be in two layers
             tags, ids = w.get("tags", {}), w.get("nodes")
             if not ids or not ("railway" in tags or tags.get("highway", "platform") != "platform"):

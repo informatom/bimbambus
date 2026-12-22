@@ -4,7 +4,7 @@ This folder is **Linz's own copy** of the code, data and maps: started on 2026-1
 
 **Inherited:** how lines, stations, labels, line numbers, loops, page and legend are drawn is described in [../wien/CLAUDE.md](../wien/CLAUDE.md), Graz's differences in [../graz/CLAUDE.md](../graz/CLAUDE.md) and Salzburg's in [../salzburg/CLAUDE.md](../salzburg/CLAUDE.md), each as of its copy. What's written here wins for this folder. Taken out at the start: Salzburg's map types and every rule that names a place or line of Salzburg (Salzburg Süd, S3's relation pair, 5 to Grödig, the cut-outs, Ferdinand-Hanusch-Platz, the bus exits and the stop-name fixes in `extract_osm_routes.py` still to do with the trams). Still here but unused: the code for the U-Bahn, the Badner Bahn and own tracks, `extract_line.py` (GTFS) and some tools.
 
-**Status (2026-12-22):** copied; the lines confirmed by the user; Leonding added; **the S-Bahn map `s-linz-a4` (A4 portrait) is done** (user, 2026-12-22). All twelve layers are there, from 2026-12-22. Next: trams and trolleybuses, after the code change for two colours.
+**Status (2026-12-22):** copied; the lines confirmed by the user; Leonding added; **the S-Bahn map `s-linz-a4` (A4 portrait) and the tram and O-Bus map `s-tram-obus-linz-a2` (A2 portrait) are done** (user, 2026-12-22: "I think it's well done"; the names Hauptbahnhof and Hessenplatz, which cross a line, didn't disturb the user). All twelve layers are there, from 2026-12-22. Next: the city buses.
 
 **The S-Bahn map** (2026-12-22): not cropped (`crop` off): all lines run south of the Danube, east to west, so the crop cut off Urfahr and gained only 10%; the whole city is on the page, the legend in the empty corner beside Urfahr (top left). Hauptbahnhof's five end badges in two rows (user: "make it 2 rows of labels"; `BADGE_ROW = 3` in `settings.py`, for every map of this copy). The S4 leaves "nach Kirchdorf an der Krems" (user: "better-known" than Micheldorf, where OSM's relation ends; `END_NAMES` in `extract_sbahn.py`). The stations confirmed by the user. The legend's panel is at least as wide as its title (`page.py`). No fingerprints yet: the tests haven't been run.
 
@@ -20,7 +20,9 @@ Linz is about twice Salzburg's size, also taller than wide. The lines, confirmed
 
 **The user's expectation:** Linz has no dominant hubs, so labels should find room more easily than in Graz or Salzburg. Claude's thought, unchecked: the trams may share long stretches (Landstraße, Nibelungenbrücke), which is a question of line numbers along a stretch rather than of a crowded hub.
 
-**Trams and trolleybuses together, for the first time:** the code draws one kind of tram (one `TRAM_COLOR`, one set of `TRAM_LAYERS`); Salzburg drew its O-Bus with it. Linz needs both, in two colours: a change to the code before the tram map. **Colours** (talked about, not decided, 2026-12-22): trams red as in Vienna; for the trolleybuses Claude suggested teal (a bus's relative, Surri's colour) or orange, to be shown on the map once the S-Bahn's colours from OSM are known.
+**Trams and trolleybuses together, for the first time** (2026-12-22): Salzburg drew its O-Bus as trams. Here the trolleybuses (`OBUS_LINES`) go through the tram code as a second kind, as the Badner Bahn does in Vienna: their own colour and outline (`tram_colors()`), routed on their own layers (`OBUS_LAYERS`, a second `Tracks`), sharing a path only with their own kind and moved beside the trams where they run along one (45 and 46, 245 m near the Hauptbahnhof), their own line numbers along the lines and at the ends, their own row in the legend. The trams are extracted by `extract_osm_routes.py ... tram` (routed stop to stop along the relation's tracks). **Colours:** trams red as in Vienna; trolleybuses **amber** `#e8a317` (user, 2026-12-22: "I am fine with the color choice", after amber and brown side by side). Green was ruled out: red beside green is the pair colour-blind readers confuse, and S4 is lime. Text in a light colour is darkened (`on_white()`), numbers on an amber box are black (`ink_on()`).
+
+**The tram and O-Bus map** `s-tram-obus-linz-a2` (2026-12-22): A2 portrait, cropped to the lines (`crop`), which gains only 11%: S5 and S1 leave at the city's western and eastern edges, so the lines span almost its full width. On paper: names 4.2 pt, lines 0.48 mm, 1:33,000 (Graz's A2: 5.6 pt, 0.64 mm, 1:25,000). Kept so (user: "we reevaluate after the bus map").
 
 ## Data
 
@@ -29,6 +31,10 @@ All from OSM, in `assets/osm/linz-2026-12-22/`. **The user downloads the layers 
 ```sh
 python3 -I scripts/fetch_osm.py $PWD/assets/osm/linz-2026-12-22 --curl     # what's there, and the curl commands for the rest
 python3 -I scripts/extract_sbahn.py assets/osm/linz-2026-12-22 work/lines
+python3 -I scripts/extract_osm_routes.py assets/osm/linz-2026-12-22 work/lines tram 1 2 3 4 50
+python3 -I scripts/extract_osm_routes.py assets/osm/linz-2026-12-22 work/lines obus
 python3 -I scripts/build_map.py s-linz-a4 assets/osm/linz-2026-12-22   # output/s-linz-a4.svg
 inkscape output/s-linz-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/s-linz-a4.pdf
+python3 -I scripts/build_map.py s-tram-obus-linz-a2 assets/osm/linz-2026-12-22   # output/s-tram-obus-linz-a2.svg, 9 s
+inkscape output/s-tram-obus-linz-a2.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-obus-linz-a2.pdf
 ```

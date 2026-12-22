@@ -63,6 +63,10 @@ MAPS = {
     # Not cropped: the lines all run south of the Danube, so a crop cut off Urfahr and gained only 10%.
     "s-linz-a4": Spec(sbahn=True, full_legend=True, paper=(210, 297),
                       legend_low=True, legend_scale=0.8, out="output/s-linz-a4.svg"),
+    # S-Bahn, trams (50: the Pöstlingbergbahn) and trolleybuses in a colour of their own, on A2 portrait
+    # as Salzburg's O-Bus map (2026-12-22).
+    "s-tram-obus-linz-a2": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A2",
+                                hints=True, full_legend=True, crop=True, out="output/s-tram-obus-linz-a2.svg"),
 }
 
 

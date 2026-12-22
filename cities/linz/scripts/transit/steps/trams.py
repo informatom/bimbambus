@@ -10,7 +10,7 @@ from transit import settings as S
 from transit.colours import darker, lighter
 from transit.osm import cut_at_city, line_order, load, load_tram, track_level, way
 from transit.own import own_tracks, spread_colours
-from transit.trams import around_line, attach, follow, in_parts, move_beside, real_crossing, Tracks, tram_route, tram_stops
+from transit.trams import around_line, attach, follow, in_parts, move_beside, real_crossing, Tracks, tram_colors, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
 
 
@@ -62,7 +62,8 @@ def tram_routes(ctx, metro, rail_net):
                     at, vr = real_crossing(q, real_g, s_lines)
                     at, xy, flags = (at, vr["real"].coords, vr["flags"]) if at is not None else (q, v["drawn"].coords, v["flags"])
                     high = flags[int(np.argmin(np.hypot(*(np.array(xy) - [at.x, at.y]).T)))][1]
-                    low = track_level(rails.edges[int(rails.tree.nearest(at))][2])
+                    own = rails_of(n)
+                    low = track_level(own.edges[int(own.tree.nearest(at))][2])
                     near = min(v["stops"], key=lambda s: abs(s[0] - v["real"].project(q)), default=(0, "?"))[1]
                     user = TRAM_CROSSING.get((n, m, near))
                     level = high == low and S.LEVEL_S_TOP  # a level crossing
@@ -86,11 +87,23 @@ def tram_routes(ctx, metro, rail_net):
     if trams:
         tracks = [(LineString(way(e)), e["tags"]) for e in (load(osm, "subway") if names else []) if len(way(e)) >= 2]
         rails = Tracks(osm)
+        # The O-Bus runs on roads, routed on its own layers (Linz, 2026-12-22).
+        obus_rails = Tracks(osm, S.OBUS_LAYERS) if any(n in S.OBUS_LINES for n in trams) else None
+
+    def rails_of(n):
+        return obus_rails if n in S.OBUS_LINES else rails
+
+    def kind(n):
+        return n in S.OBUS_LINES
     for n in trams:
-        before = [(piece, flags is None) for m in tram_lines for piece, flags in zip(tram_lines[m], tram_flags[m])]
+        # Only lines of the same kind share a path: an O-Bus beside a tram goes beside it.
+        before = [(piece, flags is None) for m in tram_lines if kind(m) == kind(n)
+                  for piece, flags in zip(tram_lines[m], tram_flags[m])]
         cut = cut_at_city(tram_data[n], ctx.city) if n in S.TRAM_EXIT else None
-        line, branches, loops = tram_route(tram_data[n], rails, n, cut)
-        drawn, moved = move_beside(line, {**lines, **{m: v["drawn"] for m, v in s_lines.items()}})
+        line, branches, loops = tram_route(tram_data[n], rails_of(n), n, cut)
+        others = {f"tram {m}": tram_lines[m][0][1] for m in tram_lines if kind(m) != kind(n)}
+        drawn, moved = move_beside(line, {**lines, **{m: v["drawn"] for m, v in s_lines.items()}, **others},
+                                   under={m: S.TRAM_CASING_W for m in others})
         # Loops follow single tracks, so they have to be closer to count as the same track.
         main_piece = follow((line, drawn), [(q, TRAM_APART if is_line else 8) for q, is_line in before])
         pieces, flags = [main_piece], [None]
@@ -112,7 +125,7 @@ def tram_routes(ctx, metro, rail_net):
                 if cut and cut[d][k]:  # it goes on, so that's no end
                     if d == "0":
                         tip = Point(tram_data[n]["directions"][d]["line"].coords[-k])
-                        ctx.color[n] = S.TRAM_COLOR
+                        ctx.color[n] = tram_colors(n)[0]
                         rail_net.rapid_exits.append((main_piece[1].interpolate(main_piece[1].project(tip)), n, S.TRAM_EXIT[n]))
                     continue
                 if n not in tram_ends.setdefault(s, []):
@@ -146,7 +159,7 @@ def tram_routes(ctx, metro, rail_net):
         for n in trams:
             crossings(n, tram_lines[n])
     ctx.colored = colored
-    return SimpleNamespace(loops_drawn=loops_drawn, loops_open=loops_open, rails=rails, raised=raised, raised_s=raised_s, tram_data=tram_data, tram_ends=tram_ends, tram_flags=tram_flags, tram_lines=tram_lines, tram_marks=tram_marks, tram_points=tram_points)
+    return SimpleNamespace(loops_drawn=loops_drawn, loops_open=loops_open, rails=rails, rails_of=rails_of, raised=raised, raised_s=raised_s, tram_data=tram_data, tram_ends=tram_ends, tram_flags=tram_flags, tram_lines=tram_lines, tram_marks=tram_marks, tram_points=tram_points)
 
 
 
@@ -162,7 +175,7 @@ def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
     if trams:
         tram_tint, bb_tint = lighter(S.TRAM_COLOR), lighter(BB_COLOR)
         all_pieces = [piece for pieces in tram_lines.values() for piece in pieces]
-        parts = {n: [in_parts(q, rails, f) for q, f in zip(tram_lines[n], tram_flags[n])] for n in trams}
+        parts = {n: [in_parts(q, routes.rails_of(n), f) for q, f in zip(tram_lines[n], tram_flags[n])] for n in trams}
         for n in trams:
             found = [round(g.length) for v in parts[n] for g, tunnel in v if tunnel]
             if found:
@@ -226,7 +239,7 @@ def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
             outlines, fills, colour_fills, stripes = [], [], [], []
             for n in trams:
                 main_color, casing, light = ((BB_COLOR, BB_CASING, bb_tint) if n == "BB"
-                                             else (S.TRAM_COLOR, S.TRAM_CASING, tram_tint))
+                                             else (*tram_colors(n), lighter(tram_colors(n)[0])))
                 fill = light if layer else main_color
                 for v in parts[n]:
                     cap = "round" if len(v) == 1 else "butt"
@@ -269,7 +282,7 @@ def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
             if len(mark) == 1:
                 svg.append('<circle cx="{:.1f}" cy="{:.1f}" r="{}" stroke="{}"/>'.format(
                     *px((q.x, q.y)), r,
-                    BB_CASING if n == "BB" else darker(colored[n]) if n in colored else S.TRAM_CASING))
+                    BB_CASING if n == "BB" else darker(colored[n]) if n in colored else tram_colors(n)[1]))
             else:  # one bar across all the lines that stop here
                 d = "M{:.1f},{:.1f}L{:.1f},{:.1f}".format(*px((mark[0].x, mark[0].y)), *px((mark[1].x, mark[1].y)))
                 svg.append(f'<path d="{d}" stroke="#333" stroke-width="{2 * r + 1.2}" stroke-linecap="round"/>'

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Extract Salzburg's O-Bus or bus lines from OSM's route relations.
+"""Extract Linz's tram, O-Bus or bus lines from OSM's route relations.
 
 Usage (from the city folder):
-  python3 -I scripts/extract_osm_routes.py assets/osm/salzburg-<YYYY-MM-DD> work/lines obus [line ...]
+  python3 -I scripts/extract_osm_routes.py assets/osm/linz-<YYYY-MM-DD> work/lines tram 1 2 3 4 50
+  python3 -I scripts/extract_osm_routes.py assets/osm/linz-<YYYY-MM-DD> work/lines obus [line ...]
   python3 -I scripts/extract_osm_routes.py assets/osm/salzburg-<YYYY-MM-DD> work/lines/bus bus [line ...]
 
 Needs the layer obus_routes or bus_routes (fetch_osm.py). Writes OUT/<line>.json: for each
@@ -31,14 +32,13 @@ MAIN = {}
 
 
 def clean(name):
-    """Stop names as on the map: without the platform's letter ("Quartier Riedenburg (A)"), and named
-    like the S-Bahn station there ("Aigen S-Bahn" -> "Aigen", "Salzburg Gnigl S-Bahn" -> "Gnigl"), so
-    that they share its name. Only Salzburg Süd keeps the city's name. Names that OSM
-    spells in two ways get one spelling (buses 21, 23, 27, 34), or the stop is on the map twice."""
-    name = re.sub(r" \([A-Z]\)$", "", name).removesuffix(" S-Bahn")
-    name = name.replace("Viehausen", "Viehhausen").replace("Christian Doppler Klinik (Kehre)", "Christian-Doppler-Klinik")
-    name = name.replace("strasse", "straße").replace("Poschinger Straße", "Poschingerstraße")
-    return name if name == "Salzburg Süd" else name.removeprefix("Salzburg ")
+    """Stop names as on the map (Linz, 2026-12-22): without what OSM adds in brackets ("Trauner Kreuzung
+    (P+R)", "Neue Heimat (Hauptfahrbahn)"), and without the name of a town outside in front ("Traun
+    Stadtfriedhof Linz", as on Linz AG's map). "Hauptplatz Traun" keeps it: Linz has a Hauptplatz too."""
+    name = re.sub(r"\s*\([^)]*\)$", "", name)
+    for town in ("Traun ", "Pasching "):
+        name = name.removeprefix(town)
+    return name.replace("Sankt ", "St. ")
 
 
 def ends(rel):
@@ -76,6 +76,11 @@ def in_order(stops, last):
     return out, [s[0] for s in late]
 
 
+def on_route(tags):
+    """A road (O-Bus, bus) or a track (trams, Linz 2026-12-22), not a platform."""
+    return tags.get("highway", "platform") != "platform" or tags.get("railway") in ("tram", "light_rail", "narrow_gauge", "rail")
+
+
 def bus_route(rel, ways, stops):
     """The route from stop to stop, each time the shortest way along the relation's own
     ways, so that their order doesn't matter (some relations list them out of order, enter
@@ -84,8 +89,7 @@ def bus_route(rel, ways, stops):
     either way. A stop beside the road (a platform) counts at the nearest point of the ways. Where
     the ways don't connect, the gap is bridged straight and listed. Returns (points (lon, lat), gaps in m)."""
     members = [ways[m["ref"]] for m in rel["members"] if m["type"] == "way" and m["ref"] in ways
-               and m["role"] in ("", "forward", "backward") and "highway" in ways[m["ref"]].get("tags", {})
-               and ways[m["ref"]]["tags"]["highway"] != "platform"]
+               and m["role"] in ("", "forward", "backward") and on_route(ways[m["ref"]].get("tags", {}))]
     at, xy, edges, both = {}, {}, {}, {}
     for w in members:
         t = w["tags"]
@@ -143,7 +147,7 @@ def bus_route(rel, ways, stops):
 
 
 def line_key(line):
-    return int(re.match(r"\d+", line)[0]), line
+    return int(re.search(r"\d+", line)[0]), line  # N82: the night tram
 
 
 def bus_pair(line, ids, rels, ways, nodes):
@@ -166,8 +170,8 @@ def bus_pair(line, ids, rels, ways, nodes):
 def main():
     args = sys.argv[1:]
     osm, out, kind = Path(args[0]), Path(args[1]), args[2]
-    if kind not in ("obus", "bus"):
-        sys.exit("The third argument is obus or bus")
+    if kind not in ("tram", "obus", "bus"):
+        sys.exit("The third argument is tram, obus or bus")
     wanted = set(args[3:])
     el = json.loads((osm / f"{kind}_routes.json").read_text())["elements"]
     ways = {e["id"]: e for e in el if e["type"] == "way"}

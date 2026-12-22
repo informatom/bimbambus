@@ -32,12 +32,14 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
     if trams and sbahn and buses:
         title = "U-Bahn, S-Bahn, Straßenbahn, Bus und Badner Bahn"
     if not names:  # no U-Bahn (Graz): what the map has
-        kinds = ["S-Bahn"] * sbahn + [S.TRAM_WORD] * bool(trams) + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams)
+        obus_ = set(trams) & set(S.OBUS_LINES)
+        kinds = (["S-Bahn"] * sbahn + [S.TRAM_WORD] * bool(set(trams) - obus_) + [S.OBUS_WORD] * bool(obus_)
+                 + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams))
         title = " und ".join([", ".join(kinds[:-1]), kinds[-1]]) if len(kinds) > 1 else kinds[0]
     title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
     rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
     if trams:
-        red_lines = sorted(set(trams) - {"BB"} - set(colored), key=line_order)
+        red_lines = sorted(set(trams) - {"BB"} - set(colored) - set(S.OBUS_LINES), key=line_order)
         few = " " + ", ".join(red_lines) if len(red_lines) <= 8 else f" ({len(red_lines)} Linien)"
         if red_lines:
             rows.append(([S.TRAM_COLOR], [S.TRAM_CASING], "Straßenbahn" + few))
@@ -87,6 +89,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
         legend_svg, legend_w, legend_h = full_legend(
             title, [(n, color[n], CASING[n], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed],
             [*S.LEGEND_STAND, S.LEGEND_MADE], sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
+            obus=len(set(trams) & set(S.OBUS_LINES)),
             colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
             short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
             s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared, tram_tunnel=tram_drawn.tunnels)

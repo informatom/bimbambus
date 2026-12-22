@@ -204,6 +204,12 @@ FULL_NAMES = set()       # station names that keep the city's name in front
 DISTRICT_NUMBERS = {}    # district name -> number, where OSM has no ref (Vienna's districts have one)
 TRAM_WORD = "Straßenbahn"  # what the trams are called in the title and the legend
 TRAM_LAYERS = ("tram_tracks",)  # the OSM layers with the ways that the trams run on (Tracks)
+# Trolleybuses beside trams (Linz, 2026-12-22): drawn like trams, but in a colour of their own, routed
+# on their own layers, moved beside the trams where they share a street, and a row of their own in the legend.
+OBUS_LINES = ()
+OBUS_COLOR, OBUS_CASING = "#e8a317", "#6b4a06"  # amber (user, 2026-12-22: "I take your suggestion")
+OBUS_WORD, OBUS_COLOR_WORD = "O-Bus", "Gelb"
+OBUS_LAYERS = ("obus_routes", "obus_wires")
 LOOP_TURN = 70           # degrees, the sharpest turn on the tracks
 LEVEL_S_TOP = False      # at level crossings with trams, the S-Bahn is on top
 TRAM_EXIT = {}           # tram lines cut at the city limits, like the S-Bahn (line: destination)
@@ -224,6 +230,7 @@ CITIES = {
         S_STRIPED={"S1", "S2", "S3", "S4", "S5"},
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 22. 12. 2026"],
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
+        OBUS_LINES=("41", "43", "45", "46"),
         LEVEL_S_TOP=True,  # as in Graz and Salzburg; ask the user at the first crossing
         LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("12", ("12", "17")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
@@ -232,7 +239,7 @@ CITIES = {
 CITY_SETTINGS = ('CITY_NAME', 'CITY_TITLE', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
                  'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
                  'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'LEGEND_BUS_NUMBERS', 'HINT_LABEL_RIGHT', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES',
-                 'TRAM_WORD', 'TRAM_LAYERS', 'TRAM_EXIT', 'LEVEL_S_TOP',
+                 'TRAM_WORD', 'TRAM_LAYERS', 'TRAM_EXIT', 'LEVEL_S_TOP', 'OBUS_LINES',
                  'LOOP_TURN')
 PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE',
            'TRAM_NUMBER_SIZE', 'TRAM_W', 'TRAM_CASING_W') + CITY_SETTINGS

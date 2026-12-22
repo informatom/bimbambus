@@ -9,7 +9,7 @@ from shapely.geometry import LineString, Point, box
 from shapely.ops import nearest_points, substring, unary_union
 
 from transit import settings as S
-from transit.colours import oklab
+from transit.colours import ink_on, oklab, on_white
 from transit.geometry import heading, overlap_sum, turn
 from transit.labels import font, place_label, place_together, split_name, with_ranges
 from transit.osm import bus_order, line_order, metres
@@ -115,7 +115,7 @@ def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report)
             else:
                 items_.append(f'<text x="{left:.1f}" y="{y + 0.36 * h:.1f}">{t}</text>')
             left += size_ + after_
-        out.append(f'<g font-size="{h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
+        out.append(f'<g font-size="{h}" font-weight="700" fill="{on_white(fill)}">{"".join(items_)}</g>')
         report.append(f"  label beside the stretch: {name_} ({long_:.0f} m) at {x:.0f}, {y:.0f} px, cost {cost:.0f}")
     report.append(f"stretches without numbers, though long enough: {without or 'none'}")
     return out
@@ -197,7 +197,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
 
             out, placed_n, no_room, n_junctions, on_other = [], 0, [], 0, []
             for fill, order, width, lines_, data_ in (
-                    (S.TRAM_COLOR, line_order, S.TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB"}, tram_data),
+                    (S.TRAM_COLOR, line_order, S.TRAM_CASING_W, {n: tram_lines[n] for n in trams if n != "BB" and n not in S.OBUS_LINES}, tram_data),
+                    (S.OBUS_COLOR, line_order, S.TRAM_CASING_W, {n: tram_lines[n] for n in trams if n in S.OBUS_LINES}, tram_data),
                     (BUS_COLOR, bus_order, BUS_CASING_W, bus_lines, bus_data)):
                 names_, parts_ = [], []
                 for n, pieces in lines_.items():
@@ -386,7 +387,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                             items_.append(f'<path {at} d="M{x0_:.1f} {-th / 2:.1f}L{-x0_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
                         else:
                             items_.append(f'<text {at} y="{0.36 * hint_h:.1f}" text-anchor="middle">{escape(t)}</text>')
-                    out.append(f'<g font-size="{hint_h}" font-weight="700" fill="{fill}">{"".join(items_)}</g>')
+                    out.append(f'<g font-size="{hint_h}" font-weight="700" fill="{on_white(fill)}">{"".join(items_)}</g>')
             report.append(f"line numbers along the lines: {placed_n} placed at {n_junctions} junctions; "
                           f"no room for {len(no_room)} "
                           f"({sum(v[1] == 'curved' for v in no_room)} too curved or on other numbers, the others too short; "
@@ -505,7 +506,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             tram_labels.append(
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="3.5" fill="{fill}" '
                 f'stroke="none"/><text font-size="{S.TRAM_NUMBER_SIZE}" font-weight="700" text-anchor="middle" '
-                f'fill="#fff" stroke="none">{spans}</text>')
+                f'fill="{ink_on(fill)}" stroke="none">{spans}</text>')
 
         # Where the U-Bahn already has a name, only add the line numbers to it.
         at_metro = {s: metro_station(s) for s in tram_ends}
@@ -514,7 +515,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             if station:
                 groups.setdefault(station, set()).update(tram_ends[s])
         def add_all_numbers(stop, label, numbers):
-            red_numbers = sorted(set(numbers) - {"BB"}, key=line_order)
+            red_numbers = sorted(set(numbers) - {"BB"} - set(S.OBUS_LINES), key=line_order)
             if red_numbers and spec.hints and stop in LOOP_TUNNEL:  # one label for each level (user)
                 below_ = LOOP_TUNNEL[stop]
                 for level in ([n for n in red_numbers if n not in below_], [n for n in red_numbers if n in below_]):
@@ -524,6 +525,9 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 add_numbers(stop, label, red_numbers)
             if "BB" in numbers:
                 add_numbers(stop, label, [CUT_LABEL["BB"] if stop == CUT["BB"] else "BB"], BB_COLOR)
+            obus_numbers = sorted(set(numbers) & set(S.OBUS_LINES), key=line_order)
+            if obus_numbers:  # their own label, in their colour (Linz)
+                add_numbers(stop, label, obus_numbers, S.OBUS_COLOR)
 
         for station, numbers in groups.items():
             add_all_numbers(station, places[station]["label"][-1], numbers)

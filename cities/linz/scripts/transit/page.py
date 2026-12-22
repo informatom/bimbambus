@@ -9,7 +9,7 @@ from shapely.geometry import box
 
 from transit.geometry import heading, short_pieces
 from transit.metro import stations
-from transit.colours import oklab, lighter, darker
+from transit.colours import ink_on, oklab, lighter, darker
 from transit.labels import font
 from transit.settings import *  # noqa: F403
 from transit import settings as S
@@ -195,7 +195,7 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
     return ax, ay, w, h
 
 
-def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams=0, colored=(), buses=0,
+def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams=0, obus=0, colored=(), buses=0,
                 hints=False, caps=True, short="g. = gasse, str. = straße", s_rows=(), exit_=None, tunnel=True,
                 shared=None, tram_tunnel=True):
     """The legend with samples that are small pieces of map (user, 2026-12-14, after the Wiener
@@ -205,7 +205,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     k: legend units per map px (1: samples twice their size on the bus poster, where the legend is
     enlarged by frame_scale 2; on A3 and A1 as on the map). rapid: the A3 map, with a wider Badner Bahn and
     no trams. trams: number of red tram lines; colored: (colours, casings, text) for each group of
-    lines in one colour (colour poster). buses: number of bus lines. hints: line numbers along the
+    lines in one colour (colour poster). obus: number of O-Bus lines beside the trams (Linz). buses: number of bus lines. hints: line numbers along the
     lines. caps: U-Bahn and S-Bahn names in capitals. short: the abbreviations.
     Without metro_rows (no U-Bahn: Graz, 2026-12-19), s_rows: (colour, text) for each S-Bahn line,
     exit_: (line, destination, colour) for the sample of a line that leaves the city, tunnel: a tunnel sample,
@@ -248,7 +248,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
 
     def number_badge(cx, top, n, fill):  # like add_numbers
         w = font(S.TRAM_NUMBER_SIZE, True).getlength(n) / 10 + 10
-        return badge(cx, top, n, fill, w, S.TRAM_NUMBER_SIZE + 5, S.TRAM_NUMBER_SIZE, 3.5)
+        return badge(cx, top, n, fill, w, S.TRAM_NUMBER_SIZE + 5, S.TRAM_NUMBER_SIZE, 3.5, ink_on(fill))
 
     def hint(x, y, angle, tokens, fill, own=False):  # like line_hints: each number on its own piece of the line; own: the triangle is only for the number before it
         f, parts, pos = font(S.TRAM_NUMBER_SIZE, True), [], 0.0
@@ -393,12 +393,16 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
 
     # Trams and buses
     local = []
-    if trams or colored or buses:
-        local.append(heading(f"{S.TRAM_WORD} und Bus" if buses else S.TRAM_WORD))
+    if trams or colored or buses or obus:
+        words = [S.TRAM_WORD] * bool(trams or colored) + [S.OBUS_WORD] * bool(obus) + ["Bus"] * bool(buses)
+        local.append(heading(" und ".join([", ".join(words[:-1]), words[-1]]) if len(words) > 1 else words[0]))
     kinds = []
     if trams and not colored:
         kinds.append((S.TRAM_COLOR, S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.LEGEND_TRAM_NUMBERS[0],
                       [f"{S.TRAM_WORD} mit Haltestelle", "und Endstelle", f"~{trams} Linien, alle in {S.TRAM_COLOR_WORD}"]))
+    if obus:
+        kinds.append((S.OBUS_COLOR, S.OBUS_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.OBUS_LINES[0],
+                      [f"{S.OBUS_WORD} mit Haltestelle", "und Endstelle", f"~{obus} Linien, alle in {S.OBUS_COLOR_WORD}"]))
     if buses:
         kinds.append((BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W, BUS_STOP_R, BUS_END_R, 1, S.LEGEND_BUS_NUMBERS[0],
                       ["Bus mit Haltestelle", "und Endstelle", f"~{buses} Linien, alle in Blau"]))
