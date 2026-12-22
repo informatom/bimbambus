@@ -2,12 +2,181 @@
   "version": 0.6,
   "generator": "Overpass API 0.7.62.4 2390de5a",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-22T18:22:21Z",
-    "timestamp_areas_base": "2026-12-22T16:13:07Z",
+    "timestamp_osm_base": "2026-12-22T21:44:28Z",
+    "timestamp_areas_base": "2026-12-22T19:06:05Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
 
+{
+  "type": "way",
+  "id": 4064284,
+  "bounds": {
+    "minlat": 48.2230123,
+    "minlon": 14.2254193,
+    "maxlat": 48.2233423,
+    "maxlon": 14.2259204
+  },
+  "nodes": [
+    21518579,
+    1364843273,
+    148914747,
+    1364843271,
+    1364843269,
+    21518540
+  ],
+  "geometry": [
+    { "lat": 48.2233423, "lon": 14.2254193 },
+    { "lat": 48.2233217, "lon": 14.2254980 },
+    { "lat": 48.2232984, "lon": 14.2255608 },
+    { "lat": 48.2232387, "lon": 14.2256685 },
+    { "lat": 48.2231444, "lon": 14.2257801 },
+    { "lat": 48.2230123, "lon": 14.2259204 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "destination": "Bad Hall;Neuhofen;Ansfelden;Haid",
+    "destination:ref": "B139",
+    "destination:ref:to": "A1;A7;A25",
+    "destination:to": "Wien;Praha;Linz;Salzburg;Passau",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "oneway": "yes",
+    "ref": "B139",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 4064290,
+  "bounds": {
+    "minlat": 48.2230123,
+    "minlon": 14.2257388,
+    "maxlat": 48.2234641,
+    "maxlon": 14.2259204
+  },
+  "nodes": [
+    21518540,
+    1364843270,
+    1364843272,
+    148914703,
+    1364843280,
+    5020364758,
+    21518546
+  ],
+  "geometry": [
+    { "lat": 48.2230123, "lon": 14.2259204 },
+    { "lat": 48.2231690, "lon": 14.2258260 },
+    { "lat": 48.2232639, "lon": 14.2257681 },
+    { "lat": 48.2233522, "lon": 14.2257388 },
+    { "lat": 48.2234054, "lon": 14.2257392 },
+    { "lat": 48.2234458, "lon": 14.2257508 },
+    { "lat": 48.2234641, "lon": 14.2257561 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "oneway": "yes",
+    "ref": "B139",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 4064297,
+  "bounds": {
+    "minlat": 48.2238149,
+    "minlon": 14.2248387,
+    "maxlat": 48.2243450,
+    "maxlon": 14.2250514
+  },
+  "nodes": [
+    21518522,
+    1364843310,
+    148914553,
+    1364843307,
+    5020364756,
+    21518574
+  ],
+  "geometry": [
+    { "lat": 48.2243450, "lon": 14.2248387 },
+    { "lat": 48.2241698, "lon": 14.2249527 },
+    { "lat": 48.2240093, "lon": 14.2250332 },
+    { "lat": 48.2239154, "lon": 14.2250514 },
+    { "lat": 48.2238651, "lon": 14.2250372 },
+    { "lat": 48.2238149, "lon": 14.2250231 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "oneway": "yes",
+    "ref": "B139",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 4064299,
+  "bounds": {
+    "minlat": 48.2239431,
+    "minlon": 14.2248387,
+    "maxlat": 48.2243450,
+    "maxlon": 14.2253880
+  },
+  "nodes": [
+    21518496,
+    1364843309,
+    21518485,
+    1364843311,
+    21518522
+  ],
+  "geometry": [
+    { "lat": 48.2239431, "lon": 14.2253880 },
+    { "lat": 48.2239778, "lon": 14.2252588 },
+    { "lat": 48.2240447, "lon": 14.2251374 },
+    { "lat": 48.2241817, "lon": 14.2249896 },
+    { "lat": 48.2243450, "lon": 14.2248387 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "destination": "Linz",
+    "destination:symbol": "airport",
+    "foot": "no",
+    "highway": "primary",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "oneway": "yes",
+    "ref": "B139",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
 {
   "type": "way",
   "id": 4224375,
@@ -5647,6 +5816,147 @@
 },
 {
   "type": "way",
+  "id": 15091331,
+  "bounds": {
+    "minlat": 48.2206278,
+    "minlon": 14.2259204,
+    "maxlat": 48.2230123,
+    "maxlon": 14.2282591
+  },
+  "nodes": [
+    21518490,
+    3455680205,
+    1364843268,
+    3455680218,
+    21518511,
+    21518540
+  ],
+  "geometry": [
+    { "lat": 48.2206278, "lon": 14.2282591 },
+    { "lat": 48.2211031, "lon": 14.2277671 },
+    { "lat": 48.2215925, "lon": 14.2272723 },
+    { "lat": 48.2221074, "lon": 14.2267708 },
+    { "lat": 48.2226081, "lon": 14.2262976 },
+    { "lat": 48.2230123, "lon": 14.2259204 }
+  ],
+  "tags": {
+    "cutting": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 15091332,
+  "bounds": {
+    "minlat": 48.2187557,
+    "minlon": 14.2290223,
+    "maxlat": 48.2199182,
+    "maxlon": 14.2303161
+  },
+  "nodes": [
+    21518502,
+    148914894
+  ],
+  "geometry": [
+    { "lat": 48.2187557, "lon": 14.2303161 },
+    { "lat": 48.2199182, "lon": 14.2290223 }
+  ],
+  "tags": {
+    "alt_name": "Trauntunnel",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "24/7",
+    "maxheight": "default",
+    "maxspeed": "80",
+    "name": "Tunnel Traun",
+    "overtaking": "no",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 15091333,
+  "bounds": {
+    "minlat": 48.2284327,
+    "minlon": 14.2219752,
+    "maxlat": 48.2304335,
+    "maxlon": 14.2225753
+  },
+  "nodes": [
+    148915168,
+    2441214500,
+    21519259,
+    2441214461,
+    148916072
+  ],
+  "geometry": [
+    { "lat": 48.2304335, "lon": 14.2219752 },
+    { "lat": 48.2297495, "lon": 14.2221442 },
+    { "lat": 48.2293134, "lon": 14.2222656 },
+    { "lat": 48.2288903, "lon": 14.2224120 },
+    { "lat": 48.2284327, "lon": 14.2225753 }
+  ],
+  "tags": {
+    "destination:backward": "Linz;Leonding;Pasching;Flughafen",
+    "destination:symbol:backward": "airport",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "100",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 15091339,
+  "bounds": {
+    "minlat": 48.2304335,
+    "minlon": 14.2218964,
+    "maxlat": 48.2308118,
+    "maxlon": 14.2219752
+  },
+  "nodes": [
+    148915104,
+    148915168
+  ],
+  "geometry": [
+    { "lat": 48.2308118, "lon": 14.2218964 },
+    { "lat": 48.2304335, "lon": 14.2219752 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "100",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 15259996,
   "bounds": {
     "minlat": 48.2636923,
@@ -6417,6 +6727,36 @@
     "ref": "L563",
     "sidewalk:both": "separate",
     "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 24011261,
+  "bounds": {
+    "minlat": 48.2352723,
+    "minlon": 14.2352005,
+    "maxlat": 48.2353319,
+    "maxlon": 14.2353725
+  },
+  "nodes": [
+    32217263,
+    148917952
+  ],
+  "geometry": [
+    { "lat": 48.2352723, "lon": 14.2352005 },
+    { "lat": 48.2353319, "lon": 14.2353725 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|left|through|through"
   }
 },
 {
@@ -8351,6 +8691,225 @@
 },
 {
   "type": "way",
+  "id": 27177987,
+  "bounds": {
+    "minlat": 48.2109436,
+    "minlon": 14.2389038,
+    "maxlat": 48.2118923,
+    "maxlon": 14.2399261
+  },
+  "nodes": [
+    148917085,
+    3462338541,
+    21518547
+  ],
+  "geometry": [
+    { "lat": 48.2109436, "lon": 14.2399261 },
+    { "lat": 48.2114115, "lon": 14.2394297 },
+    { "lat": 48.2118923, "lon": 14.2389038 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "maxweight:signed": "no",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27177988,
+  "bounds": {
+    "minlat": 48.2118923,
+    "minlon": 14.2362694,
+    "maxlat": 48.2140462,
+    "maxlon": 14.2389038
+  },
+  "nodes": [
+    21518547,
+    3462338901,
+    3462338905,
+    21518537,
+    298205336
+  ],
+  "geometry": [
+    { "lat": 48.2118923, "lon": 14.2389038 },
+    { "lat": 48.2123757, "lon": 14.2383432 },
+    { "lat": 48.2125993, "lon": 14.2380788 },
+    { "lat": 48.2133446, "lon": 14.2371744 },
+    { "lat": 48.2140462, "lon": 14.2362694 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27178159,
+  "bounds": {
+    "minlat": 48.2121085,
+    "minlon": 14.2413759,
+    "maxlat": 48.2130434,
+    "maxlon": 14.2421223
+  },
+  "nodes": [
+    290026287,
+    3462338910,
+    298204008
+  ],
+  "geometry": [
+    { "lat": 48.2130434, "lon": 14.2413759 },
+    { "lat": 48.2129823, "lon": 14.2414245 },
+    { "lat": 48.2121085, "lon": 14.2421223 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "bridge:ref": "002",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "1",
+    "maxspeed": "60",
+    "name": "Traunbrücke Haid",
+    "ref": "L563a",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27178314,
+  "bounds": {
+    "minlat": 48.2140462,
+    "minlon": 14.2359788,
+    "maxlat": 48.2142669,
+    "maxlon": 14.2362694
+  },
+  "nodes": [
+    298205336,
+    298205337
+  ],
+  "geometry": [
+    { "lat": 48.2140462, "lon": 14.2362694 },
+    { "lat": 48.2142669, "lon": 14.2359788 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "maxweight:signed": "no",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27178315,
+  "bounds": {
+    "minlat": 48.2142669,
+    "minlon": 14.2311787,
+    "maxlat": 48.2180189,
+    "maxlon": 14.2359788
+  },
+  "nodes": [
+    298205337,
+    21518566,
+    3462338982,
+    3462326287,
+    3457477009,
+    21518555,
+    3457477023,
+    3457477033,
+    5020364754
+  ],
+  "geometry": [
+    { "lat": 48.2142669, "lon": 14.2359788 },
+    { "lat": 48.2150992, "lon": 14.2348768 },
+    { "lat": 48.2153809, "lon": 14.2345036 },
+    { "lat": 48.2158493, "lon": 14.2338930 },
+    { "lat": 48.2159911, "lon": 14.2337084 },
+    { "lat": 48.2168498, "lon": 14.2326064 },
+    { "lat": 48.2172687, "lon": 14.2320885 },
+    { "lat": 48.2177666, "lon": 14.2314779 },
+    { "lat": 48.2180189, "lon": 14.2311787 }
+  ],
+  "tags": {
+    "cutting": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxheight": "default",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 27178317,
+  "bounds": {
+    "minlat": 48.2149181,
+    "minlon": 14.2400695,
+    "maxlat": 48.2164455,
+    "maxlon": 14.2404422
+  },
+  "nodes": [
+    298205338,
+    3442571046,
+    2432519719,
+    159497415
+  ],
+  "geometry": [
+    { "lat": 48.2164455, "lon": 14.2400695 },
+    { "lat": 48.2152637, "lon": 14.2403460 },
+    { "lat": 48.2150980, "lon": 14.2403871 },
+    { "lat": 48.2149181, "lon": 14.2404422 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "bridge:ref": "004",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "1",
+    "maxspeed": "60",
+    "name": "Alterbach Inundationsbrücke",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
   "id": 27205940,
   "bounds": {
     "minlat": 48.2933496,
@@ -9702,6 +10261,103 @@
 },
 {
   "type": "way",
+  "id": 29185549,
+  "bounds": {
+    "minlat": 48.2359557,
+    "minlon": 14.2367195,
+    "maxlat": 48.2388236,
+    "maxlon": 14.2445996
+  },
+  "nodes": [
+    1374245598,
+    2709958569,
+    2709958499,
+    2709958380,
+    3200386734
+  ],
+  "geometry": [
+    { "lat": 48.2388236, "lon": 14.2445996 },
+    { "lat": 48.2381602, "lon": 14.2428286 },
+    { "lat": 48.2373583, "lon": 14.2406122 },
+    { "lat": 48.2366096, "lon": 14.2385378 },
+    { "lat": 48.2359557, "lon": 14.2367195 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 29185550,
+  "bounds": {
+    "minlat": 48.2388789,
+    "minlon": 14.2450922,
+    "maxlat": 48.2400473,
+    "maxlon": 14.2480444
+  },
+  "nodes": [
+    259186787,
+    1216890132,
+    320950707
+  ],
+  "geometry": [
+    { "lat": 48.2388789, "lon": 14.2450922 },
+    { "lat": 48.2396285, "lon": 14.2470026 },
+    { "lat": 48.2400473, "lon": 14.2480444 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 29185553,
+  "bounds": {
+    "minlat": 48.2400473,
+    "minlon": 14.2480444,
+    "maxlat": 48.2401749,
+    "maxlon": 14.2483579
+  },
+  "nodes": [
+    320950707,
+    3200433341
+  ],
+  "geometry": [
+    { "lat": 48.2400473, "lon": 14.2480444 },
+    { "lat": 48.2401749, "lon": 14.2483579 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 29235384,
   "bounds": {
     "minlat": 48.2450329,
@@ -10980,6 +11636,117 @@
 },
 {
   "type": "way",
+  "id": 35474884,
+  "bounds": {
+    "minlat": 48.2167897,
+    "minlon": 14.2390118,
+    "maxlat": 48.2180179,
+    "maxlon": 14.2399674
+  },
+  "nodes": [
+    416013441,
+    159497409,
+    3440916990,
+    2523577133,
+    3442571210,
+    3779962603,
+    3442571204,
+    3442571195,
+    159497411,
+    3442571167,
+    266279091
+  ],
+  "geometry": [
+    { "lat": 48.2180179, "lon": 14.2390118 },
+    { "lat": 48.2178153, "lon": 14.2392274 },
+    { "lat": 48.2176870, "lon": 14.2393697 },
+    { "lat": 48.2175796, "lon": 14.2394735 },
+    { "lat": 48.2174639, "lon": 14.2395713 },
+    { "lat": 48.2174101, "lon": 14.2396127 },
+    { "lat": 48.2173401, "lon": 14.2396667 },
+    { "lat": 48.2172498, "lon": 14.2397256 },
+    { "lat": 48.2170808, "lon": 14.2398304 },
+    { "lat": 48.2169349, "lon": 14.2399064 },
+    { "lat": 48.2167897, "lon": 14.2399674 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 35474885,
+  "bounds": {
+    "minlat": 48.2134533,
+    "minlon": 14.2406838,
+    "maxlat": 48.2143377,
+    "maxlon": 14.2411287
+  },
+  "nodes": [
+    159497418,
+    416013442
+  ],
+  "geometry": [
+    { "lat": 48.2134533, "lon": 14.2411287 },
+    { "lat": 48.2143377, "lon": 14.2406838 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "bridge:ref": "003",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "1",
+    "maxspeed": "60",
+    "name": "Alte Traunbrücke",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 35474886,
+  "bounds": {
+    "minlat": 48.2131949,
+    "minlon": 14.2411287,
+    "maxlat": 48.2134533,
+    "maxlon": 14.2412685
+  },
+  "nodes": [
+    159497418,
+    3462338922,
+    326002741
+  ],
+  "geometry": [
+    { "lat": 48.2134533, "lon": 14.2411287 },
+    { "lat": 48.2133185, "lon": 14.2411958 },
+    { "lat": 48.2131949, "lon": 14.2412685 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
   "id": 37253562,
   "bounds": {
     "minlat": 48.2520807,
@@ -11144,6 +11911,67 @@
     "ref": "B125",
     "sidewalk:left": "no",
     "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 38356977,
+  "bounds": {
+    "minlat": 48.2130434,
+    "minlon": 14.2412685,
+    "maxlat": 48.2131949,
+    "maxlon": 14.2413759
+  },
+  "nodes": [
+    326002741,
+    3462338916,
+    290026287
+  ],
+  "geometry": [
+    { "lat": 48.2131949, "lon": 14.2412685 },
+    { "lat": 48.2131500, "lon": 14.2413006 },
+    { "lat": 48.2130434, "lon": 14.2413759 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 38356979,
+  "bounds": {
+    "minlat": 48.2143377,
+    "minlon": 14.2406371,
+    "maxlat": 48.2144369,
+    "maxlon": 14.2406838
+  },
+  "nodes": [
+    307694951,
+    416013442
+  ],
+  "geometry": [
+    { "lat": 48.2144369, "lon": 14.2406371 },
+    { "lat": 48.2143377, "lon": 14.2406838 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
     "surface": "asphalt"
   }
 },
@@ -15260,6 +16088,36 @@
     "sidewalk:right": "separate",
     "surface": "asphalt",
     "turn:lanes:backward": "through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 51431335,
+  "bounds": {
+    "minlat": 48.2243450,
+    "minlon": 14.2245045,
+    "maxlat": 48.2248014,
+    "maxlon": 14.2248387
+  },
+  "nodes": [
+    656509031,
+    21518522
+  ],
+  "geometry": [
+    { "lat": 48.2248014, "lon": 14.2245045 },
+    { "lat": 48.2243450, "lon": 14.2248387 }
+  ],
+  "tags": {
+    "cutting": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "surface": "asphalt"
   }
 },
 {
@@ -26331,6 +27189,43 @@
 },
 {
   "type": "way",
+  "id": 121823334,
+  "bounds": {
+    "minlat": 48.2273882,
+    "minlon": 14.2225753,
+    "maxlat": 48.2284327,
+    "maxlon": 14.2230155
+  },
+  "nodes": [
+    148916072,
+    21518541,
+    3451795117,
+    3451795116
+  ],
+  "geometry": [
+    { "lat": 48.2284327, "lon": 14.2225753 },
+    { "lat": 48.2278938, "lon": 14.2227911 },
+    { "lat": 48.2275809, "lon": 14.2229274 },
+    { "lat": 48.2273882, "lon": 14.2230155 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "turn:lanes:backward": "|slight_right",
+    "turn:lanes:forward": "|merge_to_left"
+  }
+},
+{
+  "type": "way",
   "id": 121823336,
   "bounds": {
     "minlat": 48.2499302,
@@ -26363,6 +27258,129 @@
     "shoulder": "no",
     "surface": "asphalt",
     "turn:lanes:backward": "through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 121823337,
+  "bounds": {
+    "minlat": 48.2305505,
+    "minlon": 14.2218669,
+    "maxlat": 48.2306039,
+    "maxlon": 14.2220346
+  },
+  "nodes": [
+    3169160211,
+    3451321941
+  ],
+  "geometry": [
+    { "lat": 48.2305505, "lon": 14.2218669 },
+    { "lat": 48.2306039, "lon": 14.2220346 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 121823339,
+  "bounds": {
+    "minlat": 48.2354148,
+    "minlon": 14.2352262,
+    "maxlat": 48.2354802,
+    "maxlon": 14.2354091
+  },
+  "nodes": [
+    148917953,
+    48374615
+  ],
+  "geometry": [
+    { "lat": 48.2354802, "lon": 14.2354091 },
+    { "lat": 48.2354148, "lon": 14.2352262 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 121823341,
+  "bounds": {
+    "minlat": 48.2306789,
+    "minlon": 14.2218697,
+    "maxlat": 48.2307258,
+    "maxlon": 14.2220208
+  },
+  "nodes": [
+    148915624,
+    3451321946
+  ],
+  "geometry": [
+    { "lat": 48.2307258, "lon": 14.2220208 },
+    { "lat": 48.2306789, "lon": 14.2218697 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 121823342,
+  "bounds": {
+    "minlat": 48.2353319,
+    "minlon": 14.2353725,
+    "maxlat": 48.2354976,
+    "maxlon": 14.2358671
+  },
+  "nodes": [
+    148917952,
+    3775501364,
+    3775501365,
+    148918458
+  ],
+  "geometry": [
+    { "lat": 48.2353319, "lon": 14.2353725 },
+    { "lat": 48.2353783, "lon": 14.2355112 },
+    { "lat": 48.2353936, "lon": 14.2355567 },
+    { "lat": 48.2354976, "lon": 14.2358671 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
   }
 },
 {
@@ -26972,6 +27990,50 @@
     "name": "Turmstraße",
     "oneway": "yes",
     "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 128335372,
+  "bounds": {
+    "minlat": 48.2407376,
+    "minlon": 14.2497187,
+    "maxlat": 48.2445569,
+    "maxlon": 14.2581279
+  },
+  "nodes": [
+    159505132,
+    1216890153,
+    1216890073,
+    259186653,
+    1216875493,
+    312038410,
+    12556808309,
+    312028658,
+    1185781262
+  ],
+  "geometry": [
+    { "lat": 48.2407376, "lon": 14.2497187 },
+    { "lat": 48.2407936, "lon": 14.2498461 },
+    { "lat": 48.2416253, "lon": 14.2517991 },
+    { "lat": 48.2425531, "lon": 14.2538749 },
+    { "lat": 48.2433323, "lon": 14.2555496 },
+    { "lat": 48.2433602, "lon": 14.2556099 },
+    { "lat": 48.2435696, "lon": 14.2560531 },
+    { "lat": 48.2439229, "lon": 14.2568006 },
+    { "lat": 48.2445569, "lon": 14.2581279 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
   }
 },
 {
@@ -30434,6 +31496,129 @@
 },
 {
   "type": "way",
+  "id": 174851243,
+  "bounds": {
+    "minlat": 48.2347672,
+    "minlon": 14.2334281,
+    "maxlat": 48.2354148,
+    "maxlon": 14.2352262
+  },
+  "nodes": [
+    48374615,
+    300618524,
+    148918389,
+    148916517,
+    148916519
+  ],
+  "geometry": [
+    { "lat": 48.2354148, "lon": 14.2352262 },
+    { "lat": 48.2353529, "lon": 14.2350531 },
+    { "lat": 48.2353025, "lon": 14.2349070 },
+    { "lat": 48.2351411, "lon": 14.2344630 },
+    { "lat": 48.2347672, "lon": 14.2334281 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 174958375,
+  "bounds": {
+    "minlat": 48.2224610,
+    "minlon": 14.2005051,
+    "maxlat": 48.2264876,
+    "maxlon": 14.2097007
+  },
+  "nodes": [
+    837414663,
+    3310956369,
+    3310956370,
+    3310956371,
+    837414767,
+    3310956372,
+    837414769,
+    837414772,
+    3470028484,
+    837414773,
+    3310956373,
+    3310956374,
+    837414777,
+    3310956375,
+    837414781
+  ],
+  "geometry": [
+    { "lat": 48.2224610, "lon": 14.2005051 },
+    { "lat": 48.2225130, "lon": 14.2006652 },
+    { "lat": 48.2226264, "lon": 14.2009786 },
+    { "lat": 48.2227202, "lon": 14.2011898 },
+    { "lat": 48.2231510, "lon": 14.2021105 },
+    { "lat": 48.2237633, "lon": 14.2034475 },
+    { "lat": 48.2242336, "lon": 14.2045025 },
+    { "lat": 48.2249867, "lon": 14.2061857 },
+    { "lat": 48.2251198, "lon": 14.2064847 },
+    { "lat": 48.2257250, "lon": 14.2078439 },
+    { "lat": 48.2259414, "lon": 14.2083271 },
+    { "lat": 48.2261325, "lon": 14.2087756 },
+    { "lat": 48.2262492, "lon": 14.2090623 },
+    { "lat": 48.2263689, "lon": 14.2093729 },
+    { "lat": 48.2264876, "lon": 14.2097007 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 174967696,
+  "bounds": {
+    "minlat": 48.2328730,
+    "minlon": 14.2288502,
+    "maxlat": 48.2329725,
+    "maxlon": 14.2291393
+  },
+  "nodes": [
+    1856063485,
+    2440399960,
+    148915978
+  ],
+  "geometry": [
+    { "lat": 48.2328730, "lon": 14.2288502 },
+    { "lat": 48.2329140, "lon": 14.2289694 },
+    { "lat": 48.2329725, "lon": 14.2291393 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
   "id": 176573240,
   "bounds": {
     "minlat": 48.2783256,
@@ -31371,6 +32556,40 @@
     "sidewalk": "separate",
     "surface": "asphalt",
     "turn:lanes:forward": "left|left|through"
+  }
+},
+{
+  "type": "way",
+  "id": 205410281,
+  "bounds": {
+    "minlat": 48.2303400,
+    "minlon": 14.2211967,
+    "maxlat": 48.2304734,
+    "maxlon": 14.2216247
+  },
+  "nodes": [
+    148916181,
+    3451321940,
+    2441214516
+  ],
+  "geometry": [
+    { "lat": 48.2303400, "lon": 14.2211967 },
+    { "lat": 48.2304474, "lon": 14.2215412 },
+    { "lat": 48.2304734, "lon": 14.2216247 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
   }
 },
 {
@@ -36845,6 +38064,357 @@
 },
 {
   "type": "way",
+  "id": 235169020,
+  "bounds": {
+    "minlat": 48.2144369,
+    "minlon": 14.2404422,
+    "maxlat": 48.2149181,
+    "maxlon": 14.2406371
+  },
+  "nodes": [
+    159497415,
+    3442570970,
+    3442570932,
+    307694951
+  ],
+  "geometry": [
+    { "lat": 48.2149181, "lon": 14.2404422 },
+    { "lat": 48.2147338, "lon": 14.2405065 },
+    { "lat": 48.2145916, "lon": 14.2405644 },
+    { "lat": 48.2144369, "lon": 14.2406371 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 236046276,
+  "bounds": {
+    "minlat": 48.2230701,
+    "minlon": 14.2016774,
+    "maxlat": 48.2269498,
+    "maxlon": 14.2106304
+  },
+  "nodes": [
+    837414501,
+    2441214422,
+    837414461,
+    837414506,
+    2441214377,
+    837414509,
+    837414511,
+    837414513,
+    837414514
+  ],
+  "geometry": [
+    { "lat": 48.2269498, "lon": 14.2106304 },
+    { "lat": 48.2268657, "lon": 14.2103797 },
+    { "lat": 48.2266921, "lon": 14.2099137 },
+    { "lat": 48.2263283, "lon": 14.2090178 },
+    { "lat": 48.2260639, "lon": 14.2083866 },
+    { "lat": 48.2257895, "lon": 14.2077674 },
+    { "lat": 48.2250588, "lon": 14.2061263 },
+    { "lat": 48.2240452, "lon": 14.2038605 },
+    { "lat": 48.2230701, "lon": 14.2016774 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 236046277,
+  "bounds": {
+    "minlat": 48.2264876,
+    "minlon": 14.2097007,
+    "maxlat": 48.2268506,
+    "maxlon": 14.2106952
+  },
+  "nodes": [
+    837414781,
+    2441214414,
+    2441214416,
+    290793736
+  ],
+  "geometry": [
+    { "lat": 48.2264876, "lon": 14.2097007 },
+    { "lat": 48.2267594, "lon": 14.2104266 },
+    { "lat": 48.2267690, "lon": 14.2104549 },
+    { "lat": 48.2268506, "lon": 14.2106952 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 236046278,
+  "bounds": {
+    "minlat": 48.2296019,
+    "minlon": 14.2186238,
+    "maxlat": 48.2296994,
+    "maxlon": 14.2189095
+  },
+  "nodes": [
+    2441214498,
+    3200322947
+  ],
+  "geometry": [
+    { "lat": 48.2296994, "lon": 14.2189095 },
+    { "lat": 48.2296019, "lon": 14.2186238 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 236046279,
+  "bounds": {
+    "minlat": 48.2269498,
+    "minlon": 14.2106304,
+    "maxlat": 48.2272971,
+    "maxlon": 14.2116527
+  },
+  "nodes": [
+    837414494,
+    2441214433,
+    837414501
+  ],
+  "geometry": [
+    { "lat": 48.2272971, "lon": 14.2116527 },
+    { "lat": 48.2270316, "lon": 14.2108743 },
+    { "lat": 48.2269498, "lon": 14.2106304 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 236046280,
+  "bounds": {
+    "minlat": 48.2280148,
+    "minlon": 14.2139164,
+    "maxlat": 48.2289316,
+    "maxlon": 14.2169110
+  },
+  "nodes": [
+    365375501,
+    1221314495,
+    837414732,
+    2441214460,
+    2441214464,
+    3200322946
+  ],
+  "geometry": [
+    { "lat": 48.2280148, "lon": 14.2139164 },
+    { "lat": 48.2281116, "lon": 14.2142042 },
+    { "lat": 48.2282905, "lon": 14.2147664 },
+    { "lat": 48.2286057, "lon": 14.2158601 },
+    { "lat": 48.2287614, "lon": 14.2163713 },
+    { "lat": 48.2289316, "lon": 14.2169110 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 236046281,
+  "bounds": {
+    "minlat": 48.2310767,
+    "minlon": 14.2231190,
+    "maxlat": 48.2313089,
+    "maxlon": 14.2238606
+  },
+  "nodes": [
+    307632284,
+    3200334289
+  ],
+  "geometry": [
+    { "lat": 48.2313089, "lon": 14.2238606 },
+    { "lat": 48.2310767, "lon": 14.2231190 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 236046282,
+  "bounds": {
+    "minlat": 48.2311250,
+    "minlon": 14.2236824,
+    "maxlat": 48.2312351,
+    "maxlon": 14.2240309
+  },
+  "nodes": [
+    148915743,
+    3200341970
+  ],
+  "geometry": [
+    { "lat": 48.2311250, "lon": 14.2236824 },
+    { "lat": 48.2312351, "lon": 14.2240309 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:2",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 236046283,
+  "bounds": {
+    "minlat": 48.2292511,
+    "minlon": 14.2179399,
+    "maxlat": 48.2302128,
+    "maxlon": 14.2207833
+  },
+  "nodes": [
+    837414797,
+    2441214488,
+    2441214493,
+    2441214501,
+    2441214505,
+    3200334290
+  ],
+  "geometry": [
+    { "lat": 48.2292511, "lon": 14.2179399 },
+    { "lat": 48.2293545, "lon": 14.2182581 },
+    { "lat": 48.2295148, "lon": 14.2187220 },
+    { "lat": 48.2297672, "lon": 14.2194005 },
+    { "lat": 48.2299171, "lon": 14.2198037 },
+    { "lat": 48.2302128, "lon": 14.2207833 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 236046284,
+  "bounds": {
+    "minlat": 48.2272971,
+    "minlon": 14.2116527,
+    "maxlat": 48.2293552,
+    "maxlon": 14.2178822
+  },
+  "nodes": [
+    837414448,
+    2441214486,
+    2441214465,
+    2441214462,
+    837414476,
+    2441214458,
+    837414486,
+    837414494
+  ],
+  "geometry": [
+    { "lat": 48.2293552, "lon": 14.2178822 },
+    { "lat": 48.2292689, "lon": 14.2176230 },
+    { "lat": 48.2289356, "lon": 14.2166281 },
+    { "lat": 48.2286797, "lon": 14.2158061 },
+    { "lat": 48.2284271, "lon": 14.2149259 },
+    { "lat": 48.2281866, "lon": 14.2141442 },
+    { "lat": 48.2278452, "lon": 14.2131500 },
+    { "lat": 48.2272971, "lon": 14.2116527 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
   "id": 236484072,
   "bounds": {
     "minlat": 48.3107716,
@@ -37638,6 +39208,724 @@
 },
 {
   "type": "way",
+  "id": 313991731,
+  "bounds": {
+    "minlat": 48.2268506,
+    "minlon": 14.2106952,
+    "maxlat": 48.2271659,
+    "maxlon": 14.2115811
+  },
+  "nodes": [
+    290793736,
+    2441214428,
+    1221312453
+  ],
+  "geometry": [
+    { "lat": 48.2268506, "lon": 14.2106952 },
+    { "lat": 48.2269369, "lon": 14.2109495 },
+    { "lat": 48.2271659, "lon": 14.2115811 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313992661,
+  "bounds": {
+    "minlat": 48.2289316,
+    "minlon": 14.2169110,
+    "maxlat": 48.2292511,
+    "maxlon": 14.2179399
+  },
+  "nodes": [
+    3200322946,
+    2441214480,
+    2441214482,
+    837414797
+  ],
+  "geometry": [
+    { "lat": 48.2289316, "lon": 14.2169110 },
+    { "lat": 48.2291649, "lon": 14.2176549 },
+    { "lat": 48.2291767, "lon": 14.2176868 },
+    { "lat": 48.2292511, "lon": 14.2179399 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 313992662,
+  "bounds": {
+    "minlat": 48.2293552,
+    "minlon": 14.2178822,
+    "maxlat": 48.2296019,
+    "maxlon": 14.2186238
+  },
+  "nodes": [
+    3200322947,
+    2441214490,
+    837414448
+  ],
+  "geometry": [
+    { "lat": 48.2296019, "lon": 14.2186238 },
+    { "lat": 48.2294513, "lon": 14.2181716 },
+    { "lat": 48.2293552, "lon": 14.2178822 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313994128,
+  "bounds": {
+    "minlat": 48.2309239,
+    "minlon": 14.2226422,
+    "maxlat": 48.2310767,
+    "maxlon": 14.2231190
+  },
+  "nodes": [
+    3200334289,
+    148915782
+  ],
+  "geometry": [
+    { "lat": 48.2310767, "lon": 14.2231190 },
+    { "lat": 48.2309239, "lon": 14.2226422 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313994129,
+  "bounds": {
+    "minlat": 48.2307929,
+    "minlon": 14.2222370,
+    "maxlat": 48.2309239,
+    "maxlon": 14.2226422
+  },
+  "nodes": [
+    148915782,
+    2441214524
+  ],
+  "geometry": [
+    { "lat": 48.2309239, "lon": 14.2226422 },
+    { "lat": 48.2307929, "lon": 14.2222370 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 313994130,
+  "bounds": {
+    "minlat": 48.2302128,
+    "minlon": 14.2207833,
+    "maxlat": 48.2303400,
+    "maxlon": 14.2211967
+  },
+  "nodes": [
+    3200334290,
+    3169160206,
+    148916181
+  ],
+  "geometry": [
+    { "lat": 48.2302128, "lon": 14.2207833 },
+    { "lat": 48.2302353, "lon": 14.2208608 },
+    { "lat": 48.2303400, "lon": 14.2211967 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313994776,
+  "bounds": {
+    "minlat": 48.2313089,
+    "minlon": 14.2238606,
+    "maxlat": 48.2315942,
+    "maxlon": 14.2247158
+  },
+  "nodes": [
+    307632283,
+    307632275,
+    307632284
+  ],
+  "geometry": [
+    { "lat": 48.2315942, "lon": 14.2247158 },
+    { "lat": 48.2315007, "lon": 14.2244446 },
+    { "lat": 48.2313089, "lon": 14.2238606 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313994777,
+  "bounds": {
+    "minlat": 48.2315021,
+    "minlon": 14.2248198,
+    "maxlat": 48.2326263,
+    "maxlon": 14.2281318
+  },
+  "nodes": [
+    3200341969,
+    1297363790,
+    1856063483,
+    3451283365,
+    3200348897
+  ],
+  "geometry": [
+    { "lat": 48.2315021, "lon": 14.2248198 },
+    { "lat": 48.2315844, "lon": 14.2250683 },
+    { "lat": 48.2316250, "lon": 14.2251877 },
+    { "lat": 48.2320698, "lon": 14.2264974 },
+    { "lat": 48.2326263, "lon": 14.2281318 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313994778,
+  "bounds": {
+    "minlat": 48.2312351,
+    "minlon": 14.2240309,
+    "maxlat": 48.2315021,
+    "maxlon": 14.2248198
+  },
+  "nodes": [
+    3200341970,
+    3451283158,
+    3200341969
+  ],
+  "geometry": [
+    { "lat": 48.2312351, "lon": 14.2240309 },
+    { "lat": 48.2314060, "lon": 14.2245249 },
+    { "lat": 48.2315021, "lon": 14.2248198 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313994779,
+  "bounds": {
+    "minlat": 48.2315942,
+    "minlon": 14.2247158,
+    "maxlat": 48.2319191,
+    "maxlon": 14.2256785
+  },
+  "nodes": [
+    3200341971,
+    3507283643,
+    1297363789,
+    307632283
+  ],
+  "geometry": [
+    { "lat": 48.2319191, "lon": 14.2256785 },
+    { "lat": 48.2317045, "lon": 14.2250355 },
+    { "lat": 48.2316880, "lon": 14.2249862 },
+    { "lat": 48.2315942, "lon": 14.2247158 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313995769,
+  "bounds": {
+    "minlat": 48.2326263,
+    "minlon": 14.2281318,
+    "maxlat": 48.2328730,
+    "maxlon": 14.2288502
+  },
+  "nodes": [
+    3200348897,
+    1856063485
+  ],
+  "geometry": [
+    { "lat": 48.2326263, "lon": 14.2281318 },
+    { "lat": 48.2328730, "lon": 14.2288502 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 313995773,
+  "bounds": {
+    "minlat": 48.2329725,
+    "minlon": 14.2291393,
+    "maxlat": 48.2336722,
+    "maxlon": 14.2309164
+  },
+  "nodes": [
+    148915978,
+    3451283415,
+    3209826912,
+    3209826913,
+    3209826914
+  ],
+  "geometry": [
+    { "lat": 48.2329725, "lon": 14.2291393 },
+    { "lat": 48.2330412, "lon": 14.2293385 },
+    { "lat": 48.2331281, "lon": 14.2295742 },
+    { "lat": 48.2332994, "lon": 14.2300184 },
+    { "lat": 48.2336722, "lon": 14.2309164 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313995792,
+  "bounds": {
+    "minlat": 48.2319191,
+    "minlon": 14.2256785,
+    "maxlat": 48.2330794,
+    "maxlon": 14.2290533
+  },
+  "nodes": [
+    307632276,
+    2440399961,
+    1374245623,
+    3200341971
+  ],
+  "geometry": [
+    { "lat": 48.2330794, "lon": 14.2290533 },
+    { "lat": 48.2330156, "lon": 14.2288914 },
+    { "lat": 48.2321697, "lon": 14.2264128 },
+    { "lat": 48.2319191, "lon": 14.2256785 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313995794,
+  "bounds": {
+    "minlat": 48.2330794,
+    "minlon": 14.2290533,
+    "maxlat": 48.2334551,
+    "maxlon": 14.2300687
+  },
+  "nodes": [
+    3200348898,
+    3451283283,
+    307632276
+  ],
+  "geometry": [
+    { "lat": 48.2334551, "lon": 14.2300687 },
+    { "lat": 48.2331974, "lon": 14.2293530 },
+    { "lat": 48.2330794, "lon": 14.2290533 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:2",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313999161,
+  "bounds": {
+    "minlat": 48.2349271,
+    "minlon": 14.2342269,
+    "maxlat": 48.2351286,
+    "maxlon": 14.2347878
+  },
+  "nodes": [
+    3209826947,
+    148918258
+  ],
+  "geometry": [
+    { "lat": 48.2349271, "lon": 14.2342269 },
+    { "lat": 48.2351286, "lon": 14.2347878 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 313999195,
+  "bounds": {
+    "minlat": 48.2354976,
+    "minlon": 14.2358671,
+    "maxlat": 48.2357686,
+    "maxlon": 14.2365715
+  },
+  "nodes": [
+    148918458,
+    303845786
+  ],
+  "geometry": [
+    { "lat": 48.2354976, "lon": 14.2358671 },
+    { "lat": 48.2357686, "lon": 14.2365715 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313999201,
+  "bounds": {
+    "minlat": 48.2357686,
+    "minlon": 14.2365715,
+    "maxlat": 48.2383722,
+    "maxlon": 14.2437395
+  },
+  "nodes": [
+    303845786,
+    2709958476,
+    2709958552,
+    3200441868
+  ],
+  "geometry": [
+    { "lat": 48.2357686, "lon": 14.2365715 },
+    { "lat": 48.2372560, "lon": 14.2406756 },
+    { "lat": 48.2380605, "lon": 14.2429073 },
+    { "lat": 48.2383722, "lon": 14.2437395 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313999216,
+  "bounds": {
+    "minlat": 48.2358148,
+    "minlon": 14.2363269,
+    "maxlat": 48.2359557,
+    "maxlon": 14.2367195
+  },
+  "nodes": [
+    3200386734,
+    148918092
+  ],
+  "geometry": [
+    { "lat": 48.2359557, "lon": 14.2367195 },
+    { "lat": 48.2358148, "lon": 14.2363269 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313999226,
+  "bounds": {
+    "minlat": 48.2356994,
+    "minlon": 14.2360223,
+    "maxlat": 48.2358148,
+    "maxlon": 14.2363269
+  },
+  "nodes": [
+    148918092,
+    3200386735
+  ],
+  "geometry": [
+    { "lat": 48.2358148, "lon": 14.2363269 },
+    { "lat": 48.2356994, "lon": 14.2360223 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 313999236,
+  "bounds": {
+    "minlat": 48.2354802,
+    "minlon": 14.2354091,
+    "maxlat": 48.2356994,
+    "maxlon": 14.2360223
+  },
+  "nodes": [
+    3200386735,
+    3775501371,
+    3775501369,
+    3775501367,
+    148917953
+  ],
+  "geometry": [
+    { "lat": 48.2356994, "lon": 14.2360223 },
+    { "lat": 48.2355735, "lon": 14.2356700 },
+    { "lat": 48.2355422, "lon": 14.2355825 },
+    { "lat": 48.2355262, "lon": 14.2355378 },
+    { "lat": 48.2354802, "lon": 14.2354091 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 314011458,
+  "bounds": {
+    "minlat": 48.2383722,
+    "minlon": 14.2437395,
+    "maxlat": 48.2388789,
+    "maxlon": 14.2450922
+  },
+  "nodes": [
+    3200441868,
+    3360290049,
+    259186787
+  ],
+  "geometry": [
+    { "lat": 48.2383722, "lon": 14.2437395 },
+    { "lat": 48.2387888, "lon": 14.2448517 },
+    { "lat": 48.2388789, "lon": 14.2450922 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 314012123,
+  "bounds": {
+    "minlat": 48.2401749,
+    "minlon": 14.2483579,
+    "maxlat": 48.2407376,
+    "maxlon": 14.2497187
+  },
+  "nodes": [
+    3200433341,
+    333971834,
+    1216890119,
+    1216890117,
+    159505132
+  ],
+  "geometry": [
+    { "lat": 48.2401749, "lon": 14.2483579 },
+    { "lat": 48.2404576, "lon": 14.2490524 },
+    { "lat": 48.2405960, "lon": 14.2493816 },
+    { "lat": 48.2406691, "lon": 14.2495556 },
+    { "lat": 48.2407376, "lon": 14.2497187 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
   "id": 314014975,
   "bounds": {
     "minlat": 48.2436750,
@@ -37665,6 +39953,79 @@
     "surface": "asphalt",
     "trolley_wire": "yes",
     "turn:lanes": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 314019878,
+  "bounds": {
+    "minlat": 48.2445569,
+    "minlon": 14.2581279,
+    "maxlat": 48.2453382,
+    "maxlon": 14.2597564
+  },
+  "nodes": [
+    1185781262,
+    1185781313,
+    259184247
+  ],
+  "geometry": [
+    { "lat": 48.2445569, "lon": 14.2581279 },
+    { "lat": 48.2451428, "lon": 14.2593439 },
+    { "lat": 48.2453382, "lon": 14.2597564 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "trolley_wire": "yes",
+    "turn:lanes": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 314019884,
+  "bounds": {
+    "minlat": 48.2453382,
+    "minlon": 14.2597564,
+    "maxlat": 48.2467154,
+    "maxlon": 14.2627092
+  },
+  "nodes": [
+    259184247,
+    1185781309,
+    12556808322,
+    1185781256,
+    1185691383,
+    1185690859,
+    1182686297
+  ],
+  "geometry": [
+    { "lat": 48.2453382, "lon": 14.2597564 },
+    { "lat": 48.2454840, "lon": 14.2600599 },
+    { "lat": 48.2456379, "lon": 14.2603735 },
+    { "lat": 48.2456858, "lon": 14.2604712 },
+    { "lat": 48.2460848, "lon": 14.2612941 },
+    { "lat": 48.2464146, "lon": 14.2620175 },
+    { "lat": 48.2467154, "lon": 14.2627092 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "trolley_wire": "yes"
   }
 },
 {
@@ -40904,6 +43265,233 @@
     "name": "Dauphinestraße",
     "surface": "asphalt",
     "turn:lanes:forward": "left;through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 314919044,
+  "bounds": {
+    "minlat": 48.2346931,
+    "minlon": 14.2332273,
+    "maxlat": 48.2347672,
+    "maxlon": 14.2334281
+  },
+  "nodes": [
+    148916519,
+    1374245610
+  ],
+  "geometry": [
+    { "lat": 48.2347672, "lon": 14.2334281 },
+    { "lat": 48.2346931, "lon": 14.2332273 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 314919045,
+  "bounds": {
+    "minlat": 48.2348172,
+    "minlon": 14.2339209,
+    "maxlat": 48.2348679,
+    "maxlon": 14.2340621
+  },
+  "nodes": [
+    3209826946,
+    3200386733
+  ],
+  "geometry": [
+    { "lat": 48.2348172, "lon": 14.2339209 },
+    { "lat": 48.2348679, "lon": 14.2340621 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left;through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 314919046,
+  "bounds": {
+    "minlat": 48.2348679,
+    "minlon": 14.2340621,
+    "maxlat": 48.2349271,
+    "maxlon": 14.2342269
+  },
+  "nodes": [
+    3200386733,
+    3209826947
+  ],
+  "geometry": [
+    { "lat": 48.2348679, "lon": 14.2340621 },
+    { "lat": 48.2349271, "lon": 14.2342269 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 314919047,
+  "bounds": {
+    "minlat": 48.2336722,
+    "minlon": 14.2309164,
+    "maxlat": 48.2338915,
+    "maxlon": 14.2314384
+  },
+  "nodes": [
+    3209826914,
+    307631863
+  ],
+  "geometry": [
+    { "lat": 48.2336722, "lon": 14.2309164 },
+    { "lat": 48.2338915, "lon": 14.2314384 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:2",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 314919048,
+  "bounds": {
+    "minlat": 48.2351286,
+    "minlon": 14.2347878,
+    "maxlat": 48.2352723,
+    "maxlon": 14.2352005
+  },
+  "nodes": [
+    148918258,
+    3775501357,
+    3350850857,
+    32217263
+  ],
+  "geometry": [
+    { "lat": 48.2351286, "lon": 14.2347878 },
+    { "lat": 48.2352060, "lon": 14.2350031 },
+    { "lat": 48.2352372, "lon": 14.2350900 },
+    { "lat": 48.2352723, "lon": 14.2352005 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt",
+    "turn:lanes": "left|left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 314919049,
+  "bounds": {
+    "minlat": 48.2334551,
+    "minlon": 14.2300687,
+    "maxlat": 48.2345059,
+    "maxlon": 14.2327198
+  },
+  "nodes": [
+    307632279,
+    307698379,
+    307632280,
+    307632281,
+    3200348898
+  ],
+  "geometry": [
+    { "lat": 48.2345059, "lon": 14.2327198 },
+    { "lat": 48.2342269, "lon": 14.2320038 },
+    { "lat": 48.2340177, "lon": 14.2314864 },
+    { "lat": 48.2336425, "lon": 14.2305662 },
+    { "lat": 48.2334551, "lon": 14.2300687 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 314919050,
+  "bounds": {
+    "minlat": 48.2338915,
+    "minlon": 14.2314384,
+    "maxlat": 48.2344130,
+    "maxlon": 14.2327942
+  },
+  "nodes": [
+    307631863,
+    3209826929,
+    307698377,
+    148915979
+  ],
+  "geometry": [
+    { "lat": 48.2338915, "lon": 14.2314384 },
+    { "lat": 48.2340721, "lon": 14.2318830 },
+    { "lat": 48.2342112, "lon": 14.2322438 },
+    { "lat": 48.2344130, "lon": 14.2327942 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt"
   }
 },
 {
@@ -47590,6 +50178,197 @@
 },
 {
   "type": "way",
+  "id": 323719572,
+  "bounds": {
+    "minlat": 48.2304734,
+    "minlon": 14.2216247,
+    "maxlat": 48.2305505,
+    "maxlon": 14.2218669
+  },
+  "nodes": [
+    2441214516,
+    3169160211
+  ],
+  "geometry": [
+    { "lat": 48.2304734, "lon": 14.2216247 },
+    { "lat": 48.2305505, "lon": 14.2218669 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 323719573,
+  "bounds": {
+    "minlat": 48.2307258,
+    "minlon": 14.2220208,
+    "maxlat": 48.2307929,
+    "maxlon": 14.2222370
+  },
+  "nodes": [
+    2441214524,
+    148915624
+  ],
+  "geometry": [
+    { "lat": 48.2307929, "lon": 14.2222370 },
+    { "lat": 48.2307258, "lon": 14.2220208 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 323719574,
+  "bounds": {
+    "minlat": 48.2296994,
+    "minlon": 14.2189095,
+    "maxlat": 48.2306145,
+    "maxlon": 14.2216620
+  },
+  "nodes": [
+    3305003704,
+    307632336,
+    3305014961,
+    1803069238,
+    2441214498
+  ],
+  "geometry": [
+    { "lat": 48.2306145, "lon": 14.2216620 },
+    { "lat": 48.2305402, "lon": 14.2214223 },
+    { "lat": 48.2302581, "lon": 14.2205182 },
+    { "lat": 48.2299497, "lon": 14.2196257 },
+    { "lat": 48.2296994, "lon": 14.2189095 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 324345518,
+  "bounds": {
+    "minlat": 48.2277907,
+    "minlon": 14.2132579,
+    "maxlat": 48.2280148,
+    "maxlon": 14.2139164
+  },
+  "nodes": [
+    2441214454,
+    365375501
+  ],
+  "geometry": [
+    { "lat": 48.2277907, "lon": 14.2132579 },
+    { "lat": 48.2280148, "lon": 14.2139164 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:2",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 324345519,
+  "bounds": {
+    "minlat": 48.2271659,
+    "minlon": 14.2115811,
+    "maxlat": 48.2273211,
+    "maxlon": 14.2120034
+  },
+  "nodes": [
+    1221312453,
+    2441214441
+  ],
+  "geometry": [
+    { "lat": 48.2271659, "lon": 14.2115811 },
+    { "lat": 48.2273211, "lon": 14.2120034 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:2",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 324345520,
+  "bounds": {
+    "minlat": 48.2273211,
+    "minlon": 14.2120034,
+    "maxlat": 48.2277907,
+    "maxlon": 14.2132579
+  },
+  "nodes": [
+    2441214441,
+    3310956381,
+    2441214454
+  ],
+  "geometry": [
+    { "lat": 48.2273211, "lon": 14.2120034 },
+    { "lat": 48.2275867, "lon": 14.2126966 },
+    { "lat": 48.2277907, "lon": 14.2132579 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
   "id": 331068533,
   "bounds": {
     "minlat": 48.2911546,
@@ -50812,6 +53591,238 @@
 },
 {
   "type": "way",
+  "id": 336996293,
+  "bounds": {
+    "minlat": 48.2180179,
+    "minlon": 14.2388356,
+    "maxlat": 48.2182812,
+    "maxlon": 14.2390118
+  },
+  "nodes": [
+    259548461,
+    3778511717,
+    416013441
+  ],
+  "geometry": [
+    { "lat": 48.2182812, "lon": 14.2388356 },
+    { "lat": 48.2181325, "lon": 14.2389245 },
+    { "lat": 48.2180179, "lon": 14.2390118 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "30",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 337156163,
+  "bounds": {
+    "minlat": 48.2166464,
+    "minlon": 14.2399674,
+    "maxlat": 48.2167897,
+    "maxlon": 14.2400146
+  },
+  "nodes": [
+    266279091,
+    3442571136
+  ],
+  "geometry": [
+    { "lat": 48.2167897, "lon": 14.2399674 },
+    { "lat": 48.2166464, "lon": 14.2400146 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "bridge:ref": "006",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 337156164,
+  "bounds": {
+    "minlat": 48.2164455,
+    "minlon": 14.2400146,
+    "maxlat": 48.2166464,
+    "maxlon": 14.2400695
+  },
+  "nodes": [
+    3442571136,
+    5058923728,
+    298205338
+  ],
+  "geometry": [
+    { "lat": 48.2166464, "lon": 14.2400146 },
+    { "lat": 48.2165643, "lon": 14.2400388 },
+    { "lat": 48.2164455, "lon": 14.2400695 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "60",
+    "name": "Kremstalstraße",
+    "ref": "L563a",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 337816221,
+  "bounds": {
+    "minlat": 48.2344130,
+    "minlon": 14.2327942,
+    "maxlat": 48.2344960,
+    "maxlon": 14.2330208
+  },
+  "nodes": [
+    148915979,
+    9408373476,
+    1856063487
+  ],
+  "geometry": [
+    { "lat": 48.2344130, "lon": 14.2327942 },
+    { "lat": 48.2344665, "lon": 14.2329404 },
+    { "lat": 48.2344960, "lon": 14.2330208 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 338070711,
+  "bounds": {
+    "minlat": 48.2306145,
+    "minlon": 14.2216620,
+    "maxlat": 48.2306789,
+    "maxlon": 14.2218697
+  },
+  "nodes": [
+    3451321946,
+    3305003704
+  ],
+  "geometry": [
+    { "lat": 48.2306789, "lon": 14.2218697 },
+    { "lat": 48.2306145, "lon": 14.2216620 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 338070712,
+  "bounds": {
+    "minlat": 48.2306039,
+    "minlon": 14.2220346,
+    "maxlat": 48.2311250,
+    "maxlon": 14.2236824
+  },
+  "nodes": [
+    3451321941,
+    3305003705,
+    148916148,
+    148915743
+  ],
+  "geometry": [
+    { "lat": 48.2306039, "lon": 14.2220346 },
+    { "lat": 48.2306598, "lon": 14.2222104 },
+    { "lat": 48.2307299, "lon": 14.2224307 },
+    { "lat": 48.2311250, "lon": 14.2236824 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 338114671,
+  "bounds": {
+    "minlat": 48.2248014,
+    "minlon": 14.2230155,
+    "maxlat": 48.2273882,
+    "maxlon": 14.2245045
+  },
+  "nodes": [
+    3451795116,
+    3451795115,
+    3451795114,
+    21518512,
+    3451795113,
+    3451795112,
+    148915106,
+    656509031
+  ],
+  "geometry": [
+    { "lat": 48.2273882, "lon": 14.2230155 },
+    { "lat": 48.2271070, "lon": 14.2231440 },
+    { "lat": 48.2268184, "lon": 14.2232891 },
+    { "lat": 48.2265149, "lon": 14.2234462 },
+    { "lat": 48.2261671, "lon": 14.2236388 },
+    { "lat": 48.2257448, "lon": 14.2238912 },
+    { "lat": 48.2253498, "lon": 14.2241368 },
+    { "lat": 48.2248014, "lon": 14.2245045 }
+  ],
+  "tags": {
+    "cutting": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "100",
+    "name": "Kremstal Straße",
+    "ref": "B139",
+    "shoulder": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
   "id": 349172036,
   "bounds": {
     "minlat": 48.2566296,
@@ -53873,6 +56884,72 @@
 },
 {
   "type": "way",
+  "id": 513654915,
+  "bounds": {
+    "minlat": 48.2180189,
+    "minlon": 14.2303161,
+    "maxlat": 48.2187557,
+    "maxlon": 14.2311787
+  },
+  "nodes": [
+    5020364754,
+    3457477047,
+    21518502
+  ],
+  "geometry": [
+    { "lat": 48.2180189, "lon": 14.2311787 },
+    { "lat": 48.2182710, "lon": 14.2308797 },
+    { "lat": 48.2187557, "lon": 14.2303161 }
+  ],
+  "tags": {
+    "cutting": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "overtaking": "no",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 513654918,
+  "bounds": {
+    "minlat": 48.2199182,
+    "minlon": 14.2282591,
+    "maxlat": 48.2206278,
+    "maxlon": 14.2290223
+  },
+  "nodes": [
+    148914894,
+    21518490
+  ],
+  "geometry": [
+    { "lat": 48.2199182, "lon": 14.2290223 },
+    { "lat": 48.2206278, "lon": 14.2282591 }
+  ],
+  "tags": {
+    "cutting": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "name": "Kremstal Straße",
+    "overtaking": "no",
+    "ref": "B139",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
   "id": 543767837,
   "bounds": {
     "minlat": 48.2501581,
@@ -55595,6 +58672,91 @@
     "surface": "asphalt",
     "wikidata": "Q1787951",
     "wikipedia": "de:Kremstal Straße"
+  }
+},
+{
+  "type": "way",
+  "id": 756935322,
+  "bounds": {
+    "minlat": 48.2233423,
+    "minlon": 14.2249415,
+    "maxlat": 48.2239431,
+    "maxlon": 14.2258423
+  },
+  "nodes": [
+    21518577,
+    1364843276,
+    21518578,
+    21518579,
+    1364843275,
+    1364843277,
+    21518580,
+    21518546,
+    148914682,
+    1364843289,
+    21518549,
+    1364843294,
+    1364843298,
+    148914683,
+    1364843306,
+    148914684,
+    21518496,
+    1364843308,
+    21518573,
+    1364843303,
+    21518574,
+    148914810,
+    1364843292,
+    21518575,
+    159499312,
+    1364843288,
+    21518576,
+    21518577
+  ],
+  "geometry": [
+    { "lat": 48.2234145, "lon": 14.2250986 },
+    { "lat": 48.2233658, "lon": 14.2252163 },
+    { "lat": 48.2233454, "lon": 14.2253231 },
+    { "lat": 48.2233423, "lon": 14.2254193 },
+    { "lat": 48.2233524, "lon": 14.2255115 },
+    { "lat": 48.2233699, "lon": 14.2255834 },
+    { "lat": 48.2234092, "lon": 14.2256775 },
+    { "lat": 48.2234641, "lon": 14.2257561 },
+    { "lat": 48.2235090, "lon": 14.2257972 },
+    { "lat": 48.2235812, "lon": 14.2258347 },
+    { "lat": 48.2236694, "lon": 14.2258423 },
+    { "lat": 48.2237412, "lon": 14.2258191 },
+    { "lat": 48.2238088, "lon": 14.2257688 },
+    { "lat": 48.2238717, "lon": 14.2256850 },
+    { "lat": 48.2239076, "lon": 14.2256058 },
+    { "lat": 48.2239371, "lon": 14.2254831 },
+    { "lat": 48.2239431, "lon": 14.2253880 },
+    { "lat": 48.2239302, "lon": 14.2252618 },
+    { "lat": 48.2239059, "lon": 14.2251751 },
+    { "lat": 48.2238681, "lon": 14.2250944 },
+    { "lat": 48.2238149, "lon": 14.2250231 },
+    { "lat": 48.2237538, "lon": 14.2249736 },
+    { "lat": 48.2237007, "lon": 14.2249501 },
+    { "lat": 48.2236406, "lon": 14.2249415 },
+    { "lat": 48.2236052, "lon": 14.2249450 },
+    { "lat": 48.2235242, "lon": 14.2249779 },
+    { "lat": 48.2234715, "lon": 14.2250216 },
+    { "lat": 48.2234145, "lon": 14.2250986 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "no",
+    "highway": "primary",
+    "junction": "roundabout",
+    "lanes": "1",
+    "lit": "yes",
+    "loc_name": "Fensterkreisverkehr",
+    "maxspeed": "80",
+    "oneway": "yes",
+    "ref": "B139",
+    "shoulder": "no",
+    "sidewalk": "no",
+    "surface": "asphalt"
   }
 },
 {
@@ -59791,6 +62953,67 @@
     "name": "Industriezeile",
     "sidewalk:both": "separate",
     "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1073561136,
+  "bounds": {
+    "minlat": 48.2345059,
+    "minlon": 14.2327198,
+    "maxlat": 48.2346931,
+    "maxlon": 14.2332273
+  },
+  "nodes": [
+    1374245610,
+    307632279
+  ],
+  "geometry": [
+    { "lat": 48.2346931, "lon": 14.2332273 },
+    { "lat": 48.2345059, "lon": 14.2327198 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "placement:forward": "left_of:3",
+    "ref": "B1",
+    "shoulder": "no",
+    "surface": "asphalt",
+    "turn:lanes": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 1073561137,
+  "bounds": {
+    "minlat": 48.2344960,
+    "minlon": 14.2330208,
+    "maxlat": 48.2348172,
+    "maxlon": 14.2339209
+  },
+  "nodes": [
+    1856063487,
+    3209826946
+  ],
+  "geometry": [
+    { "lat": 48.2344960, "lon": 14.2330208 },
+    { "lat": 48.2348172, "lon": 14.2339209 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "70",
+    "name": "Wiener Bundesstraße",
+    "oneway": "yes",
+    "ref": "B1",
     "surface": "asphalt"
   }
 },

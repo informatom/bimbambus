@@ -20,7 +20,7 @@ from transit.settings import *  # noqa: F403
 class Context(SimpleNamespace):
     """What every step shares: the map's settings and page, px() and path() from metres to
     the page, the list of SVG elements (in drawing order) and the report printed at the end.
-    Fields: buses, city, color, colored, data, districts, frame_scale, height, mode, names,
+    Fields: buses, city (the towns on the map), land (with those drawn as background only), color, colored, data, districts, frame_scale, height, mode, names,
     numbers_at, osm, page_mm, path, poster, px, rapid, report, sbahn, spec, svg, tint, trams,
     width. Steps change colored (tram_routes), width and height (crop), and add to color."""
 
@@ -56,7 +56,9 @@ def setup(spec, osm):
     tint = {n: "#" + "".join(f"{round(int(c[i:i + 2], 16) * .5 + 255 * .5):02x}" for i in (1, 3, 5))
             for n, c in color.items()}
 
-    city = unary_union([area(e) for e in load(osm, "boundary")])  # Linz and Leonding
+    bounds_ = load(osm, "boundary")
+    city = unary_union([area(e) for e in bounds_ if e["id"] not in S.BACKGROUND_ONLY])  # Linz and Leonding
+    land = unary_union([area(e) for e in bounds_])  # the background: with Traun (BACKGROUND_ONLY)
     if city.is_empty:
         sys.exit("The city boundary is not closed")
     x0, y0, x1, y1 = city.bounds
@@ -84,23 +86,24 @@ def setup(spec, osm):
                 out.append("M" + pts + ("Z" if g.geom_type == "Polygon" else ""))
         return "".join(out)
 
-    whole = city
+    whole, whole_land = city, land
     if spec.window:  # only the window's background, and a bit around it, so that its cut edge doesn't show
         city = city.intersection(window_box(spec.window, S.PX_PER_M).buffer(100))
+        land = land.intersection(window_box(spec.window, S.PX_PER_M).buffer(100))
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" {paper} '
            f'viewBox="0 0 {width} {height}" font-family="\'{FONT}\', Ubuntu, sans-serif">',
            f'<rect width="100%" height="100%" fill="{OUTSIDE}"/>',
            '<g id="background" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">',
-           f'<path d="{path(city.simplify(5 / zoom))}" fill="{BASE}"/>']
-    svg.append(f'<path d="{path(background_area(osm, "green", city, 20000 / zoom**2, 8 / zoom))}" fill="{GREEN}"/>')
-    svg.append(f'<path d="{path(background_area(osm, "water", city, 5000 / zoom**2, 5 / zoom))}" fill="{WATER}"/>')
+           f'<path d="{path(land.simplify(5 / zoom))}" fill="{BASE}"/>']
+    svg.append(f'<path d="{path(background_area(osm, "green", land, 20000 / zoom**2, 8 / zoom))}" fill="{GREEN}"/>')
+    svg.append(f'<path d="{path(background_area(osm, "water", land, 5000 / zoom**2, 5 / zoom))}" fill="{WATER}"/>')
     by_class = {}
     for e in load(osm, "roads"):
         if len(way(e)) >= 2 and e["tags"].get("tunnel") != "yes":
             by_class.setdefault(e["tags"]["highway"], []).append(LineString(way(e)))
     drawn = []
     for cls, w in ROADS:
-        merged = unary_union(by_class.get(cls, [])).intersection(city)
+        merged = unary_union(by_class.get(cls, [])).intersection(land)
         parts = [g for g in getattr(merged, "geoms", [merged]) if g.geom_type == "LineString" and not g.is_empty]
         drawn.append((path(linemerge(MultiLineString(parts)).simplify(5 / zoom)), w))
     for d, w in drawn:
@@ -114,11 +117,17 @@ def setup(spec, osm):
         inner = unary_union([d.boundary for _, d in districts]).difference(city.boundary.buffer(1))
         svg.append(f'<path d="{path(inner.simplify(5 / zoom))}" fill="none" stroke="{DISTRICT_COLOR}" '
                    f'stroke-width="{DISTRICT_W}" stroke-linejoin="round"/>')
+    if len(bounds_) > 1:  # each town's border, thin like a district's (user, 2026-12-22: "draw city borders between
+        # the three"); the city's own edge, where lines leave it, stays thick
+        towns = unary_union([area(e).boundary for e in bounds_])
+        if spec.window:
+            towns = towns.intersection(land.buffer(1))
+        svg.append(f'<path d="{path(towns.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="{DISTRICT_W}"/>')
     svg.append(f'<path d="{path(city.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/></g>')
-    city = whole
+    city, land = whole, whole_land
     numbers_at = len(svg)  # district numbers go here, under the lines, once these are drawn
     report = []
-    return Context(spec=spec, osm=osm, buses=buses, city=city, color=color, colored=colored, data=data, districts=districts, frame_scale=frame_scale, height=height, mode=mode, names=names, numbers_at=numbers_at, page_mm=page_mm, path=path, poster=poster, px=px, rapid=rapid, sbahn=sbahn, svg=svg, tint=tint, trams=trams, width=width, report=report)
+    return Context(spec=spec, osm=osm, buses=buses, city=city, land=land, color=color, colored=colored, data=data, districts=districts, frame_scale=frame_scale, height=height, mode=mode, names=names, numbers_at=numbers_at, page_mm=page_mm, path=path, poster=poster, px=px, rapid=rapid, sbahn=sbahn, svg=svg, tint=tint, trams=trams, width=width, report=report)
 
 
 

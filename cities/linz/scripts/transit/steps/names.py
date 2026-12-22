@@ -17,6 +17,23 @@ from transit.trams import crossing_stops
 from transit.settings import *  # noqa: F403
 
 
+def bubble(shape, tip, fill):
+    """A rounded box (shape, with BUBBLE_PAD around the numbers) in a pale tint of fill, with a tail to tip
+    (a point at the stretch's edge): one outline, so there's no seam where they meet."""
+    x0, y0, x1, y1 = shape.bounds
+    r = min(BUBBLE_R, (y1 - y0) / 2)
+    body = box(x0 + r, y0 + r, x1 - r, y1 - r).buffer(r, quad_segs=4)
+    q = nearest_points(box(x0 + r, y0 + r, x1 - r, y1 - r), tip)[0]  # where the tail leaves: inside the corners
+    dx, dy = tip.x - q.x, tip.y - q.y
+    n = math.hypot(dx, dy) or 1
+    ux, uy = -dy / n * BUBBLE_TAIL / 2, dx / n * BUBBLE_TAIL / 2  # half the tail's base, across it
+    tail = shapely.Polygon([(q.x + ux, q.y + uy), (tip.x, tip.y), (q.x - ux, q.y - uy)])
+    ring = unary_union([body, tail]).exterior.coords
+    d = "M" + "L".join(f"{a:.1f},{b:.1f}" for a, b in ring) + "Z"
+    pale = "#" + "".join(f"{round(int(fill[i:i + 2], 16) * (1 - BUBBLE_TINT) + 255 * BUBBLE_TINT):02x}" for i in (1, 3, 5))
+    return f'<path d="{d}" fill="{pale}" stroke="{fill}" stroke-width="1"/>'
+
+
 def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report):
     """The numbers that had no room on their stretch, as horizontal labels beside it, with intervals
     (see HINT_LABEL_MIN). Placed last, in the room that's left, so that no name moves for them; rather
@@ -75,7 +92,8 @@ def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report)
                     r = gap + width / 2
                     x = p.x + r * c + w / 2 * max(-1, min(1, 1.5 * c))
                     y = p.y + r * s + h / 2 * max(-1, min(1, 1.5 * s))
-                    shape = box(x - w / 2 - 1, y - h * 0.42, x + w / 2 + 1, y + h * 0.42)
+                    pad = BUBBLE_PAD if gap >= HINT_LEADER else 0  # a bubble needs a little more room
+                    shape = box(x - w / 2 - 1 - pad, y - h * 0.42 - pad, x + w / 2 + 1 + pad, y + h * 0.42 + pad)
                     x0, y0, x1, y1 = shape.bounds
                     hit = taken[(taken_box[:, 0] < x1) & (taken_box[:, 2] > x0) & (taken_box[:, 1] < y1) & (taken_box[:, 3] > y0)]
                     covers = sum(shape.intersection(o).area for o in hit)
@@ -102,11 +120,9 @@ def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report)
         cost, x, y, shape, leader = best
         blocked.append(shape)
         done.append((on, edge))
-        if leader is not None:
+        if leader is not None:  # a speech bubble whose tail points to the stretch (user, 2026-12-22: "you have to follow the triangle")
             blocked.append(leader.buffer(1.5))
-            d = "M{:.1f},{:.1f}L{:.1f},{:.1f}".format(*leader.coords[0], *leader.coords[1])
-            out.append(f'<path d="{d}" fill="none" stroke-width="3.6"/><path d="{d}" fill="none" '
-                       f'stroke="{fill}" stroke-width="1.4"/>')
+            out.append(bubble(shape, Point(leader.coords[0]), fill))
         items_, left = [], x - w / 2
         for t, size_, after_ in zip(tokens, sizes, after):
             if isinstance(t, bool):  # where the line goes: with a shaft, as a turned triangle doesn't show it

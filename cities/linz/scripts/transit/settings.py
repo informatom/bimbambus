@@ -94,6 +94,9 @@ FINAL_TRAMS = ()         # Vienna's list of tram lines; not used here
 SHORT_GASSE = False      # posters set this: also shorten gasse to g.
 SHORT_PLATZ = False      # schnell sets this and SHORT_GASSE: also platz to pl. and bahnhof to bf. (user)
 POSTER_TRAM_SIZES = (19, 17, 16)  # like TRAM_END_SIZE, TRAM_NAME_SIZE and TRAM_NUMBER_SIZE; 17 px is 4.7 pt on A1
+# Labels beside a stretch, away from it: a speech bubble with a tail to the stretch instead of a thin line
+# (user, 2026-12-22, after four sketches: "C, but only for the ones that have lines now").
+BUBBLE_PAD, BUBBLE_R, BUBBLE_TAIL, BUBBLE_TINT = 3, 5, 9, 0.85  # px around the numbers, corner radius, tail's base; tint: share of white
 BADGE_ROW = 3            # at most this many end badges side by side, the rest in a second row (Linz Hauptbahnhof)
 ROW_NUMBERS = 4          # labels with more line numbers than this have at least two rows
 
@@ -207,6 +210,7 @@ TRAM_LAYERS = ("tram_tracks",)  # the OSM layers with the ways that the trams ru
 # Trolleybuses beside trams (Linz, 2026-12-22): drawn like trams, but in a colour of their own, routed
 # on their own layers, moved beside the trams where they share a street, and a row of their own in the legend.
 OBUS_LINES = ()
+BACKGROUND_ONLY = ()  # boundary relations with a background but outside the city: lines leave the city before them
 OBUS_COLOR, OBUS_CASING = "#e8a317", "#6b4a06"  # amber (user, 2026-12-22: "I take your suggestion")
 OBUS_WORD, OBUS_COLOR_WORD = "O-Bus", "Gelb"
 OBUS_LAYERS = ("obus_routes", "obus_wires")
@@ -231,6 +235,7 @@ CITIES = {
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 22. 12. 2026"],
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
         OBUS_LINES=("41", "43", "45", "46"),
+        BACKGROUND_ONLY=(86724,),  # Traun, where trams 3 and 4 and O-Bus 43 end (user, 2026-12-22)
         LEVEL_S_TOP=True,  # as in Graz and Salzburg; ask the user at the first crossing
         LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("12", ("12", "17")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
@@ -239,11 +244,11 @@ CITIES = {
 CITY_SETTINGS = ('CITY_NAME', 'CITY_TITLE', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
                  'RAPID_LABEL_AT', 'S_STRIPED', 'LEGEND_STAND', 'DISTRICT_NUMBERS', 'TRAM_COLOR', 'TRAM_CASING',
                  'TRAM_COLOR_WORD', 'LEGEND_TRAM_NUMBERS', 'LEGEND_BUS_NUMBERS', 'HINT_LABEL_RIGHT', 'OSM_ONLY', 'BUS_DIR', 'BUS_NAME', 'BUS_EXIT', 'S_OUTSIDE', 'FULL_NAMES',
-                 'TRAM_WORD', 'TRAM_LAYERS', 'TRAM_EXIT', 'LEVEL_S_TOP', 'OBUS_LINES',
+                 'TRAM_WORD', 'TRAM_LAYERS', 'TRAM_EXIT', 'LEVEL_S_TOP', 'OBUS_LINES', 'BACKGROUND_ONLY',
                  'LOOP_TURN')
 PER_MAP = ('PX_PER_M', 'SMOOTH', 'BESIDE_DIST', 'SHORT_GASSE', 'SHORT_PLATZ', 'TRAM_END_SIZE', 'TRAM_NAME_SIZE',
            'TRAM_NUMBER_SIZE', 'TRAM_W', 'TRAM_CASING_W') + CITY_SETTINGS
-__all__ = ['MARGIN', 'BADGE_ROW', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLEAR', 'OTHER_COST',
+__all__ = ['MARGIN', 'BADGE_ROW', 'BUBBLE_PAD', 'BUBBLE_R', 'BUBBLE_TAIL', 'BUBBLE_TINT', 'STEP', 'TUNNEL_MATCH', 'MIN_RUN', 'LABEL_GAPS', 'OTHER_CLEAR', 'OTHER_COST',
 'FONT', 'FONT_FILE', 'LINE_W', 'CASING_W', 'CASING', 'SHARED_DIST', 'SHARED_MIN', 'SHARED_FADE',
 'PARALLEL_GAP', 'BESIDE', 'BESIDE_MIN', 'ON_TOP', 'LABEL_LEFT', 'POSTER_LEFT_SIDE',
 'POSTER_LABEL_AT', 'POSTER_BREAKS', 'TRAM_STOP_R', 'TRAM_END_R',

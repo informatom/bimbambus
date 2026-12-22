@@ -2,12 +2,32 @@
   "version": 0.6,
   "generator": "Overpass API 0.7.62.4 2390de5a",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-22T18:10:07Z",
-    "timestamp_areas_base": "2026-12-22T16:42:44Z",
+    "timestamp_osm_base": "2026-12-22T21:36:19Z",
+    "timestamp_areas_base": "2026-12-22T19:34:23Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
 
+{
+  "type": "node",
+  "id": 29056748,
+  "lat": 48.2254340,
+  "lon": 14.2536855,
+  "tags": {
+    "name": "Traun",
+    "operator": "ÖBB-Infrastruktur AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "T",
+    "ref:ibnr": "8101690",
+    "uic_name": "Traun (A)",
+    "uic_ref": "8101602",
+    "wheelchair": "limited",
+    "wheelchair:description:de": "Bahnsteige 2 und 3 südlich über Lift und Rampe erreichbar, nördlich nur Stufen",
+    "wheelchair:description:en": "reach platform 2 and 3 south via an elevator or a ramp, on the north entrance there are only stairs",
+    "wikidata": "Q111167787"
+  }
+},
 {
   "type": "node",
   "id": 29056763,
@@ -253,6 +273,25 @@
     "railway": "station",
     "train": "yes",
     "uic_ref": "8100565"
+  }
+},
+{
+  "type": "node",
+  "id": 13007424003,
+  "lat": 48.2364514,
+  "lon": 14.2646898,
+  "tags": {
+    "name": "St. Martin bei Traun",
+    "operator": "ÖBB-Infrastruktur AG",
+    "public_transport": "station",
+    "railway": "halt",
+    "railway:ref": "Wd H1",
+    "ref:ibnr": "8101560",
+    "train": "yes",
+    "uic_name": "St. Martin bei Traun",
+    "uic_ref": "8101601",
+    "wheelchair": "yes",
+    "wikidata": "Q111267554"
   }
 },
 {
@@ -1535,6 +1574,224 @@
 },
 {
   "type": "way",
+  "id": 22741153,
+  "bounds": {
+    "minlat": 48.2118096,
+    "minlon": 14.2264908,
+    "maxlat": 48.2148416,
+    "maxlon": 14.2350080
+  },
+  "nodes": [
+    5028079176,
+    243986787,
+    2955672819,
+    243986843,
+    243986844,
+    243986845,
+    243986846,
+    5028079178,
+    243986847
+  ],
+  "geometry": [
+    { "lat": 48.2118096, "lon": 14.2264908 },
+    { "lat": 48.2119259, "lon": 14.2269075 },
+    { "lat": 48.2121044, "lon": 14.2275156 },
+    { "lat": 48.2123194, "lon": 14.2281928 },
+    { "lat": 48.2125388, "lon": 14.2288875 },
+    { "lat": 48.2127834, "lon": 14.2296121 },
+    { "lat": 48.2130074, "lon": 14.2302352 },
+    { "lat": 48.2148098, "lon": 14.2349253 },
+    { "lat": 48.2148416, "lon": 14.2350080 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b23",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 22741155,
+  "bounds": {
+    "minlat": 48.2100173,
+    "minlon": 14.2185305,
+    "maxlat": 48.2114088,
+    "maxlon": 14.2249553
+  },
+  "nodes": [
+    243986802,
+    243986803,
+    243986805,
+    10802402423,
+    243986786
+  ],
+  "geometry": [
+    { "lat": 48.2100173, "lon": 14.2185305 },
+    { "lat": 48.2102212, "lon": 14.2194047 },
+    { "lat": 48.2111090, "lon": 14.2236771 },
+    { "lat": 48.2112089, "lon": 14.2241032 },
+    { "lat": 48.2114088, "lon": 14.2249553 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "-1",
+    "length": "502",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "tunnel": "yes",
+    "tunnel:name": "Bettinatunnel",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 22741158,
+  "bounds": {
+    "minlat": 48.2168237,
+    "minlon": 14.2410232,
+    "maxlat": 48.2181729,
+    "maxlon": 14.2476212
+  },
+  "nodes": [
+    2955672769,
+    5028079179,
+    2955672772,
+    2955672789,
+    299751876,
+    2955672781,
+    2955672812,
+    5028079180,
+    243986909,
+    2955672794,
+    2955672803,
+    2955672810,
+    243986910,
+    2957068507
+  ],
+  "geometry": [
+    { "lat": 48.2168237, "lon": 14.2410232 },
+    { "lat": 48.2168439, "lon": 14.2411100 },
+    { "lat": 48.2169654, "lon": 14.2416310 },
+    { "lat": 48.2170395, "lon": 14.2419583 },
+    { "lat": 48.2171090, "lon": 14.2422955 },
+    { "lat": 48.2171833, "lon": 14.2426780 },
+    { "lat": 48.2172422, "lon": 14.2430033 },
+    { "lat": 48.2173643, "lon": 14.2436972 },
+    { "lat": 48.2177155, "lon": 14.2456932 },
+    { "lat": 48.2177797, "lon": 14.2460204 },
+    { "lat": 48.2178456, "lon": 14.2463323 },
+    { "lat": 48.2179300, "lon": 14.2466865 },
+    { "lat": 48.2180050, "lon": 14.2469868 },
+    { "lat": 48.2181729, "lon": 14.2476212 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b23",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 22741159,
+  "bounds": {
+    "minlat": 48.2148416,
+    "minlon": 14.2350080,
+    "maxlat": 48.2168237,
+    "maxlon": 14.2410232
+  },
+  "nodes": [
+    243986847,
+    3460254488,
+    3460254489,
+    243986848,
+    3460254490,
+    2955672816,
+    2955672779,
+    243986850,
+    2955672769
+  ],
+  "geometry": [
+    { "lat": 48.2148416, "lon": 14.2350080 },
+    { "lat": 48.2150911, "lon": 14.2356557 },
+    { "lat": 48.2153215, "lon": 14.2362733 },
+    { "lat": 48.2157724, "lon": 14.2375173 },
+    { "lat": 48.2159124, "lon": 14.2378940 },
+    { "lat": 48.2160509, "lon": 14.2382886 },
+    { "lat": 48.2163049, "lon": 14.2390794 },
+    { "lat": 48.2164677, "lon": 14.2396550 },
+    { "lat": 48.2168237, "lon": 14.2410232 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "-1",
+    "length": "500",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b23",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "tunnel": "yes",
+    "tunnel:name": "Silviatunnel",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 25881336,
   "bounds": {
     "minlat": 48.3075851,
@@ -1707,6 +1964,297 @@
     "railway:track_type": "main",
     "railway:traffic_mode": "mixed",
     "ref": "101 02",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 27186568,
+  "bounds": {
+    "minlat": 48.2186766,
+    "minlon": 14.2535201,
+    "maxlat": 48.2204103,
+    "maxlon": 14.2558784
+  },
+  "nodes": [
+    1514609922,
+    506174688,
+    1514609918,
+    1514609916,
+    29056742,
+    12316023323,
+    12316023322,
+    1514609913,
+    5027375894
+  ],
+  "geometry": [
+    { "lat": 48.2204103, "lon": 14.2535201 },
+    { "lat": 48.2203680, "lon": 14.2535651 },
+    { "lat": 48.2202623, "lon": 14.2536805 },
+    { "lat": 48.2200719, "lon": 14.2538974 },
+    { "lat": 48.2199181, "lon": 14.2540947 },
+    { "lat": 48.2197244, "lon": 14.2543557 },
+    { "lat": 48.2196848, "lon": 14.2544118 },
+    { "lat": 48.2195374, "lon": 14.2546205 },
+    { "lat": 48.2186766, "lon": 14.2558784 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "502",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 27186569,
+  "bounds": {
+    "minlat": 48.2174255,
+    "minlon": 14.2567338,
+    "maxlat": 48.2180916,
+    "maxlon": 14.2577070
+  },
+  "nodes": [
+    298305445,
+    298305443
+  ],
+  "geometry": [
+    { "lat": 48.2180916, "lon": 14.2567338 },
+    { "lat": 48.2174255, "lon": 14.2577070 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 27186599,
+  "bounds": {
+    "minlat": 48.2215007,
+    "minlon": 14.2524962,
+    "maxlat": 48.2221896,
+    "maxlon": 14.2526481
+  },
+  "nodes": [
+    12316023320,
+    10802523754,
+    243986933
+  ],
+  "geometry": [
+    { "lat": 48.2215007, "lon": 14.2526481 },
+    { "lat": 48.2215037, "lon": 14.2526475 },
+    { "lat": 48.2221896, "lon": 14.2524962 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "50",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 27186600,
+  "bounds": {
+    "minlat": 48.2210089,
+    "minlon": 14.2526907,
+    "maxlat": 48.2212963,
+    "maxlon": 14.2527402
+  },
+  "nodes": [
+    298305627,
+    243986932
+  ],
+  "geometry": [
+    { "lat": 48.2210089, "lon": 14.2527402 },
+    { "lat": 48.2212963, "lon": 14.2526907 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "50",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "414",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 27186601,
+  "bounds": {
+    "minlat": 48.2211064,
+    "minlon": 14.2528310,
+    "maxlat": 48.2213101,
+    "maxlon": 14.2529513
+  },
+  "nodes": [
+    298305629,
+    298305628
+  ],
+  "geometry": [
+    { "lat": 48.2213101, "lon": 14.2528310 },
+    { "lat": 48.2211064, "lon": 14.2529513 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 27306148,
+  "bounds": {
+    "minlat": 48.2186377,
+    "minlon": 14.2513860,
+    "maxlat": 48.2193260,
+    "maxlon": 14.2558274
+  },
+  "nodes": [
+    2955672818,
+    1514626814,
+    2955672773,
+    243986912,
+    2955672786,
+    1514626817,
+    2955672785,
+    243986913,
+    2955672808,
+    1514626818,
+    2955672798,
+    243986914,
+    1514626815,
+    243986915,
+    2955672801,
+    1514626802,
+    2955672770,
+    243986916,
+    2955672784,
+    1514626800,
+    2955672792,
+    243986917,
+    1514609900
+  ],
+  "geometry": [
+    { "lat": 48.2191586, "lon": 14.2513860 },
+    { "lat": 48.2192050, "lon": 14.2516128 },
+    { "lat": 48.2192356, "lon": 14.2517859 },
+    { "lat": 48.2192661, "lon": 14.2520002 },
+    { "lat": 48.2192897, "lon": 14.2522082 },
+    { "lat": 48.2193110, "lon": 14.2524300 },
+    { "lat": 48.2193220, "lon": 14.2526548 },
+    { "lat": 48.2193260, "lon": 14.2528939 },
+    { "lat": 48.2193190, "lon": 14.2531149 },
+    { "lat": 48.2193077, "lon": 14.2533444 },
+    { "lat": 48.2192885, "lon": 14.2535734 },
+    { "lat": 48.2192654, "lon": 14.2537779 },
+    { "lat": 48.2192365, "lon": 14.2539853 },
+    { "lat": 48.2191962, "lon": 14.2541979 },
+    { "lat": 48.2191563, "lon": 14.2543761 },
+    { "lat": 48.2191035, "lon": 14.2545817 },
+    { "lat": 48.2190465, "lon": 14.2547791 },
+    { "lat": 48.2189898, "lon": 14.2549639 },
+    { "lat": 48.2189336, "lon": 14.2551344 },
+    { "lat": 48.2188628, "lon": 14.2553208 },
+    { "lat": 48.2187869, "lon": 14.2555039 },
+    { "lat": 48.2187216, "lon": 14.2556531 },
+    { "lat": 48.2186377, "lon": 14.2558274 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "60",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "504",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "freight",
+    "ref": "210 11",
     "usage": "main",
     "voltage": "15000"
   }
@@ -3589,6 +4137,114 @@
 },
 {
   "type": "way",
+  "id": 107334666,
+  "bounds": {
+    "minlat": 48.2067802,
+    "minlon": 14.2114636,
+    "maxlat": 48.2069259,
+    "maxlon": 14.2117511
+  },
+  "nodes": [
+    243986797,
+    1233839452
+  ],
+  "geometry": [
+    { "lat": 48.2067802, "lon": 14.2114636 },
+    { "lat": 48.2069259, "lon": 14.2117511 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 107334671,
+  "bounds": {
+    "minlat": 48.2069259,
+    "minlon": 14.2117511,
+    "maxlat": 48.2100173,
+    "maxlon": 14.2185305
+  },
+  "nodes": [
+    1233839452,
+    5028079170,
+    12316023335,
+    12316023336,
+    5028079172,
+    5028079171,
+    243986798,
+    3475794854,
+    5028079173,
+    243986799,
+    1723511728,
+    3475795422,
+    243986800,
+    3475795115,
+    1723511729,
+    2445323604,
+    243986802
+  ],
+  "geometry": [
+    { "lat": 48.2069259, "lon": 14.2117511 },
+    { "lat": 48.2069460, "lon": 14.2117899 },
+    { "lat": 48.2069793, "lon": 14.2118544 },
+    { "lat": 48.2070792, "lon": 14.2120480 },
+    { "lat": 48.2073144, "lon": 14.2125037 },
+    { "lat": 48.2074006, "lon": 14.2126638 },
+    { "lat": 48.2077074, "lon": 14.2132650 },
+    { "lat": 48.2081837, "lon": 14.2141895 },
+    { "lat": 48.2085374, "lon": 14.2148693 },
+    { "lat": 48.2086634, "lon": 14.2151114 },
+    { "lat": 48.2090530, "lon": 14.2158915 },
+    { "lat": 48.2092241, "lon": 14.2162685 },
+    { "lat": 48.2093803, "lon": 14.2166353 },
+    { "lat": 48.2095459, "lon": 14.2170657 },
+    { "lat": 48.2097106, "lon": 14.2175127 },
+    { "lat": 48.2098852, "lon": 14.2180627 },
+    { "lat": 48.2100173, "lon": 14.2185305 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 110676901,
   "bounds": {
     "minlat": 48.2859930,
@@ -3772,6 +4428,47 @@
     "railway:traffic_mode": "mixed",
     "ref": "101 02",
     "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 120551476,
+  "bounds": {
+    "minlat": 48.2174562,
+    "minlon": 14.2567739,
+    "maxlat": 48.2181242,
+    "maxlon": 14.2577536
+  },
+  "nodes": [
+    1351450694,
+    1349426456
+  ],
+  "geometry": [
+    { "lat": 48.2181242, "lon": 14.2567739 },
+    { "lat": 48.2174562, "lon": 14.2577536 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "501",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
     "usage": "main",
     "voltage": "15000"
   }
@@ -6737,6 +7434,154 @@
 },
 {
   "type": "way",
+  "id": 179321064,
+  "bounds": {
+    "minlat": 48.2213101,
+    "minlon": 14.2524962,
+    "maxlat": 48.2221896,
+    "maxlon": 14.2528310
+  },
+  "nodes": [
+    243986933,
+    10802523758,
+    10802523759,
+    2955672799,
+    506174689,
+    5027375890,
+    298305629
+  ],
+  "geometry": [
+    { "lat": 48.2221896, "lon": 14.2524962 },
+    { "lat": 48.2220204, "lon": 14.2525392 },
+    { "lat": 48.2219288, "lon": 14.2525654 },
+    { "lat": 48.2217472, "lon": 14.2526265 },
+    { "lat": 48.2216023, "lon": 14.2526865 },
+    { "lat": 48.2214169, "lon": 14.2527731 },
+    { "lat": 48.2213101, "lon": 14.2528310 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 179329201,
+  "bounds": {
+    "minlat": 48.2221896,
+    "minlon": 14.2524774,
+    "maxlat": 48.2222784,
+    "maxlon": 14.2524962
+  },
+  "nodes": [
+    1514609966,
+    29056744,
+    243986933
+  ],
+  "geometry": [
+    { "lat": 48.2222784, "lon": 14.2524774 },
+    { "lat": 48.2222467, "lon": 14.2524841 },
+    { "lat": 48.2221896, "lon": 14.2524962 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 179329205,
+  "bounds": {
+    "minlat": 48.2213216,
+    "minlon": 14.2524893,
+    "maxlat": 48.2231800,
+    "maxlon": 14.2528995
+  },
+  "nodes": [
+    1514609997,
+    11225497535,
+    1514609992,
+    11225497536,
+    1514609970,
+    12316023319,
+    1351450739,
+    10802523757,
+    1351450706,
+    2955672809,
+    1351450734,
+    5027375891,
+    1351450720
+  ],
+  "geometry": [
+    { "lat": 48.2231800, "lon": 14.2525138 },
+    { "lat": 48.2229965, "lon": 14.2524952 },
+    { "lat": 48.2229107, "lon": 14.2524911 },
+    { "lat": 48.2227786, "lon": 14.2524893 },
+    { "lat": 48.2226852, "lon": 14.2524939 },
+    { "lat": 48.2225676, "lon": 14.2525013 },
+    { "lat": 48.2224484, "lon": 14.2525145 },
+    { "lat": 48.2223237, "lon": 14.2525338 },
+    { "lat": 48.2221773, "lon": 14.2525640 },
+    { "lat": 48.2219459, "lon": 14.2526243 },
+    { "lat": 48.2217251, "lon": 14.2527017 },
+    { "lat": 48.2214307, "lon": 14.2528371 },
+    { "lat": 48.2213216, "lon": 14.2528995 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 238543751,
   "bounds": {
     "minlat": 48.2420314,
@@ -8872,6 +9717,98 @@
 },
 {
   "type": "way",
+  "id": 292054516,
+  "bounds": {
+    "minlat": 48.2202843,
+    "minlon": 14.2530132,
+    "maxlat": 48.2211333,
+    "maxlon": 14.2537387
+  },
+  "nodes": [
+    1514609950,
+    1351450724,
+    1514609947,
+    1514609928,
+    1351450712,
+    11225428688,
+    11225428689,
+    1514609920,
+    5027375892
+  ],
+  "geometry": [
+    { "lat": 48.2211333, "lon": 14.2530132 },
+    { "lat": 48.2210329, "lon": 14.2530753 },
+    { "lat": 48.2209491, "lon": 14.2531336 },
+    { "lat": 48.2208649, "lon": 14.2532015 },
+    { "lat": 48.2206680, "lon": 14.2533618 },
+    { "lat": 48.2205771, "lon": 14.2534431 },
+    { "lat": 48.2204513, "lon": 14.2535644 },
+    { "lat": 48.2203066, "lon": 14.2537137 },
+    { "lat": 48.2202843, "lon": 14.2537387 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 292054517,
+  "bounds": {
+    "minlat": 48.2211333,
+    "minlon": 14.2528995,
+    "maxlat": 48.2213216,
+    "maxlon": 14.2530132
+  },
+  "nodes": [
+    1351450720,
+    1514609950
+  ],
+  "geometry": [
+    { "lat": 48.2213216, "lon": 14.2528995 },
+    { "lat": 48.2211333, "lon": 14.2530132 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 292157223,
   "bounds": {
     "minlat": 48.2794060,
@@ -9168,6 +10105,158 @@
     "railway:track_type": "main",
     "railway:traffic_mode": "mixed",
     "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 292167377,
+  "bounds": {
+    "minlat": 48.2192069,
+    "minlon": 14.2513514,
+    "maxlat": 48.2210089,
+    "maxlon": 14.2527516
+  },
+  "nodes": [
+    2955672776,
+    1514626816,
+    2955672790,
+    243986927,
+    2955672795,
+    1514626820,
+    1514626822,
+    243986928,
+    2955672768,
+    1514626824,
+    2955672782,
+    243986929,
+    2955672804,
+    1514626831,
+    243986930,
+    1514626832,
+    2955672778,
+    243986931,
+    2955672771,
+    1514626833,
+    298305627
+  ],
+  "geometry": [
+    { "lat": 48.2192069, "lon": 14.2513514 },
+    { "lat": 48.2192663, "lon": 14.2514956 },
+    { "lat": 48.2193290, "lon": 14.2516222 },
+    { "lat": 48.2193952, "lon": 14.2517481 },
+    { "lat": 48.2194757, "lon": 14.2518748 },
+    { "lat": 48.2195548, "lon": 14.2519863 },
+    { "lat": 48.2196284, "lon": 14.2520857 },
+    { "lat": 48.2197234, "lon": 14.2522057 },
+    { "lat": 48.2198216, "lon": 14.2523057 },
+    { "lat": 48.2199092, "lon": 14.2523815 },
+    { "lat": 48.2200093, "lon": 14.2524598 },
+    { "lat": 48.2201067, "lon": 14.2525245 },
+    { "lat": 48.2201976, "lon": 14.2525797 },
+    { "lat": 48.2203101, "lon": 14.2526357 },
+    { "lat": 48.2204260, "lon": 14.2526806 },
+    { "lat": 48.2205201, "lon": 14.2527106 },
+    { "lat": 48.2206303, "lon": 14.2527331 },
+    { "lat": 48.2207486, "lon": 14.2527463 },
+    { "lat": 48.2208431, "lon": 14.2527516 },
+    { "lat": 48.2209358, "lon": 14.2527477 },
+    { "lat": 48.2210089, "lon": 14.2527402 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "50",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "414",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 292172101,
+  "bounds": {
+    "minlat": 48.2032399,
+    "minlon": 14.1948365,
+    "maxlat": 48.2053302,
+    "maxlon": 14.2083775
+  },
+  "nodes": [
+    12316023337,
+    2957111565,
+    243986789,
+    2957111553,
+    1723511727,
+    243986790,
+    11225428678,
+    2957111541,
+    11225428679,
+    2957111554,
+    243986791,
+    1488892581,
+    243986792,
+    2957111542,
+    5028079167,
+    243986793,
+    2957111543,
+    243986794,
+    2957111544,
+    243986795,
+    2957111575
+  ],
+  "geometry": [
+    { "lat": 48.2032399, "lon": 14.1948365 },
+    { "lat": 48.2032831, "lon": 14.1951958 },
+    { "lat": 48.2033624, "lon": 14.1959386 },
+    { "lat": 48.2034258, "lon": 14.1967167 },
+    { "lat": 48.2034655, "lon": 14.1973916 },
+    { "lat": 48.2035596, "lon": 14.2004134 },
+    { "lat": 48.2035761, "lon": 14.2007766 },
+    { "lat": 48.2036040, "lon": 14.2011593 },
+    { "lat": 48.2036269, "lon": 14.2014607 },
+    { "lat": 48.2036560, "lon": 14.2017813 },
+    { "lat": 48.2037299, "lon": 14.2024709 },
+    { "lat": 48.2038320, "lon": 14.2031695 },
+    { "lat": 48.2039313, "lon": 14.2037257 },
+    { "lat": 48.2040863, "lon": 14.2045037 },
+    { "lat": 48.2042151, "lon": 14.2050344 },
+    { "lat": 48.2042582, "lon": 14.2052108 },
+    { "lat": 48.2044525, "lon": 14.2059091 },
+    { "lat": 48.2046337, "lon": 14.2064915 },
+    { "lat": 48.2048283, "lon": 14.2070710 },
+    { "lat": 48.2050711, "lon": 14.2077235 },
+    { "lat": 48.2053302, "lon": 14.2083775 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
     "usage": "main",
     "voltage": "15000"
   }
@@ -10093,6 +11182,44 @@
 },
 {
   "type": "way",
+  "id": 432555851,
+  "bounds": {
+    "minlat": 48.2181729,
+    "minlon": 14.2476212,
+    "maxlat": 48.2188091,
+    "maxlon": 14.2500250
+  },
+  "nodes": [
+    2957068507,
+    5028079182
+  ],
+  "geometry": [
+    { "lat": 48.2181729, "lon": 14.2476212 },
+    { "lat": 48.2188091, "lon": 14.2500250 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed:backward": "120",
+    "maxspeed:forward": "60",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 434322107,
   "bounds": {
     "minlat": 48.2463907,
@@ -10932,6 +12059,91 @@
     "ref": "258 01",
     "structure_gauge": "GC",
     "usage": "branch"
+  }
+},
+{
+  "type": "way",
+  "id": 514720212,
+  "bounds": {
+    "minlat": 48.2053302,
+    "minlon": 14.2083775,
+    "maxlat": 48.2057970,
+    "maxlon": 14.2094688
+  },
+  "nodes": [
+    2957111575,
+    5028079169,
+    2957111551,
+    5028079168,
+    243986796
+  ],
+  "geometry": [
+    { "lat": 48.2053302, "lon": 14.2083775 },
+    { "lat": 48.2053552, "lon": 14.2084374 },
+    { "lat": 48.2055603, "lon": 14.2089287 },
+    { "lat": 48.2057684, "lon": 14.2094034 },
+    { "lat": 48.2057970, "lon": 14.2094688 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:main_switch_off": "yes",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 514720213,
+  "bounds": {
+    "minlat": 48.2057970,
+    "minlon": 14.2094688,
+    "maxlat": 48.2067802,
+    "maxlon": 14.2114636
+  },
+  "nodes": [
+    243986796,
+    2957111555,
+    243986797
+  ],
+  "geometry": [
+    { "lat": 48.2057970, "lon": 14.2094688 },
+    { "lat": 48.2060797, "lon": 14.2100888 },
+    { "lat": 48.2067802, "lon": 14.2114636 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
   }
 },
 {
@@ -23363,6 +24575,164 @@
 },
 {
   "type": "way",
+  "id": 1117918408,
+  "bounds": {
+    "minlat": 48.2401770,
+    "minlon": 14.2695172,
+    "maxlat": 48.2422077,
+    "maxlon": 14.2715956
+  },
+  "nodes": [
+    10224467908,
+    12316023309,
+    5027992540
+  ],
+  "geometry": [
+    { "lat": 48.2422077, "lon": 14.2715956 },
+    { "lat": 48.2416630, "lon": 14.2710381 },
+    { "lat": 48.2401770, "lon": 14.2695172 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "601",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117918409,
+  "bounds": {
+    "minlat": 48.2401962,
+    "minlon": 14.2694731,
+    "maxlat": 48.2420537,
+    "maxlon": 14.2713625
+  },
+  "nodes": [
+    5027992538,
+    12316023310,
+    5027992539
+  ],
+  "geometry": [
+    { "lat": 48.2420537, "lon": 14.2713625 },
+    { "lat": 48.2416857, "lon": 14.2709881 },
+    { "lat": 48.2401962, "lon": 14.2694731 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "602",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117918413,
+  "bounds": {
+    "minlat": 48.2387852,
+    "minlon": 14.2681032,
+    "maxlat": 48.2401770,
+    "maxlon": 14.2695172
+  },
+  "nodes": [
+    5027992540,
+    5027992541
+  ],
+  "geometry": [
+    { "lat": 48.2401770, "lon": 14.2695172 },
+    { "lat": 48.2387852, "lon": 14.2681032 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117918414,
+  "bounds": {
+    "minlat": 48.2388061,
+    "minlon": 14.2680592,
+    "maxlat": 48.2401962,
+    "maxlon": 14.2694731
+  },
+  "nodes": [
+    5027992539,
+    10221730883
+  ],
+  "geometry": [
+    { "lat": 48.2401962, "lon": 14.2694731 },
+    { "lat": 48.2388061, "lon": 14.2680592 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 1117918415,
   "bounds": {
     "minlat": 48.2553672,
@@ -23896,6 +25266,132 @@
     "railway:pzb": "yes",
     "railway:radio": "gsm-r",
     "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117918434,
+  "bounds": {
+    "minlat": 48.2236045,
+    "minlon": 14.2525203,
+    "maxlat": 48.2264937,
+    "maxlon": 14.2546552
+  },
+  "nodes": [
+    5027375879,
+    2955672817,
+    5027375883,
+    1514610108,
+    12316023314,
+    29056747,
+    1514610092,
+    506174691,
+    5027375885,
+    10802523766,
+    10802523762,
+    29056746,
+    10802523763,
+    10802523764,
+    5027375887
+  ],
+  "geometry": [
+    { "lat": 48.2264937, "lon": 14.2546552 },
+    { "lat": 48.2254322, "lon": 14.2536257 },
+    { "lat": 48.2253148, "lon": 14.2535188 },
+    { "lat": 48.2252048, "lon": 14.2534187 },
+    { "lat": 48.2250635, "lon": 14.2532959 },
+    { "lat": 48.2249267, "lon": 14.2531845 },
+    { "lat": 48.2247264, "lon": 14.2530425 },
+    { "lat": 48.2244058, "lon": 14.2528397 },
+    { "lat": 48.2241964, "lon": 14.2527381 },
+    { "lat": 48.2240231, "lon": 14.2526619 },
+    { "lat": 48.2239342, "lon": 14.2526250 },
+    { "lat": 48.2238432, "lon": 14.2525929 },
+    { "lat": 48.2237528, "lon": 14.2525613 },
+    { "lat": 48.2236550, "lon": 14.2525332 },
+    { "lat": 48.2236045, "lon": 14.2525203 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "302",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117918435,
+  "bounds": {
+    "minlat": 48.2242023,
+    "minlon": 14.2528338,
+    "maxlat": 48.2297457,
+    "maxlon": 14.2577678
+  },
+  "nodes": [
+    5027375874,
+    1514610135,
+    1351450737,
+    1514610121,
+    1351450719,
+    1351450746,
+    2955672807,
+    1514610106,
+    1351450747,
+    1351450717,
+    1351450725,
+    5027375881,
+    1351450731
+  ],
+  "geometry": [
+    { "lat": 48.2297457, "lon": 14.2577678 },
+    { "lat": 48.2279956, "lon": 14.2561544 },
+    { "lat": 48.2272165, "lon": 14.2554377 },
+    { "lat": 48.2265151, "lon": 14.2548129 },
+    { "lat": 48.2260899, "lon": 14.2544163 },
+    { "lat": 48.2257343, "lon": 14.2540655 },
+    { "lat": 48.2253876, "lon": 14.2537371 },
+    { "lat": 48.2251792, "lon": 14.2535393 },
+    { "lat": 48.2249618, "lon": 14.2533529 },
+    { "lat": 48.2246518, "lon": 14.2531074 },
+    { "lat": 48.2244239, "lon": 14.2529558 },
+    { "lat": 48.2243482, "lon": 14.2529130 },
+    { "lat": 48.2242023, "lon": 14.2528338 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "301",
     "railway:track_type": "main",
     "railway:traffic_mode": "mixed",
     "ref": "204 01",
@@ -31853,6 +33349,1113 @@
     "railway:track_ref": "521",
     "railway:track_type": "main",
     "railway:traffic_mode": "mixed",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331115746,
+  "bounds": {
+    "minlat": 48.2116230,
+    "minlon": 14.2258084,
+    "maxlat": 48.2118096,
+    "maxlon": 14.2264908
+  },
+  "nodes": [
+    5028079175,
+    2955672787,
+    5028079176
+  ],
+  "geometry": [
+    { "lat": 48.2116230, "lon": 14.2258084 },
+    { "lat": 48.2117537, "lon": 14.2262889 },
+    { "lat": 48.2118096, "lon": 14.2264908 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331115747,
+  "bounds": {
+    "minlat": 48.2114088,
+    "minlon": 14.2249553,
+    "maxlat": 48.2116230,
+    "maxlon": 14.2258084
+  },
+  "nodes": [
+    243986786,
+    5028079177,
+    5028079175
+  ],
+  "geometry": [
+    { "lat": 48.2114088, "lon": 14.2249553 },
+    { "lat": 48.2114972, "lon": 14.2252973 },
+    { "lat": 48.2116230, "lon": 14.2258084 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "120",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "b13",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331115757,
+  "bounds": {
+    "minlat": 48.2351376,
+    "minlon": 14.2620297,
+    "maxlat": 48.2388061,
+    "maxlon": 14.2680592
+  },
+  "nodes": [
+    10221730883,
+    1184170714,
+    5027992544,
+    1184170340,
+    10802523801,
+    149056137,
+    10224496522,
+    10802523799,
+    1184170441,
+    10802523796,
+    1514610213,
+    10802523795,
+    2956910523,
+    29056754,
+    10802523786,
+    1514610211,
+    10802523785,
+    29056753,
+    10802523793,
+    1514610209,
+    10802523790,
+    1514610190,
+    12316023312
+  ],
+  "geometry": [
+    { "lat": 48.2388061, "lon": 14.2680592 },
+    { "lat": 48.2383300, "lon": 14.2675758 },
+    { "lat": 48.2380781, "lon": 14.2673005 },
+    { "lat": 48.2378926, "lon": 14.2670833 },
+    { "lat": 48.2376945, "lon": 14.2668334 },
+    { "lat": 48.2375042, "lon": 14.2665715 },
+    { "lat": 48.2374122, "lon": 14.2664387 },
+    { "lat": 48.2372765, "lon": 14.2662332 },
+    { "lat": 48.2371347, "lon": 14.2660052 },
+    { "lat": 48.2369609, "lon": 14.2657008 },
+    { "lat": 48.2367954, "lon": 14.2653861 },
+    { "lat": 48.2366894, "lon": 14.2651751 },
+    { "lat": 48.2365855, "lon": 14.2649542 },
+    { "lat": 48.2364382, "lon": 14.2646183 },
+    { "lat": 48.2362224, "lon": 14.2640962 },
+    { "lat": 48.2360121, "lon": 14.2636036 },
+    { "lat": 48.2359105, "lon": 14.2633757 },
+    { "lat": 48.2357828, "lon": 14.2631051 },
+    { "lat": 48.2356499, "lon": 14.2628476 },
+    { "lat": 48.2355137, "lon": 14.2626039 },
+    { "lat": 48.2353783, "lon": 14.2623816 },
+    { "lat": 48.2352375, "lon": 14.2621702 },
+    { "lat": 48.2351376, "lon": 14.2620297 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "w12",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331115758,
+  "bounds": {
+    "minlat": 48.2351129,
+    "minlon": 14.2620701,
+    "maxlat": 48.2387852,
+    "maxlon": 14.2681032
+  },
+  "nodes": [
+    5027992541,
+    1184170337,
+    5027992543,
+    1184170512,
+    10802523800,
+    1184170440,
+    5027992545,
+    10802523798,
+    1184170610,
+    10802523797,
+    1514610212,
+    10802523794,
+    2956910833,
+    1184170535,
+    10802523787,
+    1514610210,
+    10802523784,
+    1351450735,
+    10802523792,
+    1514610208,
+    10802523791,
+    1514610188,
+    12316023311
+  ],
+  "geometry": [
+    { "lat": 48.2387852, "lon": 14.2681032 },
+    { "lat": 48.2383058, "lon": 14.2676228 },
+    { "lat": 48.2380568, "lon": 14.2673441 },
+    { "lat": 48.2378687, "lon": 14.2671255 },
+    { "lat": 48.2376699, "lon": 14.2668723 },
+    { "lat": 48.2374780, "lon": 14.2666110 },
+    { "lat": 48.2373865, "lon": 14.2664748 },
+    { "lat": 48.2372528, "lon": 14.2662718 },
+    { "lat": 48.2371078, "lon": 14.2660375 },
+    { "lat": 48.2369326, "lon": 14.2657357 },
+    { "lat": 48.2367655, "lon": 14.2654191 },
+    { "lat": 48.2366599, "lon": 14.2652056 },
+    { "lat": 48.2365571, "lon": 14.2649842 },
+    { "lat": 48.2364095, "lon": 14.2646472 },
+    { "lat": 48.2361930, "lon": 14.2641263 },
+    { "lat": 48.2359819, "lon": 14.2636338 },
+    { "lat": 48.2358819, "lon": 14.2634092 },
+    { "lat": 48.2357526, "lon": 14.2631358 },
+    { "lat": 48.2356195, "lon": 14.2628805 },
+    { "lat": 48.2354819, "lon": 14.2626345 },
+    { "lat": 48.2353484, "lon": 14.2624164 },
+    { "lat": 48.2352099, "lon": 14.2622040 },
+    { "lat": 48.2351129, "lon": 14.2620701 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "w11",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314216,
+  "bounds": {
+    "minlat": 48.2188091,
+    "minlon": 14.2500250,
+    "maxlat": 48.2189191,
+    "maxlon": 14.2504405
+  },
+  "nodes": [
+    5028079182,
+    12316023330
+  ],
+  "geometry": [
+    { "lat": 48.2188091, "lon": 14.2500250 },
+    { "lat": 48.2189191, "lon": 14.2504405 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed:backward": "120",
+    "maxspeed:forward": "60",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "604",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314217,
+  "bounds": {
+    "minlat": 48.2189191,
+    "minlon": 14.2504405,
+    "maxlat": 48.2189259,
+    "maxlon": 14.2504660
+  },
+  "nodes": [
+    12316023330,
+    1514626801
+  ],
+  "geometry": [
+    { "lat": 48.2189191, "lon": 14.2504405 },
+    { "lat": 48.2189259, "lon": 14.2504660 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed:backward": "120",
+    "maxspeed:forward": "60",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314223,
+  "bounds": {
+    "minlat": 48.2181242,
+    "minlon": 14.2537387,
+    "maxlat": 48.2202843,
+    "maxlon": 14.2567739
+  },
+  "nodes": [
+    5027375892,
+    12316023321,
+    1351450702,
+    1351450715,
+    1351450745,
+    1351450694
+  ],
+  "geometry": [
+    { "lat": 48.2202843, "lon": 14.2537387 },
+    { "lat": 48.2202619, "lon": 14.2537638 },
+    { "lat": 48.2201836, "lon": 14.2538513 },
+    { "lat": 48.2198368, "lon": 14.2542935 },
+    { "lat": 48.2197166, "lon": 14.2544585 },
+    { "lat": 48.2181242, "lon": 14.2567739 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "501",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314224,
+  "bounds": {
+    "minlat": 48.2204103,
+    "minlon": 14.2529513,
+    "maxlat": 48.2211064,
+    "maxlon": 14.2535201
+  },
+  "nodes": [
+    298305628,
+    1514609929,
+    11225428680,
+    11225428681,
+    1514609927,
+    10802523756,
+    1514609922
+  ],
+  "geometry": [
+    { "lat": 48.2211064, "lon": 14.2529513 },
+    { "lat": 48.2210805, "lon": 14.2529683 },
+    { "lat": 48.2209302, "lon": 14.2530715 },
+    { "lat": 48.2206913, "lon": 14.2532608 },
+    { "lat": 48.2206078, "lon": 14.2533310 },
+    { "lat": 48.2205125, "lon": 14.2534200 },
+    { "lat": 48.2204103, "lon": 14.2535201 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314225,
+  "bounds": {
+    "minlat": 48.2180916,
+    "minlon": 14.2558784,
+    "maxlat": 48.2186766,
+    "maxlon": 14.2567338
+  },
+  "nodes": [
+    5027375894,
+    243986918,
+    298305445
+  ],
+  "geometry": [
+    { "lat": 48.2186766, "lon": 14.2558784 },
+    { "lat": 48.2181892, "lon": 14.2565913 },
+    { "lat": 48.2180916, "lon": 14.2567338 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314226,
+  "bounds": {
+    "minlat": 48.2181892,
+    "minlon": 14.2558274,
+    "maxlat": 48.2186377,
+    "maxlon": 14.2565913
+  },
+  "nodes": [
+    1514609900,
+    12316023329,
+    1514609898,
+    11225428690,
+    11225428691,
+    11225428692,
+    243986918
+  ],
+  "geometry": [
+    { "lat": 48.2186377, "lon": 14.2558274 },
+    { "lat": 48.2185717, "lon": 14.2559577 },
+    { "lat": 48.2184998, "lon": 14.2560889 },
+    { "lat": 48.2184375, "lon": 14.2561962 },
+    { "lat": 48.2183678, "lon": 14.2563144 },
+    { "lat": 48.2182894, "lon": 14.2564373 },
+    { "lat": 48.2181892, "lon": 14.2565913 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "60",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "freight",
+    "ref": "210 11",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314227,
+  "bounds": {
+    "minlat": 48.2212963,
+    "minlon": 14.2526481,
+    "maxlat": 48.2215007,
+    "maxlon": 14.2526907
+  },
+  "nodes": [
+    243986932,
+    12316023320
+  ],
+  "geometry": [
+    { "lat": 48.2212963, "lon": 14.2526907 },
+    { "lat": 48.2215007, "lon": 14.2526481 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "50",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "414",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314228,
+  "bounds": {
+    "minlat": 48.2189259,
+    "minlon": 14.2504660,
+    "maxlat": 48.2192069,
+    "maxlon": 14.2513514
+  },
+  "nodes": [
+    1514626801,
+    2955672774,
+    12316023328,
+    1514626813,
+    2955672776
+  ],
+  "geometry": [
+    { "lat": 48.2189259, "lon": 14.2504660 },
+    { "lat": 48.2190383, "lon": 14.2508601 },
+    { "lat": 48.2190943, "lon": 14.2510341 },
+    { "lat": 48.2191558, "lon": 14.2512175 },
+    { "lat": 48.2192069, "lon": 14.2513514 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "50",
+    "name": "Trauner Schleife",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "210 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314229,
+  "bounds": {
+    "minlat": 48.2189259,
+    "minlon": 14.2504660,
+    "maxlat": 48.2191586,
+    "maxlon": 14.2513860
+  },
+  "nodes": [
+    1514626801,
+    1514626803,
+    2955672818
+  ],
+  "geometry": [
+    { "lat": 48.2189259, "lon": 14.2504660 },
+    { "lat": 48.2191063, "lon": 14.2511660 },
+    { "lat": 48.2191586, "lon": 14.2513860 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "60",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "freight",
+    "ref": "210 11",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314230,
+  "bounds": {
+    "minlat": 48.2264937,
+    "minlon": 14.2546552,
+    "maxlat": 48.2273547,
+    "maxlon": 14.2554499
+  },
+  "nodes": [
+    5027375876,
+    1514610134,
+    10802523768,
+    5027375879
+  ],
+  "geometry": [
+    { "lat": 48.2273547, "lon": 14.2554499 },
+    { "lat": 48.2272682, "lon": 14.2553725 },
+    { "lat": 48.2269561, "lon": 14.2550836 },
+    { "lat": 48.2264937, "lon": 14.2546552 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314231,
+  "bounds": {
+    "minlat": 48.2273547,
+    "minlon": 14.2554499,
+    "maxlat": 48.2297530,
+    "maxlon": 14.2576992
+  },
+  "nodes": [
+    5027375875,
+    1514610136,
+    5027375877,
+    11225508348,
+    29056749,
+    5027375876
+  ],
+  "geometry": [
+    { "lat": 48.2297530, "lon": 14.2576992 },
+    { "lat": 48.2288162, "lon": 14.2568319 },
+    { "lat": 48.2287657, "lon": 14.2567834 },
+    { "lat": 48.2281889, "lon": 14.2562223 },
+    { "lat": 48.2276953, "lon": 14.2557551 },
+    { "lat": 48.2273547, "lon": 14.2554499 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "202",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314234,
+  "bounds": {
+    "minlat": 48.2231800,
+    "minlon": 14.2525138,
+    "maxlat": 48.2242023,
+    "maxlon": 14.2528338
+  },
+  "nodes": [
+    1351450731,
+    1351450722,
+    12316023315,
+    1351450749,
+    1351450729,
+    1514610003,
+    1514609997
+  ],
+  "geometry": [
+    { "lat": 48.2242023, "lon": 14.2528338 },
+    { "lat": 48.2239716, "lon": 14.2527262 },
+    { "lat": 48.2238136, "lon": 14.2526646 },
+    { "lat": 48.2236470, "lon": 14.2526105 },
+    { "lat": 48.2234986, "lon": 14.2525719 },
+    { "lat": 48.2233037, "lon": 14.2525345 },
+    { "lat": 48.2231800, "lon": 14.2525138 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314235,
+  "bounds": {
+    "minlat": 48.2222784,
+    "minlon": 14.2524225,
+    "maxlat": 48.2236045,
+    "maxlon": 14.2525203
+  },
+  "nodes": [
+    5027375887,
+    12316023317,
+    11225497532,
+    2955672806,
+    11225497533,
+    11225497534,
+    506174690,
+    2955672811,
+    1514609966
+  ],
+  "geometry": [
+    { "lat": 48.2236045, "lon": 14.2525203 },
+    { "lat": 48.2234171, "lon": 14.2524778 },
+    { "lat": 48.2232287, "lon": 14.2524449 },
+    { "lat": 48.2231339, "lon": 14.2524362 },
+    { "lat": 48.2230258, "lon": 14.2524281 },
+    { "lat": 48.2229232, "lon": 14.2524247 },
+    { "lat": 48.2227672, "lon": 14.2524225 },
+    { "lat": 48.2226489, "lon": 14.2524273 },
+    { "lat": 48.2222784, "lon": 14.2524774 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314238,
+  "bounds": {
+    "minlat": 48.2297457,
+    "minlon": 14.2577678,
+    "maxlat": 48.2322594,
+    "maxlon": 14.2595813
+  },
+  "nodes": [
+    5027375871,
+    1514610164,
+    1351450711,
+    1514610153,
+    10802523773,
+    1514610147,
+    10802523771,
+    10802523772,
+    1351450736,
+    10802523779,
+    5027375874
+  ],
+  "geometry": [
+    { "lat": 48.2322594, "lon": 14.2595813 },
+    { "lat": 48.2312065, "lon": 14.2589098 },
+    { "lat": 48.2310055, "lon": 14.2587728 },
+    { "lat": 48.2309531, "lon": 14.2587398 },
+    { "lat": 48.2306683, "lon": 14.2585346 },
+    { "lat": 48.2305213, "lon": 14.2584220 },
+    { "lat": 48.2304007, "lon": 14.2583284 },
+    { "lat": 48.2302775, "lon": 14.2582302 },
+    { "lat": 48.2301266, "lon": 14.2581033 },
+    { "lat": 48.2298765, "lon": 14.2578830 },
+    { "lat": 48.2297457, "lon": 14.2577678 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314239,
+  "bounds": {
+    "minlat": 48.2297530,
+    "minlon": 14.2576992,
+    "maxlat": 48.2323021,
+    "maxlon": 14.2595513
+  },
+  "nodes": [
+    5027375872,
+    1514610169,
+    2955672783,
+    1514610151,
+    10802523770,
+    1514610146,
+    1514610140,
+    5027375875
+  ],
+  "geometry": [
+    { "lat": 48.2323021, "lon": 14.2595513 },
+    { "lat": 48.2320006, "lon": 14.2593543 },
+    { "lat": 48.2309707, "lon": 14.2586792 },
+    { "lat": 48.2307079, "lon": 14.2584902 },
+    { "lat": 48.2304325, "lon": 14.2582805 },
+    { "lat": 48.2301764, "lon": 14.2580728 },
+    { "lat": 48.2297819, "lon": 14.2577247 },
+    { "lat": 48.2297530, "lon": 14.2576992 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314240,
+  "bounds": {
+    "minlat": 48.2322594,
+    "minlon": 14.2595813,
+    "maxlat": 48.2329594,
+    "maxlon": 14.2600626
+  },
+  "nodes": [
+    1514610178,
+    10802523782,
+    10221730881,
+    5027375871
+  ],
+  "geometry": [
+    { "lat": 48.2329594, "lon": 14.2600626 },
+    { "lat": 48.2327366, "lon": 14.2599025 },
+    { "lat": 48.2324802, "lon": 14.2597290 },
+    { "lat": 48.2322594, "lon": 14.2595813 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "101",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314241,
+  "bounds": {
+    "minlat": 48.2323021,
+    "minlon": 14.2595513,
+    "maxlat": 48.2329757,
+    "maxlon": 14.2600148
+  },
+  "nodes": [
+    5027375870,
+    10802523783,
+    10221730882,
+    5027375872
+  ],
+  "geometry": [
+    { "lat": 48.2329757, "lon": 14.2600148 },
+    { "lat": 48.2327511, "lon": 14.2598516 },
+    { "lat": 48.2324950, "lon": 14.2596807 },
+    { "lat": 48.2323021, "lon": 14.2595513 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "102",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314242,
+  "bounds": {
+    "minlat": 48.2329757,
+    "minlon": 14.2600148,
+    "maxlat": 48.2351376,
+    "maxlon": 14.2620297
+  },
+  "nodes": [
+    12316023312,
+    10802523789,
+    29056752,
+    5027992547,
+    1514610187,
+    259184305,
+    5027375868,
+    29056751,
+    10802523781,
+    5027375870
+  ],
+  "geometry": [
+    { "lat": 48.2351376, "lon": 14.2620297 },
+    { "lat": 48.2350983, "lon": 14.2619745 },
+    { "lat": 48.2349544, "lon": 14.2617901 },
+    { "lat": 48.2347369, "lon": 14.2615423 },
+    { "lat": 48.2346204, "lon": 14.2614113 },
+    { "lat": 48.2341751, "lon": 14.2609827 },
+    { "lat": 48.2337752, "lon": 14.2606375 },
+    { "lat": 48.2334935, "lon": 14.2604077 },
+    { "lat": 48.2332402, "lon": 14.2602110 },
+    { "lat": 48.2329757, "lon": 14.2600148 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1331314243,
+  "bounds": {
+    "minlat": 48.2329594,
+    "minlon": 14.2600626,
+    "maxlat": 48.2351129,
+    "maxlon": 14.2620701
+  },
+  "nodes": [
+    12316023311,
+    10802523788,
+    1351450696,
+    5027992546,
+    1514610184,
+    1351450691,
+    1351450698,
+    1514610182,
+    10802523780,
+    1514610178
+  ],
+  "geometry": [
+    { "lat": 48.2351129, "lon": 14.2620701 },
+    { "lat": 48.2350732, "lon": 14.2620154 },
+    { "lat": 48.2349313, "lon": 14.2618324 },
+    { "lat": 48.2347227, "lon": 14.2615910 },
+    { "lat": 48.2346058, "lon": 14.2614537 },
+    { "lat": 48.2341607, "lon": 14.2610345 },
+    { "lat": 48.2337560, "lon": 14.2606867 },
+    { "lat": 48.2334747, "lon": 14.2604555 },
+    { "lat": 48.2332237, "lon": 14.2602583 },
+    { "lat": 48.2329594, "lon": 14.2600626 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "loading_gauge": "TSI_GC",
+    "maxspeed": "100",
+    "name": "Pyhrnbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "204 01",
     "usage": "main",
     "voltage": "15000"
   }

@@ -36,24 +36,28 @@ PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502
 RELATION, LEONDING, NETWORK = 86708, 86316, "Oberösterreichischer Verkehrsverbund"
 BOX = "(48.19,14.17,48.40,14.43)"  # a little more than the city
 AREA = f"(area({3600000000 + RELATION});area({3600000000 + LEONDING});)->.a;"
+# The background reaches into Traun too (user, 2026-12-22), where trams 3 and 4 and O-Bus 43 end: found by its
+# relation 86724 (admin_level 8). Only the background layers use it; the lines are chosen as before.
+TRAUN = 86724
+BG_AREA = f"(area({3600000000 + RELATION});area({3600000000 + LEONDING});area({3600000000 + TRAUN});)->.a;"
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 LAYERS = {
     # S1 to S4 (ÖBB) and S5, the Lokalbahn (Stern & Hafferl), also outside the city
     "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S"]' + WITH_WAYS,
-    "boundary": f"rel(id:{RELATION},{LEONDING});out geom;",
+    "boundary": f"rel(id:{RELATION},{LEONDING},{TRAUN});out geom;",
     "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level~"^(9|10)$"];out geom;',
     # Every tram track, the Pöstlingbergbahn's too, including the turning loops
-    "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
+    "tram_tracks": BG_AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
     # Trams 1, 2, 3, 4 and 50 (the Pöstlingbergbahn); the night tram N82 is left out later
     "tram_routes": AREA + 'rel(area.a)[route=tram]' + WITH_WAYS,
     # Main-line and Lokalbahn tracks (no sidings) and stations
-    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
+    "rail": BG_AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
                    'node(area.a)[railway~"^(station|halt)$"];);out geom;',
-    "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
-    "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
+    "water": BG_AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
+    "green": BG_AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
-    "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
+    "roads": BG_AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
     # Trolleybuses 41, 43, 45, 46
     "obus_routes": AREA + 'rel(area.a)[route=trolleybus]' + WITH_WAYS,
     # Every road with trolley wires, also a little outside the city: the turning loops, which the routes lack
@@ -158,7 +162,7 @@ def main():
                 failed.append(name)
             else:
                 try:
-                    parts = [json.loads(fetch_boundary(rel)[0]) for rel in (RELATION, LEONDING)]
+                    parts = [json.loads(fetch_boundary(rel)[0]) for rel in (RELATION, LEONDING, TRAUN)]
                     data = dict(parts[0], elements=[e for d in parts for e in d["elements"]])
                     raw, n = json.dumps(data).encode(), sum(len(e["members"]) for e in data["elements"])
                     path.write_bytes(raw)
