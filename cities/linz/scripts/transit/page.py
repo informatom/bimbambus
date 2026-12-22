@@ -333,9 +333,9 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         named = [(name(0, 0, up("Ebelsberg"), 17), "S-Bahn-Station" if trams else "Station"),
                  (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation der S-Bahn" if trams else "Endstation")]
         if trams:
-            named += [(name(0, 0, "Mirabellplatz", S.TRAM_NAME_SIZE), "Haltestelle"),
-                      (name(0, 0, "Josefiau", S.TRAM_END_SIZE, True), "Endstelle"),
-                      (name(0, 0, "Struberg.", S.TRAM_NAME_SIZE), short)]
+            named += [(name(0, 0, "Taubenmarkt", S.TRAM_NAME_SIZE), "Haltestelle"),  # Linz's (Salzburg's until 2026-12-22)
+                      (name(0, 0, "Pöstlingberg", S.TRAM_END_SIZE, True), "Endstelle"),
+                      (name(0, 0, "Rudolfstr.", S.TRAM_NAME_SIZE), short)]
         only_names = [heading("Namen")]
         for svg_, label in named:
             label = label.split("\n")

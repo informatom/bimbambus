@@ -114,7 +114,10 @@ POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297
            # Salzburg with buses (2026-12-21): the map larger instead of the names, which are 5.6 pt, as
            # on Graz's A2 and Vienna's red A1: more room in the centre.
            "A1-salzburg": ((594, 841), 4.65, 1),
-           "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large  # page in mm, zoom, frame_scale
+           "A1-hoch": ((594, 841), 3.75, 1),
+           # Linz (2026-12-22): on A2 and A1 the names were 4.2 pt, too small on a test print (user);
+           # the same maps on the next larger paper: the same px, everything √2 larger (6.0 and 5.8 pt).
+           "A1-linz": ((594, 841), 2.65, 1), "A0-linz": ((841, 1189), 3.75, 1)}  # Graz with buses: A2 × √2, names as large  # page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
 NAME_CLOSER = 5          # px, ... and so are names that aren't this much closer to their own

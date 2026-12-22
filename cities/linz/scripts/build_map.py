@@ -64,15 +64,15 @@ MAPS = {
     # Not cropped: the lines all run south of the Danube, so a crop cut off Urfahr and gained only 10%.
     "s-linz-a4": Spec(sbahn=True, full_legend=True, paper=(210, 297),
                       legend_low=True, legend_scale=0.8, out="output/s-linz-a4.svg"),
-    # S-Bahn, trams (50: the Pöstlingbergbahn) and trolleybuses in a colour of their own, on A2 portrait
-    # as Salzburg's O-Bus map (2026-12-22).
-    "s-tram-obus-linz-a2": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A2",
-                                hints=True, full_legend=True, crop=True, out="output/s-tram-obus-linz-a2.svg"),
-    # With Linz Linien's buses, the Stadtteillinien too (user, 2026-12-22), on A1 portrait as Graz's bus map:
-    # A2 × √2, so the names are as large on paper as on the A2 map.
-    "s-tram-obus-bus-linz-a1": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A1-hoch",
+    # S-Bahn, trams (50: the Pöstlingbergbahn) and trolleybuses in a colour of their own, on A1 portrait
+    # (2026-12-22; first on A2, whose names were too small on a test print, user).
+    "s-tram-obus-linz-a1": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A1-linz",
+                                hints=True, full_legend=True, crop=True, out="output/s-tram-obus-linz-a1.svg"),
+    # With Linz Linien's buses, the Stadtteillinien too (user, 2026-12-22), on A0 portrait
+    # (2026-12-22; first on A1, too small): A1 × √2, so the names are as large on paper as on the A1 map.
+    "s-tram-obus-bus-linz-a0": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A0-linz",
                                     buses=("all",), hints=True, full_legend=True, crop=True, badges_below=("Hauptbahnhof",),
-                                    out="output/s-tram-obus-bus-linz-a1.svg"),
+                                    out="output/s-tram-obus-bus-linz-a0.svg"),
 }
 
 
