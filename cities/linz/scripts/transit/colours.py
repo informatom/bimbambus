@@ -6,6 +6,8 @@ from transit.settings import *  # noqa: F403
 
 def oklab(hex_color):
     """sRGB to OKLab, a colour space where averages look like real mixtures."""
+    if len(hex_color) == 4:  # #c00, as the tests write it
+        hex_color = "#" + "".join(c * 2 for c in hex_color[1:])
     lin = [((c / 255 + 0.055) / 1.055) ** 2.4 if c / 255 > 0.04045 else c / 255 / 12.92
            for c in (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))]
     m = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566],

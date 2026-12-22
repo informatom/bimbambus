@@ -227,7 +227,6 @@ LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's sa
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
     # Linz (2026-12-22): all lines from OSM. S1 to S4 are ÖBB's, S5 is the Lokalbahn (Stern & Hafferl).
-    # Trams and trolleybuses come with their maps; the values for them are still Salzburg's.
     "linz": dict(
         CITY_NAME="Linz", CITY_TITLE="Linz und Leonding", LINES_DIR="work/lines",
         BUS_DIR="work/lines/bus", BUS_NAME=r"\d{2}[a-z]?|1\d{2}",
@@ -242,6 +241,9 @@ CITIES = {
         LEVEL_S_TOP=True,  # as in Graz and Salzburg; ask the user at the first crossing
         LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("12", ("12", "17")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
+        # Trams, trolleybuses and buses run on past the city's edge without "nach ..." (user, 2026-12-22)
+        TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={}, BUS_EXIT={}, LOOP_TURN=70,
+        S_OUTSIDE=set(), FULL_NAMES=set(), HINT_LABEL_RIGHT=(),
     ),
 }
 CITY_SETTINGS = ('CITY_NAME', 'CITY_TITLE', 'LINES_DIR', 'S_LINES', 'S_COLOR', 'S_FOLLOW', 'S_EASE', 'STAMM_LINES', 'RAPID_SAME',
