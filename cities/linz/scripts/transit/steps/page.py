@@ -131,7 +131,8 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn, insets=()):
                                reach=reach, route=route, panels=[], shown=[])
     if spec.crop:
         ox, oy, width, height = crop_page(reach, frame_scale, page_mm, legend_w, legend_h, 1000 * S.PX_PER_M,
-                                          report, width, height, spec.legend_scale, spec.paper_down, spec.legend_low)
+                                          report, width, height, spec.legend_scale, spec.paper_down, spec.legend_low,
+                                          (px((0, ctx.city.bounds[1]))[1] + px((0, ctx.city.bounds[3]))[1]) / 2)
     lf = frame_scale * spec.legend_scale
     legend_y = legend_top(oy + height, frame_scale, lf, legend_h) if spec.legend_low else oy
     legend_box = box(ox, legend_y + (30 * lf if spec.legend_low else 0), ox + (legend_w + 80) * lf, legend_y + (legend_h + 70) * lf)

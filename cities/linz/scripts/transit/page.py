@@ -128,7 +128,7 @@ def legend_top(bottom, fs, lf, legend_h):
     return bottom - 125 * fs - (50 + legend_h) * lf
 
 
-def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1, down=False, low=False):
+def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, ls=1, down=False, low=False, middle=None):
     """The page around the lines and stops (reach, in px), with MARGIN for names at the edge and a
     strip below for the credits. The legend panel (legend units, enlarged by fs, from 50 to 50 + its
     size) needs a clear top left corner and the scale bar a clear bottom right one: the page grows
@@ -136,7 +136,10 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
     page then grows to the paper's shape on the legend's side. ls: the legend's own scale, on top of fs.
     down: a taller page grows up only as far as the legend needs, and the rest down, where the city
     goes on (Graz with buses, user 2026-12-20: "push Graz upwards, it is cut at the bottom anyway"),
-    if the scale bar is clear there too.
+    if the scale bar is clear there too. middle: with down, the page grows up and down so that this y
+    (px, the middle of the city's height) is in the middle of the page, as far as it can without
+    losing what's already on it (Linz, user 2026-12-22: "can you center it vertically?"; down alone
+    left a quarter of the A0 page empty below and cut off the north).
     low: the legend at the bottom left, above the scale bar and the credits (Salzburg's S-Bahn, user
     2026-12-21): the page grows to the left and down for it.
     Returns x, y, width, height in px."""
@@ -178,8 +181,11 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
             if page_mm:  # the paper's shape
                 if w / h < page_mm[0] / page_mm[1]:
                     ax -= h * page_mm[0] / page_mm[1] - w
-                elif (down or low) and bar_free(by + w * page_mm[1] / page_mm[0] - h):
-                    by += w * page_mm[1] / page_mm[0] - h
+                elif (down or low) and bar_free(by + w * page_mm[1] / page_mm[0] - h - (
+                        up := 0 if low or middle is None else
+                        min(w * page_mm[1] / page_mm[0] - h, max(0, ay - middle + w * page_mm[1] / page_mm[0] / 2)))):
+                    by += w * page_mm[1] / page_mm[0] - h - up
+                    ay -= up
                 else:
                     ay -= w * page_mm[1] / page_mm[0] - h
             w, h = x1 - ax, by - ay

@@ -67,11 +67,13 @@ MAPS = {
     # S-Bahn, trams (50: the Pöstlingbergbahn) and trolleybuses in a colour of their own, on A1 portrait
     # (2026-12-22; first on A2, whose names were too small on a test print, user).
     "s-tram-obus-linz-a1": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A1-linz",
-                                hints=True, full_legend=True, crop=True, out="output/s-tram-obus-linz-a1.svg"),
+                                hints=True, full_legend=True, crop=True, paper_down=True,  # centred (user, 2026-12-22)
+                                out="output/s-tram-obus-linz-a1.svg"),
     # With Linz Linien's buses, the Stadtteillinien too (user, 2026-12-22), on A0 portrait
     # (2026-12-22; first on A1, too small): A1 × √2, so the names are as large on paper as on the A1 map.
     "s-tram-obus-bus-linz-a0": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A0-linz",
                                     buses=("all",), hints=True, full_legend=True, crop=True, badges_below=("Hauptbahnhof",),
+                                    paper_down=True,  # the city in the page's middle, not low (user, 2026-12-22: "crammed at the bottom")
                                     out="output/s-tram-obus-bus-linz-a0.svg"),
 }
 
