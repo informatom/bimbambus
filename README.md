@@ -1,8 +1,8 @@
-# BimBamBus: transit maps of Vienna, Graz and Salzburg, drawn by script
+# BimBamBus: transit maps of Vienna, Graz, Salzburg and Innsbruck, drawn by script
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
-Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses) and Salzburg (S-Bahn, buses and the O-Bus, its trolley buses), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses) and Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular), generated entirely from open data. No line, label or loop is placed by hand.
 
 **See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
 
@@ -11,11 +11,12 @@ The style follows a hand-drawn map of the Stuttgart Stadtbahn by Maximilian Dör
 ## How this repository is organised
 
 ```
-cities/wien/      Vienna: code, data, maps, tests
-cities/graz/      Graz: the same, its own copy
-cities/salzburg/  Salzburg: the same, its own copy
-handover/         notes for starting the next city
-docs/             pictures for the website
+cities/wien/       Vienna: code, data, maps, tests
+cities/graz/       Graz: the same, its own copy
+cities/salzburg/   Salzburg: the same, its own copy
+cities/innsbruck/  Innsbruck: the same, its own copy
+handover/          notes for starting the next city
+docs/              pictures for the website
 ```
 
 **Each city has its own complete copy of the code.** Graz started from Vienna's code, and for a while both cities shared one code base, with what makes a city different kept in one settings table. It didn't work: rules that made the Graz maps better made almost every Vienna map worse, because a city with a few big hubs needs different rules from a meshed one. So each city now has its own folder, and a change moves from one city to another only after someone has checked it there. All copies stay in one repository and one history, so it's easy to see how they differ.
@@ -39,12 +40,15 @@ Each city's maps are in its `output/` folder, as SVG and as print-ready PDF (exa
 | `cities/salzburg/output/s-salzburg-a4` | A4 (portrait) | the S-Bahn, with the Lokalbahn (S1) |
 | `cities/salzburg/output/s-obus-salzburg-a2` | A2 (portrait) | the same with the O-Bus, and two enlarged cut-outs |
 | `cities/salzburg/output/s-obus-bus-salzburg-a1` | A1 (portrait) | S-Bahn, O-Bus and 12 city bus lines in blue, with an enlarged cut-out of the centre |
+| `cities/innsbruck/output/s-innsbruck-a4` | A4 (landscape) | the S-Bahn, each line in its own colour |
+| `cities/innsbruck/output/s-tram-innsbruck-a2` | A2 (landscape) | the S-Bahn, all trams in red, with the Stubaitalbahn as far as the sheet reaches, and the Hungerburgbahn |
+| `cities/innsbruck/output/s-tram-bus-innsbruck-a1` | A1 (landscape) | the same with 11 city bus lines in blue |
 
 The names say what's on each map, then the city and the paper size. Each map's legend gives the date of its data. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
 
 ## What the scripts do
 
-- **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in Graz and Salzburg. Where the directions use different streets, both are drawn.
+- **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in Graz, Salzburg and Innsbruck. Where the directions use different streets, both are drawn.
 - **Lines that run together:** U-Bahn lines that run side by side are drawn side by side. Trams and buses on the same street share one path; on Vienna's colour poster, each tram line gets its own track beside the others, and lines only swap sides where they have to.
 - **Turning loops:** every tram end is a closed loop, found by following OSM's tram tracks in the direction of travel.
 - **Levels:** tunnels are lighter; where lines cross, bridges and tunnels from OSM decide which is drawn on top.
@@ -121,9 +125,23 @@ python3 -I scripts/build_map.py s-obus-bus-salzburg-a1 assets/osm/salzburg-2026-
 inkscape output/s-obus-bus-salzburg-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/s-obus-bus-salzburg-a1.pdf
 ```
 
+### Innsbruck (`cd cities/innsbruck`)
+
+All from OSM:
+
+```sh
+python3 -I scripts/fetch_osm.py $PWD/assets/osm/innsbruck-<YYYY-MM-DD> --sh        # only for newer data: writes work/fetch.sh, to run with bash
+python3 -I scripts/extract_sbahn.py assets/osm/innsbruck-2026-12-24 work/lines
+python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-2026-12-24 work/lines tram
+python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-2026-12-24 work/lines funicular
+python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-2026-12-24 work/lines/bus bus
+python3 -I scripts/build_map.py s-tram-bus-innsbruck-a1 assets/osm/innsbruck-2026-12-24   # or s-innsbruck-a4, s-tram-innsbruck-a2
+inkscape output/s-tram-bus-innsbruck-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-bus-innsbruck-a1.pdf
+```
+
 ### Tests
 
-In each city's folder: `python3 -I -m unittest discover -s tests -t .` (under a minute). They check the helpers on small made-up networks and compare every build step of the city's quick maps with saved fingerprints; `python3 -I tests/steps.py check MAP` does the same for any map, also the slow ones.
+In each city's folder: `python3 -I -m unittest discover -s tests -t .` (under a minute). They check the helpers on small made-up networks and compare every build step of the city's quick maps with saved fingerprints (Innsbruck has none yet); `python3 -I tests/steps.py check MAP` does the same for any map, also the slow ones.
 
 ## Notes
 
@@ -133,7 +151,7 @@ The project was developed with Claude Code. The design decisions, with the reaso
 
 - **Code** (`cities/*/scripts/`, `cities/*/tests/`): MIT, see [`LICENSE`](LICENSE).
 - **Maps** (`cities/*/output/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each map carries the credits for its data; keep them when you use a map.
-- **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all of Graz's and Salzburg's lines come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
+- **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all of Graz's, Salzburg's and Innsbruck's lines come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
 - **Mascots** (`docs/media/mascot*`, `surri*`, `tutti*`, `wuschl*`, `group*`): Bimbam, Surri, Tutti and Wuschl, made with Google Gemini (Nano Banana).
