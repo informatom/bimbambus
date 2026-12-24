@@ -57,6 +57,8 @@ class Spec:
     insets: tuple = ()       # maps in MAPS with a window, shown in panels side by side above the legend (inset_panel)
     names_below: tuple = ()  # stops whose names only go south of them, to leave room north of them
     badges_below: tuple = ()  # stations whose end badges go below the name, free or not (Linz's bus map, user 2026-12-22)
+    beyond: tuple = ()       # (tram line in TRAM_EXIT, latitude): it runs on past the city limits, down to there, over the
+                             # empty page, whose size and scale stay the same (Stubaitalbahn, user 2026-12-24)
     out: str = None         # None for a test map in work/
 
 
@@ -66,6 +68,12 @@ MAPS = {
     "s-innsbruck-a4": Spec(sbahn=True, full_legend=True, paper=(297, 210), crop=True, legend_low=True, legend_scale=0.65,
                             legend_drop=65,  # to hide less of the map (user, 2026-12-24)
                             out="output/s-innsbruck-a4.svg"),
+    # S-Bahn, trams in red and the Hungerburgbahn in its own colour, on A2 landscape (user, 2026-12-24).
+    "s-tram-innsbruck-a2": Spec(sbahn=True, trams=("1", "2", "3", "5", "6", "STB", "HBB"), poster="A2-quer",
+                                hints=True, full_legend=True, crop=True, legend_low=True, legend_scale=0.65,  # like the S-Bahn map (user, 2026-12-24)
+                                beyond=(("STB", 47.2107),),  # just above the bottom edge
+                                names_below=("Bergisel",),  # clear of the 6 beside it (user, 2026-12-25)
+                                out="output/s-tram-innsbruck-a2.svg"),
 }
 
 

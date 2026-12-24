@@ -3,12 +3,12 @@ from itertools import combinations
 from types import SimpleNamespace
 
 import numpy as np
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, box
 from shapely.ops import substring, unary_union
 
 from transit import settings as S
 from transit.colours import darker, lighter
-from transit.osm import cut_at_city, line_order, load, load_tram, track_level, way
+from transit.osm import cut_at_city, line_order, load, load_tram, metres, track_level, way
 from transit.own import own_tracks, spread_colours
 from transit.trams import around_line, attach, follow, in_parts, move_beside, real_crossing, Tracks, tram_colors, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
@@ -99,7 +99,7 @@ def tram_routes(ctx, metro, rail_net):
         # Only lines of the same kind share a path: an O-Bus beside a tram goes beside it.
         before = [(piece, flags is None) for m in tram_lines if kind(m) == kind(n)
                   for piece, flags in zip(tram_lines[m], tram_flags[m])]
-        cut = cut_at_city(tram_data[n], ctx.city) if n in S.TRAM_EXIT else None
+        cut = cut_at_city(tram_data[n], line_area(ctx, n)) if n in S.TRAM_EXIT else None
         line, branches, loops = tram_route(tram_data[n], rails_of(n), n, cut)
         others = {f"tram {m}": tram_lines[m][0][1] for m in tram_lines if kind(m) != kind(n)}
         drawn, moved = move_beside(line, {**lines, **{m: v["drawn"] for m, v in s_lines.items()}, **others},
@@ -161,6 +161,15 @@ def tram_routes(ctx, metro, rail_net):
     ctx.colored = colored
     return SimpleNamespace(loops_drawn=loops_drawn, loops_open=loops_open, rails=rails, rails_of=rails_of, raised=raised, raised_s=raised_s, tram_data=tram_data, tram_ends=tram_ends, tram_flags=tram_flags, tram_lines=tram_lines, tram_marks=tram_marks, tram_points=tram_points)
 
+
+
+def line_area(ctx, n):
+    """Where a line that leaves the city is drawn: the city, or on past its limits down to a latitude (Spec.beyond)."""
+    south = dict(ctx.spec.beyond).get(n)
+    if south is None:
+        return ctx.city
+    x0, _, x1, y1 = ctx.city.bounds
+    return box(x0 - 5000, metres([(11.39, south)])[0][1], x1 + 5000, y1 + 5000)
 
 
 def draw_trams(ctx, routes, metro, rail_net, bus_net=None):

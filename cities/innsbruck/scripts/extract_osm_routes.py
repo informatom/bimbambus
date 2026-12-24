@@ -3,6 +3,7 @@
 
 Usage (from the city folder):
   python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines tram [line ...]
+  python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines funicular
   python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines/bus bus [line ...]
 
 Needs the layer tram_routes or bus_routes (fetch_osm.py). Writes OUT/<line>.json: for each
@@ -71,7 +72,7 @@ def in_order(stops, last):
 
 def on_route(tags):
     """A road (O-Bus, bus) or a track (trams, Linz 2026-12-22), not a platform."""
-    return tags.get("highway", "platform") != "platform" or tags.get("railway") in ("tram", "light_rail", "narrow_gauge", "rail")
+    return tags.get("highway", "platform") != "platform" or tags.get("railway") in ("tram", "light_rail", "narrow_gauge", "rail", "funicular")
 
 
 def bus_route(rel, ways, stops, spare=(), borrowed=None):
@@ -176,10 +177,10 @@ def bus_pair(line, ids, rels, ways, nodes):
 def main():
     args = sys.argv[1:]
     osm, out, kind = Path(args[0]), Path(args[1]), args[2]
-    if kind not in ("tram", "obus", "bus"):
-        sys.exit("The third argument is tram, obus or bus")
+    if kind not in ("tram", "obus", "bus", "funicular"):
+        sys.exit("The third argument is tram, obus, bus or funicular")
     wanted = set(args[3:])
-    el = json.loads((osm / f"{kind}_routes.json").read_text())["elements"]
+    el = json.loads((osm / ("funicular.json" if kind == "funicular" else f"{kind}_routes.json")).read_text())["elements"]
     ways = {e["id"]: e for e in el if e["type"] == "way"}
     nodes = {e["id"]: e for e in el if e["type"] == "node"}
     rels = {e["id"]: e for e in el if e["type"] == "relation"}

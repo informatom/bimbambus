@@ -1,9 +1,9 @@
 {
   "version": 0.6,
-  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "generator": "Overpass API 0.7.62.4 2390de5a",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-24T22:32:47Z",
-    "timestamp_areas_base": "2026-12-24T19:32:36Z",
+    "timestamp_osm_base": "2026-12-24T22:57:04Z",
+    "timestamp_areas_base": "2026-12-24T19:40:35Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
@@ -178,6 +178,52 @@
 },
 {
   "type": "node",
+  "id": 293731789,
+  "lat": 47.2094092,
+  "lon": 11.3781713,
+  "tags": {
+    "ele": "947.5",
+    "light_rail": "yes",
+    "name": "Mutters Außerkreith",
+    "network": "Verkehrsverbund Tirol",
+    "network:short": "VVT",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "9.8",
+    "railway:position:exact": "9.825",
+    "shelter": "yes",
+    "station": "light_rail",
+    "uic_name": "Mutters Außerkreith",
+    "uic_ref": "8100640",
+    "wikidata": "Q116618804"
+  }
+},
+{
+  "type": "node",
+  "id": 293732921,
+  "lat": 47.1968695,
+  "lon": 11.3827443,
+  "tags": {
+    "light_rail": "yes",
+    "name": "Mutters Brandeck",
+    "network": "Verkehrsverbund Tirol",
+    "network:short": "VVT",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "11.7",
+    "railway:position:exact": "11.680",
+    "station": "light_rail",
+    "uic_name": "Mutters Brandeck",
+    "uic_ref": "8100683",
+    "wikidata": "Q116618805"
+  }
+},
+{
+  "type": "node",
   "id": 337863237,
   "lat": 47.2632966,
   "lon": 11.4010207,
@@ -341,6 +387,123 @@
     "uic_name": "Innsbruck Sonnenburgerhof/Tirol Panorama",
     "uic_ref": "8101568",
     "wikidata": "Q116618815"
+  }
+},
+{
+  "type": "node",
+  "id": 3118273249,
+  "lat": 47.2385599,
+  "lon": 11.3846871,
+  "tags": {
+    "name": "Natters Hölltal",
+    "network": "Verkehrsverbund Tirol",
+    "network:short": "VVT",
+    "network:wikidata": "Q1668732",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "3.6",
+    "railway:position:exact": "3.550",
+    "train": "yes",
+    "tram": "yes",
+    "uic_name": "Natters Hölltal",
+    "uic_ref": "8100966",
+    "wikidata": "Q72834179"
+  }
+},
+{
+  "type": "node",
+  "id": 3120627289,
+  "lat": 47.2287361,
+  "lon": 11.3784128,
+  "tags": {
+    "ele": "818.65",
+    "name": "Mutters",
+    "network": "Verkehrsverbund Tirol",
+    "network:short": "VVT",
+    "network:wikidata": "Q1668732",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "6.0",
+    "railway:position:exact": "6.022",
+    "train": "yes",
+    "tram": "yes",
+    "uic_name": "Mutters Bahnhst",
+    "uic_ref": "8100427",
+    "wikidata": "Q116629449"
+  }
+},
+{
+  "type": "node",
+  "id": 3122767793,
+  "lat": 47.2149699,
+  "lon": 11.3753477,
+  "tags": {
+    "light_rail": "yes",
+    "name": "Mutters Feldeler",
+    "network": "Verkehrsverbund Tirol",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "9.1",
+    "railway:position:exact": "9.120",
+    "station": "light_rail",
+    "uic_name": "Mutters Feldeler",
+    "uic_ref": "8101919",
+    "wikidata": "Q116618803"
+  }
+},
+{
+  "type": "node",
+  "id": 3123231256,
+  "lat": 47.2026133,
+  "lon": 11.3808289,
+  "tags": {
+    "ele": "980",
+    "light_rail": "yes",
+    "name": "Mutters Kreith",
+    "network": "Verkehrsverbund Tirol",
+    "network:short": "VVT",
+    "not:network:wikidata": "Q1668732",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "10.7",
+    "railway:position:exact": "10.650",
+    "station": "light_rail",
+    "uic_name": "Mutters Kreith",
+    "uic_ref": "8100294",
+    "wheelchair": "limited",
+    "wikidata": "Q123059311"
+  }
+},
+{
+  "type": "node",
+  "id": 3742471538,
+  "lat": 47.2242518,
+  "lon": 11.3717489,
+  "tags": {
+    "name": "Mutters Nockhofweg/Muttereralmbahn",
+    "network": "Verkehrsverbund Tirol",
+    "network:short": "VVT",
+    "network:wikidata": "Q1668732",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "7.7",
+    "railway:position:exact": "7.700",
+    "train": "yes",
+    "tram": "yes",
+    "uic_name": "Mutters Nockhofweg Almbahn",
+    "uic_ref": "8101281",
+    "wheelchair": "yes",
+    "wikidata": "Q116618801"
   }
 },
 {
@@ -938,6 +1101,101 @@
     { "lat": 47.2417311, "lon": 11.3916386 },
     { "lat": 47.2412967, "lon": 11.3914197 },
     { "lat": 47.2411618, "lon": 11.3913517 }
+  ],
+  "tags": {
+    "construction:railway:etcs": "2",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "80",
+    "name": "Brennerbahn",
+    "name:de": "Brennerbahn",
+    "name:fr": "Ligne de chemin de fer du Brenner",
+    "name:it": "Ferrovia del Brennero",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:bidirectional": "regular",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "g11",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "302 02",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 22868662,
+  "bounds": {
+    "minlat": 47.2384449,
+    "minlon": 11.3901184,
+    "maxlat": 47.2411618,
+    "maxlon": 11.3913517
+  },
+  "nodes": [
+    245785507,
+    245785701
+  ],
+  "geometry": [
+    { "lat": 47.2411618, "lon": 11.3913517 },
+    { "lat": 47.2384449, "lon": 11.3901184 }
+  ],
+  "tags": {
+    "construction:railway:etcs": "2",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "-1",
+    "length": "315.4",
+    "maxspeed": "80",
+    "name": "Brennerbahn",
+    "name:de": "Brennerbahn",
+    "name:fr": "Ligne de chemin de fer du Brenner",
+    "name:it": "Ferrovia del Brennero",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:bidirectional": "regular",
+    "railway:preferred_direction": "backward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "g11",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "302 02",
+    "start_date": "1865",
+    "structure_gauge": "GC",
+    "tunnel": "yes",
+    "tunnel:name": "Sonnenburgertunnel",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 22868713,
+  "bounds": {
+    "minlat": 47.2380670,
+    "minlon": 11.3899928,
+    "maxlat": 47.2384449,
+    "maxlon": 11.3901184
+  },
+  "nodes": [
+    245785701,
+    9428553757,
+    1559534035
+  ],
+  "geometry": [
+    { "lat": 47.2384449, "lon": 11.3901184 },
+    { "lat": 47.2382567, "lon": 11.3900482 },
+    { "lat": 47.2380670, "lon": 11.3899928 }
   ],
   "tags": {
     "construction:railway:etcs": "2",
@@ -4767,6 +5025,52 @@
 },
 {
   "type": "way",
+  "id": 201282046,
+  "bounds": {
+    "minlat": 47.2380742,
+    "minlon": 11.3899478,
+    "maxlat": 47.2384533,
+    "maxlon": 11.3900725
+  },
+  "nodes": [
+    2112389232,
+    9428553758,
+    2112389231
+  ],
+  "geometry": [
+    { "lat": 47.2384533, "lon": 11.3900725 },
+    { "lat": 47.2382640, "lon": 11.3900053 },
+    { "lat": 47.2380742, "lon": 11.3899478 }
+  ],
+  "tags": {
+    "construction:railway:etcs": "2",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "80",
+    "name": "Brennerbahn",
+    "name:de": "Brennerbahn",
+    "name:fr": "Ligne de chemin de fer du Brenner",
+    "name:it": "Ferrovia del Brennero",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:bidirectional": "regular",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "g12",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "302 02",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
   "id": 201282047,
   "bounds": {
     "minlat": 47.2377413,
@@ -5145,6 +5449,55 @@
     "railway:traffic_mode": "mixed",
     "ref": "302 02",
     "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 201879748,
+  "bounds": {
+    "minlat": 47.2384533,
+    "minlon": 11.3900725,
+    "maxlat": 47.2411716,
+    "maxlon": 11.3913055
+  },
+  "nodes": [
+    2118953940,
+    2112389232
+  ],
+  "geometry": [
+    { "lat": 47.2411716, "lon": 11.3913055 },
+    { "lat": 47.2384533, "lon": 11.3900725 }
+  ],
+  "tags": {
+    "construction:railway:etcs": "2",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "-1",
+    "length": "315.4",
+    "maxspeed": "80",
+    "name": "Brennerbahn",
+    "name:de": "Brennerbahn",
+    "name:fr": "Ligne de chemin de fer du Brenner",
+    "name:it": "Ferrovia del Brennero",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:bidirectional": "regular",
+    "railway:preferred_direction": "forward",
+    "railway:pzb": "yes",
+    "railway:radio": "gsm-r",
+    "railway:track_class": "D4",
+    "railway:track_ref": "g12",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "302 02",
+    "start_date": "1865",
+    "structure_gauge": "GC",
+    "tunnel": "yes",
+    "tunnel:name": "Sonnenburgertunnel",
     "usage": "main",
     "voltage": "15000"
   }

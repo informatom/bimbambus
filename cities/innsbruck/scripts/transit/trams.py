@@ -175,7 +175,7 @@ def tram_route(data, tracks, name, cut=None):
     d0, d1 = (dirs.get(d, dirs["0"])["line"] for d in ("0", "1"))
     ranges, loops = {"0": [0, d0.length], "1": [0, d1.length]}, []
     for x, y, arrive, depart in (("0", "1", d0, d1), ("1", "0", d1, d0)):
-        if tracks is None:
+        if tracks is None or name in S.NO_LOOPS:
             continue
         stop = dirs[x]["stops"][-1]["name"]
         if stop == CUT.get(name) or cut and cut[x][1]:

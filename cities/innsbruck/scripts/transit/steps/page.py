@@ -2,6 +2,7 @@
 import math
 from types import SimpleNamespace
 
+import shapely
 from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 
@@ -113,10 +114,14 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn, insets=()):
     # (top left) and the scale bar (bottom right) need a corner clear of lines and stops: the
     # page grows to the left and up, or to the right and down, as little as it can for them.
     ox, oy, name_boxes = 0, 0, []
-    reach = ([route] + [LineString([px(q) for q in g.coords]) for pieces in list(tram_lines.values()) + list(bus_lines.values())
-                        for _, g in pieces]
+    # A line that runs on past the city limits (Spec.beyond) doesn't make the page larger: only its part in the city counts.
+    beyond = dict(spec.beyond)
+    inside = [part for n in tram_lines if n in beyond for _, g in tram_lines[n]
+              for part in shapely.get_parts(g.intersection(ctx.city)) if part.geom_type == "LineString"]
+    reach = ([route] + [LineString([px(q) for q in g.coords]) for g in inside + [
+        g for n, pieces in list(tram_lines.items()) + list(bus_lines.items()) if n not in beyond for _, g in pieces]]
              + [v["marker"] for v in places.values()] + bb_marks
-             + [Point(px((q.x, q.y))) for _, q, _ in tram_points + bus_points])
+             + [Point(px((q.x, q.y))) for _, q, n in tram_points + bus_points if n not in beyond or ctx.city.contains(q)])
     if spec.window:  # only this part, and only the stations and ends in it are named
         shown = window_box(spec.window, S.PX_PER_M)
         (ox, _), (_, oy) = px(shown.bounds[:2]), px(shown.bounds[2:])

@@ -339,14 +339,16 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         named = [(name(0, 0, up("Westbahnhof"), 17), "S-Bahn-Station" if trams else "Station"),
                  (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation der S-Bahn" if trams else "Endstation")]
         if trams:
-            named += [(name(0, 0, "Marktplatz", S.TRAM_NAME_SIZE), "Haltestelle"),  # Innsbruck's, to check against the stops in OSM
-                      (name(0, 0, "Igls", S.TRAM_END_SIZE, True), "Endstelle"),
+            named += [(name(0, 0, "Claudiaplatz", S.TRAM_NAME_SIZE), "Haltestelle"),
+                      (name(0, 0, "Amras", S.TRAM_END_SIZE, True), "Endstelle"),
                       (name(0, 0, "Museumstr.", S.TRAM_NAME_SIZE), short)]
         only_names = [heading("Namen")]
+        # Hauptbahnhof is as wide as a sample, and ran into its text (user, 2026-12-24).
+        x_names = max(x_text, k * font(25, True).getlength(up("Hauptbahnhof")) / 10 + 20)
         for svg_, label in named:
             label = label.split("\n")
             only_names.append((42 + (len(label) - 1) * body * 1.25, lambda x, y, svg_=svg_, label=label: (
-                sample(x, y + 32, svg_), [text(x + x_text, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
+                sample(x, y + 32, svg_), [text(x + x_names, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
         metro_rows = [("", c0, cs0, "")]  # for the samples below, which this map doesn't show
     u1, u1c = metro_rows[0][1], metro_rows[0][2]
     bb_w, bb_cw = (RAPID_BB_W, RAPID_BB_CASING_W) if rapid else (S.TRAM_W if not colored else OWN_W, S.TRAM_CASING_W if not colored else OWN_CASING_W)
@@ -408,7 +410,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                       [f"{S.TRAM_WORD} mit Haltestelle", "und Endstelle", f"~{trams} Linien, alle in {S.TRAM_COLOR_WORD}"]))
     if obus:
         kinds.append((S.OBUS_COLOR, S.OBUS_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.OBUS_LINES[0],
-                      [f"{S.OBUS_WORD} mit Haltestelle", "und Endstelle", f"~{obus} Linien, alle in {S.OBUS_COLOR_WORD}"]))
+                      [f"{S.OBUS_WORD} mit Haltestelle", "und Endstelle", f"~{obus} Linien, alle in {S.OBUS_COLOR_WORD}" if obus > 1 else f"~in {S.OBUS_COLOR_WORD}"]))
     if buses:
         kinds.append((BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W, BUS_STOP_R, BUS_END_R, 1, S.LEGEND_BUS_NUMBERS[0],
                       ["Bus mit Haltestelle", "und Endstelle", f"~{buses} Linien, alle in Blau"]))

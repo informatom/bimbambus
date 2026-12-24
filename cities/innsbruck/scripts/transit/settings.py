@@ -43,7 +43,7 @@ TRAM_APART = 25          # m, directions further apart than this are drawn separ
 BB_COLOR, BB_CASING = "#0A295D", "#04122b"  # Badner Bahn, colour from the feed
 BB_DASH = 8              # px, length of each stripe where it shares track with trams
 CUT, CUT_LABEL = {}, {}  # line: last stop drawn, and its exit label
-STOP_ALIAS = {}          # (line, stop): the same stop's name on other lines
+STOP_ALIAS = {("5", "Rum Bahnhof"): "Rum"}  # one name with the S-Bahn station (2026-12-24); (line, stop): the same stop's name on other lines
 LOOP_TUNNEL = {}         # end: the lines that turn in the tunnel there, where all others turn above ground
 NUMBERS_LEFT = {}        # (page, stop): {lines: "below" or "above" the stop's dot}, for one end label per level
 NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
@@ -111,6 +111,7 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 # with text about as large on paper as on Vienna's A1 posters.
 POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
            "A2": ((420, 594), 2.65, 1),  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt
+           "A2-quer": ((594, 420), 2.65, 1),  # Innsbruck: landscape (user, 2026-12-24)
            "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large; page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
@@ -207,11 +208,13 @@ TRAM_WORD = "Straßenbahn"  # what the trams are called in the title and the leg
 TRAM_LAYERS = ("tram_tracks",)  # the OSM layers with the ways that the trams run on (Tracks)
 # Trolleybuses beside trams (Linz, 2026-12-22): drawn like trams, but in a colour of their own, routed
 # on their own layers, moved beside the trams where they share a street, and a row of their own in the legend.
+# In Innsbruck, this second kind of line is the Hungerburgbahn (HBB), a funicular (user, 2026-12-24: "in its own colour").
 OBUS_LINES = ()
+NO_LOOPS = ("HBB",)     # lines that just reverse at their ends: no turning loops (the funicular)
 BACKGROUND_ONLY = ()  # boundary relations with a background but outside the city: lines leave the city before them
-OBUS_COLOR, OBUS_CASING = "#e8a317", "#6b4a06"  # amber (user, 2026-12-22: "I take your suggestion")
-OBUS_WORD, OBUS_COLOR_WORD = "O-Bus", "Gelb"
-OBUS_LAYERS = ("obus_routes", "obus_wires")
+OBUS_COLOR, OBUS_CASING = "#e8a317", "#6b4a06"  # amber, Linz's O-Bus colour; for the Hungerburgbahn Claude's suggestion
+OBUS_WORD, OBUS_COLOR_WORD = "Hungerburgbahn", "Gelb"
+OBUS_LAYERS = ("funicular",)
 LOOP_TURN = 70           # degrees, the sharpest turn on the tracks
 LEVEL_S_TOP = False      # at level crossings with trams, the S-Bahn is on top
 TRAM_EXIT = {}           # tram lines cut at the city limits, like the S-Bahn (line: destination)
@@ -230,7 +233,7 @@ CITIES = {
         S_STRIPED={"S3", "S4", "S6"},
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 24. 12. 2026"],
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
-        OBUS_LINES=(), BACKGROUND_ONLY=(942695, 83319, 83313),  # Völs, Aldrans, Lans (user, 2026-12-24)
+        OBUS_LINES=("HBB",), BACKGROUND_ONLY=(942695, 83319, 83313, 942840, 943317),  # Völs, Aldrans, Lans, Natters, Mutters (user, 2026-12-24)
         LEVEL_S_TOP=True,  # as in the other cities; ask the user at the first crossing
         LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("A", ("A", "C")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
