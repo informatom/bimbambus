@@ -74,8 +74,6 @@ With [direnv](https://direnv.net), run `direnv allow` once instead of the first 
 
 **Then make the line files** in each city's `work/`, which isn't in git either: the `extract_…` commands below, for Linz those in [`cities/linz/CLAUDE.md`](cities/linz/CLAUDE.md). Vienna's need the timetable data; to get the same maps as before, copy `cities/wien/assets/gtfs/` or `cities/wien/work/lines/` from a computer that has them, as a new download has newer data.
 
-Other versions of the Python packages can give slightly different maps, and the tests that compare fingerprints then fail. `requirements.txt` has the versions installed on NixOS on 2026-12-24; with them, the quick maps of Graz, Salzburg and Linz differ from the saved fingerprints, which were made on Linux Mint.
-
 **Data that isn't in this repository** can be downloaded again; a new download makes maps of a new date. The OSM extracts the maps were made from are in each city's `assets/osm/`; `scripts/fetch_osm.py` downloads newer ones from the public Overpass API.
 
 ### Vienna (`cd cities/wien`)
