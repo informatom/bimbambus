@@ -11,7 +11,7 @@ from shapely.ops import polygonize, unary_union
 
 d = json.load(open(sys.argv[1]))
 b = json.load(open(sys.argv[2]))
-tr = Transformer.from_crs(4326, 31256, always_xy=True)
+tr = Transformer.from_crs(4326, 31254, always_xy=True)
 segs = []
 for e in b['elements']:
     for m in e.get('members', []):

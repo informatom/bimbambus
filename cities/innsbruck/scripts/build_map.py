@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draw Linz's S-Bahn, and more, on an OSM background clipped to the city limits.
+"""Draw Innsbruck's S-Bahn, and more, on an OSM background clipped to the city limits.
 
 From the city folder, one of the names in MAPS:
-  python3 -I scripts/build_map.py s-linz-a4 assets/osm/linz-<YYYY-MM-DD>   # output/s-linz-a4.svg
+  python3 -I scripts/build_map.py s-innsbruck-a4 assets/osm/innsbruck-<YYYY-MM-DD>   # output/s-innsbruck-a4.svg
 
-The code is a copy of Graz's (and that one of Vienna's), so it can still draw a U-Bahn, the
-Badner Bahn and lines on their own tracks, which Linz doesn't have.
+The code is a copy of Linz's (from Salzburg's, Graz's and Vienna's), so it can still draw a U-Bahn, the
+Badner Bahn, trolleybuses and lines on their own tracks, which Innsbruck doesn't have.
 
 This file has the map types (MAPS), the arguments and main(), which runs the steps in
 transit/steps/ (setup, draw_metro, draw_rapid, ..., finish) in drawing order. Their
@@ -33,8 +33,8 @@ from transit.settings import *  # noqa: E402,F403
 @dataclass
 class Spec:
     """What a map shows, on which page, and where it goes."""
-    city: str = "linz"           # a city in CITIES (settings.py)
-    metro: tuple = ()        # U-Bahn lines, in drawing order (Linz has none)
+    city: str = "innsbruck"           # a city in CITIES (settings.py)
+    metro: tuple = ()        # U-Bahn lines, in drawing order (Innsbruck has none)
     mode: str = "parallel"   # how U-Bahn lines that run together are drawn
     trams: tuple = ()        # tram lines, and BB for the Badner Bahn drawn with them
     rapid: bool = False      # schnell: S-Bahn and Badner Bahn, no trams; the Badner Bahn is drawn like a tram, but wider
@@ -60,21 +60,8 @@ class Spec:
 
 
 MAPS = {
-    # S-Bahn and Lokalbahn alone, on A4 portrait, as for Salzburg (user, 2026-12-22: Linz is taller than wide).
-    # Not cropped: the lines all run south of the Danube, so a crop cut off Urfahr and gained only 10%.
-    "s-linz-a4": Spec(sbahn=True, full_legend=True, paper=(210, 297),
-                      legend_low=True, legend_scale=0.8, out="output/s-linz-a4.svg"),
-    # S-Bahn, trams (50: the Pöstlingbergbahn) and trolleybuses in a colour of their own, on A1 portrait
-    # (2026-12-22; first on A2, whose names were too small on a test print, user).
-    "s-tram-obus-linz-a1": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A1-linz",
-                                hints=True, full_legend=True, crop=True, paper_down=True,  # centred (user, 2026-12-22)
-                                out="output/s-tram-obus-linz-a1.svg"),
-    # With Linz Linien's buses, the Stadtteillinien too (user, 2026-12-22), on A0 portrait
-    # (2026-12-22; first on A1, too small): A1 × √2, so the names are as large on paper as on the A1 map.
-    "s-tram-obus-bus-linz-a0": Spec(sbahn=True, trams=("1", "2", "3", "4", "50", "41", "43", "45", "46"), poster="A0-linz",
-                                    buses=("all",), hints=True, full_legend=True, crop=True, badges_below=("Hauptbahnhof",),
-                                    paper_down=True,  # the city in the page's middle, not low (user, 2026-12-22: "crammed at the bottom")
-                                    out="output/s-tram-obus-bus-linz-a0.svg"),
+    # The S-Bahn alone, the first map. A4 landscape is a first guess: decided with the user once it's drawn.
+    "s-innsbruck-a4": Spec(sbahn=True, full_legend=True, paper=(297, 210), legend_scale=0.8, out="output/s-innsbruck-a4.svg"),
 }
 
 

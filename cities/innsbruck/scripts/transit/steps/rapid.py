@@ -24,7 +24,7 @@ def draw_rapid(ctx, metro):
     if sbahn:
         earlier = []
         for n in S.S_LINES:
-            v = load_sbahn(n, ctx.land)  # on through Traun, where its background is drawn (user, 2026-12-22)
+            v = load_sbahn(n, ctx.land)  # on through BACKGROUND_ONLY's towns (Linz: Traun)
             drawn, moved = move_beside(v["line"], lines, CASING_W)
             v["real"], v["drawn"] = follow((v["line"], drawn), [(q, S_SHARED) for q in earlier], S_SHARED_MIN)
             if n in S.S_FOLLOW:  # the user's corridors, on tracks further apart

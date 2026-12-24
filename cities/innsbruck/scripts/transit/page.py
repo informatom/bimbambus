@@ -336,12 +336,12 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             only_s.append(block(50, lambda h: (h / 2, stroke(f"M0 0H{L / 2:.1f}", c0, cs0, LINE_W, CASING_W)
                                                + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(c0), cs0, LINE_W, CASING_W)),
                                 ["im Tunnel: heller"], 10))
-        named = [(name(0, 0, up("Ebelsberg"), 17), "S-Bahn-Station" if trams else "Station"),
+        named = [(name(0, 0, up("Westbahnhof"), 17), "S-Bahn-Station" if trams else "Station"),
                  (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation der S-Bahn" if trams else "Endstation")]
         if trams:
-            named += [(name(0, 0, "Taubenmarkt", S.TRAM_NAME_SIZE), "Haltestelle"),  # Linz's (Salzburg's until 2026-12-22)
-                      (name(0, 0, "Pöstlingberg", S.TRAM_END_SIZE, True), "Endstelle"),
-                      (name(0, 0, "Rudolfstr.", S.TRAM_NAME_SIZE), short)]
+            named += [(name(0, 0, "Marktplatz", S.TRAM_NAME_SIZE), "Haltestelle"),  # Innsbruck's, to check against the stops in OSM
+                      (name(0, 0, "Igls", S.TRAM_END_SIZE, True), "Endstelle"),
+                      (name(0, 0, "Museumstr.", S.TRAM_NAME_SIZE), short)]
         only_names = [heading("Namen")]
         for svg_, label in named:
             label = label.split("\n")

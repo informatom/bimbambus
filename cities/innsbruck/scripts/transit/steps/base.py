@@ -57,8 +57,8 @@ def setup(spec, osm):
             for n, c in color.items()}
 
     bounds_ = load(osm, "boundary")
-    city = unary_union([area(e) for e in bounds_ if e["id"] not in S.BACKGROUND_ONLY])  # Linz and Leonding
-    land = unary_union([area(e) for e in bounds_])  # the background: with Traun (BACKGROUND_ONLY)
+    city = unary_union([area(e) for e in bounds_ if e["id"] not in S.BACKGROUND_ONLY])
+    land = unary_union([area(e) for e in bounds_])  # the background: with BACKGROUND_ONLY
     if city.is_empty:
         sys.exit("The city boundary is not closed")
     x0, y0, x1, y1 = city.bounds

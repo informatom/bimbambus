@@ -4,7 +4,7 @@
 Usage (from the project folder): python3 -I scripts/extract_sbahn.py assets/osm/<YYYY-MM-DD> [OUT]
 
 Needs the layers sbahn and rail (fetch_osm.py). Writes OUT/<ref>.json (OUT is work/lines,
-or another folder) for every S-Bahn line (S1 to S4, and S5, the Lokalbahn), with both
+or another folder) for every S-Bahn line, with both
 directions.
 
 Each direction's ways are chained in the order of the relation. Where the chain
@@ -22,24 +22,22 @@ from pathlib import Path
 
 from pyproj import Transformer
 
-TO_M = Transformer.from_crs(4326, 31256, always_xy=True)
+TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
 STATION_NEAR = 60    # m, stations this close to a filled-in piece are its stops
 MAX_FILL = 8000      # m, longer gaps are a mistake in the data, not a closure
 MAX_BACK = 1000      # m, how far back along the route to look for a way on
 MAX_TURN = 45        # degrees, sharper turns between two pieces of track aren't possible
 # Only the part of each route in this box (south, west, north, east) counts: the city and about 5 km
-# around it. Linz, 2026-12-22: S2's relation from Wels has its ways out of order near Wels, 15 km west,
-# with gaps of up to 5 km; the map only shows the S-Bahn inside the city and says where it goes.
-NEAR = (48.15, 14.13, 48.44, 14.48)
+# around it (Linz, 2026-12-22: a relation had its ways out of order 15 km outside, with gaps of up to 5 km); the map only shows the S-Bahn inside the city and says where it goes.
+NEAR = (47.16, 11.23, 47.41, 11.54)
 
 
-# Lines with more than two relations: the two to use (Linz: none yet, 2026-12-22).
+# Lines with more than two relations: the two to use (Innsbruck: none yet).
 MAIN = {}
 
 
-# Ends named as people know them (user, 2026-12-22: the S4 to "Kirchdorf", "better-known"; OSM's
-# relation names say Micheldorf and Kirchdorf, its to tag Kirchdorf an der Krems).
-END_NAMES = {"Micheldorf": "Kirchdorf an der Krems", "Kirchdorf": "Kirchdorf an der Krems"}
+# Ends named as people know them, where OSM names another place (as the user decides).
+END_NAMES = {}
 
 
 def clean(name):

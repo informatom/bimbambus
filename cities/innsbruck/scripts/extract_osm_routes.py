@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Extract Linz's tram, O-Bus or bus lines from OSM's route relations.
+"""Extract Innsbruck's tram or bus lines from OSM's route relations.
 
 Usage (from the city folder):
-  python3 -I scripts/extract_osm_routes.py assets/osm/linz-<YYYY-MM-DD> work/lines tram 1 2 3 4 50
-  python3 -I scripts/extract_osm_routes.py assets/osm/linz-<YYYY-MM-DD> work/lines obus [line ...]
-  python3 -I scripts/extract_osm_routes.py assets/osm/salzburg-<YYYY-MM-DD> work/lines/bus bus [line ...]
+  python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines tram [line ...]
+  python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines/bus bus [line ...]
 
-Needs the layer obus_routes or bus_routes (fetch_osm.py). Writes OUT/<line>.json: for each
+Needs the layer tram_routes or bus_routes (fetch_osm.py). Writes OUT/<line>.json: for each
 direction, the route as lon/lat points from the first to the last stop, and the stops in order.
 
 Lines with more than two relations have short runs and variants besides the main route: the two
@@ -25,19 +24,15 @@ from pathlib import Path
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 
-TO_M = Transformer.from_crs(4326, 31256, always_xy=True)
-TO_LL = Transformer.from_crs(31256, 4326, always_xy=True)
+TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
+TO_LL = Transformer.from_crs(31254, 4326, always_xy=True)
 # Lines with more than two relations where the rule above picks the wrong two: (direction 0, direction 1).
 MAIN = {}
 
 
 def clean(name):
-    """Stop names as on the map (Linz, 2026-12-22): without what OSM adds in brackets ("Trauner Kreuzung
-    (P+R)", "Neue Heimat (Hauptfahrbahn)"), and without the name of a town outside in front ("Traun
-    Stadtfriedhof Linz", as on Linz AG's map). "Hauptplatz Traun" keeps it: Linz has a Hauptplatz too."""
-    name = re.sub(r"\s*\([^)]*\)$", "", name)
-    for town in ("Linz ", "Traun ", "Pasching "):  # "Linz Fernheizkraftwerk", as the S-Bahn's "Linz Oed"
-        name = name.removeprefix(town)
+    """Stop names as on the map: without what OSM adds in brackets, and without the city's name in front."""
+    name = re.sub(r"\s*\([^)]*\)$", "", name).removeprefix("Innsbruck ")
     return name.replace("Sankt ", "St. ")
 
 
@@ -157,7 +152,8 @@ def bus_route(rel, ways, stops, spare=(), borrowed=None):
 
 
 def line_key(line):
-    return int(re.search(r"\d+", line)[0]), line  # N82: the night tram
+    m = re.search(r"\d+", line)
+    return int(m[0]) if m else 10 ** 6, line  # letters (STB, buses such as A) after the numbers
 
 
 def bus_pair(line, ids, rels, ways, nodes):

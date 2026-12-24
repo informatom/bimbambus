@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-    python3 -I scripts/fetch_osm.py $PWD/assets/osm/linz-<YYYY-MM-DD> --curl [layer ...]   # the way to start
-    python3 -I scripts/fetch_osm.py assets/osm/linz-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py $PWD/assets/osm/innsbruck-<YYYY-MM-DD> --curl [layer ...]   # the way to start
+    python3 -I scripts/fetch_osm.py assets/osm/innsbruck-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py --overview   # first: the curl command for the list of lines
 
 Give the folder as a full path with --curl, so that the commands work from any folder (Linz,
 2026-12-22: run from the repo's root, curl saved nothing).
@@ -24,48 +25,36 @@ from pathlib import Path
 
 import requests
 
-URL = "https://overpass-api.de/api/interpreter"
+URL = "https://overpass.private.coffee/api/interpreter"  # overpass-api.de kept refusing (Linz, 2026-12-22)
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# Linz (2026-12-22): the city (admin_level 6), and the network tag of its S-Bahn relations. Trams and
-# trolleybuses are all Linz Linien's (network "OÖVV"); its buses have two network tags, so they're
-# chosen by operator. Lines confirmed by the user, 2026-12-22, from OSM's list.
-# The map is Linz and Leonding (user, 2026-12-22: "quite a bit of linz's public transport covers
-# leonding"): Leonding is relation 86316 (admin_level 8).
-RELATION, LEONDING, NETWORK = 86708, 86316, "Oberösterreichischer Verkehrsverbund"
-BOX = "(48.19,14.17,48.40,14.43)"  # a little more than the city
-AREA = f"(area({3600000000 + RELATION});area({3600000000 + LEONDING});)->.a;"
-# The background reaches into Traun too (user, 2026-12-22), where trams 3 and 4 and O-Bus 43 end: found by its
-# relation 86724 (admin_level 8). Only the background layers use it; the lines are chosen as before.
-TRAUN = 86724
-BG_AREA = f"(area({3600000000 + RELATION});area({3600000000 + LEONDING});area({3600000000 + TRAUN});)->.a;"
+# Innsbruck alone, without Rum and Völs at first (user, 2026-12-24). RELATION (the city's boundary) and the
+# filters for S-Bahn and buses are set from OSM's list of lines (--overview), once the user has confirmed it.
+RELATION = None
+NETWORK = None
+BUS_FILTER = None
+AREA = f"area({3600000000 + (RELATION or 0)})->.a;"
+# Tags only: Innsbruck's boundary and every line that runs in the city, for the user to choose from.
+OVERVIEW = ('rel[boundary=administrative][name="Innsbruck"](47.2,11.3,47.35,11.5)->.c;.c out tags;.c map_to_area->.a;'
+            'rel(area.a)[type=route][route~"^(train|light_rail|tram|trolleybus|bus)$"];out tags;')
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 LAYERS = {
-    # S1 to S4 (ÖBB) and S5, the Lokalbahn (Stern & Hafferl), also outside the city
-    "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S"]' + WITH_WAYS,
-    "boundary": f"rel(id:{RELATION},{LEONDING},{TRAUN});out geom;",
+    "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S"]' + WITH_WAYS,  # also outside the city
+    "boundary": f"rel({RELATION});out geom;",
     "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level~"^(9|10)$"];out geom;',
-    # Every tram track, the Pöstlingbergbahn's too, including the turning loops
-    "tram_tracks": BG_AREA + 'way(area.a)[railway~"^(tram|light_rail)$"];out geom;',
-    # Trams 1, 2, 3, 4 and 50 (the Pöstlingbergbahn); the night tram N82 is left out later
-    "tram_routes": AREA + 'rel(area.a)[route=tram]' + WITH_WAYS,
-    # Main-line and Lokalbahn tracks (no sidings) and stations
-    "rail": BG_AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
+    # Every tram track, the Stubaitalbahn's too, including the turning loops
+    "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];out geom;',
+    "tram_routes": AREA + 'rel(area.a)[route~"^(tram|light_rail)$"]' + WITH_WAYS,
+    # Main-line tracks (no sidings) and stations
+    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
                    'node(area.a)[railway~"^(station|halt)$"];);out geom;',
-    "water": BG_AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
-    "green": BG_AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
+    "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
+    "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
-    "roads": BG_AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    # Trolleybuses 41, 43, 45, 46
-    "obus_routes": AREA + 'rel(area.a)[route=trolleybus]' + WITH_WAYS,
-    # Every road with trolley wires, also a little outside the city: the turning loops, which the routes lack
-    "obus_wires": f"way[trolley_wire=yes][highway]{BOX};out geom;",
-    # Linz Linien's buses as on its own map (user, 2026-12-22): two digits, 33a, and the district
-    # lines ("Stadtteillinien") 101-108, 150, 191, 192, 194; the rail replacement buses (600, 603)
-    # and the night bus N83 are left out.
-    "bus_routes": AREA + 'rel(area.a)[route=bus][operator~"^Linz ?Linien"][ref~"^([0-9]{2}[a-z]?|1[0-9]{2})$"]' + WITH_WAYS,
+    "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
+    "bus_routes": AREA + f'rel(area.a)[route=bus]{BUS_FILTER}' + WITH_WAYS,
 }
 
 
@@ -81,6 +70,14 @@ def problem(path):
     except ValueError:
         return "not JSON"
     return data.get("remark") or (None if data.get("elements") else "no elements")
+
+
+def print_overview():
+    """The curl command for the list of lines: tags only, small."""
+    path = Path(__file__).resolve().parent.parent / "work" / "overview.json"
+    print(f"curl -f --max-time 180 --create-dirs -A '{HEADERS['User-Agent']}' -o {path} \\\n"
+          f"  -w 'overview: HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\\n"
+          f"  --data-urlencode 'data={ask(OVERVIEW)}' \\\n  {URL}")
 
 
 def print_curl(out, names):
@@ -135,6 +132,10 @@ def fetch_boundary(rel):
 
 def main():
     args = sys.argv[1:]
+    if "--overview" in args:
+        return print_overview()
+    if None in (RELATION, NETWORK, BUS_FILTER):
+        sys.exit("First set RELATION, NETWORK and BUS_FILTER from the list of lines (--overview)")
     curl = "--curl" in args
     args = [a for a in args if a != "--curl"]
     out = Path(args[0])
@@ -162,9 +163,7 @@ def main():
                 failed.append(name)
             else:
                 try:
-                    parts = [json.loads(fetch_boundary(rel)[0]) for rel in (RELATION, LEONDING, TRAUN)]
-                    data = dict(parts[0], elements=[e for d in parts for e in d["elements"]])
-                    raw, n = json.dumps(data).encode(), sum(len(e["members"]) for e in data["elements"])
+                    raw, n = fetch_boundary(RELATION)
                     path.write_bytes(raw)
                     print(f"{name}: {n} members from the OSM API, {len(raw) / 1e6:.1f} MB", flush=True)
                 except (requests.RequestException, StopIteration, KeyError) as e:

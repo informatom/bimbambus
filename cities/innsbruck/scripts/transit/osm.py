@@ -207,6 +207,8 @@ def all_buses():
 def bus_order(name):
     """By number, then letter: 13A before 13B before 14A; in Graz 31 before 31E."""
     m = re.fullmatch(r"(\d+)(.*)", name)
+    if not m:  # a letter (Innsbruck's buses): after the numbers
+        return 10 ** 6, name
     return int(m[1]), m[2]
 
 

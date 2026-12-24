@@ -113,7 +113,7 @@ def draw_buses(ctx, metro, rail_net, routes):
                             raised_s.append((m, *around_line(v["drawn"], q, g, BUS_CASING_W)))
                         group = ("decided by the user" if why == "user" else "unclear, bus on top" if top is None
                                  else "S-Bahn on top" if top == "S" else "bus on top")
-                        at = "" if top else " at {1:.5f},{0:.5f}".format(*Transformer.from_crs(31256, 4326, always_xy=True).transform(qr.x, qr.y))
+                        at = "" if top else " at {1:.5f},{0:.5f}".format(*Transformer.from_crs(31254, 4326, always_xy=True).transform(qr.x, qr.y))
                         bus_x[group].append(f"{n}/{m} near {near}" + (f" ({why})" if top else at))
         report.append(f"buses: {len(buses)} lines, {len(bus_points)} stops, {len(bus_ends)} end names")
         report.append(f"  separate directions: { {n: [round(g.length) for _, g in v[1:]] for n, v in bus_lines.items() if len(v) > 1} }")

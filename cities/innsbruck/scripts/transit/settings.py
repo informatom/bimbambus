@@ -25,7 +25,7 @@ SHARED_MIN = 200         # m, ... if it goes on for at least this long
 SHARED_FADE = 250        # m, over which lines return to their own route
 PARALLEL_GAP = 10.5      # px between the middles of parallel lines
 # Exceptions at single places. Vienna's and Graz's were taken out on 2026-12-21 (what each was for is in
-# ../../handover/rules.md); Linz's own come here as the user decides them.
+# ../../handover/rules.md); Innsbruck's own come here as the user decides them.
 # Lines that run beside each other at a station, although further apart than SHARED_DIST: (line, line, station)
 BESIDE = []
 BESIDE_DIST, BESIDE_MIN = 90, 100  # m, used there instead of SHARED_DIST and SHARED_MIN
@@ -111,13 +111,7 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 # with text about as large on paper as on Vienna's A1 posters.
 POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
            "A2": ((420, 594), 2.65, 1),  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt
-           # Salzburg with buses (2026-12-21): the map larger instead of the names, which are 5.6 pt, as
-           # on Graz's A2 and Vienna's red A1: more room in the centre.
-           "A1-salzburg": ((594, 841), 4.65, 1),
-           "A1-hoch": ((594, 841), 3.75, 1),
-           # Linz (2026-12-22): on A2 and A1 the names were 4.2 pt, too small on a test print (user);
-           # the same maps on the next larger paper: the same px, everything √2 larger (6.0 and 5.8 pt).
-           "A1-linz": ((594, 841), 2.65, 1), "A0-linz": ((841, 1189), 3.75, 1)}  # Graz with buses: A2 × √2, names as large  # page in mm, zoom, frame_scale
+           "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large; page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
 NAME_CLOSER = 5          # px, ... and so are names that aren't this much closer to their own
@@ -187,7 +181,8 @@ DASH = 9                 # px, length of each stripe
 BASE, OUTSIDE, GREEN, WATER = "#f2efe9", "#fafafa", "#d5e5cc", "#a9c8d6"
 ROADS = [("secondary", 2.2), ("primary", 3.2), ("trunk", 4.2), ("motorway", 4.2)]
 
-TO_M = Transformer.from_crs(4326, 31256, always_xy=True)
+# Austria west (MGI / GK West, 10°20' E). The other cities use Austria east (31256), which would tilt Innsbruck by 3.6°.
+TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
 
 
 # Colour poster (`farben`): Tableau 10 (Tableau's default since 2016), chosen by the
@@ -198,7 +193,7 @@ OWN_PALETTE = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948",
 SPREAD_ROUNDS, SPREAD_SEEDS = 60, range(1, 21)  # local search for spread_colours(), once per seed
 
 # The city's values: setup() sets them from CITIES before anything reads them, so they're in PER_MAP
-# and read as S.NAME. The ones here are still the defaults from Vienna's copy; Linz's are in CITIES.
+# and read as S.NAME. The ones here are still the defaults from Vienna's copy; Innsbruck's are in CITIES.
 CITY_NAME = "Wien"       # taken off station names ("Wien Mitte"), and the legend's title unless CITY_TITLE
 CITY_TITLE = None        # the legend's title, if it isn't CITY_NAME
 LINES_DIR = "work/lines"  # where extract_line.py and extract_sbahn.py wrote the lines
@@ -226,23 +221,21 @@ HINT_LABEL_RIGHT = ()  # labels beside a stretch (HINT_LABEL_MIN) that only go r
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
-    # Linz (2026-12-22): all lines from OSM. S1 to S4 are ÖBB's, S5 is the Lokalbahn (Stern & Hafferl).
-    "linz": dict(
-        CITY_NAME="Linz", CITY_TITLE="Linz und Leonding", LINES_DIR="work/lines",
-        BUS_DIR="work/lines/bus", BUS_NAME=r"\d{2}[a-z]?|1\d{2}",
-        S_LINES="S1 S2 S3 S4 S5".split(),
-        S_COLOR={"S1": "#f58220", "S2": "#00aaad", "S3": "#3f318f", "S4": "#96bc33", "S5": "#ec008c"},  # OSM's colours, as in Graz and Salzburg
-        S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
-        S_STRIPED={"S1", "S2", "S3", "S4", "S5"},
-        LEGEND_STAND=["Datenstand: OpenStreetMap vom 22. 12. 2026"],
+    # Innsbruck (2026-12-24): all lines from OSM. Still open until the user has confirmed OSM's list of
+    # lines: S_LINES, S_COLOR, S_STRIPED, BUS_NAME, BUS_EXIT, LEGEND_TRAM_NUMBERS, LEGEND_BUS_NUMBERS and the trams' colour.
+    "innsbruck": dict(
+        CITY_NAME="Innsbruck", CITY_TITLE=None, LINES_DIR="work/lines",
+        BUS_DIR="work/lines/bus", BUS_NAME=r"[A-Z]|\d+[A-Z]?",
+        S_LINES=[], S_COLOR={}, S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
+        S_STRIPED=set(),
+        LEGEND_STAND=["Datenstand: OpenStreetMap"],  # with the date, once the layers are there
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
-        OBUS_LINES=("41", "43", "45", "46"),
-        BACKGROUND_ONLY=(86724,),  # Traun, where trams 3 and 4 and O-Bus 43 end (user, 2026-12-22)
-        LEVEL_S_TOP=True,  # as in Graz and Salzburg; ask the user at the first crossing
-        LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("12", ("12", "17")), OSM_ONLY=True,
+        OBUS_LINES=(), BACKGROUND_ONLY=(),
+        LEVEL_S_TOP=True,  # as in the other cities; ask the user at the first crossing
+        LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("A", ("A", "B")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
-        # Trams, trolleybuses and buses run on past the city's edge without "nach ..." (user, 2026-12-22)
-        TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={}, BUS_EXIT={}, LOOP_TURN=70,
+        # The Stubaitalbahn is cut at the city limits (user, 2026-12-24)
+        TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={"STB": "Fulpmes"}, BUS_EXIT={}, LOOP_TURN=70,
         S_OUTSIDE=set(), FULL_NAMES=set(), HINT_LABEL_RIGHT=(),
     ),
 }

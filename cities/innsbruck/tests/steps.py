@@ -26,9 +26,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import numpy as np  # noqa: E402
 import shapely  # noqa: E402
 
-OSM = "assets/osm/linz-2026-12-22"
+OSM = "assets/osm/innsbruck"  # the folder with its date, once the layers are there
 # The maps test_steps.py checks: all approved ones that build quickly.
-QUICK = ["s-linz-a4", "s-tram-obus-linz-a1"]  # about 2 s and 9 s; the bus map (60 s) is checked on its own
+QUICK = []  # none yet
 DATA = ROOT / "tests" / "data"
 
 
