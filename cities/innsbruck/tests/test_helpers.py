@@ -7,7 +7,7 @@ import shapely
 from shapely.geometry import LineString, Point, box
 
 from tests import per_map  # first: it adds scripts/ to the path
-from extract_osm_routes import in_order
+from extract_osm_routes import TO_LL, in_order, stop_nodes
 from transit import settings as S
 from transit.colours import darker, from_oklab, lighter, oklab
 from transit.geometry import (cumulative, displace, distances, flag_runs, left_normal, overlap_sum, points_along,
@@ -16,6 +16,7 @@ from transit.labels import abbreviate, font, place_together, split_name, tram_te
 from transit.osm import bus_order, line_order, out_to, runs_inside, track_level
 from transit.page import crop_page, inset_places, legend_top, roman
 from transit.steps.names import segment_labels
+from transit.trams import second_route
 
 
 class Cities(unittest.TestCase):
@@ -66,6 +67,56 @@ class StopOrder(unittest.TestCase):
     def test_others_stay(self):
         for last in ("End", "Elsewhere", "A"):  # also where the terminus has another name, or it's a loop
             self.assertEqual(in_order(self.STOPS, last), (self.STOPS, []))
+
+
+class StopKinds(unittest.TestCase):
+    """Stop positions and platforms of a relation, merged (Innsbruck's D and M)."""
+
+    def merged(self, *stops):
+        """stops: (role, name, x) along a straight street; "way" in the role: a platform that's a way."""
+        nodes, ways, members = {}, {}, []
+        for i, (role, name, x) in enumerate(stops):
+            lon, lat = TO_LL.transform(80000 + x, 237000)
+            kind, tags = "way" if "way" in role else "node", {"name": name}
+            if kind == "way":
+                ways[i] = {"id": i, "tags": tags, "geometry": [{"lon": lon, "lat": lat}] * 2}
+            else:
+                nodes[i] = {"id": i, "tags": tags, "lon": lon, "lat": lat}
+            members.append({"type": kind, "ref": i, "role": role.split()[0]})
+        report = []
+        return [e["tags"]["name"] for e in stop_nodes({"members": members}, nodes, ways, report)], report
+
+    def test_platform_ways(self):  # D: two stop positions, all platforms, some of them ways
+        names, _ = self.merged(("stop", "A", 0), ("platform way", "A", 5), ("platform way", "B", 400), ("platform", "C", 800))
+        self.assertEqual(names, ["A", "B", "C"])
+
+    def test_missing_on_both_sides(self):  # M: one stop only as a stop position, the next only as a platform
+        names, _ = self.merged(("stop", "A", 0), ("stop", "B", 400), ("stop", "D", 1200),
+                               ("platform", "A", 0), ("platform", "C", 800), ("platform", "D", 1200))
+        self.assertEqual(names, ["A", "B", "C", "D"])
+
+    def test_two_names_for_one_place(self):  # K: Botanischer Garten and Botanikerstraße
+        names, report = self.merged(("stop", "A", 0), ("stop", "B", 400), ("platform", "A", 0), ("platform", "X", 410))
+        self.assertEqual((names, report), (["A", "B"], [("B", "X")]))
+
+
+class SecondRoute(unittest.TestCase):
+    """A line whose trips take turns between two routes (Innsbruck's T and R)."""
+
+    def pieces(self, second):
+        main = LineString([(0, 0), (3000, 0)])
+        return second_route({"directions": {"0": {"line": main}, "1": {"line": main.reverse()}, "2": {"line": LineString(second)},
+                                            "3": {"line": LineString(second).reverse()}}}, [(main, main)])
+
+    def test_other_end(self):  # T to Rum Bahnhof: drawn once, its far end free
+        (line, free), = self.pieces([(0, 0), (1000, 0), (1000, 900)])
+        self.assertEqual(free, (False, True))
+        self.assertLess(Point(line.coords[0]).distance(Point(1000, 0)), 45)
+        self.assertLess(Point(line.coords[-1]).distance(Point(1000, 900)), 5)
+
+    def test_way_round(self):  # R via Lönsstraße: leaves and comes back
+        (_, free), = self.pieces([(0, 0), (1000, 0), (1000, 500), (2000, 500), (2000, 0), (3000, 0)])
+        self.assertEqual(free, (False, False))
 
 
 class Roman(unittest.TestCase):

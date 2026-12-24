@@ -35,12 +35,12 @@ MAX_DAYS = 2  # older data isn't kept
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# The map is Innsbruck and Rum; Völs, Aldrans, Lans, Natters and Mutters are background only (user, 2026-12-24). Every line drawn runs
-# in Innsbruck, so the lines are looked for there (AREA), the background in all seven (BG_AREA). The lines confirmed by the user
+# The map is Innsbruck and Rum; Völs, Aldrans, Lans, Sistrans, Natters and Mutters are background only (user, 2026-12-24/25). Every line drawn runs
+# in Innsbruck, so the lines are looked for there (AREA), the background in all eight (BG_AREA). The lines confirmed by the user
 # from OSM's list (--overview): S3, S4, S6; trams 1, 2, 3, 5, 6 and STB; the IVB buses named by a letter, and 2A.
 RELATION, NETWORK = 4835169, "Verkehrsverbund Tirol"
 AREA = f"area({3600000000 + RELATION})->.a;"
-TOWNS = 'rel[boundary=administrative][admin_level=8][name~"^(Rum|Völs|Aldrans|Lans|Natters|Mutters)$"](47.15,11.2,47.35,11.6)'
+TOWNS = 'rel[boundary=administrative][admin_level=8][name~"^(Rum|Völs|Aldrans|Lans|Sistrans|Natters|Mutters)$"](47.15,11.2,47.35,11.6)'
 BG_AREA = f"(rel({RELATION});{TOWNS};);map_to_area->.a;"
 # Tags only: Innsbruck's boundary and every line that runs in the city, for the user to choose from.
 OVERVIEW = ('rel[boundary=administrative][name="Innsbruck"](47.2,11.3,47.35,11.5)->.c;.c out tags;.c map_to_area->.a;'

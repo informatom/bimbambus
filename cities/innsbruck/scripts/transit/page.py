@@ -478,8 +478,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                 a_, b_ = L * 0.36, L * 0.64
                 return (h - 14, stroke(f"M0 0H{L:.1f}", fill, casing, w, cw)
                         + stroke(f"M{a_:.1f} 0L{a_ - 14:.1f} -14M{b_:.1f} 0L{b_ + 14:.1f} -14", fill, casing, w, cw)
-                        + name(L / 2, -10, "21–23 25" if buses else "1–4 6", S.TRAM_NUMBER_SIZE, True, "middle", fill))
-            local.append(block(60, beside, ["Kein Platz auf der Linie:", "21–23 25 heißt 21, 22, 23, 25" if buses else "1–4 6 heißt 1, 2, 3, 4 und 6"]))
+                        + name(L / 2, -10, S.LEGEND_BESIDE[bool(buses)], S.TRAM_NUMBER_SIZE, True, "middle", fill))
+            local.append(block(60, beside, ["Kein Platz auf der Linie:", "Nummern stehen daneben"]))
     if (trams or colored) and tram_tunnel:
         tc, tcs = (S.TRAM_COLOR, S.TRAM_CASING) if not colored else (colored[0][0][0], colored[0][1][0])
         tw, tcw = (S.TRAM_W, S.TRAM_CASING_W) if not colored else (OWN_W, OWN_CASING_W)

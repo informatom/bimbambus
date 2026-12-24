@@ -7,7 +7,7 @@ from shapely.geometry import LineString, Point
 
 from transit import settings as S
 from transit.osm import cut_at_city, load, load_tram, metres, way, Ways
-from transit.trams import around_line, attach, bus_s_top, follow, move_beside, tram_route, tram_stops
+from transit.trams import around_line, attach, bus_s_top, follow, move_beside, second_route, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
 
 
@@ -50,6 +50,13 @@ def draw_buses(ctx, metro, rail_net, routes):
             for b in branches:
                 real_b, drawn_b = follow((b, b), [(q, TRAM_APART) for q in earlier])
                 pieces.append((real_b, attach(drawn_b, pieces[0][1])))
+            for b, free in second_route(data_n, pieces):
+                real_b, drawn_b = follow((b, b), [(q, TRAM_APART) for q in earlier + pieces])
+                for k in (0, -1):  # each end joins the piece that it meets, which can be a branch
+                    if not free[k]:
+                        meets = min(pieces, key=lambda p: p[0].distance(Point(b.coords[k])))[1]
+                        drawn_b = attach(drawn_b, meets, free=(k != 0, k != -1))
+                pieces.append((real_b, drawn_b))
             bus_lines[n] = pieces
             earlier += pieces
             if moved:

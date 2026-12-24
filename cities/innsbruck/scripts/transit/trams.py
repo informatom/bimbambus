@@ -324,14 +324,17 @@ def ease_join(line, a, b):
     return LineString(xy)
 
 
-def attach(branch, line, ends_only=False):
+def attach(branch, line, ends_only=False, free=(False, False)):
     """Bend both ends of a branch or loop so that they meet the line, which may
-    have been moved. Loops only meet one of its two ends (ends_only)."""
+    have been moved. Loops only meet one of its two ends (ends_only).
+    free: ends that stay where they are, as the line ends there (second_route())."""
     cum, xy = cumulative(branch), np.array(branch.coords)
     total, new = cum[-1], xy.copy()
     tips = [Point(line.coords[0]), Point(line.coords[-1])]
     middle = Point((xy[0] + xy[-1]) / 2)
     for end in (0, -1):
+        if free[end]:
+            continue
         target = min(tips, key=middle.distance) if ends_only else line.interpolate(line.project(Point(xy[end])))
         edge = np.array([target.x, target.y]) - xy[end]
         fade = min(max(30, 4 * np.hypot(*edge)) if ends_only else SHARED_FADE, total / 2)
@@ -369,6 +372,35 @@ def in_parts(piece, tracks, flags=None):
                 joined.append(run)
         runs = joined
     return [(substring(drawn, a, b), tunnel) for a, b, tunnel in runs]
+
+
+def second_route(data, pieces):
+    """The stretches of a line's second route (directions 2 and 3: trips take turns between two routes,
+    Innsbruck's T and R) that aren't on its pieces yet. pieces: (real, drawn) so far. Returns, for each,
+    its line and whether its start and its end are where the line ends, so that they join nothing."""
+    found, done = [], [g for g, _ in pieces] + [data["directions"][d]["line"] for d in ("0", "1") if d in data["directions"]]
+    for d in ("2", "3"):
+        if d not in data["directions"]:
+            continue
+        way, runs = data["directions"][d]["line"], []
+        for i in range(int(way.length // STEP) + 1):
+            if min(way.interpolate(i * STEP).distance(g) for g in done) > TRAM_APART:
+                if runs and i * STEP - runs[-1][1] <= BUS_BRANCH_GAP:
+                    runs[-1][1] = i * STEP
+                else:
+                    runs.append([i * STEP, i * STEP])
+        for s, e in runs:
+            if e - s >= TRAM_BRANCH_MIN:
+                s, e = max(s - 40, 0), min(e + 40, way.length)
+                free = (s == 0, e == way.length)
+                pts = [way.interpolate(x) for x in (*np.arange(s, e, STEP), e)]
+                for k in (0, -1):
+                    if not free[k]:
+                        near = min(done, key=pts[k].distance)
+                        pts.insert(0 if k == 0 else len(pts), near.interpolate(near.project(pts[k])))
+                found.append((smooth([(p.x, p.y) for p in pts]), free))
+        done.append(way)
+    return found
 
 
 def tram_stops(data, pieces, merge=None):

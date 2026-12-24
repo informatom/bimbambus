@@ -28,6 +28,10 @@ from shapely.geometry import LineString, Point
 TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
 TO_LL = Transformer.from_crs(31254, 4326, always_xy=True)
 # Lines with more than two relations where the rule above picks the wrong two: (direction 0, direction 1).
+# Lines whose trips take turns between two routes, each every 30 minutes (OSM, 2026-12-25): T to Mühlauer Brücke or Rum
+# Bahnhof, R via Baggersee or Lönsstraße. The second pair becomes directions 2 and 3; the first is found as above.
+SECOND = {"T": (2589647, 2589649), "R": (2612324, 4629572)}
+SAME_STOP = 60  # m, a stop position and a platform closer than this are one stop
 MAIN = {"STB": (2606574, 2606573)}  # Innsbruck - Fulpmes, not only to Mutters
 
 
@@ -46,12 +50,56 @@ def ends(rel):
     return parts[0], re.sub(r"\s*\(.*\)$", "", parts[-1])
 
 
-def stop_nodes(rel, nodes):
-    """The relation's stops in order: its stop positions or its platforms, whichever names more stops
-    (stop positions if as many). Linz's 108 has only its first stop position named, its platforms all."""
-    found = [[nodes[m["ref"]] for m in rel["members"] if m["type"] == "node" and m["role"].startswith(role)
-              and m["ref"] in nodes and "name" in nodes[m["ref"]].get("tags", {})] for role in ("stop", "platform")]
-    return max(found, key=len)
+def stop_nodes(rel, nodes, ways=None, report=None):
+    """The relation's named stops in order, from its stop positions and its platforms (nodes, or ways, at
+    their middle): the list that names more (stop positions if as many), with the other's stops that it
+    lacks put in after the stop they follow there. Linz's 108 has only its first stop position named, its
+    platforms all; Innsbruck's D has two or three stop positions and seven platforms, some of them ways
+    (2026-12-25). Where both have the place, the stop position is used, as it's on the road. Two names for one place
+    (less than SAME_STOP apart) stay one stop, under the first list's name, and go into report."""
+    def place(m):
+        e = (nodes if m["type"] == "node" else ways or {}).get(m["ref"])
+        if e is None or "name" not in e.get("tags", {}):
+            return None
+        if m["type"] == "node":
+            return e
+        g = e["geometry"]
+        return {"id": f"way {e['id']}", "tags": e["tags"],
+                "lon": sum(p["lon"] for p in g) / len(g), "lat": sum(p["lat"] for p in g) / len(g)}
+
+    def apart(a, b):
+        return math.dist(*(TO_M.transform(v["lon"], v["lat"]) for v in (a, b)))
+
+    def label(e):
+        return clean(e["tags"]["name"])
+    stops, platforms = ([e for e in (place(m) for m in rel["members"] if m["role"].startswith(role)) if e]
+                        for role in ("stop", "platform"))
+    first, second = (platforms, stops) if len(platforms) > len(stops) else (stops, platforms)
+    out, at = list(first), -1  # at: where the second list's last stop is in out
+    for e in second:
+        same = [k for k, v in enumerate(out) if label(v) == label(e) and apart(v, e) < 2 * SAME_STOP]
+        near = [k for k, v in enumerate(out) if apart(v, e) < SAME_STOP]
+        if same:
+            at = min(same, key=lambda k: (k <= at, k))  # a line can call twice at a stop
+            if second is stops:
+                out[at] = e
+        elif near:
+            at = min(near, key=lambda k: apart(out[k], e))
+            if report is not None:
+                report.append((label(out[at]), label(e)))
+        else:
+            # Between the stop it follows and the next one that both lists have, where the detour is
+            # smallest (M: Schloss Ambras is only a stop position, Aldrans Felseneck only a platform).
+            names = {label(v) for v in second}
+            end = next((k for k in range(at + 1, len(out)) if label(out[k]) in names), len(out))
+
+            def detour(k):
+                before, after = out[k - 1] if k else None, out[k] if k < len(out) else None
+                return (apart(before, e) if before else 0) + (apart(e, after) if after else 0) - (
+                    apart(before, after) if before and after else 0)
+            at = min(range(at + 1, end + 1), key=detour)
+            out.insert(at, e)
+    return out
 
 
 def in_order(stops, last):
@@ -163,7 +211,7 @@ def bus_pair(line, ids, rels, ways, nodes):
     # those without gaps, then the longest: the longest alone would pick detours.
     score = {}
     for i in ids:
-        pts, gaps = bus_route(rels[i], ways, stop_nodes(rels[i], nodes))
+        pts, gaps = bus_route(rels[i], ways, stop_nodes(rels[i], nodes, ways))
         plain = "(" not in rels[i]["tags"].get("name", "") and rels[i]["tags"].get("name", "").count("=>") == 1
         score[i] = (plain, -len(gaps), LineString([TO_M.transform(*p) for p in pts]).length)
     pairs = [(tuple(x + y for x, y in zip(score[a], score[b])), a, b) for a in score for b in score
@@ -195,11 +243,14 @@ def main():
         if len(ids) != 2:
             ids = bus_pair(line, ids, rels, ways, nodes)
         result = {"line": line, "color": rels[ids[0]]["tags"].get("colour", "").lower(), "directions": {}}
-        for d, rid in enumerate(ids):
+        for d, rid in enumerate((*ids, *SECOND.get(line, ()))):
             rel = rels[rid]
+            two_names = []
             found, late = in_order([(clean(n["tags"]["name"]), TO_M.transform(n["lon"], n["lat"]), n)
-                                    for n in stop_nodes(rel, nodes)], clean(ends(rel)[1]))
+                                    for n in stop_nodes(rel, nodes, ways, two_names)], clean(ends(rel)[1]))
             found = [v[2] for v in found]
+            if two_names:
+                print(f"  {line} {d}: one place, two names in OSM (the first is used): {two_names}")
             if late:
                 print(f"  {line} {d}: listed after the last stop, put back in their place: {late}")
             stops = [{"name": clean(n["tags"]["name"]), "lon": n["lon"], "lat": n["lat"]} for n in found]

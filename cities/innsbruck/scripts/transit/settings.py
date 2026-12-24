@@ -43,7 +43,7 @@ TRAM_APART = 25          # m, directions further apart than this are drawn separ
 BB_COLOR, BB_CASING = "#0A295D", "#04122b"  # Badner Bahn, colour from the feed
 BB_DASH = 8              # px, length of each stripe where it shares track with trams
 CUT, CUT_LABEL = {}, {}  # line: last stop drawn, and its exit label
-STOP_ALIAS = {("5", "Rum Bahnhof"): "Rum"}  # one name with the S-Bahn station (2026-12-24); (line, stop): the same stop's name on other lines
+STOP_ALIAS = {(n, "Rum Bahnhof"): "Rum" for n in ("5", "F", "T")}  # one name with the S-Bahn station (2026-12-24); (line, stop): the same stop's name on other lines
 LOOP_TUNNEL = {}         # end: the lines that turn in the tunnel there, where all others turn above ground
 NUMBERS_LEFT = {}        # (page, stop): {lines: "below" or "above" the stop's dot}, for one end label per level
 NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
@@ -80,7 +80,7 @@ LEGEND_STAND = ["Datenstand: Fahrplan der Wiener Linien vom 14. 12. 2026, Linien
                 "S-Bahn und Hintergrund: OpenStreetMap vom 1. und 2. 12. 2026"]
 # The map's own date, the last line of the legend (user, 2026-12-20): typed by hand, not the build
 # day, so that a rebuild from the same data gives the same map. Change it when the maps change.
-LEGEND_MADE = "Karte vom 24. 12. 2026"
+LEGEND_MADE = "Karte vom 25. 12. 2026"
 BUS_HUB = 100            # m, bus ends this close to a U-Bahn station have their numbers beside its name (user)
 # Bus lines that leave the city are cut at its limits, like the S-Bahn (line: destination).
 BUS_EXIT = {}
@@ -112,6 +112,7 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
            "A2": ((420, 594), 2.65, 1),  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt
            "A2-quer": ((594, 420), 2.65, 1),  # Innsbruck: landscape (user, 2026-12-24)
+           "A1-quer": ((841, 594), 3.75, 1),  # Innsbruck with buses: A2-quer × √2, names as large
            "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large; page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
@@ -221,6 +222,7 @@ TRAM_EXIT = {}           # tram lines cut at the city limits, like the S-Bahn (l
 TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
 LEGEND_BUS_NUMBERS = ("13A", ("13A", "14A"))  # the same for buses: an end, a fork
 HINT_LABEL_RIGHT = ()  # labels beside a stretch (HINT_LABEL_MIN) that only go right of it
+LEGEND_BESIDE = ("1 6", "F K R")  # trams, buses: the numbers beside a stretch in the legend's sample
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
@@ -233,7 +235,7 @@ CITIES = {
         S_STRIPED={"S3", "S4", "S6"},
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 24. 12. 2026"],
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
-        OBUS_LINES=("HBB",), BACKGROUND_ONLY=(942695, 83319, 83313, 942840, 943317),  # Völs, Aldrans, Lans, Natters, Mutters (user, 2026-12-24)
+        OBUS_LINES=("HBB",), BACKGROUND_ONLY=(942695, 83319, 83313, 83314, 942840, 943317),  # Völs, Aldrans, Lans, Sistrans, Natters, Mutters (user, 2026-12-24/25)
         LEVEL_S_TOP=True,  # as in the other cities; ask the user at the first crossing
         LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("A", ("A", "C")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},

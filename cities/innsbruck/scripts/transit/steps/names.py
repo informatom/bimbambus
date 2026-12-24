@@ -441,7 +441,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             if marker is None:
                 marker = mark_shape(next(i for i, p in enumerate(tram_points) if p[0] == stop), TRAM_END_R if end else TRAM_STOP_R)
             text = split_name(stop)
-            below = {"below": True, "gaps": NAME_BELOW_GAPS} if stop in spec.names_below else {}
+            below = {"below": True, "gaps": NAME_BELOW_GAPS} if stop in spec.names_below else {"gaps": NAME_BELOW_GAPS} if stop in spec.names_far else {}
             _, overlap, anchor, ax, top, b = place_label(marker, text, size, end, all_routes, taken,
                                                          frame, metro_markers, **below)
             taken.append(b)
