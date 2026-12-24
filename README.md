@@ -1,8 +1,8 @@
-# BimBamBus: transit maps of Vienna, Graz, Salzburg, Linz and Innsbruck, drawn by script
+# BimBamBus: transit maps of Vienna, Graz, Salzburg, Linz, Innsbruck and Gmunden, drawn by script
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
-Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses), Linz (S-Bahn, trams, O-Bus and buses) and Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses), Linz (S-Bahn, trams, O-Bus and buses), Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular) and Gmunden (its tram line and the buses), generated entirely from open data. No line, label or loop is placed by hand.
 
 **See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
 
@@ -16,6 +16,7 @@ cities/graz/       Graz: the same, its own copy
 cities/salzburg/   Salzburg: the same, its own copy
 cities/linz/       Linz: the same, its own copy
 cities/innsbruck/  Innsbruck: the same, its own copy
+cities/gmunden/    Gmunden: the same, its own copy
 handover/          notes for starting the next city
 docs/              pictures for the website
 ```
@@ -47,6 +48,7 @@ Each city's maps are in its `output/` folder, as SVG and as print-ready PDF (exa
 | `cities/innsbruck/output/s-innsbruck-a4` | A4 (landscape) | the S-Bahn, each line in its own colour |
 | `cities/innsbruck/output/s-tram-innsbruck-a2` | A2 (landscape) | the S-Bahn, all trams in red, with the Stubaitalbahn as far as the sheet reaches, and the Hungerburgbahn |
 | `cities/innsbruck/output/s-tram-bus-innsbruck-a1` | A1 (landscape) | the same with 11 city bus lines in blue |
+| `cities/gmunden/output/tram-bus-gmunden-a3` | A3 (landscape) | tram 161 in red, as far towards Vorchdorf as the sheet reaches, and the three Citybus lines in blue |
 
 The names say what's on each map, then the city and the paper size. Each map's legend gives the date of its data. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
 
@@ -54,7 +56,7 @@ The names say what's on each map, then the city and the paper size. Each map's l
 
 - **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in the other cities. Where the directions use different streets, both are drawn.
 - **Lines that run together:** U-Bahn lines that run side by side are drawn side by side. Trams and buses on the same street share one path; on Vienna's colour poster, each tram line gets its own track beside the others, and lines only swap sides where they have to.
-- **Turning loops:** every tram end is a closed loop, found by following OSM's tram tracks in the direction of travel.
+- **Turning loops:** every tram end is a closed loop, found by following OSM's tram tracks in the direction of travel, except on lines that just reverse at their ends (Gmunden's tram, the Hungerburgbahn).
 - **Levels:** tunnels are lighter; where lines cross, bridges and tunnels from OSM decide which is drawn on top.
 - **Names:** station and stop names are placed by a search that avoids lines, other names and the wrong stop. Line numbers are written along the lines next to junctions, where someone could take a wrong turn, with a triangle for lines that run one way only.
 - **Page:** each map is cropped to its lines and stops, with a legend made of small pieces of the map itself, a scale bar and district numbers.
@@ -157,9 +159,21 @@ python3 -I scripts/build_map.py s-tram-bus-innsbruck-a1 assets/osm/innsbruck-202
 inkscape output/s-tram-bus-innsbruck-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-bus-innsbruck-a1.pdf
 ```
 
+### Gmunden (`cd cities/gmunden`)
+
+All from OSM:
+
+```sh
+python3 -I scripts/fetch_osm.py $PWD/assets/osm/gmunden-<YYYY-MM-DD> --sh          # only for newer data: writes work/fetch.sh, to run with bash
+python3 -I scripts/extract_osm_routes.py assets/osm/gmunden-2026-12-25 work/lines tram
+python3 -I scripts/extract_osm_routes.py assets/osm/gmunden-2026-12-25 work/lines/bus bus
+python3 -I scripts/build_map.py tram-bus-gmunden-a3 assets/osm/gmunden-2026-12-25
+inkscape output/tram-bus-gmunden-a3.svg --export-type=pdf --export-text-to-path --export-filename=output/tram-bus-gmunden-a3.pdf
+```
+
 ### Tests
 
-In each city's folder: `python3 -I -m unittest discover -s tests -t .` (under a minute). They check the helpers on small made-up networks and compare every build step of the city's quick maps with saved fingerprints (Innsbruck has none yet); `python3 -I tests/steps.py check MAP` does the same for any map, also the slow ones.
+In each city's folder: `python3 -I -m unittest discover -s tests -t .` (under a minute). They check the helpers on small made-up networks and compare every build step of the city's quick maps with saved fingerprints (Innsbruck and Gmunden have none yet); `python3 -I tests/steps.py check MAP` does the same for any map, also the slow ones.
 
 ## Notes
 
