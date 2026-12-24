@@ -1,8 +1,8 @@
-# BimBamBus: transit maps of Vienna, Graz, Salzburg and Innsbruck, drawn by script
+# BimBamBus: transit maps of Vienna, Graz, Salzburg, Linz and Innsbruck, drawn by script
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
-Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses) and Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses), Linz (S-Bahn, trams, O-Bus and buses) and Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular), generated entirely from open data. No line, label or loop is placed by hand.
 
 **See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
 
@@ -14,6 +14,7 @@ The style follows a hand-drawn map of the Stuttgart Stadtbahn by Maximilian Dör
 cities/wien/       Vienna: code, data, maps, tests
 cities/graz/       Graz: the same, its own copy
 cities/salzburg/   Salzburg: the same, its own copy
+cities/linz/       Linz: the same, its own copy
 cities/innsbruck/  Innsbruck: the same, its own copy
 handover/          notes for starting the next city
 docs/              pictures for the website
@@ -40,6 +41,9 @@ Each city's maps are in its `output/` folder, as SVG and as print-ready PDF (exa
 | `cities/salzburg/output/s-salzburg-a4` | A4 (portrait) | the S-Bahn, with the Lokalbahn (S1) |
 | `cities/salzburg/output/s-obus-salzburg-a2` | A2 (portrait) | the same with the O-Bus, and two enlarged cut-outs |
 | `cities/salzburg/output/s-obus-bus-salzburg-a1` | A1 (portrait) | S-Bahn, O-Bus and 12 city bus lines in blue, with an enlarged cut-out of the centre |
+| `cities/linz/output/s-linz-a4` | A4 (portrait) | the S-Bahn, with the Lokalbahn (S5) |
+| `cities/linz/output/s-tram-obus-linz-a1` | A1 (portrait) | the S-Bahn, the trams in red, with the Pöstlingbergbahn (50), and the O-Bus in amber |
+| `cities/linz/output/s-tram-obus-bus-linz-a0` | A0 (portrait) | the same with 28 city bus lines in blue |
 | `cities/innsbruck/output/s-innsbruck-a4` | A4 (landscape) | the S-Bahn, each line in its own colour |
 | `cities/innsbruck/output/s-tram-innsbruck-a2` | A2 (landscape) | the S-Bahn, all trams in red, with the Stubaitalbahn as far as the sheet reaches, and the Hungerburgbahn |
 | `cities/innsbruck/output/s-tram-bus-innsbruck-a1` | A1 (landscape) | the same with 11 city bus lines in blue |
@@ -48,7 +52,7 @@ The names say what's on each map, then the city and the paper size. Each map's l
 
 ## What the scripts do
 
-- **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in Graz, Salzburg and Innsbruck. Where the directions use different streets, both are drawn.
+- **Routes:** each line is the average of its two directions, smoothed: from the timetable data (GTFS) in Vienna, from OpenStreetMap's route relations in the other cities. Where the directions use different streets, both are drawn.
 - **Lines that run together:** U-Bahn lines that run side by side are drawn side by side. Trams and buses on the same street share one path; on Vienna's colour poster, each tram line gets its own track beside the others, and lines only swap sides where they have to.
 - **Turning loops:** every tram end is a closed loop, found by following OSM's tram tracks in the direction of travel.
 - **Levels:** tunnels are lighter; where lines cross, bridges and tunnels from OSM decide which is drawn on top.
@@ -76,7 +80,7 @@ With [direnv](https://direnv.net), run `direnv allow` once instead of the first 
 
 **Other Linux, such as Linux Mint:** install Python 3.12 (with its `venv` module), and for the PDFs Inkscape and the font (it's in each city's `assets/fonts/`). Then run the same commands without `nix-shell`.
 
-**Then make the line files** in each city's `work/`, which isn't in git either: the `extract_…` commands below, for Linz those in [`cities/linz/CLAUDE.md`](cities/linz/CLAUDE.md). Vienna's need the timetable data; to get the same maps as before, copy `cities/wien/assets/gtfs/` or `cities/wien/work/lines/` from a computer that has them, as a new download has newer data.
+**Then make the line files** in each city's `work/`, which isn't in git either: the `extract_…` commands below. Vienna's need the timetable data; to get the same maps as before, copy `cities/wien/assets/gtfs/` or `cities/wien/work/lines/` from a computer that has them, as a new download has newer data.
 
 **Data that isn't in this repository** can be downloaded again; a new download makes maps of a new date. The OSM extracts the maps were made from are in each city's `assets/osm/`; `scripts/fetch_osm.py` downloads newer ones from the public Overpass API.
 
@@ -125,6 +129,20 @@ python3 -I scripts/build_map.py s-obus-bus-salzburg-a1 assets/osm/salzburg-2026-
 inkscape output/s-obus-bus-salzburg-a1.svg --export-type=pdf --export-text-to-path --export-filename=output/s-obus-bus-salzburg-a1.pdf
 ```
 
+### Linz (`cd cities/linz`)
+
+All from OSM:
+
+```sh
+python3 -I scripts/fetch_osm.py $PWD/assets/osm/linz-<YYYY-MM-DD> --curl           # only for newer data: prints curl commands
+python3 -I scripts/extract_sbahn.py assets/osm/linz-2026-12-22 work/lines
+python3 -I scripts/extract_osm_routes.py assets/osm/linz-2026-12-22 work/lines tram 1 2 3 4 50
+python3 -I scripts/extract_osm_routes.py assets/osm/linz-2026-12-22 work/lines obus
+python3 -I scripts/extract_osm_routes.py assets/osm/linz-2026-12-22 work/lines/bus bus
+python3 -I scripts/build_map.py s-tram-obus-bus-linz-a0 assets/osm/linz-2026-12-22   # or s-linz-a4, s-tram-obus-linz-a1
+inkscape output/s-tram-obus-bus-linz-a0.svg --export-type=pdf --export-text-to-path --export-filename=output/s-tram-obus-bus-linz-a0.pdf
+```
+
 ### Innsbruck (`cd cities/innsbruck`)
 
 All from OSM:
@@ -151,9 +169,9 @@ The project was developed with Claude Code. The design decisions, with the reaso
 
 - **Code** (`cities/*/scripts/`, `cities/*/tests/`): MIT, see [`LICENSE`](LICENSE).
 - **Maps** (`cities/*/output/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each map carries the credits for its data; keep them when you use a map.
-- **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all of Graz's, Salzburg's and Innsbruck's lines come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
+- **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all lines outside Vienna come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
-- **Mascots** (`docs/media/mascot*`, `surri*`, `tutti*`, `wuschl*`, `group*`): Bimbam, Surri, Tutti and Wuschl, made with Google Gemini (Nano Banana).
+- **Mascots** (`docs/media/mascot*`, `surri*`, `tutti*`, `wuschl*`, `juchu*`, `group*`): Bimbam, Surri, Tutti, Wuschl and Juchu, made with Google Gemini (Nano Banana).
 - **Song** (`docs/media/Bim-Bam Goes the Tram.mp3`): lyrics by Claude, music and singing made with Suno.
 - **Style reference:** the [Stuttgart map](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker (CC BY-SA 2.0) was used only as a model for the style. Nothing was traced or copied from it, and it isn't part of this repository.
