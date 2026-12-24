@@ -29,20 +29,26 @@ MAX_BACK = 1000      # m, how far back along the route to look for a way on
 MAX_TURN = 45        # degrees, sharper turns between two pieces of track aren't possible
 # Only the part of each route in this box (south, west, north, east) counts: the city and about 5 km
 # around it (Linz, 2026-12-22: a relation had its ways out of order 15 km outside, with gaps of up to 5 km); the map only shows the S-Bahn inside the city and says where it goes.
-NEAR = (47.16, 11.23, 47.41, 11.54)
+# North only to 47.355: beyond it, the S6 to Garmisch came back into the box near Scharnitz, which looked like a gap.
+NEAR = (47.16, 11.23, 47.355, 11.54)
 
 
-# Lines with more than two relations: the two to use (Innsbruck: none yet).
-MAIN = {}
+# Lines with more than two relations: the two to use (user, 2026-12-24: the farther, better-known ends).
+MAIN = {"S3": (3654766, 3654767),  # Innsbruck - Brenner, not only to Steinach
+        "S6": (4615671, 3655363)}  # Innsbruck - Garmisch, not only to Scharnitz
 
 
 # Ends named as people know them, where OSM names another place (as the user decides).
-END_NAMES = {}
+END_NAMES = {"Brennero/Brenner": "Brenner"}  # user, 2026-12-24
+
+# Stations where a line stops although its relation doesn't say so (user, 2026-12-24). Not Unterberg-Stefansbrücke (S3).
+EXTRA_STOPS = {"S4": ("Innsbruck Messe",)}
 
 
 def clean(name):
     """A stop called "... (S-Bahn)" in OSM is the station of that name: one station on the map (Salzburg's Lokalbahn)."""
-    return name.removesuffix(" (S-Bahn)")
+    name = name.removesuffix(" (S-Bahn)")
+    return name.removesuffix("bf") + "bahnhof" if name.endswith("Westbf") else name  # OSM's "Innsbruck Westbf"
 
 
 def level(tags):
@@ -186,12 +192,16 @@ def main():
                     names.add(st["tags"]["name"])
                     stops.append({"name": st["tags"]["name"], "x": p})
                     added.append(st["tags"]["name"])
+        for st in stations:  # stops that OSM's relation leaves out
+            if st["tags"]["name"] in EXTRA_STOPS.get(ref, ()) and clean(st["tags"]["name"]) not in {s["name"] for s in stops}:
+                stops.append({"name": clean(st["tags"]["name"]), "x": TO_M.transform(st["lon"], st["lat"])})
+                added.append(st["tags"]["name"])
         # Sort the stops along the route.
         def along(p):
             return min(range(len(coords)), key=lambda i: math.dist(p, coords[i]))
         stops.sort(key=lambda s: along(s["x"]))
         name = t.get("name", "")
-        ends = [v.strip() for v in name.split(":", 1)[-1].split("=>")]
+        ends = [v.strip() for v in name.split(":", 1)[-1].replace("→", "=>").split("=>")]  # "A => B" or "A → B" (Innsbruck)
         direction = {
             "relation": r["id"], "name": name, "from": END_NAMES.get(ends[0], clean(ends[0])), "to": END_NAMES.get(ends[-1], clean(ends[-1])),
             "coords": [[round(a, 2), round(b, 2)] for a, b in coords],

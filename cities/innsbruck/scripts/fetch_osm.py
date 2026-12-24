@@ -3,6 +3,7 @@
 
     python3 -I scripts/fetch_osm.py $PWD/assets/osm/innsbruck-<YYYY-MM-DD> --curl [layer ...]   # the way to start
     python3 -I scripts/fetch_osm.py assets/osm/innsbruck-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py assets/osm/innsbruck-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
     python3 -I scripts/fetch_osm.py --overview   # first: the curl command for the list of lines
 
 Give the folder as a full path with --curl, so that the commands work from any folder (Linz,
@@ -19,42 +20,51 @@ If Overpass fails for the boundary, the script takes it from the OSM API (relati
 saves it in Overpass's "out geom" form (needed for Graz on 2026-12-05).
 """
 import json
+import shlex
 import sys
 import time
 from pathlib import Path
 
 import requests
 
-URL = "https://overpass.private.coffee/api/interpreter"  # overpass-api.de kept refusing (Linz, 2026-12-22)
+URL = "https://overpass-api.de/api/interpreter"
+# overpass.private.coffee was taken out by the user (2026-12-24); maps.vk.com once sent data from July (Linz),
+# so the script checks each file's date.
+HOSTS = (URL, "https://maps.vk.com/osm/tools/overpass/api/interpreter")
+MAX_DAYS = 2  # older data isn't kept
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# Innsbruck alone, without Rum and Völs at first (user, 2026-12-24). RELATION (the city's boundary) and the
-# filters for S-Bahn and buses are set from OSM's list of lines (--overview), once the user has confirmed it.
-RELATION = None
-NETWORK = None
-BUS_FILTER = None
-AREA = f"area({3600000000 + (RELATION or 0)})->.a;"
+# The map is Innsbruck and Rum; Völs, Aldrans and Lans are background only (user, 2026-12-24). Every line drawn runs
+# in Innsbruck, so the lines are looked for there (AREA), the background in all five (BG_AREA). The lines confirmed by the user
+# from OSM's list (--overview): S3, S4, S6; trams 1, 2, 3, 5, 6 and STB; the IVB buses named by a letter, and 2A.
+RELATION, NETWORK = 4835169, "Verkehrsverbund Tirol"
+AREA = f"area({3600000000 + RELATION})->.a;"
+TOWNS = 'rel[boundary=administrative][admin_level=8][name~"^(Rum|Völs|Aldrans|Lans)$"](47.2,11.2,47.35,11.6)'
+BG_AREA = f"(rel({RELATION});{TOWNS};);map_to_area->.a;"
 # Tags only: Innsbruck's boundary and every line that runs in the city, for the user to choose from.
 OVERVIEW = ('rel[boundary=administrative][name="Innsbruck"](47.2,11.3,47.35,11.5)->.c;.c out tags;.c map_to_area->.a;'
             'rel(area.a)[type=route][route~"^(train|light_rail|tram|trolleybus|bus)$"];out tags;')
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 LAYERS = {
-    "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S"]' + WITH_WAYS,  # also outside the city
-    "boundary": f"rel({RELATION});out geom;",
+    "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S[0-9]"]' + WITH_WAYS,  # also outside the city
+    "boundary": f"(rel({RELATION});{TOWNS};);out geom;",
     "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level~"^(9|10)$"];out geom;',
     # Every tram track, the Stubaitalbahn's too, including the turning loops
-    "tram_tracks": AREA + 'way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];out geom;',
-    "tram_routes": AREA + 'rel(area.a)[route~"^(tram|light_rail)$"]' + WITH_WAYS,
+    "tram_tracks": BG_AREA + 'way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];out geom;',
+    "tram_routes": AREA + 'rel(area.a)[route=tram][ref]' + WITH_WAYS,
     # Main-line tracks (no sidings) and stations
-    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
+    "rail": BG_AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
                    'node(area.a)[railway~"^(station|halt)$"];);out geom;',
-    "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
-    "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
+    "water": BG_AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
+    "green": BG_AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
-    "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    "bus_routes": AREA + f'rel(area.a)[route=bus]{BUS_FILTER}' + WITH_WAYS,
+    "roads": BG_AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
+    "bus_routes": AREA + f'rel(area.a)[route=bus][network="{NETWORK}"][ref~"^(2A|[ACDFJKMRTW])$"]' + WITH_WAYS,
+    # The Hungerburgbahn (user, 2026-12-24): its track and the stations beside it
+    "funicular": AREA + 'way(area.a)[railway=funicular]->.w;(.w;node(around.w:60)[name][railway];'
+                        'node(around.w:60)[name][public_transport];rel(area.a)[route=funicular];);out geom;',
 }
 
 
@@ -78,6 +88,32 @@ def print_overview():
     print(f"curl -f --max-time 180 --create-dirs -A '{HEADERS['User-Agent']}' -o {path} \\\n"
           f"  -w 'overview: HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\\n"
           f"  --data-urlencode 'data={ask(OVERVIEW)}' \\\n  {URL}")
+
+
+def write_script(out, names):
+    """work/fetch.sh for the user to run: up to five rounds over the HOSTS, for each layer that isn't there
+    yet. A file is kept only if it's at most MAX_DAYS old, has elements and no remark (Overpass reports timeouts there, with HTTP 200)."""
+    path = Path(__file__).resolve().parent.parent / "work" / "fetch.sh"
+    path.parent.mkdir(exist_ok=True)
+    lines = ["#!/usr/bin/env bash", "# Made by scripts/fetch_osm.py --sh. Run it again for what's missing.",
+             f"out={shlex.quote(str(out))}", 'mkdir -p "$out"', "", "get() {  # server, layer, query",
+             '  local part="$out/$2.part" base', '  rm -f "$part"', '  echo "$2 from $1 ..."',
+             f"  curl -sS --max-time 180 -A '{HEADERS['User-Agent']}' -o \"$part\" -w '  HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\",
+             '    --data-urlencode "data=$3" "$1"',
+             """  base=$(grep -m1 -oE '"timestamp_osm_base": *"[0-9-]{10}' "$part" 2>/dev/null | grep -oE '[0-9-]{10}$')""",
+             f"""  if [ -n "$base" ] && [[ "$base" < "$(date -u -d '{MAX_DAYS} days ago' +%F)" ]]; then""",
+             '    rm -f "$part"; echo "  $2: data from $base, too old"',
+             """  elif [ -n "$base" ] && grep -q '"type"' "$part" && ! grep -q '"remark"' "$part"; then""",
+             '    mv "$part" "$out/$2.json"; echo "  $2: fine, data from $base"', "  else",
+             '    rm -f "$part"; echo "  $2: not usable, next round"', "  fi", f"  sleep {PAUSE}", "}", "",
+             "for round in 1 2 3 4 5; do", "  missing=0", f"  for host in {' '.join(HOSTS)}; do"]
+    for name in names:
+        lines.append(f'    [ -s "$out/{name}.json" ] || get "$host" {name} {shlex.quote(ask(LAYERS[name]))}')
+    lines += ["  done", f"  for layer in {' '.join(names)}; do", '    [ -s "$out/$layer.json" ] || missing=$((missing + 1))', "  done",
+              '  if [ "$missing" = 0 ]; then echo "All layers are there."; exit 0; fi',
+              '  echo "Round $round: $missing missing"', "done", 'echo "Run it again for the rest."; exit 1', ""]
+    path.write_text("\n".join(lines))
+    print(f"bash {path}")
 
 
 def print_curl(out, names):
@@ -134,8 +170,9 @@ def main():
     args = sys.argv[1:]
     if "--overview" in args:
         return print_overview()
-    if None in (RELATION, NETWORK, BUS_FILTER):
-        sys.exit("First set RELATION, NETWORK and BUS_FILTER from the list of lines (--overview)")
+    if "--sh" in args:
+        args.remove("--sh")
+        return write_script(Path(args[0]).resolve(), args[1:] or LAYERS)
     curl = "--curl" in args
     args = [a for a in args if a != "--curl"]
     out = Path(args[0])

@@ -1,0 +1,1343 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T22:21:36Z",
+    "timestamp_areas_base": "2026-12-24T17:57:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 275808921,
+  "lat": 47.2710566,
+  "lon": 11.3954553,
+  "tags": {
+    "changing_table": "yes",
+    "changing_table:location": "wheelchair_toilet",
+    "ele": "569",
+    "funicular": "yes",
+    "level": "-1",
+    "name": "Altstadt",
+    "old_name": "Congress",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "public_transport": "stop_position",
+    "railway": "halt",
+    "station": "funicular",
+    "toilets": "yes",
+    "toilets:wheelchair": "yes",
+    "uic_name": "Innsbruck Altstadt (HBB)",
+    "wheelchair": "yes",
+    "wikidata": "Q116619718"
+  }
+},
+{
+  "type": "node",
+  "id": 275810487,
+  "lat": 47.2862238,
+  "lon": 11.4001808,
+  "tags": {
+    "ele": "857",
+    "funicular": "yes",
+    "level": "-1",
+    "name": "Hungerburg",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "public_transport": "stop_position",
+    "railway": "halt",
+    "station": "funicular",
+    "uic_name": "Innsbruck Hungerburg (HBB)",
+    "wheelchair": "yes",
+    "wikidata": "Q116619720"
+  }
+},
+{
+  "type": "node",
+  "id": 277401532,
+  "lat": 47.2752128,
+  "lon": 11.3971482,
+  "tags": {
+    "ele": "576",
+    "funicular": "yes",
+    "level": "1",
+    "name": "ORF Tirol",
+    "old_name": "Löwenhaus/ORF",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "public_transport": "stop_position",
+    "railway": "halt",
+    "station": "funicular",
+    "uic_name": "Innsbruck Löwenhaus/ORF (HBB)",
+    "wheelchair": "yes",
+    "wikidata": "Q116619717"
+  }
+},
+{
+  "type": "node",
+  "id": 277402873,
+  "lat": 47.2823708,
+  "lon": 11.4006265,
+  "tags": {
+    "ele": "662",
+    "funicular": "yes",
+    "level": "6",
+    "name": "Alpenzoo",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "public_transport": "stop_position",
+    "railway": "halt",
+    "station": "funicular",
+    "uic_name": "Innsbruck Alpenzoo (HBB)",
+    "wheelchair": "yes",
+    "wikidata": "Q116619712"
+  }
+},
+{
+  "type": "node",
+  "id": 287056765,
+  "lat": 47.2727991,
+  "lon": 11.3957369,
+  "tags": {
+    "bus": "yes",
+    "name": "Haus der Begegnung",
+    "note": "Richtung Süden",
+    "public_transport": "stop_position",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 287061940,
+  "lat": 47.2767264,
+  "lon": 11.3966546,
+  "tags": {
+    "bus": "yes",
+    "name": "Trogerstraße",
+    "public_transport": "stop_position",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 321306395,
+  "lat": 47.2748043,
+  "lon": 11.3972095,
+  "tags": {
+    "bus": "yes",
+    "name": "ORF Tirol",
+    "old_name": "Löwenhaus/ORF",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 340595430,
+  "lat": 47.2734368,
+  "lon": 11.3960601,
+  "tags": {
+    "bus": "yes",
+    "name": "Haus der Begegnung",
+    "note": "Richtung Norden",
+    "public_transport": "stop_position",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 25316914,
+  "bounds": {
+    "minlat": 47.2710566,
+    "minlon": 11.3954553,
+    "maxlat": 47.2743987,
+    "maxlon": 11.3965813
+  },
+  "nodes": [
+    275808921,
+    13588996564,
+    1342529707,
+    13588996565,
+    13588996566,
+    275808922,
+    13588996573,
+    13588996572,
+    13588996570,
+    13588996571,
+    13588996569,
+    13588996567,
+    13588996568,
+    275808923
+  ],
+  "geometry": [
+    { "lat": 47.2710566, "lon": 11.3954553 },
+    { "lat": 47.2716635, "lon": 11.3955792 },
+    { "lat": 47.2726830, "lon": 11.3957288 },
+    { "lat": 47.2728580, "lon": 11.3957637 },
+    { "lat": 47.2729882, "lon": 11.3957961 },
+    { "lat": 47.2731233, "lon": 11.3958350 },
+    { "lat": 47.2732305, "lon": 11.3958722 },
+    { "lat": 47.2733298, "lon": 11.3959090 },
+    { "lat": 47.2734374, "lon": 11.3959549 },
+    { "lat": 47.2735531, "lon": 11.3960112 },
+    { "lat": 47.2736604, "lon": 11.3960674 },
+    { "lat": 47.2737822, "lon": 11.3961367 },
+    { "lat": 47.2739175, "lon": 11.3962236 },
+    { "lat": 47.2743987, "lon": 11.3965813 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "layer": "-1",
+    "length": "371.5",
+    "level": "-1",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01",
+    "tunnel": "yes",
+    "tunnel:name": "Rennwegtunnel"
+  }
+},
+{
+  "type": "way",
+  "id": 25316940,
+  "bounds": {
+    "minlat": 47.2743987,
+    "minlon": 11.3965813,
+    "maxlat": 47.2750778,
+    "maxlon": 11.3970774
+  },
+  "nodes": [
+    275808923,
+    380040614,
+    4097142463
+  ],
+  "geometry": [
+    { "lat": 47.2743987, "lon": 11.3965813 },
+    { "lat": 47.2748978, "lon": 11.3969575 },
+    { "lat": 47.2750778, "lon": 11.3970774 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25317020,
+  "bounds": {
+    "minlat": 47.2778378,
+    "minlon": 11.3980161,
+    "maxlat": 47.2816279,
+    "maxlon": 11.4002027
+  },
+  "nodes": [
+    275810478,
+    13534244775,
+    13534244776,
+    13534244771,
+    13534244780,
+    13534244781,
+    13534244779,
+    275810479
+  ],
+  "geometry": [
+    { "lat": 47.2778378, "lon": 11.3980161 },
+    { "lat": 47.2779421, "lon": 11.3980905 },
+    { "lat": 47.2781091, "lon": 11.3981955 },
+    { "lat": 47.2783949, "lon": 11.3983586 },
+    { "lat": 47.2785237, "lon": 11.3983965 },
+    { "lat": 47.2787921, "lon": 11.3985495 },
+    { "lat": 47.2789046, "lon": 11.3986493 },
+    { "lat": 47.2816279, "lon": 11.4002027 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "layer": "-1",
+    "length": "445",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01",
+    "tunnel": "yes",
+    "tunnel:name": "Weiherburgtunnel"
+  }
+},
+{
+  "type": "way",
+  "id": 25317021,
+  "bounds": {
+    "minlat": 47.2772160,
+    "minlon": 11.3975385,
+    "maxlat": 47.2778378,
+    "maxlon": 11.3980161
+  },
+  "nodes": [
+    275809056,
+    277401545,
+    13534244772,
+    8413960728,
+    280822824,
+    13534244773,
+    13534244774,
+    275810478
+  ],
+  "geometry": [
+    { "lat": 47.2772160, "lon": 11.3975385 },
+    { "lat": 47.2773132, "lon": 11.3975953 },
+    { "lat": 47.2774006, "lon": 11.3976546 },
+    { "lat": 47.2775013, "lon": 11.3977284 },
+    { "lat": 47.2775884, "lon": 11.3978008 },
+    { "lat": 47.2776723, "lon": 11.3978766 },
+    { "lat": 47.2777541, "lon": 11.3979482 },
+    { "lat": 47.2778378, "lon": 11.3980161 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25317029,
+  "bounds": {
+    "minlat": 47.2817972,
+    "minlon": 11.4002993,
+    "maxlat": 47.2824750,
+    "maxlon": 11.4006859
+  },
+  "nodes": [
+    8413960730,
+    277402873,
+    275810481
+  ],
+  "geometry": [
+    { "lat": 47.2817972, "lon": 11.4002993 },
+    { "lat": 47.2823708, "lon": 11.4006265 },
+    { "lat": 47.2824750, "lon": 11.4006859 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "gauge": "1440",
+    "layer": "1",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25317036,
+  "bounds": {
+    "minlat": 47.2824750,
+    "minlon": 11.4006859,
+    "maxlat": 47.2846117,
+    "maxlon": 11.4010891
+  },
+  "nodes": [
+    275810481,
+    13589228272,
+    13589228282,
+    1144575818,
+    13589228281,
+    275810482,
+    13589228280,
+    13589228279,
+    13589228278,
+    619178279,
+    13589228277,
+    13589228276,
+    619178293,
+    13589228275,
+    13589228274,
+    275810483,
+    13589228273,
+    8413960729,
+    275810484
+  ],
+  "geometry": [
+    { "lat": 47.2824750, "lon": 11.4006859 },
+    { "lat": 47.2826874, "lon": 11.4008027 },
+    { "lat": 47.2828147, "lon": 11.4008620 },
+    { "lat": 47.2829445, "lon": 11.4009155 },
+    { "lat": 47.2830579, "lon": 11.4009584 },
+    { "lat": 47.2831724, "lon": 11.4009927 },
+    { "lat": 47.2832909, "lon": 11.4010243 },
+    { "lat": 47.2834244, "lon": 11.4010523 },
+    { "lat": 47.2835260, "lon": 11.4010686 },
+    { "lat": 47.2836395, "lon": 11.4010792 },
+    { "lat": 47.2837371, "lon": 11.4010853 },
+    { "lat": 47.2838607, "lon": 11.4010891 },
+    { "lat": 47.2839813, "lon": 11.4010849 },
+    { "lat": 47.2841252, "lon": 11.4010748 },
+    { "lat": 47.2842421, "lon": 11.4010600 },
+    { "lat": 47.2843508, "lon": 11.4010399 },
+    { "lat": 47.2844695, "lon": 11.4010127 },
+    { "lat": 47.2845898, "lon": 11.4009800 },
+    { "lat": 47.2846117, "lon": 11.4009741 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25317049,
+  "bounds": {
+    "minlat": 47.2862238,
+    "minlon": 11.4001142,
+    "maxlat": 47.2862947,
+    "maxlon": 11.4001808
+  },
+  "nodes": [
+    275810487,
+    13591708716
+  ],
+  "geometry": [
+    { "lat": 47.2862238, "lon": 11.4001808 },
+    { "lat": 47.2862947, "lon": 11.4001142 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "level": "-1",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25317050,
+  "bounds": {
+    "minlat": 47.2859075,
+    "minlon": 11.4001808,
+    "maxlat": 47.2862238,
+    "maxlon": 11.4004779
+  },
+  "nodes": [
+    275810485,
+    275810486,
+    275810487
+  ],
+  "geometry": [
+    { "lat": 47.2859075, "lon": 11.4004779 },
+    { "lat": 47.2860792, "lon": 11.4003166 },
+    { "lat": 47.2862238, "lon": 11.4001808 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "level": "-1",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25317054,
+  "bounds": {
+    "minlat": 47.2846117,
+    "minlon": 11.4004779,
+    "maxlat": 47.2859075,
+    "maxlon": 11.4009741
+  },
+  "nodes": [
+    275810484,
+    13589228283,
+    1070010354,
+    3285803983,
+    13589228284,
+    13589228285,
+    3285803986,
+    13589228286,
+    275810485
+  ],
+  "geometry": [
+    { "lat": 47.2846117, "lon": 11.4009741 },
+    { "lat": 47.2854660, "lon": 11.4007456 },
+    { "lat": 47.2855347, "lon": 11.4007211 },
+    { "lat": 47.2856034, "lon": 11.4006904 },
+    { "lat": 47.2856685, "lon": 11.4006558 },
+    { "lat": 47.2857335, "lon": 11.4006164 },
+    { "lat": 47.2857907, "lon": 11.4005762 },
+    { "lat": 47.2858428, "lon": 11.4005354 },
+    { "lat": 47.2859075, "lon": 11.4004779 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "gauge": "1440",
+    "layer": "1",
+    "length": "462",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 25455904,
+  "bounds": {
+    "minlat": 47.2750778,
+    "minlon": 11.3970774,
+    "maxlat": 47.2772160,
+    "maxlon": 11.3975385
+  },
+  "nodes": [
+    4097142463,
+    4704491282,
+    277401532,
+    13589099747,
+    13589099749,
+    1144575478,
+    13589099748,
+    13589099750,
+    13589099751,
+    380043517,
+    13589099752,
+    13589099753,
+    380043518,
+    13589099754,
+    13589099756,
+    1144575562,
+    13589099755,
+    1144575552,
+    13589099757,
+    1144575536,
+    13589099758,
+    4097142462,
+    13589099759,
+    275809056
+  ],
+  "geometry": [
+    { "lat": 47.2750778, "lon": 11.3970774 },
+    { "lat": 47.2751442, "lon": 11.3971150 },
+    { "lat": 47.2752128, "lon": 11.3971482 },
+    { "lat": 47.2752782, "lon": 11.3971780 },
+    { "lat": 47.2753397, "lon": 11.3972005 },
+    { "lat": 47.2753942, "lon": 11.3972189 },
+    { "lat": 47.2754537, "lon": 11.3972352 },
+    { "lat": 47.2755184, "lon": 11.3972500 },
+    { "lat": 47.2755903, "lon": 11.3972627 },
+    { "lat": 47.2756563, "lon": 11.3972710 },
+    { "lat": 47.2757279, "lon": 11.3972756 },
+    { "lat": 47.2761820, "lon": 11.3972618 },
+    { "lat": 47.2762618, "lon": 11.3972624 },
+    { "lat": 47.2763461, "lon": 11.3972655 },
+    { "lat": 47.2764244, "lon": 11.3972721 },
+    { "lat": 47.2765124, "lon": 11.3972838 },
+    { "lat": 47.2765909, "lon": 11.3972979 },
+    { "lat": 47.2766777, "lon": 11.3973171 },
+    { "lat": 47.2767633, "lon": 11.3973404 },
+    { "lat": 47.2768523, "lon": 11.3973698 },
+    { "lat": 47.2769491, "lon": 11.3974048 },
+    { "lat": 47.2770341, "lon": 11.3974419 },
+    { "lat": 47.2771224, "lon": 11.3974856 },
+    { "lat": 47.2772160, "lon": 11.3975385 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "Innbrücke",
+    "gauge": "1440",
+    "layer": "1",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 84446945,
+  "bounds": {
+    "minlat": 47.2487452,
+    "minlon": 11.4000807,
+    "maxlat": 47.2488155,
+    "maxlon": 11.4000892
+  },
+  "nodes": [
+    981330000,
+    9939513505
+  ],
+  "geometry": [
+    { "lat": 47.2488155, "lon": 11.4000892 },
+    { "lat": 47.2487452, "lon": 11.4000807 }
+  ],
+  "tags": {
+    "capacity": "35",
+    "fee": "yes",
+    "incline": "up",
+    "passenger": "yes",
+    "railway": "funicular"
+  }
+},
+{
+  "type": "way",
+  "id": 407690171,
+  "bounds": {
+    "minlat": 47.2816279,
+    "minlon": 11.4002027,
+    "maxlat": 47.2817972,
+    "maxlon": 11.4002993
+  },
+  "nodes": [
+    275810479,
+    8413960730
+  ],
+  "geometry": [
+    { "lat": 47.2816279, "lon": 11.4002027 },
+    { "lat": 47.2817972, "lon": 11.4002993 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01"
+  }
+},
+{
+  "type": "way",
+  "id": 1084676359,
+  "bounds": {
+    "minlat": 47.2468332,
+    "minlon": 11.3998662,
+    "maxlat": 47.2475246,
+    "maxlon": 11.3999426
+  },
+  "nodes": [
+    9939513504,
+    981329989
+  ],
+  "geometry": [
+    { "lat": 47.2475246, "lon": 11.3999426 },
+    { "lat": 47.2468332, "lon": 11.3998662 }
+  ],
+  "tags": {
+    "capacity": "35",
+    "fee": "yes",
+    "incline": "up",
+    "passenger": "yes",
+    "railway": "funicular"
+  }
+},
+{
+  "type": "way",
+  "id": 1084676360,
+  "bounds": {
+    "minlat": 47.2475246,
+    "minlon": 11.3999426,
+    "maxlat": 47.2487452,
+    "maxlon": 11.4000807
+  },
+  "nodes": [
+    9939513505,
+    9939513504
+  ],
+  "geometry": [
+    { "lat": 47.2487452, "lon": 11.4000807 },
+    { "lat": 47.2475246, "lon": 11.3999426 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "capacity": "35",
+    "fee": "yes",
+    "incline": "up",
+    "layer": "1",
+    "passenger": "yes",
+    "railway": "funicular"
+  }
+},
+{
+  "type": "way",
+  "id": 1475265348,
+  "bounds": {
+    "minlat": 47.2783949,
+    "minlon": 11.3983586,
+    "maxlat": 47.2789046,
+    "maxlon": 11.3986493
+  },
+  "nodes": [
+    13534244771,
+    13534244777,
+    13534244778,
+    13534244779
+  ],
+  "geometry": [
+    { "lat": 47.2783949, "lon": 11.3983586 },
+    { "lat": 47.2785074, "lon": 11.3984583 },
+    { "lat": 47.2787758, "lon": 11.3986113 },
+    { "lat": 47.2789046, "lon": 11.3986493 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "layer": "-1",
+    "length": "445",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01",
+    "tunnel": "yes",
+    "tunnel:name": "Weiherburgtunnel"
+  }
+},
+{
+  "type": "way",
+  "id": 1482072752,
+  "bounds": {
+    "minlat": 47.2709494,
+    "minlon": 11.3954335,
+    "maxlat": 47.2710566,
+    "maxlon": 11.3954553
+  },
+  "nodes": [
+    13591708717,
+    275808921
+  ],
+  "geometry": [
+    { "lat": 47.2709494, "lon": 11.3954335 },
+    { "lat": 47.2710566, "lon": 11.3954553 }
+  ],
+  "tags": {
+    "gauge": "1440",
+    "layer": "-1",
+    "level": "-1",
+    "name": "Hungerburgbahn",
+    "operator": "Innsbrucker Verkehrsbetriebe",
+    "operator:short": "IVB",
+    "operator:wikidata": "Q1664245",
+    "operator:wikipedia": "de:Innsbrucker Verkehrsbetriebe und Stubaitalbahn",
+    "railway": "funicular",
+    "start_date": "2007-12-01",
+    "tunnel": "yes",
+    "tunnel:name": "Rennwegtunnel"
+  }
+},
+{
+  "type": "relation",
+  "id": 359910,
+  "bounds": {
+    "minlat": 47.2709510,
+    "minlon": 11.3953914,
+    "maxlat": 47.2863176,
+    "maxlon": 11.4010891
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 275808921,
+      "role": "stop_entry_only",
+      "lat": 47.2710566,
+      "lon": 11.3954553
+    },
+    {
+      "type": "way",
+      "ref": 299911281,
+      "role": "platform_entry_only",
+      "geometry": [
+         { "lat": 47.2709510, "lon": 11.3954136 },
+         { "lat": 47.2711838, "lon": 11.3954608 },
+         { "lat": 47.2712145, "lon": 11.3954290 },
+         { "lat": 47.2712024, "lon": 11.3954039 },
+         { "lat": 47.2711985, "lon": 11.3953957 },
+         { "lat": 47.2711704, "lon": 11.3954250 },
+         { "lat": 47.2710083, "lon": 11.3953914 },
+         { "lat": 47.2709510, "lon": 11.3954136 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 277401532,
+      "role": "stop",
+      "lat": 47.2752128,
+      "lon": 11.3971482
+    },
+    {
+      "type": "way",
+      "ref": 299911280,
+      "role": "platform",
+      "geometry": [
+         { "lat": 47.2751031, "lon": 11.3971723 },
+         { "lat": 47.2751069, "lon": 11.3971573 },
+         { "lat": 47.2751134, "lon": 11.3971313 },
+         { "lat": 47.2751157, "lon": 11.3971223 },
+         { "lat": 47.2752921, "lon": 11.3972044 },
+         { "lat": 47.2752902, "lon": 11.3972150 },
+         { "lat": 47.2752888, "lon": 11.3972226 },
+         { "lat": 47.2752843, "lon": 11.3972480 },
+         { "lat": 47.2752825, "lon": 11.3972584 },
+         { "lat": 47.2752801, "lon": 11.3972715 },
+         { "lat": 47.2751031, "lon": 11.3971723 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 277402873,
+      "role": "stop",
+      "lat": 47.2823708,
+      "lon": 11.4006265
+    },
+    {
+      "type": "way",
+      "ref": 299911284,
+      "role": "platform",
+      "geometry": [
+         { "lat": 47.2823333, "lon": 11.4005089 },
+         { "lat": 47.2823235, "lon": 11.4005469 },
+         { "lat": 47.2823161, "lon": 11.4005757 },
+         { "lat": 47.2824176, "lon": 11.4006326 },
+         { "lat": 47.2824302, "lon": 11.4005837 },
+         { "lat": 47.2823333, "lon": 11.4005089 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 275810487,
+      "role": "stop_exit_only",
+      "lat": 47.2862238,
+      "lon": 11.4001808
+    },
+    {
+      "type": "way",
+      "ref": 705443871,
+      "role": "platform_exit_only",
+      "geometry": [
+         { "lat": 47.2863021, "lon": 11.4001260 },
+         { "lat": 47.2861747, "lon": 11.4002456 },
+         { "lat": 47.2861571, "lon": 11.4002622 },
+         { "lat": 47.2861725, "lon": 11.4002979 },
+         { "lat": 47.2861902, "lon": 11.4002814 },
+         { "lat": 47.2863176, "lon": 11.4001618 },
+         { "lat": 47.2863099, "lon": 11.4001439 },
+         { "lat": 47.2863021, "lon": 11.4001260 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25316914,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2710566, "lon": 11.3954553 },
+         { "lat": 47.2716635, "lon": 11.3955792 },
+         { "lat": 47.2726830, "lon": 11.3957288 },
+         { "lat": 47.2728580, "lon": 11.3957637 },
+         { "lat": 47.2729882, "lon": 11.3957961 },
+         { "lat": 47.2731233, "lon": 11.3958350 },
+         { "lat": 47.2732305, "lon": 11.3958722 },
+         { "lat": 47.2733298, "lon": 11.3959090 },
+         { "lat": 47.2734374, "lon": 11.3959549 },
+         { "lat": 47.2735531, "lon": 11.3960112 },
+         { "lat": 47.2736604, "lon": 11.3960674 },
+         { "lat": 47.2737822, "lon": 11.3961367 },
+         { "lat": 47.2739175, "lon": 11.3962236 },
+         { "lat": 47.2743987, "lon": 11.3965813 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25316940,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2743987, "lon": 11.3965813 },
+         { "lat": 47.2748978, "lon": 11.3969575 },
+         { "lat": 47.2750778, "lon": 11.3970774 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25455904,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2750778, "lon": 11.3970774 },
+         { "lat": 47.2751442, "lon": 11.3971150 },
+         { "lat": 47.2752128, "lon": 11.3971482 },
+         { "lat": 47.2752782, "lon": 11.3971780 },
+         { "lat": 47.2753397, "lon": 11.3972005 },
+         { "lat": 47.2753942, "lon": 11.3972189 },
+         { "lat": 47.2754537, "lon": 11.3972352 },
+         { "lat": 47.2755184, "lon": 11.3972500 },
+         { "lat": 47.2755903, "lon": 11.3972627 },
+         { "lat": 47.2756563, "lon": 11.3972710 },
+         { "lat": 47.2757279, "lon": 11.3972756 },
+         { "lat": 47.2761820, "lon": 11.3972618 },
+         { "lat": 47.2762618, "lon": 11.3972624 },
+         { "lat": 47.2763461, "lon": 11.3972655 },
+         { "lat": 47.2764244, "lon": 11.3972721 },
+         { "lat": 47.2765124, "lon": 11.3972838 },
+         { "lat": 47.2765909, "lon": 11.3972979 },
+         { "lat": 47.2766777, "lon": 11.3973171 },
+         { "lat": 47.2767633, "lon": 11.3973404 },
+         { "lat": 47.2768523, "lon": 11.3973698 },
+         { "lat": 47.2769491, "lon": 11.3974048 },
+         { "lat": 47.2770341, "lon": 11.3974419 },
+         { "lat": 47.2771224, "lon": 11.3974856 },
+         { "lat": 47.2772160, "lon": 11.3975385 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317021,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2772160, "lon": 11.3975385 },
+         { "lat": 47.2773132, "lon": 11.3975953 },
+         { "lat": 47.2774006, "lon": 11.3976546 },
+         { "lat": 47.2775013, "lon": 11.3977284 },
+         { "lat": 47.2775884, "lon": 11.3978008 },
+         { "lat": 47.2776723, "lon": 11.3978766 },
+         { "lat": 47.2777541, "lon": 11.3979482 },
+         { "lat": 47.2778378, "lon": 11.3980161 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317020,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2778378, "lon": 11.3980161 },
+         { "lat": 47.2779421, "lon": 11.3980905 },
+         { "lat": 47.2781091, "lon": 11.3981955 },
+         { "lat": 47.2783949, "lon": 11.3983586 },
+         { "lat": 47.2785237, "lon": 11.3983965 },
+         { "lat": 47.2787921, "lon": 11.3985495 },
+         { "lat": 47.2789046, "lon": 11.3986493 },
+         { "lat": 47.2816279, "lon": 11.4002027 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 407690171,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2816279, "lon": 11.4002027 },
+         { "lat": 47.2817972, "lon": 11.4002993 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317029,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2817972, "lon": 11.4002993 },
+         { "lat": 47.2823708, "lon": 11.4006265 },
+         { "lat": 47.2824750, "lon": 11.4006859 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317036,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2824750, "lon": 11.4006859 },
+         { "lat": 47.2826874, "lon": 11.4008027 },
+         { "lat": 47.2828147, "lon": 11.4008620 },
+         { "lat": 47.2829445, "lon": 11.4009155 },
+         { "lat": 47.2830579, "lon": 11.4009584 },
+         { "lat": 47.2831724, "lon": 11.4009927 },
+         { "lat": 47.2832909, "lon": 11.4010243 },
+         { "lat": 47.2834244, "lon": 11.4010523 },
+         { "lat": 47.2835260, "lon": 11.4010686 },
+         { "lat": 47.2836395, "lon": 11.4010792 },
+         { "lat": 47.2837371, "lon": 11.4010853 },
+         { "lat": 47.2838607, "lon": 11.4010891 },
+         { "lat": 47.2839813, "lon": 11.4010849 },
+         { "lat": 47.2841252, "lon": 11.4010748 },
+         { "lat": 47.2842421, "lon": 11.4010600 },
+         { "lat": 47.2843508, "lon": 11.4010399 },
+         { "lat": 47.2844695, "lon": 11.4010127 },
+         { "lat": 47.2845898, "lon": 11.4009800 },
+         { "lat": 47.2846117, "lon": 11.4009741 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317054,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2846117, "lon": 11.4009741 },
+         { "lat": 47.2854660, "lon": 11.4007456 },
+         { "lat": 47.2855347, "lon": 11.4007211 },
+         { "lat": 47.2856034, "lon": 11.4006904 },
+         { "lat": 47.2856685, "lon": 11.4006558 },
+         { "lat": 47.2857335, "lon": 11.4006164 },
+         { "lat": 47.2857907, "lon": 11.4005762 },
+         { "lat": 47.2858428, "lon": 11.4005354 },
+         { "lat": 47.2859075, "lon": 11.4004779 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317050,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2859075, "lon": 11.4004779 },
+         { "lat": 47.2860792, "lon": 11.4003166 },
+         { "lat": 47.2862238, "lon": 11.4001808 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour": "#EF87B6",
+    "from": "Altstadt",
+    "gtfs:feed": "AT-VVT",
+    "gtfs:route_id": "at:vvt:500071:",
+    "gtfs:shape_id": "4-HBB-P-j26-1.2.R",
+    "gtfs:trip_id:like": "%4-HBB-P-j26-1.2.R",
+    "gtfs:trip_id:sample": "52.T0.4-HBB-P-j26-1.2.R",
+    "interval": "15",
+    "name": "HBB: Altstadt => Hungerburg",
+    "network": "IVB",
+    "operator": "Innsbrucker Nordkettenbahnen Betriebs GmbH",
+    "operator:wikidata": "Q108273141",
+    "public_transport:version": "2",
+    "ref": "HBB",
+    "ref_trips": "52.T0.4-HBB-P-j26-1.2.R",
+    "route": "funicular",
+    "to": "Hungerburg",
+    "type": "route",
+    "wikidata": "Q1370993",
+    "wikipedia": "de:Hungerburgbahn"
+  }
+},
+{
+  "type": "relation",
+  "id": 3988306,
+  "bounds": {
+    "minlat": 47.2709440,
+    "minlon": 11.3954533,
+    "maxlat": 47.2862906,
+    "maxlon": 11.4010891
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 275810487,
+      "role": "stop_entry_only",
+      "lat": 47.2862238,
+      "lon": 11.4001808
+    },
+    {
+      "type": "way",
+      "ref": 299911286,
+      "role": "platform_entry_only",
+      "geometry": [
+         { "lat": 47.2862760, "lon": 11.4000654 },
+         { "lat": 47.2861309, "lon": 11.4002017 },
+         { "lat": 47.2861455, "lon": 11.4002356 },
+         { "lat": 47.2862906, "lon": 11.4000993 },
+         { "lat": 47.2862833, "lon": 11.4000824 },
+         { "lat": 47.2862760, "lon": 11.4000654 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 277402873,
+      "role": "stop",
+      "lat": 47.2823708,
+      "lon": 11.4006265
+    },
+    {
+      "type": "way",
+      "ref": 299911284,
+      "role": "platform",
+      "geometry": [
+         { "lat": 47.2823333, "lon": 11.4005089 },
+         { "lat": 47.2823235, "lon": 11.4005469 },
+         { "lat": 47.2823161, "lon": 11.4005757 },
+         { "lat": 47.2824176, "lon": 11.4006326 },
+         { "lat": 47.2824302, "lon": 11.4005837 },
+         { "lat": 47.2823333, "lon": 11.4005089 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 277401532,
+      "role": "stop",
+      "lat": 47.2752128,
+      "lon": 11.3971482
+    },
+    {
+      "type": "way",
+      "ref": 299911280,
+      "role": "platform",
+      "geometry": [
+         { "lat": 47.2751031, "lon": 11.3971723 },
+         { "lat": 47.2751069, "lon": 11.3971573 },
+         { "lat": 47.2751134, "lon": 11.3971313 },
+         { "lat": 47.2751157, "lon": 11.3971223 },
+         { "lat": 47.2752921, "lon": 11.3972044 },
+         { "lat": 47.2752902, "lon": 11.3972150 },
+         { "lat": 47.2752888, "lon": 11.3972226 },
+         { "lat": 47.2752843, "lon": 11.3972480 },
+         { "lat": 47.2752825, "lon": 11.3972584 },
+         { "lat": 47.2752801, "lon": 11.3972715 },
+         { "lat": 47.2751031, "lon": 11.3971723 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 275808921,
+      "role": "stop_exit_only",
+      "lat": 47.2710566,
+      "lon": 11.3954553
+    },
+    {
+      "type": "way",
+      "ref": 299911279,
+      "role": "platform_exit_only",
+      "geometry": [
+         { "lat": 47.2709473, "lon": 11.3954533 },
+         { "lat": 47.2709457, "lon": 11.3954707 },
+         { "lat": 47.2709440, "lon": 11.3954882 },
+         { "lat": 47.2711227, "lon": 11.3955244 },
+         { "lat": 47.2711513, "lon": 11.3954946 },
+         { "lat": 47.2709473, "lon": 11.3954533 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317050,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2859075, "lon": 11.4004779 },
+         { "lat": 47.2860792, "lon": 11.4003166 },
+         { "lat": 47.2862238, "lon": 11.4001808 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317054,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2846117, "lon": 11.4009741 },
+         { "lat": 47.2854660, "lon": 11.4007456 },
+         { "lat": 47.2855347, "lon": 11.4007211 },
+         { "lat": 47.2856034, "lon": 11.4006904 },
+         { "lat": 47.2856685, "lon": 11.4006558 },
+         { "lat": 47.2857335, "lon": 11.4006164 },
+         { "lat": 47.2857907, "lon": 11.4005762 },
+         { "lat": 47.2858428, "lon": 11.4005354 },
+         { "lat": 47.2859075, "lon": 11.4004779 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317036,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2824750, "lon": 11.4006859 },
+         { "lat": 47.2826874, "lon": 11.4008027 },
+         { "lat": 47.2828147, "lon": 11.4008620 },
+         { "lat": 47.2829445, "lon": 11.4009155 },
+         { "lat": 47.2830579, "lon": 11.4009584 },
+         { "lat": 47.2831724, "lon": 11.4009927 },
+         { "lat": 47.2832909, "lon": 11.4010243 },
+         { "lat": 47.2834244, "lon": 11.4010523 },
+         { "lat": 47.2835260, "lon": 11.4010686 },
+         { "lat": 47.2836395, "lon": 11.4010792 },
+         { "lat": 47.2837371, "lon": 11.4010853 },
+         { "lat": 47.2838607, "lon": 11.4010891 },
+         { "lat": 47.2839813, "lon": 11.4010849 },
+         { "lat": 47.2841252, "lon": 11.4010748 },
+         { "lat": 47.2842421, "lon": 11.4010600 },
+         { "lat": 47.2843508, "lon": 11.4010399 },
+         { "lat": 47.2844695, "lon": 11.4010127 },
+         { "lat": 47.2845898, "lon": 11.4009800 },
+         { "lat": 47.2846117, "lon": 11.4009741 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317029,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2817972, "lon": 11.4002993 },
+         { "lat": 47.2823708, "lon": 11.4006265 },
+         { "lat": 47.2824750, "lon": 11.4006859 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 407690171,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2816279, "lon": 11.4002027 },
+         { "lat": 47.2817972, "lon": 11.4002993 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317020,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2778378, "lon": 11.3980161 },
+         { "lat": 47.2779421, "lon": 11.3980905 },
+         { "lat": 47.2781091, "lon": 11.3981955 },
+         { "lat": 47.2783949, "lon": 11.3983586 },
+         { "lat": 47.2785237, "lon": 11.3983965 },
+         { "lat": 47.2787921, "lon": 11.3985495 },
+         { "lat": 47.2789046, "lon": 11.3986493 },
+         { "lat": 47.2816279, "lon": 11.4002027 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25317021,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2772160, "lon": 11.3975385 },
+         { "lat": 47.2773132, "lon": 11.3975953 },
+         { "lat": 47.2774006, "lon": 11.3976546 },
+         { "lat": 47.2775013, "lon": 11.3977284 },
+         { "lat": 47.2775884, "lon": 11.3978008 },
+         { "lat": 47.2776723, "lon": 11.3978766 },
+         { "lat": 47.2777541, "lon": 11.3979482 },
+         { "lat": 47.2778378, "lon": 11.3980161 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25455904,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2750778, "lon": 11.3970774 },
+         { "lat": 47.2751442, "lon": 11.3971150 },
+         { "lat": 47.2752128, "lon": 11.3971482 },
+         { "lat": 47.2752782, "lon": 11.3971780 },
+         { "lat": 47.2753397, "lon": 11.3972005 },
+         { "lat": 47.2753942, "lon": 11.3972189 },
+         { "lat": 47.2754537, "lon": 11.3972352 },
+         { "lat": 47.2755184, "lon": 11.3972500 },
+         { "lat": 47.2755903, "lon": 11.3972627 },
+         { "lat": 47.2756563, "lon": 11.3972710 },
+         { "lat": 47.2757279, "lon": 11.3972756 },
+         { "lat": 47.2761820, "lon": 11.3972618 },
+         { "lat": 47.2762618, "lon": 11.3972624 },
+         { "lat": 47.2763461, "lon": 11.3972655 },
+         { "lat": 47.2764244, "lon": 11.3972721 },
+         { "lat": 47.2765124, "lon": 11.3972838 },
+         { "lat": 47.2765909, "lon": 11.3972979 },
+         { "lat": 47.2766777, "lon": 11.3973171 },
+         { "lat": 47.2767633, "lon": 11.3973404 },
+         { "lat": 47.2768523, "lon": 11.3973698 },
+         { "lat": 47.2769491, "lon": 11.3974048 },
+         { "lat": 47.2770341, "lon": 11.3974419 },
+         { "lat": 47.2771224, "lon": 11.3974856 },
+         { "lat": 47.2772160, "lon": 11.3975385 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25316940,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2743987, "lon": 11.3965813 },
+         { "lat": 47.2748978, "lon": 11.3969575 },
+         { "lat": 47.2750778, "lon": 11.3970774 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 25316914,
+      "role": "",
+      "geometry": [
+         { "lat": 47.2710566, "lon": 11.3954553 },
+         { "lat": 47.2716635, "lon": 11.3955792 },
+         { "lat": 47.2726830, "lon": 11.3957288 },
+         { "lat": 47.2728580, "lon": 11.3957637 },
+         { "lat": 47.2729882, "lon": 11.3957961 },
+         { "lat": 47.2731233, "lon": 11.3958350 },
+         { "lat": 47.2732305, "lon": 11.3958722 },
+         { "lat": 47.2733298, "lon": 11.3959090 },
+         { "lat": 47.2734374, "lon": 11.3959549 },
+         { "lat": 47.2735531, "lon": 11.3960112 },
+         { "lat": 47.2736604, "lon": 11.3960674 },
+         { "lat": 47.2737822, "lon": 11.3961367 },
+         { "lat": 47.2739175, "lon": 11.3962236 },
+         { "lat": 47.2743987, "lon": 11.3965813 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour": "#EF87B6",
+    "from": "Hungerburg",
+    "gtfs:feed": "AT-VVT",
+    "gtfs:route_id": "at:vvt:500071:",
+    "gtfs:shape_id": "4-HBB-P-j26-1.1.H",
+    "gtfs:trip_id:like": "%4-HBB-P-j26-1.1.H",
+    "gtfs:trip_id:sample": "3.T0.4-HBB-P-j26-1.1.H",
+    "interval": "15",
+    "name": "HBB: Hungerburg => Altstadt",
+    "network": "IVB",
+    "operator": "Innsbrucker Nordkettenbahnen Betriebs GmbH",
+    "operator:wikidata": "Q108273141",
+    "public_transport:version": "2",
+    "ref": "HBB",
+    "ref_trips": "3.T0.4-HBB-P-j26-1.1.H",
+    "route": "funicular",
+    "to": "Altstadt",
+    "type": "route",
+    "wikidata": "Q1370993",
+    "wikipedia": "de:Hungerburgbahn"
+  }
+}
+
+  ]
+}

@@ -80,7 +80,7 @@ LEGEND_STAND = ["Datenstand: Fahrplan der Wiener Linien vom 14. 12. 2026, Linien
                 "S-Bahn und Hintergrund: OpenStreetMap vom 1. und 2. 12. 2026"]
 # The map's own date, the last line of the legend (user, 2026-12-20): typed by hand, not the build
 # day, so that a rebuild from the same data gives the same map. Change it when the maps change.
-LEGEND_MADE = "Karte vom 22. 12. 2026"
+LEGEND_MADE = "Karte vom 24. 12. 2026"
 BUS_HUB = 100            # m, bus ends this close to a U-Bahn station have their numbers beside its name (user)
 # Bus lines that leave the city are cut at its limits, like the S-Bahn (line: destination).
 BUS_EXIT = {}
@@ -221,18 +221,18 @@ HINT_LABEL_RIGHT = ()  # labels beside a stretch (HINT_LABEL_MIN) that only go r
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
-    # Innsbruck (2026-12-24): all lines from OSM. Still open until the user has confirmed OSM's list of
-    # lines: S_LINES, S_COLOR, S_STRIPED, BUS_NAME, BUS_EXIT, LEGEND_TRAM_NUMBERS, LEGEND_BUS_NUMBERS and the trams' colour.
+    # Innsbruck (2026-12-24): all lines from OSM, confirmed by the user. Still open: BUS_EXIT, the trams' colour,
+    # and whether the S-Bahn's pale colours (OSM's) can be read.
     "innsbruck": dict(
-        CITY_NAME="Innsbruck", CITY_TITLE=None, LINES_DIR="work/lines",
-        BUS_DIR="work/lines/bus", BUS_NAME=r"[A-Z]|\d+[A-Z]?",
-        S_LINES=[], S_COLOR={}, S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
-        S_STRIPED=set(),
-        LEGEND_STAND=["Datenstand: OpenStreetMap"],  # with the date, once the layers are there
+        CITY_NAME="Innsbruck", CITY_TITLE="Innsbruck und Rum", LINES_DIR="work/lines",
+        BUS_DIR="work/lines/bus", BUS_NAME=r"[A-Z]|2A",
+        S_LINES="S3 S4 S6".split(), S_COLOR={"S3": "#b4bece", "S4": "#d7df23", "S6": "#d4b4c4"}, S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={},
+        S_STRIPED={"S3", "S4", "S6"},
+        LEGEND_STAND=["Datenstand: OpenStreetMap vom 24. 12. 2026"],
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
-        OBUS_LINES=(), BACKGROUND_ONLY=(),
+        OBUS_LINES=(), BACKGROUND_ONLY=(942695, 83319, 83313),  # Völs, Aldrans, Lans (user, 2026-12-24)
         LEVEL_S_TOP=True,  # as in the other cities; ask the user at the first crossing
-        LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("A", ("A", "B")), OSM_ONLY=True,
+        LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "3"), LEGEND_BUS_NUMBERS=("A", ("A", "C")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
         # The Stubaitalbahn is cut at the city limits (user, 2026-12-24)
         TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={"STB": "Fulpmes"}, BUS_EXIT={}, LOOP_TURN=70,

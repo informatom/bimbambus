@@ -82,8 +82,10 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
                     key=lambda e: len(e[1]))  # the shortest fits
         # The stripes in the legend: exit_'s line and one that really is on its path (Salzburg: S3 and S2).
         mine = s_lines[exit_[0]]
-        shared = next((v["color"] for v in s_lines.values() if v["color"] != mine["color"]
-                       and mine["drawn"].intersection(v["drawn"].buffer(2.5)).length > 100), None)
+        # The one that's on it the longest: S6 with S4, not S3 on the last 650 m (Innsbruck).
+        on_it = {v["color"]: mine["drawn"].intersection(v["drawn"].buffer(2.5)).length
+                 for v in s_lines.values() if v["color"] != mine["color"]}
+        shared = max(on_it, key=on_it.get) if on_it and max(on_it.values()) > 100 else None
         s_tunnel = any(v["tunnels"] for v in s_lines.values())
     if spec.full_legend:  # each map with only what it shows (user, 2026-12-15)
         legend_svg, legend_w, legend_h = full_legend(
@@ -134,7 +136,7 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn, insets=()):
                                           report, width, height, spec.legend_scale, spec.paper_down, spec.legend_low,
                                           (px((0, ctx.city.bounds[1]))[1] + px((0, ctx.city.bounds[3]))[1]) / 2)
     lf = frame_scale * spec.legend_scale
-    legend_y = legend_top(oy + height, frame_scale, lf, legend_h) if spec.legend_low else oy
+    legend_y = legend_top(oy + height, frame_scale, lf, legend_h) + spec.legend_drop * frame_scale if spec.legend_low else oy
     legend_box = box(ox, legend_y + (30 * lf if spec.legend_low else 0), ox + (legend_w + 80) * lf, legend_y + (legend_h + 70) * lf)
     frame = box(ox, oy, ox + width, oy + height)
     if spec.crop:  # names keep clear of the legend too

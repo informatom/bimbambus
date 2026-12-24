@@ -27,7 +27,7 @@ from shapely.geometry import LineString, Point
 TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
 TO_LL = Transformer.from_crs(31254, 4326, always_xy=True)
 # Lines with more than two relations where the rule above picks the wrong two: (direction 0, direction 1).
-MAIN = {}
+MAIN = {"STB": (2606574, 2606573)}  # Innsbruck - Fulpmes, not only to Mutters
 
 
 def clean(name):

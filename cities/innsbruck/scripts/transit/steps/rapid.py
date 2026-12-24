@@ -138,6 +138,23 @@ def draw_rapid(ctx, metro):
             stripes[n] = [(a, b) for a, b, same in runs if same and b - a >= 100] if n in S.S_STRIPED else []
             report.append(f"{n} on the same path as {'a blue line' if has_blue else 'a line in another colour'}: {[(round(a), round(b)) for a, b, s in runs if s and b - a >= 20] or 'none'}"
                           + (" (striped)" if stripes[n] else ""))
+
+        def shared_by_more(n, a, b):
+            """The stretches of line n from a to b (m along it) that it shares with lines of two or more other
+            colours: (start, end, those colours). All colours take turns there (Innsbruck, S3, S4 and S6 at
+            Hauptbahnhof, 2026-12-24: S4's and S6's own stripes left almost nothing of S3)."""
+            g, runs = s_lines[n]["drawn"], []
+            below = [s_lines[m] for m in order_s[:order_s.index(n)] if s_lines[m]["color"] != s_lines[n]["color"]]
+            k = max(round((b - a) / 5), 1)
+            for i in range(k):
+                q = g.interpolate(a + (i + 0.5) / k * (b - a))
+                on = list(dict.fromkeys(v["color"] for v in below if q.distance(v["drawn"]) < 2.5))
+                if runs and runs[-1][2] == on:
+                    runs[-1][1] = a + (i + 1) / k * (b - a)
+                else:
+                    runs.append([a + i / k * (b - a), a + (i + 1) / k * (b - a), on])
+            return [r for r in runs if len(r[2]) > 1 and r[1] - r[0] >= 100]
+
         svg.append('<g id="s-bahn" fill="none" stroke-linejoin="round">')
         for n in order_s:
             g = s_lines[n]["drawn"]
@@ -148,7 +165,21 @@ def draw_rapid(ctx, metro):
             before = len(svg)
             s_stroke(n, 0, v["drawn"].length, "round", skip=stripes.get(n, ()))
             del svg[before]  # the outline is already there
+            pairs = []  # the stretches striped in two colours
             for a, b in stripes.get(n, ()):
+                rest = a
+                for s, e, colours in shared_by_more(n, a, b):
+                    pairs.append((rest, s))
+                    rest = e
+                    colours = [*colours, v["color"]]
+                    count = len(colours) * max(1, round((e - s) * S.PX_PER_M / DASH / len(colours)))
+                    dash = (e - s) / count
+                    svg += [f'<path d="{path(substring(v["drawn"], s + j * dash, s + (j + 1) * dash))}" '
+                            f'stroke="{colours[j % len(colours)]}" stroke-width="{LINE_W}"/>' for j in range(count)]
+                pairs.append((rest, b))
+            for a, b in pairs:
+                if b - a < 1:
+                    continue
                 count = 2 * max(1, round((b - a) * S.PX_PER_M / DASH / 2)) + 1
                 dash = (b - a) / count
                 for j in range(1, count, 2):

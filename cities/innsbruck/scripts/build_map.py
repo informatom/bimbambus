@@ -49,6 +49,7 @@ class Spec:
     districts: bool = False  # district boundaries and numbers (district_numbers)
     legend_scale: float = 1  # the legend only, on top of frame_scale (Graz on A4: smaller, user 2026-12-19)
     legend_low: bool = False  # the legend at the bottom left instead of the top left
+    legend_drop: float = 0   # px the low legend goes further down, at most 65 (just above the credits); the page stays the same
     paper_down: bool = False  # a taller page grows down, not up, beyond what the legend needs (see crop_page)
     window: tuple = None     # only a part of the city, to put into another map: (lon, lat of its middle, width and
                              # height in px, how many times larger than on that map); no legend, scale bar or credits
@@ -60,8 +61,11 @@ class Spec:
 
 
 MAPS = {
-    # The S-Bahn alone, the first map. A4 landscape is a first guess: decided with the user once it's drawn.
-    "s-innsbruck-a4": Spec(sbahn=True, full_legend=True, paper=(297, 210), legend_scale=0.8, out="output/s-innsbruck-a4.svg"),
+    # The S-Bahn alone, on A4 landscape, cropped to the lines, the legend at the
+    # bottom left (user, 2026-12-24): the city reaches far up the mountains, and the lines leave that corner empty.
+    "s-innsbruck-a4": Spec(sbahn=True, full_legend=True, paper=(297, 210), crop=True, legend_low=True, legend_scale=0.65,
+                            legend_drop=65,  # to hide less of the map (user, 2026-12-24)
+                            out="output/s-innsbruck-a4.svg"),
 }
 
 
