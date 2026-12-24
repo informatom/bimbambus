@@ -164,12 +164,14 @@ def tram_routes(ctx, metro, rail_net):
 
 
 def line_area(ctx, n):
-    """Where a line that leaves the city is drawn: the city, or on past its limits down to a latitude (Spec.beyond)."""
-    south = dict(ctx.spec.beyond).get(n)
-    if south is None:
+    """Where a line that leaves the city is drawn: the city, or on past its limits up to a place (Spec.beyond)."""
+    if n not in dict(ctx.spec.beyond):
         return ctx.city
-    x0, _, x1, y1 = ctx.city.bounds
-    return box(x0 - 5000, metres([(11.39, south)])[0][1], x1 + 5000, y1 + 5000)
+    side, lon, lat = dict(ctx.spec.beyond)[n]
+    (x, y), = metres([(lon, lat)])
+    x0, y0, x1, y1 = ctx.city.bounds
+    return {"south": box(x0 - 5000, y, x1 + 5000, y1 + 5000),
+            "east": box(x0 - 5000, y0 - 5000, x, y1 + 5000)}[side]
 
 
 def draw_trams(ctx, routes, metro, rail_net, bus_net=None):

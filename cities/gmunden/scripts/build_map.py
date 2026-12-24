@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Draw Innsbruck's S-Bahn, and more, on an OSM background clipped to the city limits.
+"""Draw Gmunden's tram and buses on an OSM background clipped to the town limits.
 
 From the city folder, one of the names in MAPS:
-  python3 -I scripts/build_map.py s-innsbruck-a4 assets/osm/innsbruck-<YYYY-MM-DD>   # output/s-innsbruck-a4.svg
+  python3 -I scripts/build_map.py MAP assets/osm/gmunden-<YYYY-MM-DD>
 
-The code is a copy of Linz's (from Salzburg's, Graz's and Vienna's), so it can still draw a U-Bahn, the
-Badner Bahn, trolleybuses and lines on their own tracks, which Innsbruck doesn't have.
+The code is a copy of Innsbruck's (from Linz's, Salzburg's, Graz's and Vienna's), so it can still draw a U-Bahn, an
+S-Bahn, the Badner Bahn, trolleybuses, a funicular and lines on their own tracks, which Gmunden doesn't have.
 
 This file has the map types (MAPS), the arguments and main(), which runs the steps in
 transit/steps/ (setup, draw_metro, draw_rapid, ..., finish) in drawing order. Their
 helpers and the settings are in transit/ (settings.py, osm.py, metro.py, trams.py ...).
 
-Needs work/lines/<line>.json from extract_sbahn.py.
+Needs work/lines/<line>.json from extract_osm_routes.py.
 """
 import subprocess
 import sys
@@ -33,8 +33,8 @@ from transit.settings import *  # noqa: E402,F403
 @dataclass
 class Spec:
     """What a map shows, on which page, and where it goes."""
-    city: str = "innsbruck"           # a city in CITIES (settings.py)
-    metro: tuple = ()        # U-Bahn lines, in drawing order (Innsbruck has none)
+    city: str = "gmunden"             # a city in CITIES (settings.py)
+    metro: tuple = ()        # U-Bahn lines, in drawing order (Gmunden has none)
     mode: str = "parallel"   # how U-Bahn lines that run together are drawn
     trams: tuple = ()        # tram lines, and BB for the Badner Bahn drawn with them
     rapid: bool = False      # schnell: S-Bahn and Badner Bahn, no trams; the Badner Bahn is drawn like a tram, but wider
@@ -49,8 +49,10 @@ class Spec:
     districts: bool = False  # district boundaries and numbers (district_numbers)
     legend_scale: float = 1  # the legend only, on top of frame_scale (Graz on A4: smaller, user 2026-12-19)
     legend_low: bool = False  # the legend at the bottom left instead of the top left
+    legend_right: bool = False  # the legend at the top right (Gmunden, user 2026-12-25)
     legend_drop: float = 0   # px the low legend goes further down, at most 65 (just above the credits); the page stays the same
     paper_down: bool = False  # a taller page grows down, not up, beyond what the legend needs (see crop_page)
+    page_right: bool = False  # the page's spare width goes to the right, as far as the legend allows (Gmunden's tram)
     window: tuple = None     # only a part of the city, to put into another map: (lon, lat of its middle, width and
                              # height in px, how many times larger than on that map); no legend, scale bar or credits
     inset_title: str = ""    # its title there
@@ -58,28 +60,17 @@ class Spec:
     names_below: tuple = ()  # stops whose names only go south of them, to leave room north of them
     names_far: tuple = ()    # stops whose names may go further away, on any side, to be clear of the lines
     badges_below: tuple = ()  # stations whose end badges go below the name, free or not (Linz's bus map, user 2026-12-22)
-    beyond: tuple = ()       # (tram line in TRAM_EXIT, latitude): it runs on past the city limits, down to there, over the
-                             # empty page, whose size and scale stay the same (Stubaitalbahn, user 2026-12-24)
+    beyond: tuple = ()       # (tram line in TRAM_EXIT, ("south" or "east", lon, lat)): it runs on past the city limits,
+                             # up to there, over the empty page, whose size and scale stay the same (user, 2026-12-25)
     out: str = None         # None for a test map in work/
 
 
 MAPS = {
-    # The S-Bahn alone, on A4 landscape, cropped to the lines, the legend at the
-    # bottom left (user, 2026-12-24): the city reaches far up the mountains, and the lines leave that corner empty.
-    "s-innsbruck-a4": Spec(sbahn=True, full_legend=True, paper=(297, 210), crop=True, legend_low=True, legend_scale=0.65,
-                            legend_drop=65,  # to hide less of the map (user, 2026-12-24)
-                            out="output/s-innsbruck-a4.svg"),
-    # S-Bahn, trams in red and the Hungerburgbahn in its own colour, on A2 landscape (user, 2026-12-24).
-    "s-tram-innsbruck-a2": Spec(sbahn=True, trams=("1", "2", "3", "5", "6", "STB", "HBB"), poster="A2-quer",
-                                hints=True, full_legend=True, crop=True, legend_low=True, legend_scale=0.65,  # like the S-Bahn map (user, 2026-12-24)
-                                beyond=(("STB", 47.2107),),  # just above the bottom edge
-                                names_below=("Bergisel",),  # clear of the 6 beside it (user, 2026-12-25)
-                                out="output/s-tram-innsbruck-a2.svg"),
-    # With the IVB buses, on A1 landscape (2026-12-25).
-    "s-tram-bus-innsbruck-a1": Spec(sbahn=True, trams=("1", "2", "3", "5", "6", "STB", "HBB"), buses=("all",), poster="A1-quer",
-                                    hints=True, full_legend=True, crop=True, legend_low=True, legend_scale=0.65,
-                                    beyond=(("STB", 47.2120),), names_below=("Bergisel",), names_far=("Mühlauer Brücke",),
-                                    out="output/s-tram-bus-innsbruck-a1.svg"),
+    # One map, the tram in red and the Citybus lines, on A3 landscape (user, 2026-12-25).
+    "tram-bus-gmunden-a3": Spec(trams=("161",), buses=("all",), poster="A3-quer", hints=True, full_legend=True, crop=True,
+                                legend_scale=0.65, page_right=True, legend_right=True,
+                                beyond=(("161", ("east", 13.8376, 47.9273)),),  # just inside the right edge
+                                out="output/tram-bus-gmunden-a3.svg"),
 }
 
 

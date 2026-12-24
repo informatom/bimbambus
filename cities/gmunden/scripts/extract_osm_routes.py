@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Extract Innsbruck's tram or bus lines from OSM's route relations.
+"""Extract Gmunden's tram or bus lines from OSM's route relations.
 
 Usage (from the city folder):
-  python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines tram [line ...]
-  python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines funicular
-  python3 -I scripts/extract_osm_routes.py assets/osm/innsbruck-<YYYY-MM-DD> work/lines/bus bus [line ...]
+  python3 -I scripts/extract_osm_routes.py assets/osm/gmunden-<YYYY-MM-DD> work/lines tram [line ...]
+  python3 -I scripts/extract_osm_routes.py assets/osm/gmunden-<YYYY-MM-DD> work/lines/bus bus [line ...]
 
 Needs the layer tram_routes or bus_routes (fetch_osm.py). Writes OUT/<line>.json: for each
 direction, the route as lon/lat points from the first to the last stop, and the stops in order.
@@ -25,19 +24,18 @@ from pathlib import Path
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
 
-TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
-TO_LL = Transformer.from_crs(31254, 4326, always_xy=True)
+TO_M = Transformer.from_crs(4326, 31255, always_xy=True)
+TO_LL = Transformer.from_crs(31255, 4326, always_xy=True)
 # Lines with more than two relations where the rule above picks the wrong two: (direction 0, direction 1).
-# Lines whose trips take turns between two routes, each every 30 minutes (OSM, 2026-12-25): T to Mühlauer Brücke or Rum
-# Bahnhof, R via Baggersee or Lönsstraße. The second pair becomes directions 2 and 3; the first is found as above.
-SECOND = {"T": (2589647, 2589649), "R": (2612324, 4629572)}
+# Lines whose trips take turns between two routes: the second pair of relations, which becomes directions 2 and 3.
+SECOND = {}
 SAME_STOP = 60  # m, a stop position and a platform closer than this are one stop
-MAIN = {"STB": (2606574, 2606573)}  # Innsbruck - Fulpmes, not only to Mutters
+MAIN = {"161": (2396713, 378902)}  # Gmunden Bahnhof - Vorchdorf, not only to Engelhof (user, 2026-12-25)
 
 
 def clean(name):
     """Stop names as on the map: without what OSM adds in brackets, and without the city's name in front."""
-    name = re.sub(r"\s*\([^)]*\)$", "", name).removeprefix("Innsbruck ")
+    name = re.sub(r"\s*\([^)]*\)$", "", name).removeprefix("Gmunden ").replace(" b.Gmunden", "")
     return name.replace("Sankt ", "St. ")
 
 

@@ -312,7 +312,7 @@ def metro_labels(ctx, page, station_set, rail_net):
             break
 
     # Where S-Bahn lines and the Badner Bahn leave the city: "S2 nach Mödling".
-    if sbahn:
+    if sbahn or rapid_exits:  # a tram too, on a map without S-Bahn (Gmunden, 2026-12-25)
         exits = []
         # Exits close together share one label, but only of one kind: a bus that leaves near an
         # S-Bahn line has its own, where it leaves (Graz 32 and 78, user 2026-12-20).
@@ -341,7 +341,7 @@ def metro_labels(ctx, page, station_set, rail_net):
             labels.append(f'<text font-size="{EXIT_SIZE}" text-anchor="{anchor}">{spans}</text>')
         taken += exit_boxes
         # The sign for the closure, where it's furthest from the stations.
-        if not closure.is_empty:
+        if closure is not None and not closure.is_empty:
             markers = unary_union([v["marker"] for v in places.values()])
             best = None
             for g in getattr(closure, "geoms", [closure]):

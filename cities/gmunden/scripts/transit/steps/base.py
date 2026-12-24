@@ -123,7 +123,13 @@ def setup(spec, osm):
         if spec.window:
             towns = towns.intersection(land.buffer(1))
         svg.append(f'<path d="{path(towns.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="{DISTRICT_W}"/>')
-    svg.append(f'<path d="{path(city.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/></g>')
+    svg.append(f'<path d="{path(city.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/>')
+    rails = [LineString(way(e)) for e in load(osm, "rail") if e["tags"].get("railway") == "rail" and len(way(e)) >= 2]
+    if rails:  # not clipped to the town: the station is at its border, which the track crosses (Gmunden)
+        track = linemerge(MultiLineString(rails)) if len(rails) > 1 else rails[0]
+        svg.append(f'<path id="rail" d="{path(track.simplify(5 / zoom))}" fill="none" stroke="{S.RAIL_COLOR}" '
+                   f'stroke-width="{S.RAIL_W}"/>')
+    svg.append('</g>')
     city, land = whole, whole_land
     numbers_at = len(svg)  # district numbers go here, under the lines, once these are drawn
     report = []
@@ -164,7 +170,7 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names, insets
         under = [g for g in reach if g.intersects(panel)]
         report.append(f"cut-out {s.inset_title}: {'covers ' + str(len(under)) + ' lines or stops' if under else 'covers nothing'}")
     lf = frame_scale * spec.legend_scale
-    enlarge = " ".join(([f"translate({ox:.1f},{page.legend_y:.1f})"] if spec.crop else []) + ([f"scale({lf:.4g})"] if lf != 1 else []))
+    enlarge = " ".join(([f"translate({page.legend_x:.1f},{page.legend_y:.1f})"] if spec.crop else []) + ([f"scale({lf:.4g})"] if lf != 1 else []))
     enlarge = f' transform="{enlarge}"' if enlarge else ""
     if spec.full_legend:
         svg.append(f'<g id="legend"{enlarge}>{legend_svg}')
@@ -198,16 +204,17 @@ def finish(ctx, page, tram_text, station_set, legend, metro, metro_names, insets
                    f'stroke-width="{LINE_W}"/><path d="{d}" stroke="#000" stroke-width="{LINE_W}" '
                    f'stroke-dasharray="{CLOSED_DASH}"/><text x="185" y="{yy + 9}" font-size="26">gesperrt (Bauarbeiten)</text>')
     svg.append("</g>")
-    km = 1000 * S.PX_PER_M
+    km = 200 * S.SCALE_KM * S.PX_PER_M  # a fifth of the bar
     sx, sy = ox + width - 60 * frame_scale - 5 * km, oy + height - 70 * frame_scale
     svg.append('<g id="scale" font-size="' + str(24 * frame_scale) + '" font-weight="700" text-anchor="middle">')
     for k in range(5):
         svg.append(f'<rect x="{sx + k * km:.1f}" y="{sy}" width="{km:.1f}" height="{12 * frame_scale}" '
                    f'fill="{"#000" if k % 2 == 0 else "#fff"}" stroke="#000"/>')
     svg.append(f'<text x="{sx:.1f}" y="{sy - 10 * frame_scale}">0</text><text x="{sx + 2.5 * km:.1f}" y="{sy - 10 * frame_scale}">Kilometer</text>'
-               f'<text x="{sx + 5 * km:.1f}" y="{sy - 10 * frame_scale}">5</text></g>')
+               f'<text x="{sx + 5 * km:.1f}" y="{sy - 10 * frame_scale}">{S.SCALE_KM}</text></g>')
     if S.OSM_ONLY or not (names or trams or buses or rapid):  # all from OSM (Graz, 2026-12-19)
-        credits = (('Hintergrund, Linien, Haltestellen, Tunnel und Wendeschleifen' if trams else
+        credits = (('Hintergrund, Linien und Haltestellen' if trams and set(trams) <= set(S.NO_LOOPS) else  # Gmunden
+                    'Hintergrund, Linien, Haltestellen, Tunnel und Wendeschleifen' if trams else
                     'Hintergrund, Linien, Stationen und Tunnel') +
                    ': © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright')
         # At most as wide as the page (Salzburg on A4 portrait, 2026-12-21: it ran off the edge)

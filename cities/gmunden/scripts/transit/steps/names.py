@@ -284,6 +284,23 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                         elif any(ends[m].distance(at) > end_px for m in set(r1[0]) ^ set(r2[0])):
                             junctions.append(at)  # lines join or split, and don't just end there
                     walks.append((n, part, split_))
+                # Lines that share an end stop but leave it different ways: the shared badge doesn't say which goes
+                # where (user, 2026-12-25: 512 and 513 at Cumberlandpark and Krankenhaus). Numbers where they part.
+                same_px = HINT_SAME_END * S.PX_PER_M
+                whole_ = {n: unary_union([p for m, p in zip(names_, parts_) if m == n]) for n in lines_}
+                for n, part in zip(names_, parts_):
+                    for start in (True, False):
+                        q = part.interpolate(0 if start else part.length)
+                        if ends[n].distance(q) > same_px:
+                            continue
+                        for m in lines_:
+                            if m == n or ends[m].distance(q) > same_px:
+                                continue
+                            for t in np.arange(0, min(end_px, part.length), 2.0):
+                                at = part.interpolate(t if start else part.length - t)
+                                if whole_[m].distance(at) > together:
+                                    junctions.append(at)
+                                    break
                 n_junctions += len(junctions)
                 junction_tree = shapely.STRtree(junctions)
 

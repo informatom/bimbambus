@@ -1,0 +1,4341 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T23:28:36Z",
+    "timestamp_areas_base": "2026-12-24T19:32:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 4780363,
+  "bounds": {
+    "minlat": 47.9180957,
+    "minlon": 13.7983314,
+    "maxlat": 47.9181843,
+    "maxlon": 13.7987076
+  },
+  "nodes": [
+    30587782,
+    14454850656,
+    14454850655,
+    2104733162,
+    14454850833,
+    268461481
+  ],
+  "geometry": [
+    { "lat": 47.9180957, "lon": 13.7983314 },
+    { "lat": 47.9181130, "lon": 13.7983842 },
+    { "lat": 47.9181266, "lon": 13.7984314 },
+    { "lat": 47.9181452, "lon": 13.7985135 },
+    { "lat": 47.9181551, "lon": 13.7985625 },
+    { "lat": 47.9181843, "lon": 13.7987076 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "20",
+    "name": "Theatergasse",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 4780364,
+  "bounds": {
+    "minlat": 47.9180595,
+    "minlon": 13.8015032,
+    "maxlat": 47.9184572,
+    "maxlon": 13.8026328
+  },
+  "nodes": [
+    30587787,
+    14454850534,
+    14454850533,
+    14454850821,
+    14454850532,
+    14454850822,
+    14454850529,
+    14454850823,
+    14454850530,
+    14454850824,
+    14454850531,
+    14454850597
+  ],
+  "geometry": [
+    { "lat": 47.9184572, "lon": 13.8015032 },
+    { "lat": 47.9184061, "lon": 13.8016231 },
+    { "lat": 47.9183569, "lon": 13.8017444 },
+    { "lat": 47.9183156, "lon": 13.8018516 },
+    { "lat": 47.9182726, "lon": 13.8019677 },
+    { "lat": 47.9182397, "lon": 13.8020589 },
+    { "lat": 47.9182073, "lon": 13.8021513 },
+    { "lat": 47.9181817, "lon": 13.8022284 },
+    { "lat": 47.9181563, "lon": 13.8023072 },
+    { "lat": 47.9181330, "lon": 13.8023809 },
+    { "lat": 47.9181105, "lon": 13.8024566 },
+    { "lat": 47.9180595, "lon": 13.8026328 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "2",
+    "lit": "yes",
+    "loc_name": "Traunbrücke",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "maxweight:signed": "no",
+    "name": "Traunbrücke",
+    "sidewalk:both": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 8111003,
+  "bounds": {
+    "minlat": 47.9167980,
+    "minlon": 13.7965468,
+    "maxlat": 47.9176998,
+    "maxlon": 13.7975087
+  },
+  "nodes": [
+    60789622,
+    3197973982,
+    14454850842,
+    14454850843,
+    14454850839,
+    60789624,
+    60789625,
+    8405266122,
+    14454850844,
+    8405266123,
+    14454850845,
+    8405266121,
+    14454850836,
+    1841300977,
+    14454850838,
+    8405266120,
+    14454850837,
+    1841300978
+  ],
+  "geometry": [
+    { "lat": 47.9167980, "lon": 13.7965468 },
+    { "lat": 47.9168486, "lon": 13.7966058 },
+    { "lat": 47.9169017, "lon": 13.7966584 },
+    { "lat": 47.9169431, "lon": 13.7966964 },
+    { "lat": 47.9169846, "lon": 13.7967330 },
+    { "lat": 47.9171540, "lon": 13.7968703 },
+    { "lat": 47.9172419, "lon": 13.7969401 },
+    { "lat": 47.9173247, "lon": 13.7970060 },
+    { "lat": 47.9173671, "lon": 13.7970411 },
+    { "lat": 47.9174077, "lon": 13.7970797 },
+    { "lat": 47.9174465, "lon": 13.7971210 },
+    { "lat": 47.9174835, "lon": 13.7971650 },
+    { "lat": 47.9175201, "lon": 13.7972126 },
+    { "lat": 47.9175564, "lon": 13.7972644 },
+    { "lat": 47.9175872, "lon": 13.7973118 },
+    { "lat": 47.9176180, "lon": 13.7973618 },
+    { "lat": 47.9176574, "lon": 13.7974293 },
+    { "lat": 47.9176998, "lon": 13.7975087 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "fixme": "Namen prüfen",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Franz-Josef-Platz",
+    "oneway": "no",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 8111006,
+  "bounds": {
+    "minlat": 47.9130967,
+    "minlon": 13.7876299,
+    "maxlat": 47.9143857,
+    "maxlon": 13.7902548
+  },
+  "nodes": [
+    60790256,
+    1759967924,
+    9561217736,
+    9561217737,
+    1759967938,
+    60789616,
+    9561217738,
+    9561217739,
+    1759967973,
+    9561217740,
+    9561217741,
+    183398814,
+    9561217742,
+    1841300921,
+    1841397891,
+    1759967986,
+    8069690865,
+    60785000
+  ],
+  "geometry": [
+    { "lat": 47.9130967, "lon": 13.7876299 },
+    { "lat": 47.9131811, "lon": 13.7877250 },
+    { "lat": 47.9132446, "lon": 13.7877955 },
+    { "lat": 47.9133125, "lon": 13.7878814 },
+    { "lat": 47.9134023, "lon": 13.7879980 },
+    { "lat": 47.9134698, "lon": 13.7880919 },
+    { "lat": 47.9135318, "lon": 13.7881865 },
+    { "lat": 47.9136311, "lon": 13.7883501 },
+    { "lat": 47.9137192, "lon": 13.7885191 },
+    { "lat": 47.9137799, "lon": 13.7886418 },
+    { "lat": 47.9138666, "lon": 13.7888470 },
+    { "lat": 47.9139448, "lon": 13.7890582 },
+    { "lat": 47.9139783, "lon": 13.7891574 },
+    { "lat": 47.9140194, "lon": 13.7892949 },
+    { "lat": 47.9140599, "lon": 13.7894196 },
+    { "lat": 47.9141259, "lon": 13.7896047 },
+    { "lat": 47.9142428, "lon": 13.7898937 },
+    { "lat": 47.9143857, "lon": 13.7902548 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 8887463,
+  "bounds": {
+    "minlat": 47.9317420,
+    "minlon": 13.7853474,
+    "maxlat": 47.9320251,
+    "maxlon": 13.7854815
+  },
+  "nodes": [
+    49487893,
+    2139229454,
+    5161266636,
+    5161266635
+  ],
+  "geometry": [
+    { "lat": 47.9317420, "lon": 13.7853474 },
+    { "lat": 47.9318448, "lon": 13.7853963 },
+    { "lat": 47.9319703, "lon": 13.7854560 },
+    { "lat": 47.9320251, "lon": 13.7854815 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:forward": "Kirchdorf;Scharnstein;Ohlsdorf",
+    "destination:lanes:backward": "Bad Ischl;Gmunden|Bad Ischl;Gmunden|",
+    "destination:ref:forward": "B120",
+    "destination:ref:lanes:backward": "B145|B145|",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|left|through"
+  }
+},
+{
+  "type": "way",
+  "id": 9721051,
+  "bounds": {
+    "minlat": 47.9180298,
+    "minlon": 13.8026328,
+    "maxlat": 47.9180595,
+    "maxlon": 13.8027396
+  },
+  "nodes": [
+    14454850597,
+    197671296
+  ],
+  "geometry": [
+    { "lat": 47.9180595, "lon": 13.8026328 },
+    { "lat": 47.9180298, "lon": 13.8027396 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "20",
+    "name": "An der Traunbrücke",
+    "oneway": "no",
+    "sidewalk": "both",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 9721369,
+  "bounds": {
+    "minlat": 47.9394729,
+    "minlon": 13.7953131,
+    "maxlat": 47.9397630,
+    "maxlon": 13.7962886
+  },
+  "nodes": [
+    49487932,
+    1747606926,
+    49487936
+  ],
+  "geometry": [
+    { "lat": 47.9394729, "lon": 13.7953131 },
+    { "lat": 47.9396680, "lon": 13.7959209 },
+    { "lat": 47.9397630, "lon": 13.7962886 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "maxspeed": "80",
+    "ref": "B120",
+    "source:maxspeed": "sign"
+  }
+},
+{
+  "type": "way",
+  "id": 10428312,
+  "bounds": {
+    "minlat": 47.9070241,
+    "minlon": 13.7812101,
+    "maxlat": 47.9080744,
+    "maxlon": 13.7835945
+  },
+  "nodes": [
+    89186377,
+    60789609,
+    2573182223,
+    60789610,
+    1617059821,
+    1617059816,
+    60789611
+  ],
+  "geometry": [
+    { "lat": 47.9070241, "lon": 13.7812101 },
+    { "lat": 47.9072919, "lon": 13.7819528 },
+    { "lat": 47.9073432, "lon": 13.7820884 },
+    { "lat": 47.9075827, "lon": 13.7827222 },
+    { "lat": 47.9077954, "lon": 13.7831991 },
+    { "lat": 47.9079599, "lon": 13.7834539 },
+    { "lat": 47.9080744, "lon": 13.7835945 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Gmundnerstraße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 12669012,
+  "bounds": {
+    "minlat": 47.9244203,
+    "minlon": 13.7851158,
+    "maxlat": 47.9245725,
+    "maxlon": 13.7853536
+  },
+  "nodes": [
+    115669689,
+    115669683
+  ],
+  "geometry": [
+    { "lat": 47.9244203, "lon": 13.7851158 },
+    { "lat": 47.9245725, "lon": 13.7853536 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:ref": "018",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "maxweight:signed": "no",
+    "ref": "B145",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 12669013,
+  "bounds": {
+    "minlat": 47.9245725,
+    "minlon": 13.7853536,
+    "maxlat": 47.9247791,
+    "maxlon": 13.7856700
+  },
+  "nodes": [
+    115669683,
+    10780118
+  ],
+  "geometry": [
+    { "lat": 47.9245725, "lon": 13.7853536 },
+    { "lat": 47.9247791, "lon": 13.7856700 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "ref": "B145",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 18952900,
+  "bounds": {
+    "minlat": 47.9176998,
+    "minlon": 13.7975087,
+    "maxlat": 47.9180957,
+    "maxlon": 13.7983314
+  },
+  "nodes": [
+    1841300978,
+    5877901443,
+    14454850834,
+    12046211572,
+    14454850669,
+    14454850832,
+    14454850831,
+    14454850670,
+    14454850829,
+    14454850830,
+    60789627,
+    14454850828,
+    14454850657,
+    14454850827,
+    268461957,
+    30587782
+  ],
+  "geometry": [
+    { "lat": 47.9176998, "lon": 13.7975087 },
+    { "lat": 47.9177362, "lon": 13.7975808 },
+    { "lat": 47.9177583, "lon": 13.7976259 },
+    { "lat": 47.9177727, "lon": 13.7976553 },
+    { "lat": 47.9178277, "lon": 13.7977588 },
+    { "lat": 47.9178484, "lon": 13.7978001 },
+    { "lat": 47.9178691, "lon": 13.7978454 },
+    { "lat": 47.9179089, "lon": 13.7979361 },
+    { "lat": 47.9179496, "lon": 13.7980344 },
+    { "lat": 47.9179701, "lon": 13.7980805 },
+    { "lat": 47.9179930, "lon": 13.7981306 },
+    { "lat": 47.9180174, "lon": 13.7981812 },
+    { "lat": 47.9180436, "lon": 13.7982316 },
+    { "lat": 47.9180610, "lon": 13.7982651 },
+    { "lat": 47.9180809, "lon": 13.7983017 },
+    { "lat": 47.9180957, "lon": 13.7983314 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Theatergasse",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 18952902,
+  "bounds": {
+    "minlat": 47.9184250,
+    "minlon": 13.8002034,
+    "maxlat": 47.9185801,
+    "maxlon": 13.8009424
+  },
+  "nodes": [
+    2023166366,
+    3648064047,
+    14454850585,
+    14454850642,
+    14454850586,
+    268461525,
+    14454850588,
+    14454850587,
+    2104733160
+  ],
+  "geometry": [
+    { "lat": 47.9184250, "lon": 13.8002034 },
+    { "lat": 47.9184334, "lon": 13.8002413 },
+    { "lat": 47.9184475, "lon": 13.8003086 },
+    { "lat": 47.9184633, "lon": 13.8003965 },
+    { "lat": 47.9184803, "lon": 13.8004936 },
+    { "lat": 47.9185096, "lon": 13.8006664 },
+    { "lat": 47.9185255, "lon": 13.8007376 },
+    { "lat": 47.9185425, "lon": 13.8008061 },
+    { "lat": 47.9185801, "lon": 13.8009424 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "no",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 32491769,
+  "bounds": {
+    "minlat": 47.9181843,
+    "minlon": 13.7987076,
+    "maxlat": 47.9183206,
+    "maxlon": 13.7994044
+  },
+  "nodes": [
+    268461481,
+    268461955,
+    14454850650,
+    14454850651,
+    14454850635,
+    14454850652,
+    2104733163
+  ],
+  "geometry": [
+    { "lat": 47.9181843, "lon": 13.7987076 },
+    { "lat": 47.9182293, "lon": 13.7989220 },
+    { "lat": 47.9182604, "lon": 13.7990715 },
+    { "lat": 47.9182848, "lon": 13.7991945 },
+    { "lat": 47.9183024, "lon": 13.7992864 },
+    { "lat": 47.9183126, "lon": 13.7993484 },
+    { "lat": 47.9183206, "lon": 13.7994044 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "20",
+    "name": "Theatergasse",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 32670276,
+  "bounds": {
+    "minlat": 47.9144215,
+    "minlon": 13.7903508,
+    "maxlat": 47.9167980,
+    "maxlon": 13.7965468
+  },
+  "nodes": [
+    3779580328,
+    8069690864,
+    339442356,
+    339442389,
+    339442427,
+    321340544,
+    339442809,
+    3830609742,
+    60789620,
+    1841300941,
+    183310378,
+    3197973979,
+    8069690863,
+    321339432,
+    3197973980,
+    3757668953,
+    3197973981,
+    8405266125,
+    14454850840,
+    321339440,
+    14454850841,
+    60789622
+  ],
+  "geometry": [
+    { "lat": 47.9144215, "lon": 13.7903508 },
+    { "lat": 47.9146032, "lon": 13.7907869 },
+    { "lat": 47.9147935, "lon": 13.7912399 },
+    { "lat": 47.9149614, "lon": 13.7916623 },
+    { "lat": 47.9151649, "lon": 13.7921693 },
+    { "lat": 47.9152625, "lon": 13.7924140 },
+    { "lat": 47.9154262, "lon": 13.7928088 },
+    { "lat": 47.9156759, "lon": 13.7934298 },
+    { "lat": 47.9158215, "lon": 13.7937844 },
+    { "lat": 47.9158873, "lon": 13.7939616 },
+    { "lat": 47.9159412, "lon": 13.7941362 },
+    { "lat": 47.9161250, "lon": 13.7946747 },
+    { "lat": 47.9161816, "lon": 13.7948477 },
+    { "lat": 47.9163025, "lon": 13.7952289 },
+    { "lat": 47.9165074, "lon": 13.7958438 },
+    { "lat": 47.9165202, "lon": 13.7958844 },
+    { "lat": 47.9166049, "lon": 13.7961524 },
+    { "lat": 47.9166921, "lon": 13.7963675 },
+    { "lat": 47.9167142, "lon": 13.7964157 },
+    { "lat": 47.9167296, "lon": 13.7964440 },
+    { "lat": 47.9167620, "lon": 13.7964951 },
+    { "lat": 47.9167980, "lon": 13.7965468 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Esplanade",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 35384359,
+  "bounds": {
+    "minlat": 47.9189328,
+    "minlon": 13.8067988,
+    "maxlat": 47.9190556,
+    "maxlon": 13.8069678
+  },
+  "nodes": [
+    414976993,
+    2891019629,
+    2891019625,
+    30587795
+  ],
+  "geometry": [
+    { "lat": 47.9190556, "lon": 13.8069678 },
+    { "lat": 47.9190015, "lon": 13.8069097 },
+    { "lat": 47.9189737, "lon": 13.8068714 },
+    { "lat": 47.9189328, "lon": 13.8067988 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "foot": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 35418205,
+  "bounds": {
+    "minlat": 47.9257208,
+    "minlon": 13.7867517,
+    "maxlat": 47.9259460,
+    "maxlon": 13.7869634
+  },
+  "nodes": [
+    415457928,
+    992506308
+  ],
+  "geometry": [
+    { "lat": 47.9257208, "lon": 13.7867517 },
+    { "lat": 47.9259460, "lon": 13.7869634 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "ref": "B145",
+    "surface": "asphalt",
+    "turn:lanes:forward": "through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 35418206,
+  "bounds": {
+    "minlat": 47.9253367,
+    "minlon": 13.7863408,
+    "maxlat": 47.9257208,
+    "maxlon": 13.7867517
+  },
+  "nodes": [
+    415457927,
+    415457928
+  ],
+  "geometry": [
+    { "lat": 47.9253367, "lon": 13.7863408 },
+    { "lat": 47.9257208, "lon": 13.7867517 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:ref": "017",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "maxweight:signed": "no",
+    "ref": "B145",
+    "surface": "asphalt",
+    "turn:lanes:forward": "through;right|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 36933248,
+  "bounds": {
+    "minlat": 47.9183338,
+    "minlon": 13.7995818,
+    "maxlat": 47.9184084,
+    "maxlon": 13.8001344
+  },
+  "nodes": [
+    429483305,
+    14454850638,
+    14454850639,
+    267387639,
+    14454850640,
+    14454850641,
+    3390658027
+  ],
+  "geometry": [
+    { "lat": 47.9183338, "lon": 13.7995818 },
+    { "lat": 47.9183415, "lon": 13.7997090 },
+    { "lat": 47.9183473, "lon": 13.7997759 },
+    { "lat": 47.9183548, "lon": 13.7998397 },
+    { "lat": 47.9183650, "lon": 13.7999149 },
+    { "lat": 47.9183820, "lon": 13.8000096 },
+    { "lat": 47.9184084, "lon": 13.8001344 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "20",
+    "name": "Theatergasse",
+    "oneway": "no",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 38353761,
+  "bounds": {
+    "minlat": 47.9159212,
+    "minlon": 13.7770323,
+    "maxlat": 47.9224745,
+    "maxlon": 13.7829263
+  },
+  "nodes": [
+    10780111,
+    4505238366,
+    4505238367,
+    1194426951,
+    4505238368,
+    453041412,
+    148971484,
+    2039618114,
+    148971482,
+    4505238369,
+    4505238370,
+    10780112,
+    4505238371,
+    10780113,
+    4505238372,
+    148965418,
+    221663285,
+    4505238373,
+    4505238374,
+    221663265,
+    4505238375,
+    453041413,
+    4505238376,
+    4505238377,
+    10780114,
+    4505238378,
+    453041414,
+    4505238379,
+    321719374,
+    4505238380,
+    4505238381,
+    4505238382,
+    115696799,
+    321719332,
+    4505238383,
+    4505238384,
+    4505238385,
+    4505238386,
+    4505238387,
+    10780116,
+    453041420
+  ],
+  "geometry": [
+    { "lat": 47.9159212, "lon": 13.7770323 },
+    { "lat": 47.9160657, "lon": 13.7771553 },
+    { "lat": 47.9162122, "lon": 13.7773008 },
+    { "lat": 47.9165292, "lon": 13.7776384 },
+    { "lat": 47.9167580, "lon": 13.7778671 },
+    { "lat": 47.9169548, "lon": 13.7780367 },
+    { "lat": 47.9171454, "lon": 13.7781802 },
+    { "lat": 47.9173373, "lon": 13.7783063 },
+    { "lat": 47.9175336, "lon": 13.7784169 },
+    { "lat": 47.9176815, "lon": 13.7784773 },
+    { "lat": 47.9178118, "lon": 13.7785128 },
+    { "lat": 47.9179898, "lon": 13.7785497 },
+    { "lat": 47.9181700, "lon": 13.7785671 },
+    { "lat": 47.9183453, "lon": 13.7785711 },
+    { "lat": 47.9187814, "lon": 13.7785627 },
+    { "lat": 47.9189006, "lon": 13.7785658 },
+    { "lat": 47.9191982, "lon": 13.7785864 },
+    { "lat": 47.9192766, "lon": 13.7785996 },
+    { "lat": 47.9194418, "lon": 13.7786388 },
+    { "lat": 47.9196229, "lon": 13.7787005 },
+    { "lat": 47.9198170, "lon": 13.7787944 },
+    { "lat": 47.9199972, "lon": 13.7789084 },
+    { "lat": 47.9201630, "lon": 13.7790371 },
+    { "lat": 47.9203234, "lon": 13.7791934 },
+    { "lat": 47.9204681, "lon": 13.7793550 },
+    { "lat": 47.9205931, "lon": 13.7795246 },
+    { "lat": 47.9207104, "lon": 13.7797083 },
+    { "lat": 47.9208362, "lon": 13.7799390 },
+    { "lat": 47.9209632, "lon": 13.7801955 },
+    { "lat": 47.9211132, "lon": 13.7805314 },
+    { "lat": 47.9213757, "lon": 13.7811463 },
+    { "lat": 47.9215298, "lon": 13.7814940 },
+    { "lat": 47.9216689, "lon": 13.7817894 },
+    { "lat": 47.9217392, "lon": 13.7819323 },
+    { "lat": 47.9218229, "lon": 13.7820715 },
+    { "lat": 47.9219417, "lon": 13.7822551 },
+    { "lat": 47.9221045, "lon": 13.7824854 },
+    { "lat": 47.9222133, "lon": 13.7826296 },
+    { "lat": 47.9223189, "lon": 13.7827543 },
+    { "lat": 47.9223532, "lon": 13.7827962 },
+    { "lat": 47.9224745, "lon": 13.7829263 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 38354188,
+  "bounds": {
+    "minlat": 47.9247791,
+    "minlon": 13.7856700,
+    "maxlat": 47.9252166,
+    "maxlon": 13.7862080
+  },
+  "nodes": [
+    10780118,
+    453045876,
+    2140797362
+  ],
+  "geometry": [
+    { "lat": 47.9247791, "lon": 13.7856700 },
+    { "lat": 47.9251282, "lon": 13.7861082 },
+    { "lat": 47.9252166, "lon": 13.7862080 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "ref": "B145",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 40736821,
+  "bounds": {
+    "minlat": 47.9179600,
+    "minlon": 13.8027396,
+    "maxlat": 47.9180298,
+    "maxlon": 13.8031733
+  },
+  "nodes": [
+    197671296,
+    1738469814,
+    14454850508,
+    1738469813,
+    14454850509,
+    30587789
+  ],
+  "geometry": [
+    { "lat": 47.9180298, "lon": 13.8027396 },
+    { "lat": 47.9180003, "lon": 13.8028635 },
+    { "lat": 47.9179855, "lon": 13.8029420 },
+    { "lat": 47.9179750, "lon": 13.8030183 },
+    { "lat": 47.9179662, "lon": 13.8030954 },
+    { "lat": 47.9179600, "lon": 13.8031733 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "An der Traunbrücke",
+    "oneway": "no",
+    "sidewalk": "both",
+    "smoothness": "good",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 85552420,
+  "bounds": {
+    "minlat": 47.9259460,
+    "minlon": 13.7869634,
+    "maxlat": 47.9261791,
+    "maxlon": 13.7871763
+  },
+  "nodes": [
+    992506308,
+    992506290
+  ],
+  "geometry": [
+    { "lat": 47.9259460, "lon": 13.7869634 },
+    { "lat": 47.9261791, "lon": 13.7871763 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 85552422,
+  "bounds": {
+    "minlat": 47.9278175,
+    "minlon": 13.7882763,
+    "maxlat": 47.9295103,
+    "maxlon": 13.7885302
+  },
+  "nodes": [
+    992506307,
+    4509155703,
+    369731541,
+    30587751,
+    4509155704,
+    369731540,
+    10780121,
+    369731539,
+    2139140092
+  ],
+  "geometry": [
+    { "lat": 47.9278175, "lon": 13.7882763 },
+    { "lat": 47.9280025, "lon": 13.7883596 },
+    { "lat": 47.9282440, "lon": 13.7884455 },
+    { "lat": 47.9285032, "lon": 13.7885040 },
+    { "lat": 47.9286860, "lon": 13.7885231 },
+    { "lat": 47.9288981, "lon": 13.7885302 },
+    { "lat": 47.9290879, "lon": 13.7885175 },
+    { "lat": 47.9292985, "lon": 13.7884831 },
+    { "lat": 47.9295103, "lon": 13.7884269 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 86350558,
+  "bounds": {
+    "minlat": 47.9265569,
+    "minlon": 13.7875095,
+    "maxlat": 47.9266117,
+    "maxlon": 13.7875543
+  },
+  "nodes": [
+    1003098772,
+    10780119
+  ],
+  "geometry": [
+    { "lat": 47.9265569, "lon": 13.7875095 },
+    { "lat": 47.9266117, "lon": 13.7875543 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 86350561,
+  "bounds": {
+    "minlat": 47.9266117,
+    "minlon": 13.7875543,
+    "maxlat": 47.9273650,
+    "maxlon": 13.7880520
+  },
+  "nodes": [
+    10780119,
+    8735590709,
+    4509155707,
+    4509155706,
+    8736189399,
+    369731542
+  ],
+  "geometry": [
+    { "lat": 47.9266117, "lon": 13.7875543 },
+    { "lat": 47.9267436, "lon": 13.7876601 },
+    { "lat": 47.9268824, "lon": 13.7877597 },
+    { "lat": 47.9271435, "lon": 13.7879275 },
+    { "lat": 47.9272572, "lon": 13.7879960 },
+    { "lat": 47.9273650, "lon": 13.7880520 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 92496312,
+  "bounds": {
+    "minlat": 47.9261791,
+    "minlon": 13.7871763,
+    "maxlat": 47.9265569,
+    "maxlon": 13.7875095
+  },
+  "nodes": [
+    992506290,
+    1003098772
+  ],
+  "geometry": [
+    { "lat": 47.9261791, "lon": 13.7871763 },
+    { "lat": 47.9265569, "lon": 13.7875095 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 144722878,
+  "bounds": {
+    "minlat": 47.9185826,
+    "minlon": 13.8011722,
+    "maxlat": 47.9186290,
+    "maxlon": 13.8012965
+  },
+  "nodes": [
+    4361622854,
+    14454850568,
+    14454850567,
+    4361622853
+  ],
+  "geometry": [
+    { "lat": 47.9185826, "lon": 13.8012965 },
+    { "lat": 47.9186010, "lon": 13.8012546 },
+    { "lat": 47.9186183, "lon": 13.8012091 },
+    { "lat": 47.9186290, "lon": 13.8011722 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 148629920,
+  "bounds": {
+    "minlat": 47.9359674,
+    "minlon": 13.7887256,
+    "maxlat": 47.9375990,
+    "maxlon": 13.7915386
+  },
+  "nodes": [
+    49487917,
+    49487918,
+    49487919,
+    49487922,
+    5575334843,
+    5575334836,
+    5575334845
+  ],
+  "geometry": [
+    { "lat": 47.9359674, "lon": 13.7887256 },
+    { "lat": 47.9361700, "lon": 13.7890635 },
+    { "lat": 47.9364943, "lon": 13.7896121 },
+    { "lat": 47.9366593, "lon": 13.7898908 },
+    { "lat": 47.9370298, "lon": 13.7905294 },
+    { "lat": 47.9373155, "lon": 13.7910316 },
+    { "lat": 47.9375990, "lon": 13.7915386 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "80",
+    "name": "Nordumfahrungstraße",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 148629921,
+  "bounds": {
+    "minlat": 47.9397630,
+    "minlon": 13.7962886,
+    "maxlat": 47.9400520,
+    "maxlon": 13.7981943
+  },
+  "nodes": [
+    49487936,
+    1747606925,
+    49487945
+  ],
+  "geometry": [
+    { "lat": 47.9397630, "lon": 13.7962886 },
+    { "lat": 47.9399203, "lon": 13.7972188 },
+    { "lat": 47.9400520, "lon": 13.7981943 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "100",
+    "name": "Nordumfahrungstraße",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 162743697,
+  "bounds": {
+    "minlat": 47.9308314,
+    "minlon": 13.7865302,
+    "maxlat": 47.9313162,
+    "maxlon": 13.7873696
+  },
+  "nodes": [
+    49487867,
+    5161266631,
+    8740336667,
+    10780123,
+    8740336666,
+    5161266630
+  ],
+  "geometry": [
+    { "lat": 47.9308314, "lon": 13.7873696 },
+    { "lat": 47.9310034, "lon": 13.7871102 },
+    { "lat": 47.9310933, "lon": 13.7869580 },
+    { "lat": 47.9311848, "lon": 13.7867937 },
+    { "lat": 47.9312515, "lon": 13.7866697 },
+    { "lat": 47.9313162, "lon": 13.7865302 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 162743699,
+  "bounds": {
+    "minlat": 47.9273650,
+    "minlon": 13.7880520,
+    "maxlat": 47.9278175,
+    "maxlon": 13.7882763
+  },
+  "nodes": [
+    369731542,
+    10780120,
+    992506307
+  ],
+  "geometry": [
+    { "lat": 47.9273650, "lon": 13.7880520 },
+    { "lat": 47.9275900, "lon": 13.7881654 },
+    { "lat": 47.9278175, "lon": 13.7882763 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "none|merge_to_left"
+  }
+},
+{
+  "type": "way",
+  "id": 203908320,
+  "bounds": {
+    "minlat": 47.9323975,
+    "minlon": 13.7856190,
+    "maxlat": 47.9325245,
+    "maxlon": 13.7856627
+  },
+  "nodes": [
+    5161266634,
+    5161266632
+  ],
+  "geometry": [
+    { "lat": 47.9323975, "lon": 13.7856190 },
+    { "lat": 47.9325245, "lon": 13.7856627 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:lanes:backward": "Bad Ischl;Gmunden||Vöcklabruck",
+    "destination:ref:lanes:backward": "B145||B145",
+    "destination:ref:to:lanes:backward": "||A1",
+    "destination:symbol:lanes:backward": "||motorway",
+    "destination:to:lanes:backward": "||Wien;Linz;Salzburg",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "3",
+    "lanes:forward": "2",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through|right",
+    "turn:lanes:forward": "none|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 203908321,
+  "bounds": {
+    "minlat": 47.9320943,
+    "minlon": 13.7791536,
+    "maxlat": 47.9324153,
+    "maxlon": 13.7836441
+  },
+  "nodes": [
+    5161266645,
+    10780126,
+    522211004,
+    8747458089,
+    10780127,
+    2140797364
+  ],
+  "geometry": [
+    { "lat": 47.9320943, "lon": 13.7836441 },
+    { "lat": 47.9321839, "lon": 13.7828481 },
+    { "lat": 47.9322591, "lon": 13.7821565 },
+    { "lat": 47.9322884, "lon": 13.7816553 },
+    { "lat": 47.9323593, "lon": 13.7798712 },
+    { "lat": 47.9324153, "lon": 13.7791536 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 203908322,
+  "bounds": {
+    "minlat": 47.9317420,
+    "minlon": 13.7847094,
+    "maxlat": 47.9319024,
+    "maxlon": 13.7853474
+  },
+  "nodes": [
+    49487893,
+    2139229453,
+    10780124,
+    2139126655
+  ],
+  "geometry": [
+    { "lat": 47.9317420, "lon": 13.7853474 },
+    { "lat": 47.9317977, "lon": 13.7851477 },
+    { "lat": 47.9318617, "lon": 13.7848985 },
+    { "lat": 47.9319024, "lon": 13.7847094 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:forward": "Vöcklabruck",
+    "destination:lanes:backward": "Kirchdorf;Scharnstein;Ohlsdorf|Bad Ischl;Gmunden|Bad Ischl;Gmunden|",
+    "destination:ref:lanes:backward": "B120|B145|B145|",
+    "destination:ref:to:forward": "A1",
+    "destination:symbol:forward": "motorway",
+    "destination:to:forward": "Wien;Linz;Salzburg",
+    "highway": "primary",
+    "lanes": "6",
+    "lanes:backward": "4",
+    "lanes:forward": "2",
+    "maxspeed": "70",
+    "ref": "B145",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 203910240,
+  "bounds": {
+    "minlat": 47.9295103,
+    "minlon": 13.7879198,
+    "maxlat": 47.9303464,
+    "maxlon": 13.7884269
+  },
+  "nodes": [
+    2139140092,
+    4509155714,
+    30587750,
+    4509155713,
+    369731500,
+    10780122
+  ],
+  "geometry": [
+    { "lat": 47.9295103, "lon": 13.7884269 },
+    { "lat": 47.9296585, "lon": 13.7883701 },
+    { "lat": 47.9298437, "lon": 13.7882779 },
+    { "lat": 47.9300558, "lon": 13.7881469 },
+    { "lat": 47.9301965, "lon": 13.7880443 },
+    { "lat": 47.9303464, "lon": 13.7879198 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxheight:signed": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 203911123,
+  "bounds": {
+    "minlat": 47.9331402,
+    "minlon": 13.7858901,
+    "maxlat": 47.9346189,
+    "maxlon": 13.7869180
+  },
+  "nodes": [
+    9583609470,
+    9583609468,
+    49487904,
+    9583609467,
+    49487908,
+    9583609469,
+    49487911,
+    60816443
+  ],
+  "geometry": [
+    { "lat": 47.9331402, "lon": 13.7858901 },
+    { "lat": 47.9332768, "lon": 13.7859502 },
+    { "lat": 47.9334232, "lon": 13.7860266 },
+    { "lat": 47.9336888, "lon": 13.7861782 },
+    { "lat": 47.9338662, "lon": 13.7862908 },
+    { "lat": 47.9341066, "lon": 13.7864678 },
+    { "lat": 47.9344157, "lon": 13.7867347 },
+    { "lat": 47.9346189, "lon": 13.7869180 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Nordumfahrungstraße",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 203912377,
+  "bounds": {
+    "minlat": 47.9385240,
+    "minlon": 13.7932646,
+    "maxlat": 47.9388981,
+    "maxlon": 13.7940064
+  },
+  "nodes": [
+    275389866,
+    49487929
+  ],
+  "geometry": [
+    { "lat": 47.9385240, "lon": 13.7932646 },
+    { "lat": 47.9388981, "lon": 13.7940064 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "80",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 203912378,
+  "bounds": {
+    "minlat": 47.9375990,
+    "minlon": 13.7915386,
+    "maxlat": 47.9382031,
+    "maxlon": 13.7926537
+  },
+  "nodes": [
+    5575334845,
+    5575334844,
+    49487926
+  ],
+  "geometry": [
+    { "lat": 47.9375990, "lon": 13.7915386 },
+    { "lat": 47.9379081, "lon": 13.7921018 },
+    { "lat": 47.9382031, "lon": 13.7926537 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "80",
+    "name": "Nordumfahrungstraße",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 203912379,
+  "bounds": {
+    "minlat": 47.9382031,
+    "minlon": 13.7926537,
+    "maxlat": 47.9385240,
+    "maxlon": 13.7932646
+  },
+  "nodes": [
+    49487926,
+    275389866
+  ],
+  "geometry": [
+    { "lat": 47.9382031, "lon": 13.7926537 },
+    { "lat": 47.9385240, "lon": 13.7932646 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "maxspeed": "80",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "|right",
+    "turn:lanes:forward": "|right"
+  }
+},
+{
+  "type": "way",
+  "id": 203912380,
+  "bounds": {
+    "minlat": 47.9388981,
+    "minlon": 13.7940064,
+    "maxlat": 47.9394729,
+    "maxlon": 13.7953131
+  },
+  "nodes": [
+    49487929,
+    1747606927,
+    49487932
+  ],
+  "geometry": [
+    { "lat": 47.9388981, "lon": 13.7940064 },
+    { "lat": 47.9392438, "lon": 13.7947401 },
+    { "lat": 47.9394729, "lon": 13.7953131 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "80",
+    "name": "Nordumfahrungstraße",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 204002880,
+  "bounds": {
+    "minlat": 47.9326751,
+    "minlon": 13.7857146,
+    "maxlat": 47.9331402,
+    "maxlon": 13.7858901
+  },
+  "nodes": [
+    49487897,
+    49487900,
+    9583609470
+  ],
+  "geometry": [
+    { "lat": 47.9326751, "lon": 13.7857146 },
+    { "lat": 47.9329517, "lon": 13.7858091 },
+    { "lat": 47.9331402, "lon": 13.7858901 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 204057107,
+  "bounds": {
+    "minlat": 47.9314262,
+    "minlon": 13.7857065,
+    "maxlat": 47.9316278,
+    "maxlon": 13.7862816
+  },
+  "nodes": [
+    2140747419,
+    30587749,
+    5161266638
+  ],
+  "geometry": [
+    { "lat": 47.9314262, "lon": 13.7862816 },
+    { "lat": 47.9315113, "lon": 13.7860511 },
+    { "lat": 47.9316278, "lon": 13.7857065 }
+  ],
+  "tags": {
+    "check_date:cycleway": "2026-07-14",
+    "cycleway:both": "no",
+    "destination:backward": "Bad Ischl;Gmunden",
+    "destination:lanes:forward": "|Vöcklabruck|Vöcklabruck",
+    "destination:ref:backward": "B145",
+    "destination:ref:to:lanes:forward": "|A1|A1",
+    "destination:symbol:lanes:forward": "|motorway|motorway",
+    "destination:to:lanes:forward": "|Wien;Linz;Salzburg|Wien;Linz;Salzburg",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "2",
+    "lanes:forward": "3",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 204061469,
+  "bounds": {
+    "minlat": 47.9137545,
+    "minlon": 13.7770848,
+    "maxlat": 47.9140269,
+    "maxlon": 13.7772800
+  },
+  "nodes": [
+    8732964060,
+    2140797359,
+    148971490
+  ],
+  "geometry": [
+    { "lat": 47.9137545, "lon": 13.7772800 },
+    { "lat": 47.9139137, "lon": 13.7771611 },
+    { "lat": 47.9140269, "lon": 13.7770848 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "3",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 204061472,
+  "bounds": {
+    "minlat": 47.9128499,
+    "minlon": 13.7779029,
+    "maxlat": 47.9129686,
+    "maxlon": 13.7779928
+  },
+  "nodes": [
+    4505238990,
+    8732964068
+  ],
+  "geometry": [
+    { "lat": 47.9128499, "lon": 13.7779928 },
+    { "lat": 47.9129686, "lon": 13.7779029 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "1",
+    "lanes:forward": "3",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 204061473,
+  "bounds": {
+    "minlat": 47.9252166,
+    "minlon": 13.7862080,
+    "maxlat": 47.9253367,
+    "maxlon": 13.7863408
+  },
+  "nodes": [
+    2140797362,
+    415457927
+  ],
+  "geometry": [
+    { "lat": 47.9252166, "lon": 13.7862080 },
+    { "lat": 47.9253367, "lon": 13.7863408 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "ref": "B145",
+    "surface": "asphalt",
+    "turn:lanes:forward": "through;right|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 204061475,
+  "bounds": {
+    "minlat": 47.9155585,
+    "minlon": 13.7768210,
+    "maxlat": 47.9159212,
+    "maxlon": 13.7770323
+  },
+  "nodes": [
+    453041411,
+    4505238365,
+    148971486,
+    10780111
+  ],
+  "geometry": [
+    { "lat": 47.9155585, "lon": 13.7768210 },
+    { "lat": 47.9156691, "lon": 13.7768760 },
+    { "lat": 47.9157960, "lon": 13.7769487 },
+    { "lat": 47.9159212, "lon": 13.7770323 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 204061477,
+  "bounds": {
+    "minlat": 47.9224745,
+    "minlon": 13.7829263,
+    "maxlat": 47.9229138,
+    "maxlon": 13.7833450
+  },
+  "nodes": [
+    453041420,
+    2140797360,
+    115669554
+  ],
+  "geometry": [
+    { "lat": 47.9224745, "lon": 13.7829263 },
+    { "lat": 47.9226627, "lon": 13.7831151 },
+    { "lat": 47.9229138, "lon": 13.7833450 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "1",
+    "lanes:forward": "3",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "sidewalk": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 204061478,
+  "bounds": {
+    "minlat": 47.9233878,
+    "minlon": 13.7838079,
+    "maxlat": 47.9240638,
+    "maxlon": 13.7845999
+  },
+  "nodes": [
+    10780117,
+    2144840641,
+    4505238388,
+    453041422
+  ],
+  "geometry": [
+    { "lat": 47.9233878, "lon": 13.7838079 },
+    { "lat": 47.9236878, "lon": 13.7841266 },
+    { "lat": 47.9238833, "lon": 13.7843620 },
+    { "lat": 47.9240638, "lon": 13.7845999 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 204061479,
+  "bounds": {
+    "minlat": 47.9229138,
+    "minlon": 13.7833450,
+    "maxlat": 47.9233878,
+    "maxlon": 13.7838079
+  },
+  "nodes": [
+    115669554,
+    2140797361,
+    10780117
+  ],
+  "geometry": [
+    { "lat": 47.9229138, "lon": 13.7833450 },
+    { "lat": 47.9231353, "lon": 13.7835540 },
+    { "lat": 47.9233878, "lon": 13.7838079 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 204061482,
+  "bounds": {
+    "minlat": 47.9120060,
+    "minlon": 13.7781376,
+    "maxlat": 47.9126687,
+    "maxlon": 13.7786737
+  },
+  "nodes": [
+    950710431,
+    10780109
+  ],
+  "geometry": [
+    { "lat": 47.9120060, "lon": 13.7786737 },
+    { "lat": 47.9126687, "lon": 13.7781376 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxheight:signed": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "none|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 204061484,
+  "bounds": {
+    "minlat": 47.9140269,
+    "minlon": 13.7767069,
+    "maxlat": 47.9147877,
+    "maxlon": 13.7770848
+  },
+  "nodes": [
+    148971490,
+    4505238362,
+    3677135347,
+    10780110,
+    3677135348,
+    3677135349
+  ],
+  "geometry": [
+    { "lat": 47.9140269, "lon": 13.7770848 },
+    { "lat": 47.9142938, "lon": 13.7769101 },
+    { "lat": 47.9144170, "lon": 13.7768397 },
+    { "lat": 47.9145352, "lon": 13.7767867 },
+    { "lat": 47.9146650, "lon": 13.7767371 },
+    { "lat": 47.9147877, "lon": 13.7767069 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 204484041,
+  "bounds": {
+    "minlat": 47.9240638,
+    "minlon": 13.7845999,
+    "maxlat": 47.9244203,
+    "maxlon": 13.7851158
+  },
+  "nodes": [
+    453041422,
+    4505238989,
+    115669689
+  ],
+  "geometry": [
+    { "lat": 47.9240638, "lon": 13.7845999 },
+    { "lat": 47.9242361, "lon": 13.7848421 },
+    { "lat": 47.9244203, "lon": 13.7851158 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed:backward": "80",
+    "maxspeed:forward": "70",
+    "ref": "B145",
+    "source:maxspeed:backward": "sign",
+    "source:maxspeed:forward": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224820413,
+  "bounds": {
+    "minlat": 47.9234364,
+    "minlon": 13.8079612,
+    "maxlat": 47.9234735,
+    "maxlon": 13.8081606
+  },
+  "nodes": [
+    2336753045,
+    13835894632,
+    7770645854,
+    2336753042
+  ],
+  "geometry": [
+    { "lat": 47.9234364, "lon": 13.8081606 },
+    { "lat": 47.9234695, "lon": 13.8081024 },
+    { "lat": 47.9234735, "lon": 13.8080264 },
+    { "lat": 47.9234470, "lon": 13.8079612 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224820414,
+  "bounds": {
+    "minlat": 47.9231489,
+    "minlon": 13.8078417,
+    "maxlat": 47.9233516,
+    "maxlon": 13.8079473
+  },
+  "nodes": [
+    2336753038,
+    13835894625,
+    2336753033
+  ],
+  "geometry": [
+    { "lat": 47.9233516, "lon": 13.8079473 },
+    { "lat": 47.9232167, "lon": 13.8078719 },
+    { "lat": 47.9231489, "lon": 13.8078417 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "loc_name": "Georgstraße",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224820415,
+  "bounds": {
+    "minlat": 47.9233471,
+    "minlon": 13.8081589,
+    "maxlat": 47.9236005,
+    "maxlon": 13.8088468
+  },
+  "nodes": [
+    30587804,
+    7770645754,
+    13835894619,
+    13835894633
+  ],
+  "geometry": [
+    { "lat": 47.9233471, "lon": 13.8081589 },
+    { "lat": 47.9233852, "lon": 13.8082642 },
+    { "lat": 47.9234086, "lon": 13.8083285 },
+    { "lat": 47.9236005, "lon": 13.8088468 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 224820416,
+  "bounds": {
+    "minlat": 47.9231489,
+    "minlon": 13.8078417,
+    "maxlat": 47.9233097,
+    "maxlon": 13.8080476
+  },
+  "nodes": [
+    2336753033,
+    7770645850,
+    2336753034,
+    2336753036
+  ],
+  "geometry": [
+    { "lat": 47.9231489, "lon": 13.8078417 },
+    { "lat": 47.9232073, "lon": 13.8079362 },
+    { "lat": 47.9232418, "lon": 13.8079718 },
+    { "lat": 47.9233097, "lon": 13.8080476 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "loc_name": "Georgstraße",
+    "maxspeed": "50",
+    "name": "Scharnsteiner Straße",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 226884063,
+  "bounds": {
+    "minlat": 47.9179734,
+    "minlon": 13.8037929,
+    "maxlat": 47.9182835,
+    "maxlon": 13.8063036
+  },
+  "nodes": [
+    183310397,
+    14454850613,
+    30587790,
+    2248559906,
+    14454850615,
+    14454850614,
+    14454850616,
+    14454850617,
+    30587792,
+    14454850618,
+    321095339,
+    2104733167,
+    192082804,
+    2396215968,
+    30587793,
+    14454850619,
+    8327562571,
+    1589502783,
+    188429825,
+    1589502784,
+    2104733171
+  ],
+  "geometry": [
+    { "lat": 47.9179734, "lon": 13.8037929 },
+    { "lat": 47.9179780, "lon": 13.8038348 },
+    { "lat": 47.9179920, "lon": 13.8039307 },
+    { "lat": 47.9180048, "lon": 13.8039989 },
+    { "lat": 47.9180178, "lon": 13.8040547 },
+    { "lat": 47.9180683, "lon": 13.8042579 },
+    { "lat": 47.9180888, "lon": 13.8043447 },
+    { "lat": 47.9181093, "lon": 13.8044415 },
+    { "lat": 47.9181277, "lon": 13.8045454 },
+    { "lat": 47.9181394, "lon": 13.8046277 },
+    { "lat": 47.9181496, "lon": 13.8047076 },
+    { "lat": 47.9181793, "lon": 13.8049982 },
+    { "lat": 47.9181891, "lon": 13.8050866 },
+    { "lat": 47.9181921, "lon": 13.8051145 },
+    { "lat": 47.9182067, "lon": 13.8052666 },
+    { "lat": 47.9182219, "lon": 13.8054399 },
+    { "lat": 47.9182335, "lon": 13.8056131 },
+    { "lat": 47.9182352, "lon": 13.8056410 },
+    { "lat": 47.9182626, "lon": 13.8060854 },
+    { "lat": 47.9182768, "lon": 13.8062587 },
+    { "lat": 47.9182835, "lon": 13.8063036 }
+  ],
+  "tags": {
+    "abandoned:railway": "rail",
+    "access": "yes",
+    "bicycle": "yes",
+    "fixme": "Was ist das mit name und local_name? Meinem Verständnis nach heißt die Georgstraße.",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "no",
+    "railway": "abandoned",
+    "shoulder": "both",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 231215096,
+  "bounds": {
+    "minlat": 47.9183206,
+    "minlon": 13.7994044,
+    "maxlat": 47.9183338,
+    "maxlon": 13.7995818
+  },
+  "nodes": [
+    2104733163,
+    14454850636,
+    14454850637,
+    429483305
+  ],
+  "geometry": [
+    { "lat": 47.9183206, "lon": 13.7994044 },
+    { "lat": 47.9183257, "lon": 13.7994548 },
+    { "lat": 47.9183311, "lon": 13.7995228 },
+    { "lat": 47.9183338, "lon": 13.7995818 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "20",
+    "name": "Theatergasse",
+    "oneway": "no",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 231731995,
+  "bounds": {
+    "minlat": 47.9256358,
+    "minlon": 13.8175496,
+    "maxlat": 47.9260839,
+    "maxlon": 13.8212817
+  },
+  "nodes": [
+    206128014,
+    9569249909,
+    9569249908,
+    30587818,
+    9569249907,
+    7325289140,
+    7325289142,
+    9569249910,
+    30587820,
+    321093975,
+    9569249911,
+    6666330381,
+    7647418391,
+    9569249912,
+    2696896241,
+    6666330382,
+    30587821,
+    7647418392
+  ],
+  "geometry": [
+    { "lat": 47.9256358, "lon": 13.8175496 },
+    { "lat": 47.9256647, "lon": 13.8178866 },
+    { "lat": 47.9256854, "lon": 13.8181783 },
+    { "lat": 47.9257092, "lon": 13.8185665 },
+    { "lat": 47.9257182, "lon": 13.8187958 },
+    { "lat": 47.9257236, "lon": 13.8190379 },
+    { "lat": 47.9257317, "lon": 13.8193128 },
+    { "lat": 47.9257438, "lon": 13.8196072 },
+    { "lat": 47.9257569, "lon": 13.8197695 },
+    { "lat": 47.9257667, "lon": 13.8198633 },
+    { "lat": 47.9257816, "lon": 13.8199458 },
+    { "lat": 47.9258184, "lon": 13.8201047 },
+    { "lat": 47.9258651, "lon": 13.8202650 },
+    { "lat": 47.9259096, "lon": 13.8204132 },
+    { "lat": 47.9259519, "lon": 13.8205688 },
+    { "lat": 47.9259892, "lon": 13.8207525 },
+    { "lat": 47.9260449, "lon": 13.8210643 },
+    { "lat": 47.9260839, "lon": 13.8212817 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "ref": "L1305",
+    "source:maxspeed": "AT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 231731996,
+  "bounds": {
+    "minlat": 47.9236054,
+    "minlon": 13.8088633,
+    "maxlat": 47.9256010,
+    "maxlon": 13.8157176
+  },
+  "nodes": [
+    206127994,
+    2926772834,
+    30587805,
+    2926772836,
+    276392220,
+    2926772838,
+    276392217,
+    2926772843,
+    2926772844,
+    276392216,
+    30587808,
+    2926772854,
+    2926772857,
+    30587809,
+    2926772870,
+    2430174880,
+    2926772875,
+    2926772878,
+    2926772884,
+    414980545,
+    2430174891,
+    30587813,
+    276392224,
+    30587814,
+    2926772920,
+    2926772923,
+    30587816,
+    2926772929,
+    2926772930,
+    234836041
+  ],
+  "geometry": [
+    { "lat": 47.9236054, "lon": 13.8088633 },
+    { "lat": 47.9236267, "lon": 13.8089556 },
+    { "lat": 47.9236703, "lon": 13.8091118 },
+    { "lat": 47.9237418, "lon": 13.8093850 },
+    { "lat": 47.9238260, "lon": 13.8096535 },
+    { "lat": 47.9238856, "lon": 13.8098184 },
+    { "lat": 47.9239560, "lon": 13.8099937 },
+    { "lat": 47.9240889, "lon": 13.8103026 },
+    { "lat": 47.9241734, "lon": 13.8104823 },
+    { "lat": 47.9242489, "lon": 13.8106285 },
+    { "lat": 47.9244733, "lon": 13.8110141 },
+    { "lat": 47.9247049, "lon": 13.8114046 },
+    { "lat": 47.9247928, "lon": 13.8115424 },
+    { "lat": 47.9248888, "lon": 13.8116827 },
+    { "lat": 47.9250360, "lon": 13.8119085 },
+    { "lat": 47.9250740, "lon": 13.8119808 },
+    { "lat": 47.9250968, "lon": 13.8120357 },
+    { "lat": 47.9251185, "lon": 13.8120981 },
+    { "lat": 47.9251435, "lon": 13.8121929 },
+    { "lat": 47.9251733, "lon": 13.8123554 },
+    { "lat": 47.9252437, "lon": 13.8128655 },
+    { "lat": 47.9252657, "lon": 13.8130314 },
+    { "lat": 47.9253884, "lon": 13.8139410 },
+    { "lat": 47.9254877, "lon": 13.8145332 },
+    { "lat": 47.9255506, "lon": 13.8149601 },
+    { "lat": 47.9255751, "lon": 13.8151349 },
+    { "lat": 47.9255909, "lon": 13.8152887 },
+    { "lat": 47.9255996, "lon": 13.8154115 },
+    { "lat": 47.9256010, "lon": 13.8155554 },
+    { "lat": 47.9255989, "lon": 13.8157176 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 231731997,
+  "bounds": {
+    "minlat": 47.9255775,
+    "minlon": 13.8157176,
+    "maxlat": 47.9256113,
+    "maxlon": 13.8172965
+  },
+  "nodes": [
+    234836041,
+    2926772925,
+    30587817,
+    2926772926,
+    206128013
+  ],
+  "geometry": [
+    { "lat": 47.9255989, "lon": 13.8157176 },
+    { "lat": 47.9255846, "lon": 13.8161744 },
+    { "lat": 47.9255775, "lon": 13.8166532 },
+    { "lat": 47.9255889, "lon": 13.8169739 },
+    { "lat": 47.9256113, "lon": 13.8172965 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 231731998,
+  "bounds": {
+    "minlat": 47.9103730,
+    "minlon": 13.7854695,
+    "maxlat": 47.9110369,
+    "maxlon": 13.7859307
+  },
+  "nodes": [
+    8327537927,
+    8327537930,
+    8327537929,
+    7306122411,
+    60789613,
+    8327537928
+  ],
+  "geometry": [
+    { "lat": 47.9103730, "lon": 13.7854695 },
+    { "lat": 47.9104966, "lon": 13.7856108 },
+    { "lat": 47.9105610, "lon": 13.7856720 },
+    { "lat": 47.9106513, "lon": 13.7857376 },
+    { "lat": 47.9108493, "lon": 13.7858525 },
+    { "lat": 47.9110369, "lon": 13.7859307 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 236587216,
+  "bounds": {
+    "minlat": 47.9220246,
+    "minlon": 13.8071269,
+    "maxlat": 47.9231489,
+    "maxlon": 13.8078417
+  },
+  "nodes": [
+    30587811,
+    7770645846,
+    274028296,
+    30587801,
+    7770645847,
+    2104388561,
+    7770645845,
+    30587803,
+    7770645848,
+    2336753033
+  ],
+  "geometry": [
+    { "lat": 47.9220246, "lon": 13.8071269 },
+    { "lat": 47.9221594, "lon": 13.8072047 },
+    { "lat": 47.9222726, "lon": 13.8072784 },
+    { "lat": 47.9224321, "lon": 13.8074039 },
+    { "lat": 47.9225872, "lon": 13.8075406 },
+    { "lat": 47.9226806, "lon": 13.8076077 },
+    { "lat": 47.9227543, "lon": 13.8076459 },
+    { "lat": 47.9230168, "lon": 13.8077579 },
+    { "lat": 47.9230846, "lon": 13.8077961 },
+    { "lat": 47.9231489, "lon": 13.8078417 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "fixme": "Was ist das mit name und local_name? Meinem Verständnis nach heißt die Georgstraße.",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "sidewalk": "left",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 239389536,
+  "bounds": {
+    "minlat": 47.9080744,
+    "minlon": 13.7835945,
+    "maxlat": 47.9101314,
+    "maxlon": 13.7852958
+  },
+  "nodes": [
+    60789611,
+    9561217760,
+    2531242869,
+    9561217759,
+    9561217758,
+    9561217757,
+    60789612,
+    9561217756,
+    8078564967,
+    221639749
+  ],
+  "geometry": [
+    { "lat": 47.9080744, "lon": 13.7835945 },
+    { "lat": 47.9082137, "lon": 13.7837313 },
+    { "lat": 47.9083960, "lon": 13.7839016 },
+    { "lat": 47.9088673, "lon": 13.7843388 },
+    { "lat": 47.9091064, "lon": 13.7845594 },
+    { "lat": 47.9092511, "lon": 13.7846808 },
+    { "lat": 47.9093640, "lon": 13.7847687 },
+    { "lat": 47.9095901, "lon": 13.7849282 },
+    { "lat": 47.9099883, "lon": 13.7851951 },
+    { "lat": 47.9101314, "lon": 13.7852958 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 285406619,
+  "bounds": {
+    "minlat": 47.9184450,
+    "minlon": 13.8066131,
+    "maxlat": 47.9187591,
+    "maxlon": 13.8066321
+  },
+  "nodes": [
+    414976988,
+    13109154671,
+    2891002775,
+    2891002750,
+    414976992
+  ],
+  "geometry": [
+    { "lat": 47.9187591, "lon": 13.8066252 },
+    { "lat": 47.9186393, "lon": 13.8066312 },
+    { "lat": 47.9186222, "lon": 13.8066321 },
+    { "lat": 47.9185444, "lon": 13.8066269 },
+    { "lat": 47.9184450, "lon": 13.8066131 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 285406620,
+  "bounds": {
+    "minlat": 47.9184450,
+    "minlon": 13.8066131,
+    "maxlat": 47.9187367,
+    "maxlon": 13.8067783
+  },
+  "nodes": [
+    414976992,
+    2891002755,
+    2891002764,
+    2891002774,
+    13109154672,
+    3163598541,
+    2891002786
+  ],
+  "geometry": [
+    { "lat": 47.9184450, "lon": 13.8066131 },
+    { "lat": 47.9184833, "lon": 13.8066614 },
+    { "lat": 47.9185238, "lon": 13.8067032 },
+    { "lat": 47.9185822, "lon": 13.8067397 },
+    { "lat": 47.9186361, "lon": 13.8067543 },
+    { "lat": 47.9186651, "lon": 13.8067622 },
+    { "lat": 47.9187367, "lon": 13.8067783 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:right": "no",
+    "foot": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 285407242,
+  "bounds": {
+    "minlat": 47.9190556,
+    "minlon": 13.8069678,
+    "maxlat": 47.9216709,
+    "maxlon": 13.8071668
+  },
+  "nodes": [
+    13836387767,
+    2891019608,
+    2891019648,
+    30587799,
+    2891019621,
+    30587798,
+    2396215989,
+    2104733166,
+    9569291328,
+    30587796,
+    2891019662,
+    4941525898,
+    30587812,
+    414976993
+  ],
+  "geometry": [
+    { "lat": 47.9216709, "lon": 13.8069943 },
+    { "lat": 47.9215205, "lon": 13.8069808 },
+    { "lat": 47.9214181, "lon": 13.8069924 },
+    { "lat": 47.9212581, "lon": 13.8070272 },
+    { "lat": 47.9208744, "lon": 13.8071318 },
+    { "lat": 47.9207276, "lon": 13.8071572 },
+    { "lat": 47.9206367, "lon": 13.8071668 },
+    { "lat": 47.9205183, "lon": 13.8071642 },
+    { "lat": 47.9203925, "lon": 13.8071601 },
+    { "lat": 47.9199345, "lon": 13.8071451 },
+    { "lat": 47.9196325, "lon": 13.8071274 },
+    { "lat": 47.9195537, "lon": 13.8071181 },
+    { "lat": 47.9194706, "lon": 13.8071018 },
+    { "lat": 47.9190556, "lon": 13.8069678 }
+  ],
+  "tags": {
+    "fixme": "Was ist das mit name und local_name? Meinem Verständnis nach heißt die Georgstraße.",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 285407244,
+  "bounds": {
+    "minlat": 47.9188551,
+    "minlon": 13.8068863,
+    "maxlat": 47.9190556,
+    "maxlon": 13.8069678
+  },
+  "nodes": [
+    2891019613,
+    3163598547,
+    2891019627,
+    2891019622,
+    414976993
+  ],
+  "geometry": [
+    { "lat": 47.9188551, "lon": 13.8068863 },
+    { "lat": 47.9189022, "lon": 13.8069152 },
+    { "lat": 47.9189390, "lon": 13.8069385 },
+    { "lat": 47.9189908, "lon": 13.8069557 },
+    { "lat": 47.9190556, "lon": 13.8069678 }
+  ],
+  "tags": {
+    "foot": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 285409198,
+  "bounds": {
+    "minlat": 47.9187319,
+    "minlon": 13.8066252,
+    "maxlat": 47.9187591,
+    "maxlon": 13.8067783
+  },
+  "nodes": [
+    414976988,
+    2891002765,
+    1898862002,
+    414976989,
+    2891002786
+  ],
+  "geometry": [
+    { "lat": 47.9187591, "lon": 13.8066252 },
+    { "lat": 47.9187435, "lon": 13.8066588 },
+    { "lat": 47.9187342, "lon": 13.8066973 },
+    { "lat": 47.9187319, "lon": 13.8067380 },
+    { "lat": 47.9187367, "lon": 13.8067783 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 331962105,
+  "bounds": {
+    "minlat": 47.9184084,
+    "minlon": 13.8001344,
+    "maxlat": 47.9184250,
+    "maxlon": 13.8002034
+  },
+  "nodes": [
+    3390658027,
+    2023166366
+  ],
+  "geometry": [
+    { "lat": 47.9184084, "lon": 13.8001344 },
+    { "lat": 47.9184250, "lon": 13.8002034 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "20",
+    "name": "Theatergasse",
+    "oneway": "no",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 363545524,
+  "bounds": {
+    "minlat": 47.9150930,
+    "minlon": 13.7766919,
+    "maxlat": 47.9155585,
+    "maxlon": 13.7768210
+  },
+  "nodes": [
+    148971487,
+    4505238364,
+    3677135353,
+    4505238363,
+    453041411
+  ],
+  "geometry": [
+    { "lat": 47.9150930, "lon": 13.7766919 },
+    { "lat": 47.9151954, "lon": 13.7767057 },
+    { "lat": 47.9153043, "lon": 13.7767293 },
+    { "lat": 47.9154428, "lon": 13.7767717 },
+    { "lat": 47.9155585, "lon": 13.7768210 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "merge_to_right|none"
+  }
+},
+{
+  "type": "way",
+  "id": 371480710,
+  "bounds": {
+    "minlat": 47.9216709,
+    "minlon": 13.8069943,
+    "maxlat": 47.9220246,
+    "maxlon": 13.8071269
+  },
+  "nodes": [
+    13836387767,
+    2891019626,
+    2891019655,
+    30587811
+  ],
+  "geometry": [
+    { "lat": 47.9216709, "lon": 13.8069943 },
+    { "lat": 47.9217710, "lon": 13.8070180 },
+    { "lat": 47.9218740, "lon": 13.8070560 },
+    { "lat": 47.9220246, "lon": 13.8071269 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "fixme": "Was ist das mit name und local_name? Meinem Verständnis nach heißt die Georgstraße.",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 383448245,
+  "bounds": {
+    "minlat": 47.9265742,
+    "minlon": 13.8240127,
+    "maxlat": 47.9272039,
+    "maxlon": 13.8250890
+  },
+  "nodes": [
+    13431142240,
+    2397245959,
+    30587822,
+    2649584744,
+    2104388562,
+    4202552600,
+    414980548
+  ],
+  "geometry": [
+    { "lat": 47.9265742, "lon": 13.8240127 },
+    { "lat": 47.9266357, "lon": 13.8242568 },
+    { "lat": 47.9267013, "lon": 13.8244281 },
+    { "lat": 47.9268177, "lon": 13.8246354 },
+    { "lat": 47.9269492, "lon": 13.8248047 },
+    { "lat": 47.9270422, "lon": 13.8249109 },
+    { "lat": 47.9272039, "lon": 13.8250890 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "ref": "L1305",
+    "source:maxspeed": "AT:urban",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 399105331,
+  "bounds": {
+    "minlat": 47.9179586,
+    "minlon": 13.8036293,
+    "maxlat": 47.9179734,
+    "maxlon": 13.8037929
+  },
+  "nodes": [
+    2104733158,
+    8331895990,
+    183310397
+  ],
+  "geometry": [
+    { "lat": 47.9179586, "lon": 13.8036293 },
+    { "lat": 47.9179623, "lon": 13.8036704 },
+    { "lat": 47.9179734, "lon": 13.8037929 }
+  ],
+  "tags": {
+    "abandoned:railway": "rail",
+    "access": "yes",
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxheight": "3.7",
+    "maxspeed": "50",
+    "name": "Klosterplatz",
+    "oneway": "no",
+    "railway": "abandoned",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 420264119,
+  "bounds": {
+    "minlat": 47.9179509,
+    "minlon": 13.8031733,
+    "maxlat": 47.9179600,
+    "maxlon": 13.8036293
+  },
+  "nodes": [
+    30587789,
+    1845685102,
+    7770645857,
+    14454850846,
+    3350253623,
+    2104733158
+  ],
+  "geometry": [
+    { "lat": 47.9179600, "lon": 13.8031733 },
+    { "lat": 47.9179522, "lon": 13.8033917 },
+    { "lat": 47.9179509, "lon": 13.8034811 },
+    { "lat": 47.9179512, "lon": 13.8035024 },
+    { "lat": 47.9179534, "lon": 13.8035582 },
+    { "lat": 47.9179586, "lon": 13.8036293 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "Klosterplatz",
+    "oneway": "no",
+    "sidewalk": "both",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 439322118,
+  "bounds": {
+    "minlat": 47.9111805,
+    "minlon": 13.7860238,
+    "maxlat": 47.9130967,
+    "maxlon": 13.7876299
+  },
+  "nodes": [
+    1759967783,
+    2544627191,
+    8327537939,
+    5823886566,
+    5823886571,
+    60789614,
+    9561217743,
+    1617059819,
+    9561217744,
+    9561217745,
+    60789615,
+    4484665387,
+    60790256
+  ],
+  "geometry": [
+    { "lat": 47.9111805, "lon": 13.7860238 },
+    { "lat": 47.9112724, "lon": 13.7860825 },
+    { "lat": 47.9115478, "lon": 13.7862705 },
+    { "lat": 47.9118104, "lon": 13.7864511 },
+    { "lat": 47.9118601, "lon": 13.7864836 },
+    { "lat": 47.9120270, "lon": 13.7865993 },
+    { "lat": 47.9121866, "lon": 13.7867159 },
+    { "lat": 47.9123106, "lon": 13.7868138 },
+    { "lat": 47.9124697, "lon": 13.7869553 },
+    { "lat": 47.9126091, "lon": 13.7870908 },
+    { "lat": 47.9127372, "lon": 13.7872229 },
+    { "lat": 47.9129890, "lon": 13.7875114 },
+    { "lat": 47.9130967, "lon": 13.7876299 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 453842329,
+  "bounds": {
+    "minlat": 47.9147877,
+    "minlon": 13.7766902,
+    "maxlat": 47.9150930,
+    "maxlon": 13.7767069
+  },
+  "nodes": [
+    3677135349,
+    148971489,
+    148971487
+  ],
+  "geometry": [
+    { "lat": 47.9147877, "lon": 13.7767069 },
+    { "lat": 47.9149361, "lon": 13.7766902 },
+    { "lat": 47.9150930, "lon": 13.7766919 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "merge_to_right|none"
+  }
+},
+{
+  "type": "way",
+  "id": 453842330,
+  "bounds": {
+    "minlat": 47.9126687,
+    "minlon": 13.7779928,
+    "maxlat": 47.9128499,
+    "maxlon": 13.7781376
+  },
+  "nodes": [
+    10780109,
+    4505238990
+  ],
+  "geometry": [
+    { "lat": 47.9126687, "lon": 13.7781376 },
+    { "lat": 47.9128499, "lon": 13.7779928 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "none|right"
+  }
+},
+{
+  "type": "way",
+  "id": 453842331,
+  "bounds": {
+    "minlat": 47.9115395,
+    "minlon": 13.7786737,
+    "maxlat": 47.9120060,
+    "maxlon": 13.7790521
+  },
+  "nodes": [
+    4505238991,
+    950710431
+  ],
+  "geometry": [
+    { "lat": 47.9115395, "lon": 13.7790521 },
+    { "lat": 47.9120060, "lon": 13.7786737 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 514767225,
+  "bounds": {
+    "minlat": 47.9184572,
+    "minlon": 13.8012458,
+    "maxlat": 47.9185280,
+    "maxlon": 13.8015032
+  },
+  "nodes": [
+    4361622833,
+    14454850577,
+    8198252262,
+    30587787
+  ],
+  "geometry": [
+    { "lat": 47.9185280, "lon": 13.8012458 },
+    { "lat": 47.9185205, "lon": 13.8012670 },
+    { "lat": 47.9184966, "lon": 13.8013423 },
+    { "lat": 47.9184572, "lon": 13.8015032 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 514767226,
+  "bounds": {
+    "minlat": 47.9185280,
+    "minlon": 13.8011204,
+    "maxlat": 47.9185748,
+    "maxlon": 13.8012458
+  },
+  "nodes": [
+    4361622834,
+    14454850574,
+    14454850575,
+    14454850576,
+    4361622833
+  ],
+  "geometry": [
+    { "lat": 47.9185748, "lon": 13.8011204 },
+    { "lat": 47.9185703, "lon": 13.8011365 },
+    { "lat": 47.9185615, "lon": 13.8011614 },
+    { "lat": 47.9185354, "lon": 13.8012252 },
+    { "lat": 47.9185280, "lon": 13.8012458 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 514767227,
+  "bounds": {
+    "minlat": 47.9185748,
+    "minlon": 13.8009424,
+    "maxlat": 47.9185864,
+    "maxlon": 13.8011204
+  },
+  "nodes": [
+    2104733160,
+    14454850578,
+    14454850579,
+    7770617282,
+    7770617283,
+    14454850573,
+    4361622834
+  ],
+  "geometry": [
+    { "lat": 47.9185801, "lon": 13.8009424 },
+    { "lat": 47.9185845, "lon": 13.8009737 },
+    { "lat": 47.9185864, "lon": 13.8010091 },
+    { "lat": 47.9185857, "lon": 13.8010443 },
+    { "lat": 47.9185818, "lon": 13.8010816 },
+    { "lat": 47.9185788, "lon": 13.8011023 },
+    { "lat": 47.9185748, "lon": 13.8011204 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 514768269,
+  "bounds": {
+    "minlat": 47.9185801,
+    "minlon": 13.8009424,
+    "maxlat": 47.9186368,
+    "maxlon": 13.8011722
+  },
+  "nodes": [
+    4361622853,
+    7770617280,
+    5028450476,
+    14454850570,
+    3350448506,
+    14454850571,
+    14454850569,
+    2104733160
+  ],
+  "geometry": [
+    { "lat": 47.9186290, "lon": 13.8011722 },
+    { "lat": 47.9186344, "lon": 13.8011444 },
+    { "lat": 47.9186368, "lon": 13.8011200 },
+    { "lat": 47.9186351, "lon": 13.8011003 },
+    { "lat": 47.9186326, "lon": 13.8010825 },
+    { "lat": 47.9186259, "lon": 13.8010546 },
+    { "lat": 47.9186173, "lon": 13.8010325 },
+    { "lat": 47.9185801, "lon": 13.8009424 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 514768275,
+  "bounds": {
+    "minlat": 47.9184572,
+    "minlon": 13.8012965,
+    "maxlat": 47.9185826,
+    "maxlon": 13.8015032
+  },
+  "nodes": [
+    30587787,
+    4361622855,
+    4361622854
+  ],
+  "geometry": [
+    { "lat": 47.9184572, "lon": 13.8015032 },
+    { "lat": 47.9185276, "lon": 13.8014006 },
+    { "lat": 47.9185826, "lon": 13.8012965 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lane_markings": "no",
+    "maxheight": "3.7",
+    "maxspeed": "20",
+    "name": "Kammerhofgasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "source:maxspeed": "AT:zone:20",
+    "surface": "asphalt",
+    "traffic_sign": "AT:53.9e[20]"
+  }
+},
+{
+  "type": "way",
+  "id": 529915483,
+  "bounds": {
+    "minlat": 47.9346189,
+    "minlon": 13.7869180,
+    "maxlat": 47.9359674,
+    "maxlon": 13.7887256
+  },
+  "nodes": [
+    60816443,
+    49487914,
+    9552482953,
+    2472483897,
+    9552482952,
+    9552482950,
+    9552482951,
+    49487917
+  ],
+  "geometry": [
+    { "lat": 47.9346189, "lon": 13.7869180 },
+    { "lat": 47.9348461, "lon": 13.7871592 },
+    { "lat": 47.9350828, "lon": 13.7874428 },
+    { "lat": 47.9352742, "lon": 13.7876822 },
+    { "lat": 47.9354566, "lon": 13.7879290 },
+    { "lat": 47.9355981, "lon": 13.7881402 },
+    { "lat": 47.9357702, "lon": 13.7884071 },
+    { "lat": 47.9359674, "lon": 13.7887256 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "70",
+    "name": "Nordumfahrungstraße",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 531736182,
+  "bounds": {
+    "minlat": 47.9320251,
+    "minlon": 13.7854815,
+    "maxlat": 47.9321420,
+    "maxlon": 13.7855274
+  },
+  "nodes": [
+    5161266635,
+    49487890
+  ],
+  "geometry": [
+    { "lat": 47.9320251, "lon": 13.7854815 },
+    { "lat": 47.9321420, "lon": 13.7855274 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:forward": "Kirchdorf;Scharnstein;Ohlsdorf",
+    "destination:lanes:backward": "Bad Ischl;Gmunden|Bad Ischl;Gmunden|",
+    "destination:ref:forward": "B120",
+    "destination:ref:lanes:backward": "B145|B145|",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|left|through"
+  }
+},
+{
+  "type": "way",
+  "id": 531736183,
+  "bounds": {
+    "minlat": 47.9313162,
+    "minlon": 13.7862816,
+    "maxlat": 47.9314262,
+    "maxlon": 13.7865302
+  },
+  "nodes": [
+    5161266630,
+    2140747419
+  ],
+  "geometry": [
+    { "lat": 47.9313162, "lon": 13.7865302 },
+    { "lat": 47.9314262, "lon": 13.7862816 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left;through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 531736184,
+  "bounds": {
+    "minlat": 47.9303464,
+    "minlon": 13.7873696,
+    "maxlat": 47.9308314,
+    "maxlon": 13.7879198
+  },
+  "nodes": [
+    10780122,
+    4509155712,
+    4509155710,
+    8740336668,
+    4509155711,
+    49487867
+  ],
+  "geometry": [
+    { "lat": 47.9303464, "lon": 13.7879198 },
+    { "lat": 47.9305192, "lon": 13.7877535 },
+    { "lat": 47.9306461, "lon": 13.7876134 },
+    { "lat": 47.9306970, "lon": 13.7875535 },
+    { "lat": 47.9307665, "lon": 13.7874627 },
+    { "lat": 47.9308314, "lon": 13.7873696 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "none|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 531736185,
+  "bounds": {
+    "minlat": 47.9316278,
+    "minlon": 13.7853474,
+    "maxlat": 47.9317420,
+    "maxlon": 13.7857065
+  },
+  "nodes": [
+    5161266638,
+    5161266637,
+    49487893
+  ],
+  "geometry": [
+    { "lat": 47.9316278, "lon": 13.7857065 },
+    { "lat": 47.9316980, "lon": 13.7854788 },
+    { "lat": 47.9317420, "lon": 13.7853474 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:backward": "Bad Ischl;Gmunden",
+    "destination:lanes:forward": "|Vöcklabruck|Vöcklabruck",
+    "destination:ref:backward": "B145",
+    "destination:ref:to:lanes:forward": "|A1|A1",
+    "destination:symbol:lanes:forward": "|motorway|motorway",
+    "destination:to:lanes:forward": "|Wien;Linz;Salzburg|Wien;Linz;Salzburg",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "maxspeed": "70",
+    "ref": "B145",
+    "sidewalk": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 531736187,
+  "bounds": {
+    "minlat": 47.9325245,
+    "minlon": 13.7856627,
+    "maxlat": 47.9326751,
+    "maxlon": 13.7857146
+  },
+  "nodes": [
+    5161266632,
+    49487897
+  ],
+  "geometry": [
+    { "lat": 47.9325245, "lon": 13.7856627 },
+    { "lat": 47.9326751, "lon": 13.7857146 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "none|slight_right"
+  }
+},
+{
+  "type": "way",
+  "id": 531736188,
+  "bounds": {
+    "minlat": 47.9322084,
+    "minlon": 13.7855539,
+    "maxlat": 47.9323975,
+    "maxlon": 13.7856190
+  },
+  "nodes": [
+    5161266633,
+    5161266634
+  ],
+  "geometry": [
+    { "lat": 47.9322084, "lon": 13.7855539 },
+    { "lat": 47.9323975, "lon": 13.7856190 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:lanes:backward": "Bad Ischl;Gmunden||Vöcklabruck",
+    "destination:ref:lanes:backward": "B145||B145",
+    "destination:ref:to:lanes:backward": "||A1",
+    "destination:symbol:lanes:backward": "||motorway",
+    "destination:to:lanes:backward": "||Wien;Linz;Salzburg",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 531736189,
+  "bounds": {
+    "minlat": 47.9321420,
+    "minlon": 13.7855274,
+    "maxlat": 47.9322084,
+    "maxlon": 13.7855539
+  },
+  "nodes": [
+    49487890,
+    5161266633
+  ],
+  "geometry": [
+    { "lat": 47.9321420, "lon": 13.7855274 },
+    { "lat": 47.9322084, "lon": 13.7855539 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "destination:lanes:backward": "Bad Ischl;Gmunden|Bad Ischl;Gmunden||Vöcklabruck",
+    "destination:ref:lanes:backward": "B145|B145||B145",
+    "destination:ref:to:lanes:backward": "|||A1",
+    "destination:symbol:lanes:backward": "|||motorway",
+    "destination:to:lanes:backward": "|||Wien;Linz;Salzburg",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "4",
+    "maxspeed": "70",
+    "ref": "B120",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|left|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 531736191,
+  "bounds": {
+    "minlat": 47.9319926,
+    "minlon": 13.7836441,
+    "maxlat": 47.9320943,
+    "maxlon": 13.7842785
+  },
+  "nodes": [
+    453045881,
+    5161266645
+  ],
+  "geometry": [
+    { "lat": 47.9319926, "lon": 13.7842785 },
+    { "lat": 47.9320943, "lon": 13.7836441 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "2",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left;through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 531736192,
+  "bounds": {
+    "minlat": 47.9319024,
+    "minlon": 13.7842785,
+    "maxlat": 47.9319926,
+    "maxlon": 13.7847094
+  },
+  "nodes": [
+    2139126655,
+    453045881
+  ],
+  "geometry": [
+    { "lat": 47.9319024, "lon": 13.7847094 },
+    { "lat": 47.9319926, "lon": 13.7842785 }
+  ],
+  "tags": {
+    "cycleway:left": "no",
+    "cycleway:right": "separate",
+    "destination:lanes:backward": "Kirchdorf;Scharnstein;Ohlsdorf|Bad Ischl;Gmunden|Bad Ischl;Gmunden",
+    "destination:ref:lanes:backward": "B120|B145|B145",
+    "highway": "primary",
+    "lanes": "5",
+    "lanes:backward": "3",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "70",
+    "ref": "B145",
+    "shoulder": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 757938618,
+  "bounds": {
+    "minlat": 47.9256113,
+    "minlon": 13.8172965,
+    "maxlat": 47.9256358,
+    "maxlon": 13.8175496
+  },
+  "nodes": [
+    206128013,
+    206128014
+  ],
+  "geometry": [
+    { "lat": 47.9256113, "lon": 13.8172965 },
+    { "lat": 47.9256358, "lon": 13.8175496 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 818884979,
+  "bounds": {
+    "minlat": 47.9260839,
+    "minlon": 13.8212817,
+    "maxlat": 47.9265742,
+    "maxlon": 13.8240127
+  },
+  "nodes": [
+    7647418392,
+    7325289158,
+    2397245957,
+    2397243709,
+    414980547,
+    13431142240
+  ],
+  "geometry": [
+    { "lat": 47.9260839, "lon": 13.8212817 },
+    { "lat": 47.9260953, "lon": 13.8213467 },
+    { "lat": 47.9263931, "lon": 13.8230257 },
+    { "lat": 47.9264075, "lon": 13.8231014 },
+    { "lat": 47.9265532, "lon": 13.8239091 },
+    { "lat": 47.9265742, "lon": 13.8240127 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "highway": "secondary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "name": "Scharnsteinerstraße",
+    "ref": "L1305",
+    "source:maxspeed": "AT:rural",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 895875681,
+  "bounds": {
+    "minlat": 47.9101314,
+    "minlon": 13.7852958,
+    "maxlat": 47.9103730,
+    "maxlon": 13.7854695
+  },
+  "nodes": [
+    221639749,
+    8078564965,
+    8327537927
+  ],
+  "geometry": [
+    { "lat": 47.9101314, "lon": 13.7852958 },
+    { "lat": 47.9102539, "lon": 13.7853822 },
+    { "lat": 47.9103730, "lon": 13.7854695 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 895875682,
+  "bounds": {
+    "minlat": 47.9110369,
+    "minlon": 13.7859307,
+    "maxlat": 47.9111805,
+    "maxlon": 13.7860238
+  },
+  "nodes": [
+    8327537928,
+    8078564964,
+    1759967783
+  ],
+  "geometry": [
+    { "lat": 47.9110369, "lon": 13.7859307 },
+    { "lat": 47.9111196, "lon": 13.7859831 },
+    { "lat": 47.9111805, "lon": 13.7860238 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 895875683,
+  "bounds": {
+    "minlat": 47.9103730,
+    "minlon": 13.7854695,
+    "maxlat": 47.9110369,
+    "maxlon": 13.7859307
+  },
+  "nodes": [
+    8327537928,
+    8327537931,
+    8327537932,
+    8327537933,
+    8327537934,
+    8327537927
+  ],
+  "geometry": [
+    { "lat": 47.9110369, "lon": 13.7859307 },
+    { "lat": 47.9109337, "lon": 13.7858220 },
+    { "lat": 47.9107999, "lon": 13.7857074 },
+    { "lat": 47.9106972, "lon": 13.7856483 },
+    { "lat": 47.9106773, "lon": 13.7856369 },
+    { "lat": 47.9103730, "lon": 13.7854695 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "Dr. Franz Thomas-Straße",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 943129702,
+  "bounds": {
+    "minlat": 47.9134308,
+    "minlon": 13.7772800,
+    "maxlat": 47.9137545,
+    "maxlon": 13.7775140
+  },
+  "nodes": [
+    60816516,
+    8732964060
+  ],
+  "geometry": [
+    { "lat": 47.9134308, "lon": 13.7775140 },
+    { "lat": 47.9137545, "lon": 13.7772800 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "lanes": "4",
+    "lanes:backward": "3",
+    "lanes:forward": "1",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:backward": "left|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 943129705,
+  "bounds": {
+    "minlat": 47.9129686,
+    "minlon": 13.7775140,
+    "maxlat": 47.9134308,
+    "maxlon": 13.7779029
+  },
+  "nodes": [
+    8732964068,
+    60816516
+  ],
+  "geometry": [
+    { "lat": 47.9129686, "lon": 13.7779029 },
+    { "lat": 47.9134308, "lon": 13.7775140 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "no",
+    "maxspeed": "80",
+    "ref": "B145",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|through"
+  }
+},
+{
+  "type": "way",
+  "id": 1229681588,
+  "bounds": {
+    "minlat": 47.9183426,
+    "minlon": 13.8064822,
+    "maxlat": 47.9184450,
+    "maxlon": 13.8066131
+  },
+  "nodes": [
+    332065606,
+    2396215996,
+    1988681890,
+    414976992
+  ],
+  "geometry": [
+    { "lat": 47.9183426, "lon": 13.8064822 },
+    { "lat": 47.9183783, "lon": 13.8065418 },
+    { "lat": 47.9184139, "lon": 13.8065815 },
+    { "lat": 47.9184450, "lon": 13.8066131 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "fixme": "Was ist das mit name und local_name? Meinem Verständnis nach heißt die Georgstraße.",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "no",
+    "shoulder": "both",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1318464685,
+  "bounds": {
+    "minlat": 47.9182835,
+    "minlon": 13.8063036,
+    "maxlat": 47.9183426,
+    "maxlon": 13.8064822
+  },
+  "nodes": [
+    2104733171,
+    2891002782,
+    2891002762,
+    332065606
+  ],
+  "geometry": [
+    { "lat": 47.9182835, "lon": 13.8063036 },
+    { "lat": 47.9183029, "lon": 13.8063831 },
+    { "lat": 47.9183216, "lon": 13.8064394 },
+    { "lat": 47.9183426, "lon": 13.8064822 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "fixme": "Was ist das mit name und local_name? Meinem Verständnis nach heißt die Georgstraße.",
+    "foot": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Georgstraße",
+    "oneway": "no",
+    "shoulder": "both",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1359915102,
+  "bounds": {
+    "minlat": 47.9143857,
+    "minlon": 13.7902548,
+    "maxlat": 47.9144215,
+    "maxlon": 13.7903508
+  },
+  "nodes": [
+    60785000,
+    3779580328
+  ],
+  "geometry": [
+    { "lat": 47.9143857, "lon": 13.7902548 },
+    { "lat": 47.9144215, "lon": 13.7903508 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bicycle": "yes",
+    "cycleway": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Esplanade",
+    "oneway": "no",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413269,
+  "bounds": {
+    "minlat": 47.9233097,
+    "minlon": 13.8080476,
+    "maxlat": 47.9233471,
+    "maxlon": 13.8081589
+  },
+  "nodes": [
+    2336753036,
+    2336753035,
+    7770645852,
+    30587804
+  ],
+  "geometry": [
+    { "lat": 47.9233097, "lon": 13.8080476 },
+    { "lat": 47.9233130, "lon": 13.8080906 },
+    { "lat": 47.9233260, "lon": 13.8081292 },
+    { "lat": 47.9233471, "lon": 13.8081589 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413270,
+  "bounds": {
+    "minlat": 47.9233516,
+    "minlon": 13.8079318,
+    "maxlat": 47.9234470,
+    "maxlon": 13.8079612
+  },
+  "nodes": [
+    2336753042,
+    2336753041,
+    2336753040,
+    2336753038
+  ],
+  "geometry": [
+    { "lat": 47.9234470, "lon": 13.8079612 },
+    { "lat": 47.9234174, "lon": 13.8079367 },
+    { "lat": 47.9233838, "lon": 13.8079318 },
+    { "lat": 47.9233516, "lon": 13.8079473 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413271,
+  "bounds": {
+    "minlat": 47.9233097,
+    "minlon": 13.8079473,
+    "maxlat": 47.9233516,
+    "maxlon": 13.8080476
+  },
+  "nodes": [
+    2336753038,
+    7770645849,
+    7770645851,
+    2336753036
+  ],
+  "geometry": [
+    { "lat": 47.9233516, "lon": 13.8079473 },
+    { "lat": 47.9233304, "lon": 13.8079731 },
+    { "lat": 47.9233159, "lon": 13.8080078 },
+    { "lat": 47.9233097, "lon": 13.8080476 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413272,
+  "bounds": {
+    "minlat": 47.9187367,
+    "minlon": 13.8067783,
+    "maxlat": 47.9188073,
+    "maxlon": 13.8068820
+  },
+  "nodes": [
+    2891002786,
+    3163598542,
+    414976990,
+    672361067
+  ],
+  "geometry": [
+    { "lat": 47.9187367, "lon": 13.8067783 },
+    { "lat": 47.9187521, "lon": 13.8068238 },
+    { "lat": 47.9187765, "lon": 13.8068596 },
+    { "lat": 47.9188073, "lon": 13.8068820 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413273,
+  "bounds": {
+    "minlat": 47.9188073,
+    "minlon": 13.8068820,
+    "maxlat": 47.9188551,
+    "maxlon": 13.8068882
+  },
+  "nodes": [
+    672361067,
+    3163598545,
+    2891019613
+  ],
+  "geometry": [
+    { "lat": 47.9188073, "lon": 13.8068820 },
+    { "lat": 47.9188310, "lon": 13.8068882 },
+    { "lat": 47.9188551, "lon": 13.8068863 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413274,
+  "bounds": {
+    "minlat": 47.9188551,
+    "minlon": 13.8067988,
+    "maxlat": 47.9189328,
+    "maxlon": 13.8068863
+  },
+  "nodes": [
+    2891019613,
+    2463675177,
+    2891019631,
+    1898862014,
+    30587795
+  ],
+  "geometry": [
+    { "lat": 47.9188551, "lon": 13.8068863 },
+    { "lat": 47.9188793, "lon": 13.8068757 },
+    { "lat": 47.9189011, "lon": 13.8068567 },
+    { "lat": 47.9189193, "lon": 13.8068306 },
+    { "lat": 47.9189328, "lon": 13.8067988 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413275,
+  "bounds": {
+    "minlat": 47.9189328,
+    "minlon": 13.8066966,
+    "maxlat": 47.9189424,
+    "maxlon": 13.8067988
+  },
+  "nodes": [
+    30587795,
+    3163598548,
+    190299596
+  ],
+  "geometry": [
+    { "lat": 47.9189328, "lon": 13.8067988 },
+    { "lat": 47.9189424, "lon": 13.8067487 },
+    { "lat": 47.9189406, "lon": 13.8066966 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413276,
+  "bounds": {
+    "minlat": 47.9188868,
+    "minlon": 13.8065915,
+    "maxlat": 47.9189406,
+    "maxlon": 13.8066966
+  },
+  "nodes": [
+    190299596,
+    2891002772,
+    2891019652,
+    1898862011
+  ],
+  "geometry": [
+    { "lat": 47.9189406, "lon": 13.8066966 },
+    { "lat": 47.9189298, "lon": 13.8066543 },
+    { "lat": 47.9189114, "lon": 13.8066182 },
+    { "lat": 47.9188868, "lon": 13.8065915 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1421413277,
+  "bounds": {
+    "minlat": 47.9187591,
+    "minlon": 13.8065733,
+    "maxlat": 47.9188868,
+    "maxlon": 13.8066252
+  },
+  "nodes": [
+    1898862011,
+    3163598546,
+    672361064,
+    414976987,
+    1898862009,
+    414976988
+  ],
+  "geometry": [
+    { "lat": 47.9188868, "lon": 13.8065915 },
+    { "lat": 47.9188642, "lon": 13.8065784 },
+    { "lat": 47.9188401, "lon": 13.8065733 },
+    { "lat": 47.9188159, "lon": 13.8065766 },
+    { "lat": 47.9187849, "lon": 13.8065941 },
+    { "lat": 47.9187591, "lon": 13.8066252 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "foot": "yes",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1514695251,
+  "bounds": {
+    "minlat": 47.9233471,
+    "minlon": 13.8081589,
+    "maxlat": 47.9234364,
+    "maxlon": 13.8081792
+  },
+  "nodes": [
+    30587804,
+    2336753043,
+    2336753045
+  ],
+  "geometry": [
+    { "lat": 47.9233471, "lon": 13.8081589 },
+    { "lat": 47.9233916, "lon": 13.8081792 },
+    { "lat": 47.9234364, "lon": 13.8081606 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lane_markings": "no",
+    "maxspeed": "50",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1514695252,
+  "bounds": {
+    "minlat": 47.9234364,
+    "minlon": 13.8081606,
+    "maxlat": 47.9236005,
+    "maxlon": 13.8088468
+  },
+  "nodes": [
+    13835894633,
+    13835894618,
+    2336753045
+  ],
+  "geometry": [
+    { "lat": 47.9236005, "lon": 13.8088468 },
+    { "lat": 47.9234671, "lon": 13.8082890 },
+    { "lat": 47.9234364, "lon": 13.8081606 }
+  ],
+  "tags": {
+    "alt_name": "Scharnsteiner Straße",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Scharnsteinerstraße",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1514695253,
+  "bounds": {
+    "minlat": 47.9236005,
+    "minlon": 13.8088468,
+    "maxlat": 47.9236054,
+    "maxlon": 13.8088633
+  },
+  "nodes": [
+    13835894633,
+    206127994
+  ],
+  "geometry": [
+    { "lat": 47.9236005, "lon": 13.8088468 },
+    { "lat": 47.9236054, "lon": 13.8088633 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "Scharnsteiner Straße",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

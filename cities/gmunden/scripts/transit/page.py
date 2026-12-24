@@ -143,6 +143,7 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
     low: the legend at the bottom left, above the scale bar and the credits (Salzburg's S-Bahn, user
     2026-12-21): the page grows to the left and down for it.
     Returns x, y, width, height in px."""
+    # km: px of a fifth of the scale bar (S.SCALE_KM)
     tree = shapely.STRtree(reach)
     x0, y0, x1, y1 = (f(v) for f, v in zip((min, min, max, max), np.array(shapely.bounds(reach)).T))
     x0, y0, x1, y1 = x0 - MARGIN, y0 - MARGIN, x1 + MARGIN, y1 + MARGIN + 50 * fs
@@ -220,7 +221,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     Returns the SVG (in legend units) and the panel's width and height."""
     out, sw = [], 190  # legend units: the width of a sample
     reach = [0]  # how far right each text goes
-    tight = bool(buses and s_rows)  # Salzburg's bus map (user, 2026-12-21): no wide gaps right of the texts, so that
+    local_only = not metro_rows and not s_rows  # only trams and buses (Gmunden, 2026-12-25)
+    tight = local_only or bool(buses and s_rows)  # Salzburg's bus map (user, 2026-12-21): no wide gaps right of the texts, so that
     # the legend fits beside the lines and the map gets larger; the names go under the S-Bahn's shorter column
     compact = not (trams or colored or buses)  # A3: narrow, to fit the corner over the Wienerwald
     col_w, gap_x, x_text = (470 if compact else 700), 60, 215
@@ -310,7 +312,9 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     def space(h):
         return (h, lambda x, y: None)
 
-    if not metro_rows:  # no U-Bahn: the S-Bahn's lines, each in its colour (Graz)
+    if local_only:
+        metro_rows = [("", S.TRAM_COLOR, S.TRAM_CASING, "")]  # for the samples below, which this map doesn't show
+    elif not metro_rows:  # no U-Bahn: the S-Bahn's lines, each in its colour (Graz)
         c0 = exit_[2]  # the samples in the colour of the line they name
         cs0 = darker(c0)
         n_d = int(L // DASH)
@@ -407,7 +411,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     kinds = []
     if trams and not colored:
         kinds.append((S.TRAM_COLOR, S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.LEGEND_TRAM_NUMBERS[0],
-                      [f"{S.TRAM_WORD} mit Haltestelle", "und Endstelle", f"~{trams} Linien, alle in {S.TRAM_COLOR_WORD}"]))
+                      [f"{S.TRAM_WORD} mit Haltestelle", "und Endstelle", f"~{trams} Linien, alle in {S.TRAM_COLOR_WORD}" if trams > 1 else f"~in {S.TRAM_COLOR_WORD}"]))
     if obus:
         kinds.append((S.OBUS_COLOR, S.OBUS_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.OBUS_LINES[0],
                       [f"{S.OBUS_WORD} mit Haltestelle", "und Endstelle", f"~{obus} Linien, alle in {S.OBUS_COLOR_WORD}" if obus > 1 else f"~in {S.OBUS_COLOR_WORD}"]))
@@ -457,6 +461,12 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             row = [(a_[0], a_[1], a_[2])] + ([(b_[0], b_[1], b_[2])] if b_ else [])
             local.append(bar(row, None, OWN_W, OWN_CASING_W, None, rows=2))
         local.append(space(15))
+    if local_only and exit_:
+        local.append(block(60, lambda h: (h / 2, stroke(f"M{L * 0.75:.1f} 0H{L:.1f}", exit_[2], S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W)
+                           + f'<text x="{L * 0.72:.1f}" y="6" font-size="{EXIT_SIZE}" text-anchor="end" stroke="#fff" '
+                           f'stroke-width="3" paint-order="stroke"><tspan font-weight="700" fill="{darker(exit_[2], 0.7)}">'
+                           f'{escape(exit_[0])}</tspan> nach {escape(exit_[1])}</text>'), ["Linie verlässt die Stadt"]))
+    n_kinds = len(local)  # local's part before the line numbers
     if hints:
         fill, nums = (BUS_COLOR, S.LEGEND_BUS_NUMBERS[1]) if buses else (S.TRAM_COLOR, S.LEGEND_TRAM_NUMBERS[1])
         casing, w, cw = (BUS_CASING, BUS_W, BUS_CASING_W) if buses else (S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W)
@@ -489,6 +499,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
 
     # Names
     names = [heading("Namen")]
+    x_names = x_text
     stations = "U-Bahn- und S-Bahn-Station" if sbahn else "U-Bahn-Station"
     rows_ = [(name(0, 0, up("Karlsplatz") if caps else "Karlspl.", 17), stations if caps else "Station")]
     if trams or colored or buses:
@@ -496,14 +507,20 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                   (name(0, 0, "Neuwaldegg", S.TRAM_END_SIZE, True), "Endstelle")]
     else:
         rows_ += [(name(0, 0, "Hütteldorf", 25, True), "Endstation der U-Bahn")]
-    rows_ += [(name(0, 0, "Brüßlg." if caps else "Westbf.", S.TRAM_NAME_SIZE if caps else 17), short)]
+    if local_only:  # this map's own stops
+        rows_ = [(name(0, 0, s, size, bold), label) for s, end, label in S.LEGEND_NAMES
+                 for size, bold in [(S.TRAM_END_SIZE if end else S.TRAM_NAME_SIZE, end)]]
+    else:
+        rows_ += [(name(0, 0, "Brüßlg." if caps else "Westbf.", S.TRAM_NAME_SIZE if caps else 17), short)]
     for svg_, label in rows_:
         label = label.split("\n")
         names.append((42 + (len(label) - 1) * body * 1.25, lambda x, y, svg_=svg_, label=label: (
-            sample(x, y + 32, svg_), [text(x + x_text, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
+            sample(x, y + 32, svg_), [text(x + x_names, y + 32 + j * body * 1.25, s) for j, s in enumerate(label)])))
 
     if s_rows:  # no U-Bahn (Graz): with trams, those in a second column
         columns = [only_s + [space(20)] + only_names, local] if tight else [only_s, local + only_names] if local else [only_s + [space(25)] + only_names]
+    elif local_only:
+        columns = [local[:n_kinds] + names, [heading("Liniennummern")] + local[n_kinds:]]
     elif local:
         columns = [metro + s_bars + rail, local + names]
     else:  # A3: narrow, so that it keeps clear of "S40 nach St. Pölten"

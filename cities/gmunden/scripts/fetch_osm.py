@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-    python3 -I scripts/fetch_osm.py $PWD/assets/osm/innsbruck-<YYYY-MM-DD> --curl [layer ...]   # the way to start
-    python3 -I scripts/fetch_osm.py assets/osm/innsbruck-<YYYY-MM-DD> [layer ...]
-    python3 -I scripts/fetch_osm.py assets/osm/innsbruck-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
+    python3 -I scripts/fetch_osm.py $PWD/assets/osm/gmunden-<YYYY-MM-DD> --curl [layer ...]   # the way to start
+    python3 -I scripts/fetch_osm.py assets/osm/gmunden-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py assets/osm/gmunden-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
     python3 -I scripts/fetch_osm.py --overview   # first: the curl command for the list of lines
 
 Give the folder as a full path with --curl, so that the commands work from any folder (Linz,
@@ -35,36 +35,32 @@ MAX_DAYS = 2  # older data isn't kept
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# The map is Innsbruck and Rum; Völs, Aldrans, Lans, Sistrans, Natters and Mutters are background only (user, 2026-12-24/25). Every line drawn runs
-# in Innsbruck, so the lines are looked for there (AREA), the background in all eight (BG_AREA). The lines confirmed by the user
-# from OSM's list (--overview): S3, S4, S6; trams 1, 2, 3, 5, 6 and STB; the IVB buses named by a letter, and 2A.
-RELATION, NETWORK = 4835169, "Verkehrsverbund Tirol"
+# The map is Gmunden alone, without neighbouring towns (user, 2026-12-25). The lines confirmed by the user from OSM's
+# list (--overview): tram 161 and Citybus 511, 512 and 513. Left out: 516 (school days), the Salzkammergut-Shuttles,
+# the regional buses and the railway R170.
+RELATION = 60687
 AREA = f"area({3600000000 + RELATION})->.a;"
-TOWNS = 'rel[boundary=administrative][admin_level=8][name~"^(Rum|Völs|Aldrans|Lans|Sistrans|Natters|Mutters)$"](47.15,11.2,47.35,11.6)'
-BG_AREA = f"(rel({RELATION});{TOWNS};);map_to_area->.a;"
-# Tags only: Innsbruck's boundary and every line that runs in the city, for the user to choose from.
-OVERVIEW = ('rel[boundary=administrative][name="Innsbruck"](47.2,11.3,47.35,11.5)->.c;.c out tags;.c map_to_area->.a;'
-            'rel(area.a)[type=route][route~"^(train|light_rail|tram|trolleybus|bus)$"];out tags;')
+# OSM has the tram twice: as a tram to Engelhof and as a Lokalbahn (route=train) all the way to Vorchdorf.
+TRAMS = "rel(id:367053,8636191,378902,2396713)"
+# Tags only: every line that runs in the town, for the user to choose from.
+OVERVIEW = ('rel[boundary=administrative][admin_level=8][name="Gmunden"](47.8,13.6,48.0,14.0)->.c;.c out tags;.c map_to_area->.a;'
+            'rel(area.a)[type=route][route~"^(train|light_rail|tram|bus)$"];out tags;')
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 LAYERS = {
-    "sbahn": AREA + f'rel(area.a)[route=train][network="{NETWORK}"][ref~"^S[0-9]"]' + WITH_WAYS,  # also outside the city
-    "boundary": f"(rel({RELATION});{TOWNS};);out geom;",
-    "districts": AREA + 'rel(area.a)[boundary=administrative][admin_level~"^(9|10)$"];out geom;',
-    # Every tram track, the Stubaitalbahn's too, including the turning loops
-    "tram_tracks": BG_AREA + 'way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];out geom;',
-    "tram_routes": AREA + 'rel(area.a)[route=tram][ref]' + WITH_WAYS,
+    "boundary": f"rel({RELATION});out geom;",
+    "tram_routes": TRAMS + WITH_WAYS,  # also outside the town
+    # Every tram track in the town, including turning loops and sidings, and the line's own tracks beyond it
+    "tram_tracks": AREA + TRAMS + '->.r;(way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];'
+                   'way(r.r)[railway~"^(tram|light_rail|narrow_gauge|rail)$"];);out geom;',
     # Main-line tracks (no sidings) and stations
-    "rail": BG_AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
+    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
                    'node(area.a)[railway~"^(station|halt)$"];);out geom;',
-    "water": BG_AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
-    "green": BG_AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
+    "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
+    "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
-    "roads": BG_AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    "bus_routes": AREA + f'rel(area.a)[route=bus][network="{NETWORK}"][ref~"^(2A|[ACDFJKMRTW])$"]' + WITH_WAYS,
-    # The Hungerburgbahn (user, 2026-12-24): its track and the stations beside it
-    "funicular": AREA + 'way(area.a)[railway=funicular]->.w;(.w;node(around.w:60)[name][railway];'
-                        'node(around.w:60)[name][public_transport];rel(area.a)[route=funicular];);out geom;',
+    "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
+    "bus_routes": AREA + 'rel(area.a)[route=bus][ref~"^51[123]$"]' + WITH_WAYS,
 }
 
 

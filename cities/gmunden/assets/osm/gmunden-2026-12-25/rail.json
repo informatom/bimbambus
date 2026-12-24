@@ -1,0 +1,581 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-24T23:27:36Z",
+    "timestamp_areas_base": "2026-12-24T17:57:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 264120473,
+  "lat": 47.9174271,
+  "lon": 13.8184212,
+  "tags": {
+    "name": "Lembergweg",
+    "public_transport": "stop_position",
+    "railway": "halt",
+    "train": "yes",
+    "tram": "yes",
+    "uic_name": "Gmunden Lembergweg",
+    "uic_ref": "8175848"
+  }
+},
+{
+  "type": "node",
+  "id": 3721052954,
+  "lat": 47.9257932,
+  "lon": 13.7836209,
+  "tags": {
+    "name": "Gmunden",
+    "operator": "ÖBB-Infrastruktur AG",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position:exact": "95.36",
+    "railway:ref": "Gz",
+    "toilets:wheelchair": "yes",
+    "uic_name": "Gmunden Bahnhof",
+    "uic_ref": "8100151",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5143729622,
+  "lat": 47.9154069,
+  "lon": 13.8110903,
+  "tags": {
+    "name": "Schloss Weyer",
+    "public_transport": "stop_position",
+    "railway": "halt",
+    "train": "yes",
+    "tram": "yes",
+    "uic_name": "Gmunden Schloss Weyer",
+    "uic_ref": "8151847"
+  }
+},
+{
+  "type": "node",
+  "id": 9204530332,
+  "lat": 47.9233578,
+  "lon": 13.8192287,
+  "tags": {
+    "name": "Gmunden Engelhof",
+    "public_transport": "station",
+    "railway": "station",
+    "uic_name": "Engelhof Lokalbahn",
+    "uic_ref": "8100753",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11380300839,
+  "lat": 47.9164085,
+  "lon": 13.8055097,
+  "tags": {
+    "name": "Gmunden Seebahnhof",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "tram": "yes",
+    "uic_name": "Gmunden Seebahnhof",
+    "uic_ref": "8151894",
+    "wheelchair": "yes",
+    "wikidata": "Q124324883"
+  }
+},
+{
+  "type": "way",
+  "id": 12670183,
+  "bounds": {
+    "minlat": 47.9277053,
+    "minlon": 13.7859090,
+    "maxlat": 47.9299221,
+    "maxlon": 13.7863324
+  },
+  "nodes": [
+    6256350949,
+    1880943688,
+    11387665230,
+    76479677,
+    11387665231,
+    11387665232,
+    522210401,
+    6256350943,
+    6256350942,
+    6256350941,
+    369926605,
+    11387665235,
+    1880943661,
+    11387665236,
+    76479674,
+    1880943657,
+    369926604,
+    1880943653,
+    76479672,
+    123898816
+  ],
+  "geometry": [
+    { "lat": 47.9277053, "lon": 13.7859090 },
+    { "lat": 47.9278097, "lon": 13.7859869 },
+    { "lat": 47.9279294, "lon": 13.7860615 },
+    { "lat": 47.9280548, "lon": 13.7861315 },
+    { "lat": 47.9281767, "lon": 13.7861876 },
+    { "lat": 47.9282643, "lon": 13.7862204 },
+    { "lat": 47.9283577, "lon": 13.7862516 },
+    { "lat": 47.9284313, "lon": 13.7862742 },
+    { "lat": 47.9284983, "lon": 13.7862902 },
+    { "lat": 47.9285835, "lon": 13.7863067 },
+    { "lat": 47.9286772, "lon": 13.7863194 },
+    { "lat": 47.9288052, "lon": 13.7863302 },
+    { "lat": 47.9289196, "lon": 13.7863324 },
+    { "lat": 47.9290680, "lon": 13.7863225 },
+    { "lat": 47.9291875, "lon": 13.7863035 },
+    { "lat": 47.9293248, "lon": 13.7862736 },
+    { "lat": 47.9294949, "lon": 13.7862198 },
+    { "lat": 47.9296362, "lon": 13.7861662 },
+    { "lat": 47.9297952, "lon": 13.7860885 },
+    { "lat": 47.9299221, "lon": 13.7860141 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 13480585,
+  "bounds": {
+    "minlat": 47.9300224,
+    "minlon": 13.7858720,
+    "maxlat": 47.9301269,
+    "maxlon": 13.7859483
+  },
+  "nodes": [
+    11387665238,
+    369926607
+  ],
+  "geometry": [
+    { "lat": 47.9300224, "lon": 13.7859483 },
+    { "lat": 47.9301269, "lon": 13.7858720 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 668118558,
+  "bounds": {
+    "minlat": 47.9260731,
+    "minlon": 13.7838865,
+    "maxlat": 47.9268110,
+    "maxlon": 13.7849137
+  },
+  "nodes": [
+    1880943770,
+    6256350959,
+    6256350958,
+    6256350960,
+    6256350961,
+    6256350962,
+    11387665223,
+    3887977699
+  ],
+  "geometry": [
+    { "lat": 47.9260731, "lon": 13.7838865 },
+    { "lat": 47.9261530, "lon": 13.7839969 },
+    { "lat": 47.9262665, "lon": 13.7841500 },
+    { "lat": 47.9263844, "lon": 13.7843127 },
+    { "lat": 47.9264831, "lon": 13.7844540 },
+    { "lat": 47.9265714, "lon": 13.7845804 },
+    { "lat": 47.9266505, "lon": 13.7846924 },
+    { "lat": 47.9268110, "lon": 13.7849137 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "source": "geoimage.at",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 886986310,
+  "bounds": {
+    "minlat": 47.9268110,
+    "minlon": 13.7849137,
+    "maxlat": 47.9271922,
+    "maxlon": 13.7854085
+  },
+  "nodes": [
+    3887977699,
+    6256350929,
+    11205888026,
+    3887977700
+  ],
+  "geometry": [
+    { "lat": 47.9268110, "lon": 13.7849137 },
+    { "lat": 47.9269293, "lon": 13.7850695 },
+    { "lat": 47.9270499, "lon": 13.7852298 },
+    { "lat": 47.9271922, "lon": 13.7854085 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "source": "geoimage.at",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1104384391,
+  "bounds": {
+    "minlat": 47.9233633,
+    "minlon": 13.7803846,
+    "maxlat": 47.9238272,
+    "maxlon": 13.7809852
+  },
+  "nodes": [
+    3887977722,
+    11387665210,
+    3887977723
+  ],
+  "geometry": [
+    { "lat": 47.9233633, "lon": 13.7803846 },
+    { "lat": 47.9236507, "lon": 13.7807581 },
+    { "lat": 47.9238272, "lon": 13.7809852 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "source": "geoimage.at",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1104384394,
+  "bounds": {
+    "minlat": 47.9238272,
+    "minlon": 13.7809852,
+    "maxlat": 47.9260731,
+    "maxlon": 13.7838865
+  },
+  "nodes": [
+    3887977723,
+    6256350970,
+    1880943960,
+    1880944378,
+    1880943770
+  ],
+  "geometry": [
+    { "lat": 47.9238272, "lon": 13.7809852 },
+    { "lat": 47.9243105, "lon": 13.7816096 },
+    { "lat": 47.9247036, "lon": 13.7821227 },
+    { "lat": 47.9258251, "lon": 13.7835710 },
+    { "lat": 47.9260731, "lon": 13.7838865 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_ref": "301",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "source": "geoimage.at",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1104384398,
+  "bounds": {
+    "minlat": 47.9271922,
+    "minlon": 13.7854085,
+    "maxlat": 47.9272339,
+    "maxlon": 13.7854574
+  },
+  "nodes": [
+    3887977700,
+    10106108073
+  ],
+  "geometry": [
+    { "lat": 47.9271922, "lon": 13.7854085 },
+    { "lat": 47.9272339, "lon": 13.7854574 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1104384399,
+  "bounds": {
+    "minlat": 47.9272339,
+    "minlon": 13.7854574,
+    "maxlat": 47.9277053,
+    "maxlon": 13.7859090
+  },
+  "nodes": [
+    10106108073,
+    1346034975,
+    6256350926,
+    6256350925,
+    369926606,
+    6256350949
+  ],
+  "geometry": [
+    { "lat": 47.9272339, "lon": 13.7854574 },
+    { "lat": 47.9272695, "lon": 13.7854972 },
+    { "lat": 47.9273565, "lon": 13.7855927 },
+    { "lat": 47.9274460, "lon": 13.7856838 },
+    { "lat": 47.9275754, "lon": 13.7858036 },
+    { "lat": 47.9277053, "lon": 13.7859090 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_ref": "401",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1104384400,
+  "bounds": {
+    "minlat": 47.9302585,
+    "minlon": 13.7854567,
+    "maxlat": 47.9305783,
+    "maxlon": 13.7857687
+  },
+  "nodes": [
+    76479669,
+    11387665237,
+    5046837847,
+    1883560924
+  ],
+  "geometry": [
+    { "lat": 47.9302585, "lon": 13.7857687 },
+    { "lat": 47.9303409, "lon": 13.7856971 },
+    { "lat": 47.9304827, "lon": 13.7855566 },
+    { "lat": 47.9305783, "lon": 13.7854567 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1228014075,
+  "bounds": {
+    "minlat": 47.9301269,
+    "minlon": 13.7857687,
+    "maxlat": 47.9302585,
+    "maxlon": 13.7858720
+  },
+  "nodes": [
+    369926607,
+    76479669
+  ],
+  "geometry": [
+    { "lat": 47.9301269, "lon": 13.7858720 },
+    { "lat": 47.9302585, "lon": 13.7857687 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+},
+{
+  "type": "way",
+  "id": 1228014076,
+  "bounds": {
+    "minlat": 47.9299221,
+    "minlon": 13.7859483,
+    "maxlat": 47.9300224,
+    "maxlon": 13.7860141
+  },
+  "nodes": [
+    123898816,
+    11387665238
+  ],
+  "geometry": [
+    { "lat": 47.9299221, "lon": 13.7860141 },
+    { "lat": 47.9300224, "lon": 13.7859483 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "16.7",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "70",
+    "name": "Salzkammergutbahn",
+    "operator": "ÖBB-Infrastruktur AG",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:pzb": "yes",
+    "railway:radio": "analogue",
+    "railway:track_class": "D4",
+    "railway:track_type": "main",
+    "railway:traffic_mode": "mixed",
+    "ref": "206 01",
+    "structure_gauge": "GC",
+    "usage": "main",
+    "voltage": "15000"
+  }
+}
+
+  ]
+}
