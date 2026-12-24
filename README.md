@@ -55,6 +55,27 @@ The names say what's on each map, then the city and the paper size. Each map's l
 
 Python 3.12 with shapely 2, pyproj, numpy, scipy, Pillow and requests. Inkscape is only needed for the PDFs.
 
+### Setting up a computer
+
+All commands from the repository's folder. The Python packages go into `.venv/`, which isn't in git: it only works on the computer it was made on, so make it again on each one.
+
+**NixOS, or Linux with Nix:** [`shell.nix`](shell.nix) brings Python 3.12, Inkscape and the font Ubuntu Sans.
+
+```sh
+nix-shell
+python3 -m venv .venv                                     # only the first time
+source .venv/bin/activate
+pip install --only-binary :all: -r requirements.txt       # only the first time, and when requirements.txt changes
+```
+
+With [direnv](https://direnv.net), run `direnv allow` once instead of the first three commands ([`.envrc`](.envrc)), then the `pip install`. After that, the environment is there whenever you enter the folder.
+
+**Other Linux, such as Linux Mint:** install Python 3.12 (with its `venv` module), and for the PDFs Inkscape and the font (it's in each city's `assets/fonts/`). Then run the same commands without `nix-shell`.
+
+**Then make the line files** in each city's `work/`, which isn't in git either: the `extract_…` commands below, for Linz those in [`cities/linz/CLAUDE.md`](cities/linz/CLAUDE.md). Vienna's need the timetable data; to get the same maps as before, copy `cities/wien/assets/gtfs/` or `cities/wien/work/lines/` from a computer that has them, as a new download has newer data.
+
+Other versions of the Python packages can give slightly different maps, and the tests that compare fingerprints then fail. `requirements.txt` has the versions installed on NixOS on 2026-12-24; with them, the quick maps of Graz, Salzburg and Linz differ from the saved fingerprints, which were made on Linux Mint.
+
 **Data that isn't in this repository** can be downloaded again; a new download makes maps of a new date. The OSM extracts the maps were made from are in each city's `assets/osm/`; `scripts/fetch_osm.py` downloads newer ones from the public Overpass API.
 
 ### Vienna (`cd cities/wien`)

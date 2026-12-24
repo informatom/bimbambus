@@ -8,3 +8,7 @@
 work/
 
 __pycache__/
+
+# Development environment (shell.nix, .envrc)
+.venv/
+.direnv/
