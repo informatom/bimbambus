@@ -1,44 +1,27 @@
-# Gmunden: a transit map in the style of the Stuttgart map
+# St. Pölten: a transit map in the style of the Stuttgart map
 
-This folder is **Gmunden's own copy** of the code, data and map: started on 2026-12-25 (user: "the last tram city of austria missing before") as a copy of `../innsbruck` at commit `134e11d`: all lines from OSM, the newest tools, and a tram that runs on past the city limits. Nothing in it is shared with the other cities. The rules for every city and the working rules are in [../../CLAUDE.md](../../CLAUDE.md); open items for Gmunden are in [backlog.md](backlog.md). **Run everything from this folder.**
+This folder is **St. Pölten's own copy** of the code, data and map: started on 2026-12-25 (user: "personal bias", they grew up there) as a copy of `../gmunden` at commit `ad06c68`, with `extract_sbahn.py` from `../innsbruck`: all lines from OSM, one map, the railway as a black line. Nothing in it is shared with the other cities. The rules for every city and the working rules are in [../../CLAUDE.md](../../CLAUDE.md); open items for St. Pölten are in [backlog.md](backlog.md). **Run everything from this folder.**
 
-**Inherited:** how lines, stations, labels, line numbers, loops, page and legend are drawn is described in [../wien/CLAUDE.md](../wien/CLAUDE.md), and what later copies changed in [../graz/CLAUDE.md](../graz/CLAUDE.md), [../salzburg/CLAUDE.md](../salzburg/CLAUDE.md), [../linz/CLAUDE.md](../linz/CLAUDE.md) and [../innsbruck/CLAUDE.md](../innsbruck/CLAUDE.md), each as of its copy. What's written here wins for this folder. Taken out at the start: Innsbruck's map types, page sizes, lines, colours, second routes, stop names, background towns, the S-Bahn's extraction and the Hungerburgbahn. Still here but unused: the code for the U-Bahn, the S-Bahn, the Badner Bahn, trolleybuses and own tracks, `extract_line.py` (GTFS) and some tools.
+**Inherited:** how lines, stations, labels, line numbers, loops, page and legend are drawn is described in [../wien/CLAUDE.md](../wien/CLAUDE.md), and what later copies changed in [../graz/CLAUDE.md](../graz/CLAUDE.md), [../salzburg/CLAUDE.md](../salzburg/CLAUDE.md), [../linz/CLAUDE.md](../linz/CLAUDE.md), [../innsbruck/CLAUDE.md](../innsbruck/CLAUDE.md) and [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md), each as of its copy. What's written here wins for this folder. Taken out at the start: Gmunden's map, page size, lines, colours and stop names, and Innsbruck's S-Bahn choices. Still here but unused: the code for the U-Bahn, trams, the Badner Bahn, trolleybuses and own tracks, `extract_line.py` (GTFS) and some tools.
 
-**Status (2026-12-25):** **the map is done and approved by the user**: `tram-bus-gmunden-a3` (A3 landscape). All eight OSM layers are from 2026-12-25.
+**Status (2026-12-25):** cleared, and the download script is ready; no data and no map yet.
 
 ## Decisions (user, 2026-12-25)
 
-- **One map: the tram and the buses.** There's no S-Bahn, and Gmunden is a lot smaller than the other cities. It's on **A3 landscape**, the tram in red, the buses in blue.
-- **The lines**, from OSM's list (`work/overview.json`): tram 161 (Stern & Hafferl) and Citybus 511, 512 and 513. Left out: 516 (school days only), the Salzkammergut-Shuttles (10, 20, 21, 90, 95), the regional buses (505, 507, 517, 520, 521, 522, 524, 531, 533, 535) and the railway R170 (only its track is drawn).
-- **The tram runs on past the town limits** as far as the sheet has room, and ends in "nach Vorchdorf", like Innsbruck's Stubaitalbahn (`TRAM_EXIT`, `Spec.beyond`). OSM has it twice: as a tram to Engelhof and as a Lokalbahn to Vorchdorf; the Lokalbahn's relations are used (`MAIN` in `extract_osm_routes.py`).
-- **Gmunden alone, no neighbouring towns** in the background. Only the 513 leaves the town, for 280 m in Altmünster (Pensionatstraße, Sportzentrum); it's just drawn there. The 513's summer variant (Toscanapark Strandbad) is left out.
-- **The 511's long way back** is right, and its end stop is Sonnenpark.
-- **Stops with several names in OSM** (`STOP_ALIAS`): Keramik (also Gmundner Keramik, Keramik/Kraftwerkgasse) and Salzkammergut Einkaufspark (also Kleinreith Gewerbepark).
-
-## The map (`tram-bus-gmunden-a3`, approved by the user on 2026-12-25)
-
-- **Cropped to the lines**, the sheet's spare width on the right (`Spec.page_right`), as far as the town's western end stays on it, so that the tram has room: it runs to just inside the right edge, past Baumgarten-Waldbach. `Spec.beyond` gives the side and the place where it's cut; another page or crop needs its own place.
-- **The legend at the top right** (user; `Spec.legend_right`), at 65 %, where it covers none of the town. It's the first without an S-Bahn (`local_only` in `page.py`): trams and buses, the names (`LEGEND_NAMES`) and the line numbers.
-- **No turning loops** (user: the 161 doesn't have one; `NO_LOOPS`), so the credits don't name them.
-- **Line numbers where lines share an end stop but leave it different ways** (user: at Cumberlandpark and Krankenhaus it was unclear which line goes where; `HINT_SAME_END`).
-- **The railway as a black line** (user; `RAIL_COLOR`), only as far as the town's data goes. Names keep clear of it. The legend doesn't explain it.
-- **The scale bar is 1 km long** (`SCALE_KM`); 5 km, as on the other maps, would be wider than the sheet.
-
-```sh
-python3 -I scripts/extract_osm_routes.py assets/osm/gmunden-2026-12-25 work/lines tram
-python3 -I scripts/extract_osm_routes.py assets/osm/gmunden-2026-12-25 work/lines/bus bus
-python3 -I scripts/build_map.py tram-bus-gmunden-a3 assets/osm/gmunden-2026-12-25   # output/tram-bus-gmunden-a3.svg, 7 s
-inkscape output/tram-bus-gmunden-a3.svg --export-type=pdf --export-text-to-path --export-filename=output/tram-bus-gmunden-a3.pdf
-```
+- **One map: S-Bahn, regional trains to the south and the city buses (LUP).** The S-Bahn doesn't deserve a map of its own. **Portrait**; the paper size is open.
+- **The lines**, from OSM's list (`work/overview.json`): the only S-Bahn line, S40; to the south, both railways: the Traisental line (R54, R55) and the Mariazellerbahn (R56); LUP 1 to 13. Left out: the other trains (REX50, REX51, CJX5, R52, R44, long-distance), and the regional, night and long-distance buses.
+- **The trains to the south are black**, with their stops within the city limits. The other railway tracks are thin black lines, as in Gmunden.
+- **Every branch of a LUP line is drawn** (such as 4 to Unterradlberg and to Pottenbrunn), not the short trips that only cover part of a line.
+- **The LUP lines in their own colours, with stripes where they share a street** (to try; not blue for shared streets, as LUP 4 and 8 are blue).
 
 ## What's different here
 
-- **Projection:** EPSG:31255 (Austria central); Innsbruck has 31254, the others 31256.
+- **Projection:** EPSG:31256 (Austria east), like Vienna, Graz, Salzburg and Linz.
 
 ## Data
 
-All from OSM. **The user downloads.** `python3 -I scripts/fetch_osm.py $PWD/assets/osm/gmunden-2026-12-25 --sh [layer ...]` writes `work/fetch.sh`, which the user runs: up to five rounds over two servers, keeping only usable files.
+All from OSM. **The user downloads.** `python3 -I scripts/fetch_osm.py $PWD/assets/osm/st-poelten-2026-12-25 --sh [layer ...]` writes `work/fetch.sh`, which the user runs: up to five rounds over two servers, keeping only usable files. The layer `sbahn` has the regional trains too.
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .`: the helpers on made-up inputs. All 78 pass (2026-12-25). No quick maps and no fingerprints yet (`QUICK` in `tests/steps.py`).
+`python3 -I -m unittest discover -s tests -t .`: the helpers on made-up inputs. No quick maps and no fingerprints yet (`QUICK` in `tests/steps.py`).

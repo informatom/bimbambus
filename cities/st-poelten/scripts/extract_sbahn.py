@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the S-Bahn lines from OSM's route relations.
+"""Extract the S-Bahn and the regional trains to the south from OSM's route relations.
 
 Usage (from the project folder): python3 -I scripts/extract_sbahn.py assets/osm/<YYYY-MM-DD> [OUT]
 
@@ -22,33 +22,31 @@ from pathlib import Path
 
 from pyproj import Transformer
 
-TO_M = Transformer.from_crs(4326, 31254, always_xy=True)
+TO_M = Transformer.from_crs(4326, 31256, always_xy=True)
 STATION_NEAR = 60    # m, stations this close to a filled-in piece are its stops
 MAX_FILL = 8000      # m, longer gaps are a mistake in the data, not a closure
 MAX_BACK = 1000      # m, how far back along the route to look for a way on
 MAX_TURN = 45        # degrees, sharper turns between two pieces of track aren't possible
 # Only the part of each route in this box (south, west, north, east) counts: the city and about 5 km
 # around it (Linz, 2026-12-22: a relation had its ways out of order 15 km outside, with gaps of up to 5 km); the map only shows the S-Bahn inside the city and says where it goes.
-# North only to 47.355: beyond it, the S6 to Garmisch came back into the box near Scharnitz, which looked like a gap.
-NEAR = (47.16, 11.23, 47.355, 11.54)
+NEAR = (48.08, 15.47, 48.31, 15.80)
 
 
-# Lines with more than two relations: the two to use (user, 2026-12-24: the farther, better-known ends).
-MAIN = {"S3": (3654766, 3654767),  # Innsbruck - Brenner, not only to Steinach
-        "S6": (4615671, 3655363)}  # Innsbruck - Garmisch, not only to Scharnitz
+# Lines with more than two relations: the two to use (as the user decides).
+MAIN = {}
 
 
 # Ends named as people know them, where OSM names another place (as the user decides).
-END_NAMES = {"Brennero/Brenner": "Brenner"}  # user, 2026-12-24
+END_NAMES = {}
 
-# Stations where a line stops although its relation doesn't say so (user, 2026-12-24). Not Unterberg-Stefansbrücke (S3).
-EXTRA_STOPS = {"S4": ("Innsbruck Messe",)}
+# Stations where a line stops although its relation doesn't say so (as the user decides).
+EXTRA_STOPS = {}
 
 
 def clean(name):
     """A stop called "... (S-Bahn)" in OSM is the station of that name: one station on the map (Salzburg's Lokalbahn)."""
     name = name.removesuffix(" (S-Bahn)")
-    return name.removesuffix("bf") + "bahnhof" if name.endswith("Westbf") else name  # OSM's "Innsbruck Westbf"
+    return name.removesuffix("bf") + "bahnhof" if name.endswith("Westbf") else name
 
 
 def level(tags):

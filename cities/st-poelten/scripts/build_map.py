@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draw Gmunden's tram and buses on an OSM background clipped to the town limits.
+"""Draw St. Pölten's S-Bahn, regional trains and city buses (LUP) on an OSM background clipped to the city limits.
 
 From the city folder, one of the names in MAPS:
-  python3 -I scripts/build_map.py MAP assets/osm/gmunden-<YYYY-MM-DD>
+  python3 -I scripts/build_map.py MAP assets/osm/st-poelten-<YYYY-MM-DD>
 
-The code is a copy of Innsbruck's (from Linz's, Salzburg's, Graz's and Vienna's), so it can still draw a U-Bahn, an
-S-Bahn, the Badner Bahn, trolleybuses, a funicular and lines on their own tracks, which Gmunden doesn't have.
+The code is a copy of Gmunden's (from Innsbruck's, Linz's, Salzburg's, Graz's and Vienna's), so it can still draw a U-Bahn,
+trams, the Badner Bahn, trolleybuses, a funicular and lines on their own tracks, which St. Pölten doesn't have.
 
 This file has the map types (MAPS), the arguments and main(), which runs the steps in
 transit/steps/ (setup, draw_metro, draw_rapid, ..., finish) in drawing order. Their
@@ -33,8 +33,8 @@ from transit.settings import *  # noqa: E402,F403
 @dataclass
 class Spec:
     """What a map shows, on which page, and where it goes."""
-    city: str = "gmunden"             # a city in CITIES (settings.py)
-    metro: tuple = ()        # U-Bahn lines, in drawing order (Gmunden has none)
+    city: str = "st-poelten"          # a city in CITIES (settings.py)
+    metro: tuple = ()        # U-Bahn lines, in drawing order (St. Pölten has none)
     mode: str = "parallel"   # how U-Bahn lines that run together are drawn
     trams: tuple = ()        # tram lines, and BB for the Badner Bahn drawn with them
     rapid: bool = False      # schnell: S-Bahn and Badner Bahn, no trams; the Badner Bahn is drawn like a tram, but wider
@@ -65,12 +65,7 @@ class Spec:
     out: str = None         # None for a test map in work/
 
 
-MAPS = {
-    # One map, the tram in red and the Citybus lines, on A3 landscape (user, 2026-12-25).
-    "tram-bus-gmunden-a3": Spec(trams=("161",), buses=("all",), poster="A3-quer", hints=True, full_legend=True, crop=True,
-                                legend_scale=0.65, page_right=True, legend_right=True,
-                                beyond=(("161", ("east", 13.8376, 47.9273)),),  # just inside the right edge
-                                out="output/tram-bus-gmunden-a3.svg"),
+MAPS = {  # one map with everything (user, 2026-12-25); its paper is chosen once the data is there
 }
 
 

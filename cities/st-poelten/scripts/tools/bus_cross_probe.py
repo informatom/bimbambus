@@ -86,7 +86,7 @@ for k, c in sorted(found.items(), key=lambda kv: (kv[1]["stop"], kv[0])):
     q = c["q"]
     rail = sorted({describe(t) for _, t in near(rail_tree, rails, q, 20)})
     road = sorted({f"{t.get('highway')}:{describe(t)}" for g, t in near(road_tree, roads, q, 15)})
-    lon, lat = Transformer.from_crs(31255, 4326, always_xy=True).transform(q.x, q.y)
+    lon, lat = Transformer.from_crs(31256, 4326, always_xy=True).transform(q.x, q.y)
     print(f"{c['top'] or '??':<4}{c['why']:<38}{c['stop'][5:] if c['stop'].startswith('Wien ') else c['stop']:<22} {c['s']:<4} level {c['level']:>2}  "
           f"buses {','.join(sorted(c['buses'], key=bus_order)):<16} rail {rail}  road {road}  "
           f"({lat:.5f},{lon:.5f})")

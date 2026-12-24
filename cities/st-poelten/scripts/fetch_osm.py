@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-    python3 -I scripts/fetch_osm.py $PWD/assets/osm/gmunden-<YYYY-MM-DD> --curl [layer ...]   # the way to start
-    python3 -I scripts/fetch_osm.py assets/osm/gmunden-<YYYY-MM-DD> [layer ...]
-    python3 -I scripts/fetch_osm.py assets/osm/gmunden-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
+    python3 -I scripts/fetch_osm.py $PWD/assets/osm/st-poelten-<YYYY-MM-DD> --curl [layer ...]   # the way to start
+    python3 -I scripts/fetch_osm.py assets/osm/st-poelten-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py assets/osm/st-poelten-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
     python3 -I scripts/fetch_osm.py --overview   # first: the curl command for the list of lines
 
 Give the folder as a full path with --curl, so that the commands work from any folder (Linz,
@@ -35,32 +35,28 @@ MAX_DAYS = 2  # older data isn't kept
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 25
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# The map is Gmunden alone, without neighbouring towns (user, 2026-12-25). The lines confirmed by the user from OSM's
-# list (--overview): tram 161 and Citybus 511, 512 and 513. Left out: 516 (school days), the Salzkammergut-Shuttles,
-# the regional buses and the railway R170.
-RELATION = 60687
+# The map is St. Pölten alone. The lines confirmed by the user (2026-12-25) from OSM's list (--overview): the S40, the
+# regional trains to the south (R54, R55, and R56, the Mariazellerbahn) and the city buses LUP 1-13. Left out: the other
+# trains (their tracks are in the background) and the regional, night and long-distance buses.
+RELATION = 134351
 AREA = f"area({3600000000 + RELATION})->.a;"
-# OSM has the tram twice: as a tram to Engelhof and as a Lokalbahn (route=train) all the way to Vorchdorf.
-TRAMS = "rel(id:367053,8636191,378902,2396713)"
-# Tags only: every line that runs in the town, for the user to choose from.
-OVERVIEW = ('rel[boundary=administrative][admin_level=8][name="Gmunden"](47.8,13.6,48.0,14.0)->.c;.c out tags;.c map_to_area->.a;'
-            'rel(area.a)[type=route][route~"^(train|light_rail|tram|bus)$"];out tags;')
+TRAINS = "rel(id:135541,4850563,8507191,8507192,8507189,8507190,1919421,14969117)"  # S40, R54, R55, R56, both directions
+# Tags only: every line that runs in the city and its stations, for the user to choose from.
+OVERVIEW = ('rel[boundary=administrative][name~"^(St\\.|Sankt) Pölten$"](48.1,15.5,48.3,15.8)->.c;.c out tags;.c map_to_area->.a;'
+            'rel(area.a)[type=route][route~"^(train|light_rail|tram|bus)$"];out tags;node(area.a)[railway~"^(station|halt)$"];out;')
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 LAYERS = {
     "boundary": f"rel({RELATION});out geom;",
-    "tram_routes": TRAMS + WITH_WAYS,  # also outside the town
-    # Every tram track in the town, including turning loops and sidings, and the line's own tracks beyond it
-    "tram_tracks": AREA + TRAMS + '->.r;(way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];'
-                   'way(r.r)[railway~"^(tram|light_rail|narrow_gauge|rail)$"];);out geom;',
+    "sbahn": TRAINS + WITH_WAYS,  # the S-Bahn and the regional trains, also outside the city
     # Main-line tracks (no sidings) and stations
-    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
+    "rail": AREA + '(way(area.a)[railway~"^(rail|narrow_gauge)$"][!service];way(area.a)[railway=construction][construction=rail][!service];'
                    'node(area.a)[railway~"^(station|halt)$"];);out geom;',
     "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
     "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
     "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    "bus_routes": AREA + 'rel(area.a)[route=bus][ref~"^51[123]$"]' + WITH_WAYS,
+    "bus_routes": AREA + 'rel(area.a)[route=bus][name~"^LUP "]' + WITH_WAYS,
 }
 
 
