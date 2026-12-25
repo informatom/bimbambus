@@ -60,6 +60,8 @@ LAYERS = {
                     'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
                     'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
     "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
+    # The ships on the Traunsee, with their landing stages, also outside the town (2026-12-25)
+    "ferry": "rel(12227129)" + WITH_WAYS + "way(id:844808801,844808807);out geom;",  # and their two piers in the town
     "bus_routes": AREA + 'rel(area.a)[route=bus][ref~"^51[123]$"]' + WITH_WAYS,
 }
 

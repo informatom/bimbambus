@@ -40,6 +40,9 @@ The first drafts of both were written in this folder and moved to the sites on 2
 - **Lupo, the city bus, for St. Pölten** (2026-12-25): one of the small Steyr buses that used to run there (user), with the narrow driver's cab on one side, wolf ears and the conductor's cap; LUP is the city bus's name, "lupo" is Italian for wolf. The prompt is in [lupo-prompt.md](lupo-prompt.md).
   - `lupo.jpg`: on white, as generated (1024 px), with the cab on the wrong side.
   - `lupo.png`: mirrored, the sign turned back, cut out; 883 × 747 px. On the site's St. Pölten page.
+- **Gisela, the paddle steamer, for Gmunden** (2026-12-25): the real ship on the Traunsee, in service since 1872 and still running (user), named after Emperor Franz Joseph's eldest daughter, hence the tiara. The prompt is in [gisela-prompt.md](gisela-prompt.md).
+  - `gisela.jpg`: on white, as generated (1024 px).
+  - `gisela.png`: cut out from it, also between the pennants and the railings, with her steam; 905 × 850 px. On the site's Gmunden page, beside the section on the ships.
 - `st-poelten-gesamt.png` (the whole A1 sheet, 1200 px) and `st-poelten-zentrum.png` (map units 1530 2880 2660 3693, 1400 px; also in its box on the start page), 2026-12-25, made with `crop.py`: on the site's St. Pölten page.
 - **The four together**: `group.png` (transparent, 2379 px wide): Tutti, Wuschl, and Surri and Bimbam's high five, put together from the single pictures, not generated; Wuschl hides Tutti's cut-off end. At the top of the site's start page (as `bimbam-gruppe.png`, 1800 px).
 - `wien-tram-zentrum.png`: Vienna's centre on the red tram poster, cropped to the shape of Graz's and Salzburg's close-ups; in the boxes for the three cities on the site's start page.

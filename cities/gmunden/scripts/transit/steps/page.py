@@ -35,7 +35,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
     if not names:  # no U-Bahn (Graz): what the map has
         obus_ = set(trams) & set(S.OBUS_LINES)
         kinds = (["S-Bahn"] * sbahn + [S.TRAM_WORD] * bool(set(trams) - obus_) + [S.OBUS_WORD] * bool(obus_)
-                 + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams))
+                 + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams) + ["Schiff"] * bool(ctx.ships.lines))
         title = " und ".join([", ".join(kinds[:-1]), kinds[-1]]) if len(kinds) > 1 else kinds[0]
     title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
     rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
@@ -97,7 +97,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
             obus=len(set(trams) & set(S.OBUS_LINES)),
             colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
             short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
-            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared, tram_tunnel=tram_drawn.tunnels)
+            s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared, tram_tunnel=tram_drawn.tunnels, ships=bool(ctx.ships.lines))
         legend_h -= 50  # like the old panel's height, which starts at 50
     return SimpleNamespace(legend_h=legend_h, legend_svg=legend_svg, legend_w=legend_w, listed=listed, rows=rows, title=title, title_size=title_size)
 
@@ -199,7 +199,8 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn, insets=()):
         route = unary_union([route, bus_route])
     rails = [LineString([px(q) for q in way(e)]).buffer(S.RAIL_W / 2 + 1) for e in load(ctx.osm, "rail")
              if e["tags"].get("railway") == "rail" and len(way(e)) >= 2]
-    route = unary_union([route] + rails)  # names keep clear of the railway too (Gmunden)
+    ships = [LineString([px(q) for q in g.coords]).buffer(S.SHIP_W / 2 + 1) for g in ctx.ships.lines]
+    route = unary_union([route] + rails + ships)  # names keep clear of the railway and the ships too (Gmunden)
     ctx.height = height
     ctx.width = width
     return SimpleNamespace(frame=frame, legend_box=legend_box, legend_x=legend_x, legend_y=legend_y, name_boxes=name_boxes, ox=ox, oy=oy, reach=reach, route=route, panels=panels, shown=shown)

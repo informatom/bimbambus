@@ -16,6 +16,7 @@ from transit.labels import abbreviate, font, place_together, split_name, tram_te
 from transit.osm import bus_order, line_order, out_to, runs_inside, track_level
 from transit.page import crop_page, inset_places, legend_top, roman
 from transit.steps.names import segment_labels
+from transit.steps.ships import ship_routes
 from transit.trams import second_route
 
 
@@ -30,6 +31,17 @@ class Cities(unittest.TestCase):
     def test_not_exported(self):
         self.assertEqual([k for k in S.CITY_SETTINGS if k in S.__all__], [])
         self.assertTrue(set(S.CITY_SETTINGS) <= set(S.PER_MAP))
+
+
+class Ships(unittest.TestCase):
+    def test_ship_routes(self):
+        """Ship lines end at the sheet's edge, and a stretch that two share is there once (Gmunden)."""
+        a, b = [(0, 1000), (0, 500), (0, -500)], [(0, 1000), (0, 500), (800, -500)]
+        lines = ship_routes([a, b], 0)
+        self.assertEqual(len(lines), 3)
+        self.assertAlmostEqual(min(g.bounds[1] for g in lines), 0)
+        self.assertAlmostEqual(max(g.bounds[3] for g in lines), 1000)
+        self.assertLess(sum(g.length for g in lines), 500 + 500 + 700)
 
 
 class Outside(unittest.TestCase):

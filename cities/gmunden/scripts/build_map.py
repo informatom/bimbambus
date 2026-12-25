@@ -26,6 +26,7 @@ from transit.steps.metro import draw_metro, station_places, metro_labels
 from transit.steps.names import tram_names
 from transit.steps.page import legend_rows, crop
 from transit.steps.rapid import draw_rapid
+from transit.steps.ships import draw_ships
 from transit.steps.trams import tram_routes, draw_trams
 from transit.settings import *  # noqa: E402,F403
 
@@ -62,6 +63,7 @@ class Spec:
     badges_below: tuple = ()  # stations whose end badges go below the name, free or not (Linz's bus map, user 2026-12-22)
     beyond: tuple = ()       # (tram line in TRAM_EXIT, ("south" or "east", lon, lat)): it runs on past the city limits,
                              # up to there, over the empty page, whose size and scale stay the same (user, 2026-12-25)
+    ships: float = None      # the ships on the lake, as far south as this latitude, where the sheet ends (Gmunden)
     out: str = None         # None for a test map in work/
 
 
@@ -70,6 +72,7 @@ MAPS = {
     "tram-bus-gmunden-a3": Spec(trams=("161",), buses=("all",), poster="A3-quer", hints=True, full_legend=True, crop=True,
                                 legend_scale=0.65, page_right=True, legend_right=True,
                                 beyond=(("161", ("east", 13.8376, 47.9273)),),  # just inside the right edge
+                                ships=47.9102,  # just inside the bottom edge
                                 out="output/tram-bus-gmunden-a3.svg"),
 }
 
@@ -96,6 +99,8 @@ def build(spec, osm, after=lambda step, result, ctx: None):
     after("draw_metro", metro, ctx)
     rail_net = draw_rapid(ctx, metro)
     after("draw_rapid", rail_net, ctx)
+    ctx.ships = draw_ships(ctx)
+    after("draw_ships", ctx.ships, ctx)
     routes = tram_routes(ctx, metro, rail_net)
     after("tram_routes", routes, ctx)
     bus_net = draw_buses(ctx, metro, rail_net, routes)

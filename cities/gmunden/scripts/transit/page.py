@@ -204,7 +204,7 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
 
 def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams=0, obus=0, colored=(), buses=0,
                 hints=False, caps=True, short="g. = gasse, str. = straße", s_rows=(), exit_=None, tunnel=True,
-                shared=None, tram_tunnel=True):
+                shared=None, tram_tunnel=True, ships=False):
     """The legend with samples that are small pieces of map (user, 2026-12-14, after the Wiener
     Linien network map): what lines, stops, ends, badges and line numbers look like, in sections.
     German only. Each map gets only what it shows (user: on all maps).
@@ -217,7 +217,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     Without metro_rows (no U-Bahn: Graz, 2026-12-19), s_rows: (colour, text) for each S-Bahn line,
     exit_: (line, destination, colour) for the sample of a line that leaves the city, tunnel: a tunnel sample,
     shared: the colour of a line on the same track as exit_'s, for the stripes (None: no such sample).
-    tram_tunnel: a sample of a tram tunnel.
+    tram_tunnel: a sample of a tram tunnel. ships: a sample of the ships (Gmunden).
     Returns the SVG (in legend units) and the panel's width and height."""
     out, sw = [], 190  # legend units: the width of a sample
     reach = [0]  # how far right each text goes
@@ -406,7 +406,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     # Trams and buses
     local = []
     if trams or colored or buses or obus:
-        words = [S.TRAM_WORD] * bool(trams or colored) + [S.OBUS_WORD] * bool(obus) + ["Bus"] * bool(buses)
+        words = [S.TRAM_WORD] * bool(trams or colored) + [S.OBUS_WORD] * bool(obus) + ["Bus"] * bool(buses) + ["Schiff"] * ships
         local.append(heading(" und ".join([", ".join(words[:-1]), words[-1]]) if len(words) > 1 else words[0]))
     kinds = []
     if trams and not colored:
@@ -461,6 +461,11 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             row = [(a_[0], a_[1], a_[2])] + ([(b_[0], b_[1], b_[2])] if b_ else [])
             local.append(bar(row, None, OWN_W, OWN_CASING_W, None, rows=2))
         local.append(space(15))
+    if ships:
+        local.append(block(70, lambda h: (h / 2, f'<path d="M0 0H{L:.1f}" stroke="{S.SHIP_COLOR}" stroke-width="{S.SHIP_W}" '
+                                          f'stroke-dasharray="{S.SHIP_DASH}"/><circle cx="{L * 0.42:.1f}" cy="0" r="{S.SHIP_STOP_R}" '
+                                          f'fill="#fff" stroke="{S.SHIP_COLOR}" stroke-width="1.5"/>'),
+                           ["Schiff mit Anlegestelle", "~nur im Sommer"]))
     if local_only and exit_:
         local.append(block(60, lambda h: (h / 2, stroke(f"M{L * 0.75:.1f} 0H{L:.1f}", exit_[2], S.TRAM_CASING, S.TRAM_W, S.TRAM_CASING_W)
                            + f'<text x="{L * 0.72:.1f}" y="6" font-size="{EXIT_SIZE}" text-anchor="end" stroke="#fff" '

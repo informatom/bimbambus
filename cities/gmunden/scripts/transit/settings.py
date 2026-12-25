@@ -229,6 +229,17 @@ LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's sa
 LEGEND_NAMES = (("Klosterplatz", False, "Haltestelle"), ("Krankenhaus", True, "Endstelle"),
                 ("Georgstr.", False, "g. = gasse, str. = straße"))
 RAIL_COLOR, RAIL_W = "#000", 3  # the railway in the background, a black line (user, 2026-12-25); px
+# The ships on the Traunsee (user, 2026-12-25): in summer only, from the layer "ferry"
+SHIP_COLOR, SHIP_W, SHIP_DASH, SHIP_STOP_R = "#1b3f6b", 2.8, "10 6", 4  # px
+SHIP_SMOOTH = 60         # m
+SHIP_WAYS = (844808800, 844808798, 120279786, 844808804, 844808794)
+# Where they leave the sheet: destination, its ways, and where its label ends or has its middle (below their ends)
+SHIP_EXIT = (("Altmünster", (844808798,), "end"), ("Altmünster", (120279786,), "end"),
+             ("Hoisn", (844808804, 844808794), "middle"))
+# Landing stages (OSM nodes) and their names here (the tram stop shows Rathausplatz). Seeschloss Orth and Toscana
+# aren't served any more (user).
+SHIP_PIERS, SHIP_PIER_W = (844808801, 844808807), 2.5  # their piers (Grünbergseilbahn's is 90 m long), and px around them
+SHIP_STOPS = {7881580415: "Rathausplatz", 1349039177: "Grünbergseilbahn"}
 SCALE_KM = 1            # km, the scale bar's length, in five parts (5 on the larger cities' maps)
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {

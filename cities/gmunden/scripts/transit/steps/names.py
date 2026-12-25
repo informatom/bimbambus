@@ -159,6 +159,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
 
         taken += [mark_shape(i, TRAM_STOP_R + 1.5) for i in range(len(tram_points))]
         bus_dots = [(s, Point(px((q.x, q.y)))) for s, q, _ in bus_points]
+        bus_dots += [(s, Point(px((q.x, q.y)))) for s, q in ctx.ships.stops]  # named like the bus stops (Gmunden)
+        taken += ctx.ships.labels
         end_dots_px = {px((q.x, q.y)) for q in bus_end_at.values()}
         taken += [q.buffer((BUS_END_R if (q.x, q.y) in end_dots_px else BUS_STOP_R) + 1.5) for s, q in bus_dots]
         all_routes = unary_union([route] + [LineString([px(q) for q in g.coords]).buffer(S.TRAM_CASING_W / 2 + 1)

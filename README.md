@@ -2,7 +2,7 @@
 
 <img src="docs/media/mascot2.png" alt="Bimbam, the project's mascot: a cheerful orange tram with a conductor's cap, waving and holding a map" width="200" align="right">
 
-Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses), Linz (S-Bahn, trams, O-Bus and buses), Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular), Gmunden (its tram line and the buses) and St. Pölten (S-Bahn, the regional trains to the south and the LUP city buses), generated entirely from open data. No line, label or loop is placed by hand.
+Geographic maps of public transport in Vienna (U-Bahn, S-Bahn, trams, buses and the Badner Bahn), Graz (S-Bahn, trams and buses), Salzburg (S-Bahn, buses and the O-Bus, its trolley buses), Linz (S-Bahn, trams, O-Bus and buses), Innsbruck (S-Bahn, trams, buses and the Hungerburgbahn, a funicular), Gmunden (its tram line, the buses and the ships) and St. Pölten (S-Bahn, the regional trains to the south and the LUP city buses), generated entirely from open data. No line, label or loop is placed by hand.
 
 **See the maps on [maps.mittenin.at](https://maps.mittenin.at/)**: to look at and to download as PDF, with how they were made (in German and English).
 
@@ -49,7 +49,7 @@ Each city's maps are in its `output/` folder, as SVG and as print-ready PDF (exa
 | `cities/innsbruck/output/s-innsbruck-a4` | A4 (landscape) | the S-Bahn, each line in its own colour |
 | `cities/innsbruck/output/s-tram-innsbruck-a2` | A2 (landscape) | the S-Bahn, all trams in red, with the Stubaitalbahn as far as the sheet reaches, and the Hungerburgbahn |
 | `cities/innsbruck/output/s-tram-bus-innsbruck-a1` | A1 (landscape) | the same with 11 city bus lines in blue |
-| `cities/gmunden/output/tram-bus-gmunden-a3` | A3 (landscape) | tram 161 in red, as far towards Vorchdorf as the sheet reaches, and the three Citybus lines in blue |
+| `cities/gmunden/output/tram-bus-gmunden-a3` | A3 (landscape) | tram 161 in red, as far towards Vorchdorf as the sheet reaches, the three Citybus lines in blue, and the ships on the Traunsee, dashed |
 | `cities/st-poelten/output/s-bus-st-poelten-a1` | A1 (portrait) | the S-Bahn, the regional trains to the south with the Mariazellerbahn, and the 13 LUP city bus lines, each in its own colour |
 
 The names say what's on each map, then the city and the paper size. Each map's legend gives the date of its data. The SVGs use the font [Ubuntu Sans](https://design.ubuntu.com/font) by name, so install it to view them as intended; the PDFs don't need it.
@@ -200,6 +200,6 @@ The project was developed with Claude Code. The design decisions, with the reaso
 - **OpenStreetMap data:** the map background, tunnels, bridges, turning loops, the S-Bahn and all lines outside Vienna come from OpenStreetMap, © OpenStreetMap contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/) ([copyright](https://www.openstreetmap.org/copyright)). The extracts in `cities/*/assets/osm/` are OSM data and are under the ODbL too.
 - **Timetable data (Vienna):** lines and stops: Datenquelle: Stadt Wien – https://data.wien.gv.at (Wiener Linien – Fahrplandaten GTFS Wien), changed for these maps, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The feed itself isn't in this repository.
 - **Font:** Ubuntu Sans, © Canonical Ltd, under the Ubuntu Font Licence 1.0; the font file and its licence are in each city's `assets/fonts/` (`UbuntuSans-copyright.txt`).
-- **Mascots** (`docs/media/mascot*`, `surri*`, `tutti*`, `wuschl*`, `juchu*`, `hui*`, `lupo*`, `group*`): Bimbam, Surri, Tutti, Wuschl, Juchu, Hui and Lupo, made with Google Gemini (Nano Banana).
+- **Mascots** (`docs/media/mascot*`, `surri*`, `tutti*`, `wuschl*`, `juchu*`, `hui*`, `lupo*`, `gisela*`, `group*`): Bimbam, Surri, Tutti, Wuschl, Juchu, Hui, Lupo and Gisela, made with Google Gemini (Nano Banana).
 - **Song** (`docs/media/Bim-Bam Goes the Tram.mp3`): lyrics by Claude, music and singing made with Suno.
 - **Style reference:** the [Stuttgart map](https://commons.wikimedia.org/wiki/File:Karte_der_Stadtbahn_Stuttgart_und_des_O-Bus_Esslingen.png) by Maximilian Dörrbecker (CC BY-SA 2.0) was used only as a model for the style. Nothing was traced or copied from it, and it isn't part of this repository.
