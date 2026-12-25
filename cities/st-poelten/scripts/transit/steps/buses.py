@@ -2,13 +2,42 @@
 from types import SimpleNamespace
 
 import numpy as np
+import shapely
 from pyproj import Transformer
 from shapely.geometry import LineString, Point
+from shapely.ops import substring, unary_union
 
 from transit import settings as S
 from transit.osm import cut_at_city, load, load_tram, metres, way, Ways
 from transit.trams import around_line, attach, bus_s_top, follow, move_beside, second_route, tram_route, tram_stops
 from transit.settings import *  # noqa: F403
+
+
+def same_street(lines, order, step=5, near=2.5, short=25):
+    """Where bus lines share a path. lines: {line: [drawn pieces]}; order: the lines, as their colours take turns.
+    Returns (piece, lines on it) for every stretch with two or more lines, once, on the first line's path.
+    Stretches shorter than short (m) are crossings and count as the one before."""
+    whole, out = {n: unary_union(pieces) for n, pieces in lines.items()}, []
+    for n in order:
+        for g in lines[n]:
+            k = max(round(g.length / step), 1)
+            points = shapely.line_interpolate_point(g, (np.arange(k) + 0.5) / k, normalized=True)
+            close = {m: shapely.distance(points, whole[m]) < near for m in order}
+            runs = []
+            for i in range(k):
+                on = tuple(m for m in order if m == n or close[m][i])
+                if runs and runs[-1][0] == on:
+                    runs[-1][2] = (i + 1) / k * g.length
+                else:
+                    runs.append([on, i / k * g.length, (i + 1) / k * g.length])
+            merged = []
+            for on, a, b in runs:
+                if merged and (b - a < short or merged[-1][0] == on):
+                    merged[-1][2] = b
+                else:
+                    merged.append([on, a, b])
+            out += [(substring(g, a, b), on) for on, a, b in merged if len(on) > 1 and on[0] == n]
+    return out
 
 
 def draw_buses(ctx, metro, rail_net, routes):
@@ -35,7 +64,7 @@ def draw_buses(ctx, metro, rail_net, routes):
         far_out = []
         for n in buses:
             data_n = bus_data[n] = load_tram(n, S.BUS_DIR)
-            color[n] = BUS_COLOR
+            color[n] = data_n["color"] if BUS_OWN_COLORS else BUS_COLOR
             if n in S.BUS_EXIT:
                 cut = cut_at_city(data_n, city)
             else:
@@ -130,11 +159,22 @@ def draw_buses(ctx, metro, rail_net, routes):
             report.append(f"  bus crossings, {k} ({len(v)}): {v if k in ('decided by the user', 'unclear, bus on top') else len(v)}")
         svg.append('<g id="buses" fill="none" stroke-linejoin="round" stroke-linecap="round">')
         bus_paths = [path(g) for pieces in bus_lines.values() for _, g in pieces]
+        fills = [color[n] for n, pieces in bus_lines.items() for _ in pieces]
         svg += [f'<path d="{d}" stroke="{BUS_CASING}" stroke-width="{BUS_CASING_W}"/>' for d in bus_paths]
-        svg += [f'<path d="{d}" stroke="{BUS_COLOR}" stroke-width="{BUS_W}"/>' for d in bus_paths]
+        svg += [f'<path d="{d}" stroke="{c}" stroke-width="{BUS_W}"/>' for d, c in zip(bus_paths, fills)]
+        if BUS_OWN_COLORS:  # on a shared street, all its lines' colours take turns
+            shared = same_street({n: [g for _, g in v] for n, v in bus_lines.items()}, list(bus_lines))
+            for g, on in shared:
+                count = len(on) * max(1, round(g.length * S.PX_PER_M / BUS_DASH / len(on)))
+                for j in range(count):
+                    svg.append(f'<path d="{path(substring(g, j / count, (j + 1) / count, normalized=True))}" stroke="{color[on[j % len(on)]]}" '
+                               f'stroke-width="{BUS_W}" stroke-linecap="butt"/>')
+            most = max((len(on) for _, on in shared), default=0)
+            report.append(f"  shared streets: {sum(g.length for g, _ in shared):.0f} m in stripes, up to {most} lines")
         svg.append(f'</g><g id="bus-stops" fill="#fff" stroke="{BUS_CASING}" stroke-width="1">')
         end_dots = {(q.x, q.y) for q in bus_end_at.values()}  # only where a line really ends, not every stop of that name
         svg += ['<circle cx="{:.1f}" cy="{:.1f}" r="{}"/>'.format(*px((q.x, q.y)), BUS_END_R if (q.x, q.y) in end_dots else BUS_STOP_R)
                 for s, q, _ in bus_points]
         svg.append("</g>")
+    ctx.bus_data = bus_data  # for the legend
     return SimpleNamespace(bus_data=bus_data, bus_end_at=bus_end_at, bus_lines=bus_lines, bus_points=bus_points)

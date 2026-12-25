@@ -12,7 +12,7 @@ from shapely.ops import linemerge, unary_union
 
 from transit import settings as S
 from transit.labels import font
-from transit.osm import all_buses, area, background_area, load, way
+from transit.osm import drawn_rails, all_buses, area, background_area, load, way
 from transit.page import district_numbers, inset_panel, window_box
 from transit.settings import *  # noqa: F403
 
@@ -124,7 +124,10 @@ def setup(spec, osm):
             towns = towns.intersection(land.buffer(1))
         svg.append(f'<path d="{path(towns.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="{DISTRICT_W}"/>')
     svg.append(f'<path d="{path(city.simplify(5 / zoom))}" fill="none" stroke="#b48ad0" stroke-width="2.5"/>')
-    rails = [LineString(way(e)) for e in load(osm, "rail") if e["tags"].get("railway") == "rail" and len(way(e)) >= 2]
+    rails, in_tunnel = drawn_rails(osm), drawn_rails(osm, True)
+    if in_tunnel:
+        svg.append(f'<path id="rail-tunnel" d="{path(MultiLineString(in_tunnel))}" fill="none" stroke="{S.RAIL_TUNNEL}" '
+                   f'stroke-width="{S.RAIL_W}"/>')
     if rails:  # not clipped to the town: the station is at its border, which the track crosses (Gmunden)
         track = linemerge(MultiLineString(rails)) if len(rails) > 1 else rails[0]
         svg.append(f'<path id="rail" d="{path(track.simplify(5 / zoom))}" fill="none" stroke="{S.RAIL_COLOR}" '

@@ -183,7 +183,7 @@ def draw_trams(ctx, routes, metro, rail_net, bus_net=None):
     stroke = metro.stroke
     s_stroke, s_lines, closed_part = rail_net.s_stroke, rail_net.s_lines, rail_net.closed_part
     all_pieces = bb_tint = tram_tint = None  # only set for some maps
-    if trams:
+    if trams or ctx.buses:
         tram_tint, bb_tint = lighter(S.TRAM_COLOR), lighter(BB_COLOR)
         all_pieces = [piece for pieces in tram_lines.values() for piece in pieces]
         parts = {n: [in_parts(q, routes.rails_of(n), f) for q, f in zip(tram_lines[n], tram_flags[n])] for n in trams}

@@ -9,7 +9,7 @@ from shapely.ops import unary_union
 from transit import settings as S
 from transit.colours import darker, lighter
 from transit.labels import font
-from transit.osm import line_order, load, way
+from transit.osm import drawn_rails, line_order, load, way
 from transit.page import crop_page, full_legend, legend_top, inset_places, window_box
 from transit.settings import *  # noqa: F403
 
@@ -37,6 +37,7 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
         kinds = (["S-Bahn"] * sbahn + [S.TRAM_WORD] * bool(set(trams) - obus_) + [S.OBUS_WORD] * bool(obus_)
                  + ["Bus"] * bool(buses) + ["Badner Bahn"] * ("BB" in trams))
         title = " und ".join([", ".join(kinds[:-1]), kinds[-1]]) if len(kinds) > 1 else kinds[0]
+    title = S.MAP_TITLE or title
     title_size = min(36, 36 * 560 / (font(36, False).getlength(title) / 10))
     rows = [([color[n]], [CASING[n]], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed]
     if trams:
@@ -95,8 +96,11 @@ def legend_rows(ctx, metro, tram_drawn, rail_net):
             title, [(n, color[n], CASING[n], f"{n}  {stops[n][0][1]} – {stops[n][-1][1]}") for n in listed],
             [*S.LEGEND_STAND, S.LEGEND_MADE], sbahn=sbahn, rapid=rapid, trams=len(red_lines) if trams else 0,
             obus=len(set(trams) & set(S.OBUS_LINES)),
-            colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams),
+            colored=groups_ if trams and colored else (), buses=len(buses), hints=spec.hints, caps=bool(trams or buses),
             short="g. = gasse, pl. = platz,\nbf. = bahnhof, str. = straße" if S.SHORT_PLATZ else "g. = gasse, str. = straße",
+            bus_rows=[(ctx.color[n], n, f"{n}  {ends[0]} – {ends[1]}") for n in buses for ends in [
+                [d["stops"][k]["name"].replace("straße", "str.").replace("Straße", "Str.") for k in (0, -1)]
+                for d in [ctx.bus_data[n]["directions"]["0"]]]] if BUS_OWN_COLORS else (),
             s_rows=s_rows, exit_=exit_, tunnel=s_tunnel, shared=shared, tram_tunnel=tram_drawn.tunnels)
         legend_h -= 50  # like the old panel's height, which starts at 50
     return SimpleNamespace(legend_h=legend_h, legend_svg=legend_svg, legend_w=legend_w, listed=listed, rows=rows, title=title, title_size=title_size)
@@ -197,8 +201,7 @@ def crop(ctx, station_set, routes, bus_net, legend, tram_drawn, insets=()):
                              for pieces in bus_lines.values() for _, g in pieces])
     if buses:  # names of U-Bahn stations avoid them too
         route = unary_union([route, bus_route])
-    rails = [LineString([px(q) for q in way(e)]).buffer(S.RAIL_W / 2 + 1) for e in load(ctx.osm, "rail")
-             if e["tags"].get("railway") == "rail" and len(way(e)) >= 2]
+    rails = [LineString([px(q) for q in g.coords]).buffer(S.RAIL_W / 2 + 1) for g in drawn_rails(ctx.osm)]
     route = unary_union([route] + rails)  # names keep clear of the railway too (Gmunden)
     ctx.height = height
     ctx.width = width

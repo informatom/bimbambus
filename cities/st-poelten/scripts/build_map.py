@@ -65,7 +65,11 @@ class Spec:
     out: str = None         # None for a test map in work/
 
 
-MAPS = {  # one map with everything (user, 2026-12-25); its paper is chosen once the data is there
+MAPS = {  # one map with everything, on A1 portrait (user, 2026-12-25)
+    "s-bus-st-poelten-a1": Spec(sbahn=True, buses=("all",), poster="A1-hoch", hints=True, full_legend=True, crop=True,
+                                legend_scale=0.65, names_far=("Einkaufszentrum Süd", "Friedhof", "Hart Ghegastraße",
+                                                              "Pottenbrunn Bahnhof", "Stifterstraße", "Unterradlberg Gewerbepark"),
+                                out="output/s-bus-st-poelten-a1.svg"),
 }
 
 

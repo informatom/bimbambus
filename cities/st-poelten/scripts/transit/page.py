@@ -9,7 +9,7 @@ from shapely.geometry import box
 
 from transit.geometry import heading, short_pieces
 from transit.metro import stations
-from transit.colours import ink_on, oklab, lighter, darker
+from transit.colours import ink_on, oklab, lighter, darker, on_white
 from transit.labels import font
 from transit.settings import *  # noqa: F403
 from transit import settings as S
@@ -204,7 +204,7 @@ def crop_page(reach, fs, page_mm, legend_w, legend_h, km, report, old_w, old_h, 
 
 def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams=0, obus=0, colored=(), buses=0,
                 hints=False, caps=True, short="g. = gasse, str. = straße", s_rows=(), exit_=None, tunnel=True,
-                shared=None, tram_tunnel=True):
+                shared=None, tram_tunnel=True, bus_rows=()):
     """The legend with samples that are small pieces of map (user, 2026-12-14, after the Wiener
     Linien network map): what lines, stops, ends, badges and line numbers look like, in sections.
     German only. Each map gets only what it shows (user: on all maps).
@@ -218,6 +218,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
     exit_: (line, destination, colour) for the sample of a line that leaves the city, tunnel: a tunnel sample,
     shared: the colour of a line on the same track as exit_'s, for the stripes (None: no such sample).
     tram_tunnel: a sample of a tram tunnel.
+    bus_rows: (colour, line, text) for each bus line, where each has its own colour (St. Pölten, 2026-12-25).
     Returns the SVG (in legend units) and the panel's width and height."""
     out, sw = [], 190  # legend units: the width of a sample
     reach = [0]  # how far right each text goes
@@ -265,21 +266,25 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         after = [HINT_ARROW_GAP if own and t == "▶" else gap for t in tokens[1:]] + [0]
         total = sum(widths) + sum(after)
         c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-        for t, w, after_ in zip(tokens, widths, after):
+        for i, (t, w, after_) in enumerate(zip(tokens, widths, after)):
+            m = t if t not in "▶◀" else tokens[i - 1] if own and t == "▶" else None
+            ink = fill if fill != BUS_COLOR or not bus_rows else on_white(bus_own[m]) if m else BUS_CASING
             mid = pos - total / 2 + w / 2
             tx, ty = x + c * mid, y + s * mid
             if t in "▶◀":
                 a, b = HINT_ARROW[0] / 2, HINT_ARROW[1] / 2
                 d = f"M{-a} {-b}L{a} 0L{-a} {b}Z" if t == "▶" else f"M{a} {-b}L{-a} 0L{a} {b}Z"
                 parts.append(f'<path transform="translate({tx:.1f},{ty:.1f}) rotate({angle:.1f})" d="{d}" '
-                             f'fill="{fill}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>')
+                             f'fill="{ink}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>')
             else:
                 parts.append(f'<text transform="translate({tx:.1f},{ty:.1f}) rotate({angle:.1f})" '
                              f'y="{S.TRAM_NUMBER_SIZE * 0.36:.1f}" font-size="{S.TRAM_NUMBER_SIZE}" font-weight="700" '
-                             f'text-anchor="middle" fill="{fill}" stroke="#fff" stroke-width="3" '
+                             f'text-anchor="middle" fill="{ink}" stroke="#fff" stroke-width="3" '
                              f'stroke-linejoin="round" paint-order="stroke">{escape(t)}</text>')
             pos += w + after_
         return "".join(parts)
+
+    bus_own = {n: c for c, n, _ in bus_rows}  # each bus line's colour, where it has its own
 
     def entry(x, y, h, lines_):  # the text beside a sample, centred on its height
         n = len(lines_)
@@ -326,7 +331,7 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                                        + name(L - 20, -16, up("Endstation"), 25, True, "end")
                                        + badge(L - 20, 14, exit_[0], c0)),
                         ["S-Bahn mit Station", "und Endstation"])]
-        only_s += [bar(c, darker(c), LINE_W, CASING_W, label) for c, label in s_rows] + [space(15)]
+        only_s += [bar(c, darker(c), *S.S_WIDTH.get(label.split()[0], (LINE_W, CASING_W)), label) for c, label in s_rows] + [space(15)]
         if shared:
             only_s.append(block(50, lambda h: (h / 2, f'<path d="M0 0H{n_d * DASH}" stroke="{cs0}" stroke-width="{CASING_W}"/>'
                                                + "".join(f'<path d="M{j * DASH:.1f} 0h{DASH}" stroke="{(c0, shared)[j % 2]}" '
@@ -340,8 +345,10 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
             only_s.append(block(50, lambda h: (h / 2, stroke(f"M0 0H{L / 2:.1f}", c0, cs0, LINE_W, CASING_W)
                                                + stroke(f"M{L / 2:.1f} 0H{L:.1f}", lighter(c0), cs0, LINE_W, CASING_W)),
                                 ["im Tunnel: heller"], 10))
-        named = [(name(0, 0, up("Westbahnhof"), 17), "S-Bahn-Station" if trams else "Station"),
-                 (name(0, 0, up("Hauptbahnhof"), 25, True), "Endstation der S-Bahn" if trams else "Endstation")]
+        named = [(name(0, 0, up("Viehofen"), 17), "Bahnhof"),
+                 (name(0, 0, up("Hauptbahnhof"), 25, True), "Endbahnhof")]
+        if buses:
+            named += [(name(0, 0, s, S.TRAM_END_SIZE if end else S.TRAM_NAME_SIZE, end), label) for s, end, label in S.LEGEND_NAMES]
         if trams:
             named += [(name(0, 0, "Claudiaplatz", S.TRAM_NAME_SIZE), "Haltestelle"),
                       (name(0, 0, "Amras", S.TRAM_END_SIZE, True), "Endstelle"),
@@ -416,8 +423,8 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         kinds.append((S.OBUS_COLOR, S.OBUS_CASING, S.TRAM_W, S.TRAM_CASING_W, TRAM_STOP_R, TRAM_END_R, 1.2, S.OBUS_LINES[0],
                       [f"{S.OBUS_WORD} mit Haltestelle", "und Endstelle", f"~{obus} Linien, alle in {S.OBUS_COLOR_WORD}" if obus > 1 else f"~in {S.OBUS_COLOR_WORD}"]))
     if buses:
-        kinds.append((BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W, BUS_STOP_R, BUS_END_R, 1, S.LEGEND_BUS_NUMBERS[0],
-                      ["Bus mit Haltestelle", "und Endstelle", f"~{buses} Linien, alle in Blau"]))
+        kinds.append((bus_rows[0][0] if bus_rows else BUS_COLOR, BUS_CASING, BUS_W, BUS_CASING_W, BUS_STOP_R, BUS_END_R, 1, S.LEGEND_BUS_NUMBERS[0],
+                      ["Stadtbus mit Haltestelle", "und Endstelle", f"~{buses} Linien, jede in ihrer Farbe" if bus_rows else f"~{buses} Linien, alle in Blau"]))
     for colour, casing, w, cw, r_stop, r_end, sw_, numbers, label in kinds:
         def svg_at(h, colour=colour, casing=casing, w=w, cw=cw, r_stop=r_stop, r_end=r_end, sw_=sw_, numbers=numbers):
             end_x = L - 10
@@ -466,6 +473,16 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
                            + f'<text x="{L * 0.72:.1f}" y="6" font-size="{EXIT_SIZE}" text-anchor="end" stroke="#fff" '
                            f'stroke-width="3" paint-order="stroke"><tspan font-weight="700" fill="{darker(exit_[2], 0.7)}">'
                            f'{escape(exit_[0])}</tspan> nach {escape(exit_[1])}</text>'), ["Linie verlässt die Stadt"]))
+
+    def striped(x0_, x1_, ns):  # a street that several bus lines share, their colours in turn
+        k_ = len(ns) * max(1, round((x1_ - x0_) / BUS_DASH / len(ns)))
+        step_ = (x1_ - x0_) / k_
+        return (f'<path d="M{x0_:.1f} 0H{x1_:.1f}" stroke="{BUS_CASING}" stroke-width="{BUS_CASING_W}"/>'
+                + "".join(f'<path d="M{x0_ + j * step_:.1f} 0h{step_:.1f}" stroke="{bus_own[ns[j % len(ns)]]}" stroke-width="{BUS_W}"/>'
+                          for j in range(k_)))
+    if bus_rows:
+        local += [bar(c, BUS_CASING, BUS_W, BUS_CASING_W, label) for c, _, label in bus_rows] + [space(15)]
+        local.append(block(50, lambda h: (h / 2, striped(0, L, [n for _, n, _ in bus_rows[:3]])), ["Linien auf derselben Straße"]))
     n_kinds = len(local)  # local's part before the line numbers
     if hints:
         fill, nums = (BUS_COLOR, S.LEGEND_BUS_NUMBERS[1]) if buses else (S.TRAM_COLOR, S.LEGEND_TRAM_NUMBERS[1])
@@ -473,19 +490,26 @@ def full_legend(title, metro_rows, stand, *, k=1, sbahn=True, rapid=False, trams
         def fork(h):
             f_ = L * 0.55
             u = (L - f_) * 0.7
-            return (75, stroke(f"M0 0H{L:.1f}", fill, casing, w, cw)
-                    + stroke(f"M{f_:.1f} 0L{f_ + u:.1f} {-u:.1f}", fill, casing, w, cw)
+            c1, c2 = [bus_own[n] for n in nums] if bus_rows else (fill, fill)
+            return (75, stroke(f"M{f_:.1f} 0L{f_ + u:.1f} {-u:.1f}", c2, casing, w, cw)
+                    + stroke(f"M0 0H{L:.1f}", c1, casing, w, cw) + (striped(0, f_, nums) if bus_rows else "")
                     + hint(f_ * 0.5, 0, 0, list(nums), fill)
                     + hint(f_ + (L - f_) * 0.55, 0, 0, [nums[0]], fill)
                     + hint(f_ + u * 0.55, -u * 0.55, -45, [nums[1]], fill))
         local.append(block(110, fork, ["Liniennummern, wo sich", "Linien teilen, treffen", "oder kreuzen"]))
         for own, lines_ in ((True, [f"Nur die {nums[1]} fährt hier nur", "in Pfeilrichtung"]),
                             (False, ["Alle Linien fahren hier nur", "in Pfeilrichtung"])):
-            local.append(block(60, lambda h, own=own: (h / 2, stroke(f"M0 0H{L:.1f}", fill, casing, w, cw)
+            local.append(block(60, lambda h, own=own: (h / 2, (striped(0, L, nums) if bus_rows else stroke(f"M0 0H{L:.1f}", fill, casing, w, cw))
                                                        + hint(L / 2, 0, 0, [*nums, "▶"], fill, own)), lines_))
         if trams or buses:  # numbers beside a stretch that's too short for them (segment_labels)
             def beside(h):
                 a_, b_ = L * 0.36, L * 0.64
+                if bus_rows:
+                    c1, c2 = (bus_own[n] for n in nums)
+                    return (h - 14, stroke(f"M{a_:.1f} 0L{a_ - 14:.1f} -14", c2, casing, w, cw)
+                            + stroke(f"M{b_:.1f} 0L{b_ + 14:.1f} -14", c1, casing, w, cw) + striped(0, L, nums)
+                            + "".join(name(L / 2 + d_, -10, n, S.TRAM_NUMBER_SIZE, True, "middle", on_white(bus_own[n]))
+                                      for n, d_ in zip(nums, (-5, 5))))
                 return (h - 14, stroke(f"M0 0H{L:.1f}", fill, casing, w, cw)
                         + stroke(f"M{a_:.1f} 0L{a_ - 14:.1f} -14M{b_:.1f} 0L{b_ + 14:.1f} -14", fill, casing, w, cw)
                         + name(L / 2, -10, S.LEGEND_BESIDE[bool(buses)], S.TRAM_NUMBER_SIZE, True, "middle", fill))

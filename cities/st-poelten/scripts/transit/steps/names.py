@@ -34,7 +34,7 @@ def bubble(shape, tip, fill):
     return f'<path d="{d}" fill="{pale}" stroke="{fill}" stroke-width="1"/>'
 
 
-def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report):
+def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report, line_ink=None):
     """The numbers that had no room on their stretch, as horizontal labels beside it, with intervals
     (see HINT_LABEL_MIN). Placed last, in the room that's left, so that no name moves for them; rather
     none than one that covers something. homeless: (lines, stretch in px, which of them run one way
@@ -122,16 +122,17 @@ def segment_labels(homeless, on_line, blocked, all_routes, frame, shown, report)
         done.append((on, edge))
         if leader is not None:  # a speech bubble whose tail points to the stretch (user, 2026-12-22: "you have to follow the triangle")
             blocked.append(leader.buffer(1.5))
-            out.append(bubble(shape, Point(leader.coords[0]), fill))
+            out.append(bubble(shape, Point(leader.coords[0]), BUS_CASING if line_ink else fill))
         items_, left = [], x - w / 2
         for t, size_, after_ in zip(tokens, sizes, after):
             if isinstance(t, bool):  # where the line goes: with a shaft, as a turned triangle doesn't show it
                 items_.append(f'<path transform="translate({left + size_ / 2:.1f},{y:.1f}) rotate({angle + (0 if t else 180):.1f})" '
                               f'd="M-7 -1.2H0V-4.5L7 0L0 4.5V1.2H-7Z"/>')
             else:
-                items_.append(f'<text x="{left:.1f}" y="{y + 0.36 * h:.1f}">{t}</text>')
+                ink = f' fill="{on_white(line_ink[t])}"' if line_ink and t in line_ink else ""  # line_ink: the lines' colours (St. Pölten)
+                items_.append(f'<text x="{left:.1f}" y="{y + 0.36 * h:.1f}"{ink}>{t}</text>')
             left += size_ + after_
-        out.append(f'<g font-size="{h}" font-weight="700" fill="{on_white(fill)}">{"".join(items_)}</g>')
+        out.append(f'<g font-size="{h}" font-weight="700" fill="{BUS_CASING if line_ink else on_white(fill)}">{"".join(items_)}</g>')
         report.append(f"  label beside the stretch: {name_} ({long_:.0f} m) at {x:.0f}, {y:.0f} px, cost {cost:.0f}")
     report.append(f"stretches without numbers, though long enough: {without or 'none'}")
     return out
@@ -150,7 +151,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
     s_lines, bb_pieces = rail_net.s_lines, rail_net.bb_pieces
     # Tram names and line numbers are placed last, around everything the U-Bahn needs.
     tram_labels = []
-    if trams:
+    if trams or buses:  # St. Pölten has no trams
         taken += [v["label"][-1] for v in places.values()]
 
         def mark_shape(i, r):
@@ -413,13 +414,18 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                     placed_n += 1
                     items_ = []
                     tw, th = HINT_ARROW
-                    for t, c, angle, size_ in laid:
+                    own_fill = BUS_OWN_COLORS and fill == BUS_COLOR  # each number, and its triangle, in its line's colour
+                    for i, (t, c, angle, size_) in enumerate(laid):
+                        ink = ""
+                        if own_fill:
+                            m = t if t not in "▶◀" else None if for_all else laid[i - 1][0] if t == "▶" else laid[i + 1][0]
+                            ink = f' fill="{on_white(ctx.color[m]) if m else BUS_CASING}"'
                         at = f'transform="translate({c.x:.1f},{c.y:.1f}) rotate({angle:.1f})"'
                         if t in "▶◀":
                             x0_ = -tw / 2 if t == "▶" else tw / 2
-                            items_.append(f'<path {at} d="M{x0_:.1f} {-th / 2:.1f}L{-x0_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
+                            items_.append(f'<path {at}{ink} d="M{x0_:.1f} {-th / 2:.1f}L{-x0_:.1f} 0L{x0_:.1f} {th / 2:.1f}Z"/>')
                         else:
-                            items_.append(f'<text {at} y="{0.36 * hint_h:.1f}" text-anchor="middle">{escape(t)}</text>')
+                            items_.append(f'<text {at}{ink} y="{0.36 * hint_h:.1f}" text-anchor="middle">{escape(t)}</text>')
                     out.append(f'<g font-size="{hint_h}" font-weight="700" fill="{on_white(fill)}">{"".join(items_)}</g>')
             report.append(f"line numbers along the lines: {placed_n} placed at {n_junctions} junctions; "
                           f"no room for {len(no_room)} "
@@ -478,6 +484,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             left: "below" or "above": only left of the stop's tram dot (its loop), as close to it as it's
             free (NUMBERS_LEFT); "above" also only above the dot."""
             f, row_h = font(S.TRAM_NUMBER_SIZE, True), S.TRAM_NUMBER_SIZE + 2
+            # Each number on its own line's colour: trams on the colour poster, buses in St. Pölten
+            own = {n: ctx.color[n] for n in numbers} if fill == BUS_COLOR and BUS_OWN_COLORS else colored
             x0_, y0_, x1_, y1_ = label.bounds
             best = None
             splits = [[numbers[k:k + cols] for k in range(0, len(numbers), cols)]
@@ -487,7 +495,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 # Numbers without "·" between them (user: saves space). The colour poster draws
                 # each number on its own colour, so its widths stay as they were.
                 text = [" ".join(r) for r in split]
-                w = max(f.getlength(" · ".join(r) if colored else s) for r, s in zip(split, text)) / 10 + 10
+                w = max(f.getlength(" · ".join(r) if own else s) for r, s in zip(split, text)) / 10 + 10
                 h = len(text) * row_h + 3
                 mid = (x0_ + x1_ - w) / 2
                 spots = ((mid, y0_ - gap - h), (mid, y1_ + gap), (x0_, y0_ - gap - h), (x1_ - w, y0_ - gap - h),
@@ -518,14 +526,14 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
             taken.append(b)
             if cost > 0.01:
                 problems.append(f"line numbers at {stop} ({cost:.0f})")
-            if any(n in colored for n in numbers):
+            if any(n in own for n in numbers):
                 tram_labels.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="3.5" '
-                                   f'fill="{S.TRAM_COLOR}" stroke="none"/>')
+                                   f'fill="{"#fff" if own is not colored else S.TRAM_COLOR}" stroke="none"/>')
                 for r_, row in enumerate(split):
                     widths = [f.getlength(n) / 10 + 8 for n in row]
                     cx = x + (w - sum(widths)) / 2
                     for n, cw in zip(row, widths):
-                        c = colored.get(n, S.TRAM_COLOR)
+                        c = own.get(n, S.TRAM_COLOR)
                         ink = "#000" if oklab(c)[0] > 0.72 else "#fff"
                         tram_labels.append(
                             f'<rect x="{cx:.1f}" y="{y + 1.5 + row_h * r_:.1f}" width="{cw:.1f}" height="{row_h}" '
@@ -662,7 +670,7 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 for s, c in bus_clusters:
                     parts = name_parts(s)
                     found = shown_tree.query(shapely.MultiPoint(c).buffer(SAME_STATION * S.PX_PER_M), predicate="intersects")
-                    if any(name_parts(shown[i][0]) & parts for i in found):
+                    if s in S.NAMELESS_STOPS or any(name_parts(shown[i][0]) & parts for i in found):
                         bus_shown += 1
                     else:
                         bus_items.append((s, c))
@@ -682,7 +690,8 @@ def tram_names(ctx, station_set, metro_names, routes, bus_net, page, tram_drawn,
                 if other[0] < own + 1:
                     unclear.append(f"{s} ({own:.0f} px, {other[1]} {other[0]:.0f} px)")
             if homeless:
-                hint_labels += segment_labels(homeless, on_line, taken + name_boxes + [legend_box], all_routes, frame, page.shown, report)
+                hint_labels += segment_labels(homeless, on_line, taken + name_boxes + [legend_box], all_routes, frame, page.shown, report,
+                                             ctx.color if BUS_OWN_COLORS else None)
             report.append(f"names closer to another stop: {unclear or 'none'}")
             for s, anchor, ax, top, text, b, over in placed:
                 if over > 2:

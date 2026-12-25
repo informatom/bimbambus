@@ -66,6 +66,12 @@ class Ways:
         return [self.items[i] for i in self.tree.query(q.buffer(d))]
 
 
+def drawn_rails(osm, tunnel=False):
+    """The railway tracks in the background (none without RAIL_BACKGROUND): those in tunnels or the others."""
+    return [LineString(way(e)) for e in load(osm, "rail") if e["tags"].get("railway") in ("rail", "narrow_gauge")
+            and len(way(e)) >= 2 and (e["tags"].get("tunnel") == "yes") == tunnel] if S.RAIL_BACKGROUND else []
+
+
 def load_tram(n, folder=None):
     """A tram line with its directions as lines in metres, cut off and renamed as set above.
     folder: where the line is, if not in LINES_DIR (buses: BUS_DIR)."""

@@ -27,6 +27,19 @@ def draw_rapid(ctx, metro):
             v = load_sbahn(n, ctx.land)  # on through BACKGROUND_ONLY's towns (Linz: Traun)
             drawn, moved = move_beside(v["line"], lines, CASING_W)
             v["real"], v["drawn"] = follow((v["line"], drawn), [(q, S_SHARED) for q in earlier], S_SHARED_MIN)
+            if n in S.S_BESIDE:  # from its real course: follow() may have put it on the other line
+                m = S.S_BESIDE[n]
+                v["drawn"], moved = move_beside(v["line"], {m: s_lines[m]["drawn"]}, S.S_WIDTH[n][1], {m: S.S_WIDTH[m][1]})
+            if n in S.S_END_AT:
+                m, stop, length = S.S_END_AT[n]
+                (a, b), o = [next(moved_point((w["real"], w["drawn"]), pos) for pos, name, _ in w["stops"] if name == stop)
+                             for w in (v, s_lines[m])], s_lines[m]["drawn"]
+                at, length, pts = o.project(b), length / S.PX_PER_M, []
+                for x, y in o.coords:
+                    t = min(max(1 - abs(o.project(Point(x, y)) - at) / length, 0), 1)
+                    t = t * t * (3 - 2 * t)
+                    pts.append((x + t * (a.x - b.x), y + t * (a.y - b.y)))
+                s_lines[m]["drawn"] = LineString(pts)
             if n in S.S_FOLLOW:  # the user's corridors, on tracks further apart
                 m, limit, between = S.S_FOLLOW[n]
                 at = sorted(pos for pos, name, _ in v["stops"] if name in between)
@@ -99,16 +112,17 @@ def draw_rapid(ctx, metro):
             """Draw S-Bahn line n from a to b: outline, colour (not in skip), tunnels, closure."""
             v = s_lines[n]
             g, c = v["drawn"], v["color"]
+            line_w, casing_w = S.S_WIDTH.get(n, (LINE_W, CASING_W))
             svg.append(f'<path d="{path(substring(g, a + inset, b - inset))}" stroke="{darker(c)}" '
-                       f'stroke-width="{CASING_W}" stroke-linecap="{cap}"/>')
+                       f'stroke-width="{casing_w}" stroke-linecap="{cap}"/>')
             edges = [a, *(x for s, e in skip for x in (max(s, a), min(e, b)) if min(e, b) > max(s, a)), b]
             for s, e in zip(edges[::2], edges[1::2]):
-                svg.append(f'<path d="{path(substring(g, s, e))}" stroke="{c}" stroke-width="{LINE_W}" '
+                svg.append(f'<path d="{path(substring(g, s, e))}" stroke="{c}" stroke-width="{line_w}" '
                            f'stroke-linecap="{cap if (s, e) == (a, b) else "butt"}"/>')
             for s, e in v["tunnels"]:
                 if min(b, e) > max(a, s):
                     svg.append(f'<path d="{path(substring(g, max(a, s), min(b, e)))}" stroke="{lighter(c)}" '
-                               f'stroke-width="{LINE_W}"/>')
+                               f'stroke-width="{line_w}"/>')
 
         def closed_part(g):
             d = path(g)
@@ -118,7 +132,7 @@ def draw_rapid(ctx, metro):
 
         # Blue lines first, then the green and the pink one on top. Where S45 shares
         # track with a blue line, it's striped.
-        order_s = sorted(s_lines, key=lambda n: (n in S.S_COLOR, n == "S"))
+        order_s = sorted(s_lines, key=lambda n: (n not in S.S_BESIDE, n in S.S_COLOR, n == "S"))
         blue = unary_union([v["drawn"] for n, v in s_lines.items() if n not in S.S_COLOR])
         stripes = {}
         # Graz (2026-12-19): every line has its own colour, so a line is striped wherever it's on the
@@ -158,7 +172,7 @@ def draw_rapid(ctx, metro):
         svg.append('<g id="s-bahn" fill="none" stroke-linejoin="round">')
         for n in order_s:
             g = s_lines[n]["drawn"]
-            svg.append(f'<path d="{path(g)}" stroke="{darker(s_lines[n]["color"])}" stroke-width="{CASING_W}" '
+            svg.append(f'<path d="{path(g)}" stroke="{darker(s_lines[n]["color"])}" stroke-width="{S.S_WIDTH.get(n, (LINE_W, CASING_W))[1]}" '
                        'stroke-linecap="round"/>')
         for n in order_s:
             v = s_lines[n]

@@ -27,14 +27,17 @@ TO_M = Transformer.from_crs(4326, 31256, always_xy=True)
 TO_LL = Transformer.from_crs(31256, 4326, always_xy=True)
 # Lines with more than two relations where the rule above picks the wrong two: (direction 0, direction 1).
 # Lines whose trips take turns between two routes: the second pair of relations, which becomes directions 2 and 3.
-SECOND = {}
+SECOND = {"8": (9064113, 9064114)}  # via Landsbergerstraße (user, 2026-12-25: every branch)
 SAME_STOP = 60  # m, a stop position and a platform closer than this are one stop
-MAIN = {}
+MAIN = {"10": (8872039, 8872035)}  # with Ochsenburg Fabrik, which the plain relations leave out
 
 
 def clean(name):
     """Stop names as on the map: without what OSM adds in brackets, and without the city's name in front."""
-    name = re.sub(r"\s*\([^)]*\)$", "", name).removeprefix("St. Pölten ")
+    name = re.sub(r"\s*\([^)]*\)$", "", name.replace("\u202f", " ")).removeprefix("St. Pölten ")
+    # Shorter (user, 2026-12-25); the same stop is P&R and P+R in OSM.
+    name = name.replace(" bei St. Pölten", "").replace("St. Georgen am Steinfelde", "St. Georgen").replace("P+R", "P&R")
+    name = re.sub(r"^(Hauptbahnhof Süd) [AB]$", r"\1", name)  # its two platforms
     return name.replace("Sankt ", "St. ")
 
 

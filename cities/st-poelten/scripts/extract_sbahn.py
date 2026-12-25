@@ -45,7 +45,7 @@ EXTRA_STOPS = {}
 
 def clean(name):
     """A stop called "... (S-Bahn)" in OSM is the station of that name: one station on the map (Salzburg's Lokalbahn)."""
-    name = name.removesuffix(" (S-Bahn)")
+    name = name.removesuffix(" (S-Bahn)").replace("\u202f", " ").replace("St.Pölten", "St. Pölten")
     return name.removesuffix("bf") + "bahnhof" if name.endswith("Westbf") else name
 
 

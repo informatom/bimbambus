@@ -169,7 +169,7 @@ def station_places(ctx, metro, rail_net):
             pts = place["points"] = [tuple(np.mean(pts, axis=0))]
         if len(pts) > 2:
             ends = max(combinations(pts, 2), key=lambda pair: math.dist(*pair))
-            if all(LineString(ends).distance(Point(q)) < r for q in pts):
+            if all(LineString(ends).distance(Point(q)) < r + 8 for q in pts):  # straight (St. Pölten Hauptbahnhof)
                 pts = place["points"] = list(ends)
             elif sbahn:  # in order along the station
                 axis = LineString(ends)
@@ -204,7 +204,7 @@ def metro_labels(ctx, page, station_set, rail_net):
     def metro_text(stop):
         """U-Bahn names are in capitals on maps with trams, so that they stand out."""
         lines_ = POSTER_BREAKS[stop] if poster and stop in POSTER_BREAKS else split_name(stop)
-        return [s.upper() if trams else s for s in lines_]
+        return [s.upper() if trams or ctx.buses else s for s in lines_]
 
     def badge_w(n):
         return 44 if len(n) <= 2 else 58
@@ -244,7 +244,7 @@ def metro_labels(ctx, page, station_set, rail_net):
     def place_one(stop):
         place = places[stop]
         more = {}
-        if poster and place["ends"]:  # place the name and its badges together
+        if poster and place["ends"] and stop not in S.BADGES_AT:  # place the name and its badges together
             more = {"left_side": stop in POSTER_LEFT_SIDE, "gaps": (*LABEL_GAPS, 24, 32),
                     "extra": lambda b: sum(min(map(badge_cost, badge_boxes(b, j, place["ends"])))
                                            for j in range(len(place["ends"])))}
@@ -278,6 +278,11 @@ def metro_labels(ctx, page, station_set, rail_net):
                 together = min(rows, key=lambda k: sum(badge_cost(o[k]) for o in all_options))
         for j, n in enumerate(place["ends"]):
             options = all_options[j]
+            if stop in S.BADGES_AT:
+                cols, dx, dy = S.BADGES_AT[stop]
+                x = place["marker"].bounds[0] + dx + (badge_w(n) + 6) * (j % cols)
+                y = place["marker"].bounds[1] + dy + 34 * (j // cols)
+                options, together = [box(x, y, x + badge_w(n), y + 30)], 0
             fallback = min(options, key=badge_cost) if poster or rapid else options[0]
             badge = options[together] if together is not None else \
                 next((o for o in options if free(o) and not o.intersects(b)), fallback)

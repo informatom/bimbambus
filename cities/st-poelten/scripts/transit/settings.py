@@ -69,9 +69,11 @@ TRAM_TUNNEL_MATCH = 15   # m, how close an OSM tram tunnel must be
 # Buses (A0 poster): all day lines in one blue, thinner than trams (user). The feed gives
 # them the Badner Bahn's colour; this blue is Claude's choice, about as far from the
 # S-Bahn blue as from the Badner Bahn and U2 (0.20 in OKLab).
-BUS_COLOR, BUS_CASING = "#2a52be", "#07153d"
-BUS_W, BUS_CASING_W = 2.6, 3.6  # px, like TRAM_W and TRAM_CASING_W
-BUS_STOP_R, BUS_END_R = 1.8, 2.8  # px; dots without names (user)
+BUS_COLOR, BUS_CASING = "#2a52be", "#222222"  # the outline goes with every line's colour
+BUS_OWN_COLORS = True    # each bus line in OSM's colour, with stripes where lines share a street (user, 2026-12-25)
+BUS_DASH = 8             # px, length of each stripe
+BUS_W, BUS_CASING_W = 5, 6.6  # px, like TRAM_W and TRAM_CASING_W
+BUS_STOP_R, BUS_END_R = 2.4, 3.8  # px; dots without names (user)
 BUS_BESIDE_MIN = 150     # m, buses covering a U-Bahn, S-Bahn or tram line for this long are moved beside it
 BUS_STOP_MERGE = 100     # m, both directions' stops of a name share one dot only this close along the line
 BUS_BADGE_GAPS = (3, 9)  # px, a badge at a bus end's own dot tries these distances from it
@@ -97,7 +99,7 @@ POSTER_TRAM_SIZES = (19, 17, 16)  # like TRAM_END_SIZE, TRAM_NAME_SIZE and TRAM_
 # Labels beside a stretch, away from it: a speech bubble with a tail to the stretch instead of a thin line
 # (user, 2026-12-22, after four sketches: "C, but only for the ones that have lines now").
 BUBBLE_PAD, BUBBLE_R, BUBBLE_TAIL, BUBBLE_TINT = 3, 5, 9, 0.85  # px around the numbers, corner radius, tail's base; tint: share of white
-BADGE_ROW = 3            # at most this many end badges side by side, the rest in a second row (Linz Hauptbahnhof)
+BADGE_ROW = 4            # at most this many end badges side by side, the rest in a second row (Linz Hauptbahnhof)
 ROW_NUMBERS = 4          # labels with more line numbers than this have at least two rows
 
 # Posters: the map is larger than on A3 (zoom: on A1 twice as wide and high), but
@@ -111,7 +113,7 @@ ROW_NUMBERS = 4          # labels with more line numbers than this have at least
 # with text about as large on paper as on Vienna's A1 posters.
 POSTERS = {"A1": ((841, 594), 2, 1), "A0": ((1189, 841), 4, 2), "A3": ((420, 297), 1.6, 1),
            "A2": ((420, 594), 2.65, 1),  # Graz: portrait, as the city is taller than wide (user, 2026-12-19); tram names 5.7 pt
-           "A1-hoch": ((594, 841), 3.75, 1)}  # Graz with buses: A2 × √2, names as large; page in mm, zoom, frame_scale
+           "A1-hoch": ((594, 841), 3, 1)}  # Graz with buses: A2 × √2, names as large; page in mm, zoom, frame_scale
 NAME_GAPS = (3, 5, 8, 12, 17)  # px from the dot, for tram names placed together
 NAME_CLEAR = 8           # px, tram names closer than this to another stop are misleading ...
 NAME_CLOSER = 5          # px, ... and so are names that aren't this much closer to their own
@@ -223,9 +225,29 @@ HINT_LABEL_RIGHT = ()  # labels beside a stretch (HINT_LABEL_MIN) that only go r
 LEGEND_BESIDE = ("1 2", "1 2")  # trams, buses: the numbers beside a stretch in the legend's sample
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 # Stop names in the legend on a map without U-Bahn and S-Bahn: (name, an end, what it shows)
-LEGEND_NAMES = ()
-RAIL_COLOR, RAIL_W = "#000", 3  # the railway in the background, a black line (user, 2026-12-25); px
-SCALE_KM = 1            # km, the scale bar's length, in five parts (5 on the larger cities' maps)
+LEGEND_NAMES = (("Landhaus Süd", False, "Haltestelle"), ("Hafing Ort", True, "Endstelle"),
+                ("Josefstr.", False, "g. = gasse, str. = straße"))
+MAP_TITLE = "S-Bahn, Regionalzüge nach Süden und Stadtbus LUP"  # below the city's name
+# The trains to the south, thinner than the S-Bahn (user, 2026-12-25): line and outline, px. R54 and R55 in green,
+# the Mariazellerbahn in the trams' red, as it's more or less a light rail now (S_COLOR in CITIES).
+S_WIDTH = {n: (6, 8.4) for n in ("R54", "R55", "R56")}
+# No railway tracks in the background (user, 2026-12-25: without the Westbahn and the Güterzugumfahrung). All that
+# was left were the second tracks beside the drawn lines and a siding.
+RAIL_BACKGROUND = False
+# Lines on tracks of their own beside another line's: drawn beside it, on the side where they really are, and below
+# it where they cross. The Mariazellerbahn has a narrow gauge, so it never shares tracks; it changes sides with R54
+# and R55 in its tunnel (user, 2026-12-25).
+S_BESIDE = {"R56": "R54"}
+# Bus stops without a name: the station's is enough, and it leaves room for the line numbers (user, 2026-12-25)
+NAMELESS_STOPS = {"Hauptbahnhof Süd", "Hauptbahnhof Kremser Landstraße"}
+# Lines that end at another line's stop, over their last px: S40's platform is further north, which bent the marker.
+S_END_AT = {"R54": ("S40", "St. Pölten Hauptbahnhof", 160)}
+# A station's end badges at a fixed place: columns, and px from the left and top of its marker. At Hauptbahnhof
+# they're left of the LUP street that they covered.
+BADGES_AT = {"Hauptbahnhof": (2, -94, -83)}
+RAIL_TUNNEL = "#a0a0a0"  # its tunnels
+RAIL_COLOR, RAIL_W = "#000", 2  # the railway in the background, a black line (user, 2026-12-25); px
+SCALE_KM = 2            # km, the scale bar's length, in five parts (5 on the larger cities' maps)
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
     # St. Pölten (2026-12-25): all lines from OSM, confirmed by the user.
@@ -233,12 +255,12 @@ CITIES = {
         CITY_NAME="St. Pölten", CITY_TITLE="St. Pölten", LINES_DIR="work/lines",
         BUS_DIR="work/lines/bus", BUS_NAME=r"\d+",
         # The S-Bahn in OSM's own colour; the regional trains to the south in black (user, 2026-12-25)
-        S_LINES=["S40", "R54", "R55", "R56"], S_COLOR={"S40": "#159dd9", "R54": "#000000", "R55": "#000000", "R56": "#000000"},
+        S_LINES=["S40", "R54", "R55", "R56"], S_COLOR={"S40": "#159dd9", "R54": "#2c6e2f", "R55": "#2c6e2f", "R56": TRAM_COLOR},
         S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={}, S_STRIPED=set(),
         LEGEND_STAND=["Datenstand: OpenStreetMap vom 25. 12. 2026"],
         TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",  # unused: no trams
         OBUS_LINES=(), BACKGROUND_ONLY=(), LEVEL_S_TOP=True,
-        LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "1"), LEGEND_BUS_NUMBERS=("1", ("1", "2")), OSM_ONLY=True,
+        LEGEND_TRAM_NUMBERS=("1", ("1", "2"), "1"), LEGEND_BUS_NUMBERS=("1", ("1", "8")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
         TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={}, BUS_EXIT={}, LOOP_TURN=70,
         S_OUTSIDE=set(), FULL_NAMES=set(), HINT_LABEL_RIGHT=(),
@@ -259,7 +281,7 @@ __all__ = ['MARGIN', 'BADGE_ROW', 'BUBBLE_PAD', 'BUBBLE_R', 'BUBBLE_TAIL', 'BUBB
 'NUMBERS_LEFT', 'NUMBERS_LEFT_R', 'LOOP_CLOSE', 'LOOP_SIDE', 'LOOP_MAX', 'LOOP_DETOUR',
 'LOOP_STEP', 'LOOP_SMOOTH', 'TRAM_BRANCH_MIN', 'BUS_BRANCH_GAP', 'TRAM_BESIDE_MIN',
 'TRAM_SHARED_MIN', 'OWN_W', 'OWN_CASING_W', 'OWN_EPS', 'OWN_MIN', 'OWN_KEEP', 'OWN_LOOK', 'OWN_END',
-'OWN_SMOOTH', 'OWN_NEXT_MIN', 'OWN_TWICE', 'TRAM_TUNNEL_MATCH', 'BUS_COLOR', 'BUS_CASING', 'BUS_W',
+'OWN_SMOOTH', 'OWN_NEXT_MIN', 'OWN_TWICE', 'TRAM_TUNNEL_MATCH', 'BUS_COLOR', 'BUS_CASING', 'BUS_OWN_COLORS', 'BUS_DASH', 'BUS_W',
 'BUS_CASING_W', 'BUS_STOP_R', 'BUS_END_R', 'BUS_BESIDE_MIN', 'BUS_STOP_MERGE', 'BUS_BADGE_GAPS',
 'BUS_HUB', 'BUS_OUTSIDE', 'TRAM_CROSSING', 'BUS_CROSSING',
 'TRAM_NAME_LINES', 'SAME_STATION', 'FINAL_TRAMS', 'POSTER_TRAM_SIZES', 'ROW_NUMBERS', 'POSTERS',

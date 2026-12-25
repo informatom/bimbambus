@@ -407,5 +407,18 @@ class NumbersBesideTheLine(unittest.TestCase):
         self.assertLess(a.bounds[3], 1000)
 
 
+class SharedStreets(unittest.TestCase):
+    """Stripes where bus lines share a street (St. Pölten, 2026-12-25)."""
+
+    def test_shared_stretch_once_and_crossing_ignored(self):
+        from transit.steps.buses import same_street
+        lines = {"1": [LineString([(0, 0), (1000, 0)])],
+                 "2": [LineString([(400, 0), (1000, 0)])],
+                 "3": [LineString([(200, -300), (200, 300)])]}  # only crosses line 1
+        out = same_street(lines, ["1", "2", "3"])
+        self.assertEqual([on for _, on in out], [("1", "2")])
+        self.assertAlmostEqual(out[0][0].length, 600, delta=10)
+
+
 if __name__ == "__main__":
     unittest.main()
