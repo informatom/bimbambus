@@ -22,7 +22,7 @@ The first drafts of both were written in this folder and moved to the sites on 2
 - **The mascot Bimbam**:
   - `mascot.jpg`: the first version, kept for a T-shirt or so.
   - `mascot2.jpg`: made from it with Google Gemini (Nano Banana).
-  - `mascot2.png`: cut out from that, transparent and trimmed. It's at the top of the README; until 2026-12-21 it was also at the top of the site's start page.
+  - `mascot2.png`: cut out from that, transparent and trimmed. It's at the top of the README; until 2026-12-21 it was also at the top of the site's start page. Since 2026-12-25 it's on the site's Gmunden page (as `bimbam.png`).
 - **Surri, Bimbam's friend from Salzburg** (2026-12-21): an O-Bus, named after its hum ("surrt") as Bimbam is after its bell; turquoise, with two trolley poles, rubber tyres and a Mozart wig under the same cap. Made with Google Gemini (Nano Banana), with `mascot2.jpg` as the model:
   - `surri.jpg`, and `surri.png`, cut out from it, transparent and trimmed; on the site's Salzburg page.
   - `surri+bimbam.jpg`, the two giving each other a high five, and `surri-bimbam.png`, cut out from it (no "+", as it's awkward in web addresses).
@@ -35,6 +35,8 @@ The first drafts of both were written in this folder and moved to the sites on 2
   - `hui.jpg`: on white, as generated (1024 px).
   - `hui.png`: cut out from it like Juchu, with three closed-in gaps in the track, soft edge; 928 × 849 px. On the site's Innsbruck page, German and English; the start page keeps its four mascots (user).
 - `innsbruck-s-gesamt.png`, `innsbruck-tram-zentrum.png`, `innsbruck-bus-zentrum.png` (2026-12-25): the pictures on the site's Innsbruck page, made with `crop.py`; the second is also in its box on the start page. Map units: A4 649.6 1145.5 2396.4 2326 (1600 px), A2 3912 3405 5052 4225 (1400 px), A1 5597 4748 6897 5683 (1400 px).
+- `innsbruck-drei-karten.png` (2026-12-25): the three sheets at their true relative sizes, A1 1100 px wide, bottom-aligned, 40 px apart, transparent between them; on "Was macht eine Stadt besonders?".
+- `gmunden-gesamt.png` (the whole A3 sheet, 1600 px) and `gmunden-zentrum.png` (map units 4126 1326 4952 1920, 1400 px; also in its box on the start page), 2026-12-25, made with `crop.py`: on the site's Gmunden page.
 - **The four together**: `group.png` (transparent, 2379 px wide): Tutti, Wuschl, and Surri and Bimbam's high five, put together from the single pictures, not generated; Wuschl hides Tutti's cut-off end. At the top of the site's start page (as `bimbam-gruppe.png`, 1800 px).
 - `wien-tram-zentrum.png`: Vienna's centre on the red tram poster, cropped to the shape of Graz's and Salzburg's close-ups; in the boxes for the three cities on the site's start page.
 - **Their song** (2026-12-21): `Bim-Bam Goes the Tram.mp3` (4:22), cajun and zydeco, in English (user: Suno sounds cheesy in German, and children sing along to English songs too). Lyrics by Claude (they're on the site's start page and inside the MP3), music and singing by Suno (the user's paid plan). Suno's text spells Wuschl "Wooshel", so that it's sung right; the site spells it Wuschl. On the start page it plays as a video with a still picture (`group.png` under the title, 1280 × 720), as qed has no block for audio alone; the video isn't kept here, `ffmpeg -loop 1 -framerate 5 -i PICTURE.png -i SONG.mp3 -map 0:v -map 1:a -c:v libx264 -tune stillimage -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart SONG.mp4` makes it again.
