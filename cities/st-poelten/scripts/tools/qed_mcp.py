@@ -10,13 +10,15 @@ written. Tools: call `guide` first; `import_file` (library media or assets), `bu
 `save_version` (a short note in German). Publishing is Stefan's, in the app."""
 import json
 import re
+import shutil
 import subprocess
 import sys
 
 
 class Client:
     def __init__(self, site):
-        self.p = subprocess.Popen(["/usr/bin/qed", "mcp", site], stdin=subprocess.PIPE,
+        qed = shutil.which("qed") or sys.exit("qed isn't installed (not found on the PATH)")  # NixOS has no /usr/bin/qed
+        self.p = subprocess.Popen([qed, "mcp", site], stdin=subprocess.PIPE,
                                   stdout=subprocess.PIPE, text=True, encoding="utf-8")
         self.n = 0
         self.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
