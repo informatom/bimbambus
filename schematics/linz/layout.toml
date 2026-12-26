@@ -1,0 +1,284 @@
+# The layout of Linz's tram and trolleybus diagram: where everything goes, in mm on the page (x to the
+# right, y down). Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps,
+# crossings outside hubs and differences from the stops in OSM. Nothing here is computed from the
+# city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   arrows   where the lines that run one way only show it.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all;
+#            "towards" = lines that stop there on the way to that end only.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far after the hub's middle a line changes its lane, in mm (negative: before it), if not there.
+#   start    how far after the hub's middle a line that begins there begins ("line corridor"), if not there.
+# [[crossings]]  where lines may cross outside a hub: "over" is drawn on top, with a white edge.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub; "back" if its way
+#                back is another one.
+# [names]        how a stop's name is written, "|" = a new line, if not as in OSM.
+
+[page]
+size = [297, 420]        # A3 portrait
+title = "Linz und Leonding"
+title_size = 13
+subtitle = "Straßenbahn und O-Bus: Linienschema"
+title_at = [14, 24]
+legend_at = [14, 247]
+legend = [["Straßenbahn", ["1", "2", "3", "4", "50"]], ["O-Bus", ["41", "43", "45", "46"]]]
+examples = ["41", "43", "45"]   # the lines in the legend's examples: two side by side, one with stops one way only
+data = "OpenStreetMap vom 22. 12. 2026"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 2.6             # the innermost lane of a full bundle; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[river]
+name = "Donau"
+points = [[-5, 131], [180, 131], [226, 85], [256, 85], [302, 131]]
+label_at = [60, 131]
+label_turn = 0
+
+[names]
+"JKU | Universität" = "JKU|Universität"
+
+# Stops that OSM's route lacks, though the line does stop there. Once our data has them, the check says
+# "missing", and the entry can go. 45 and 46: OSM has only the platforms A1 and A2 of the bus terminal,
+# no stop positions, so the extraction in cities/linz left them out. The user confirmed the stop (2026-12-27).
+[[osm_lacks]]
+line = "45"
+stop = "Hauptbahnhof"
+[[osm_lacks]]
+line = "46"
+stop = "Hauptbahnhof"
+
+# Neighbouring stops that OSM's route has the wrong way round.
+[[osm_swapped]]
+line = "1"
+towards = "JKU | Universität"
+stops = ["Taubenmarkt", "Mozartkreuzung"]
+
+[lines]                  # OSM gives 41 and 45 one colour, 43 and 46 another, and the trams four shades of pink; these are ours (user, 2026-12-27: "really pretty")
+1  = { colour = "#ed3f80", route = ["nord", "bruecke", "landstrasse", "@Mozartkreuzung", "buerger", "@Hauptbahnhof", "union", "@Unionkreuzung", "wiener", "auwiesen"] }
+2  = { colour = "#8b2a86", route = ["nord", "bruecke", "landstrasse", "@Mozartkreuzung", "buerger", "@Hauptbahnhof", "union", "@Unionkreuzung", "wiener", "solarcity"] }
+3  = { colour = "#f39200", route = ["urfahr", "bruecke", "landstrasse", "@Mozartkreuzung", "buerger", "@Hauptbahnhof", "leonding"] }
+4  = { colour = "#b5121b", route = ["urfahr", "bruecke", "landstrasse", "@Mozartkreuzung", "buerger", "@Hauptbahnhof", "leonding", "traun"] }
+50 = { colour = "#008f4d", route = ["poestlingberg", "urfahr", "bruecke"] }
+41 = { colour = "#164f9e", route = ["@Hessenplatz", "humboldt", "@Unionkreuzung", "bindermichl", "baintwiese"], back = ["-baintwiese", "-bindermichl", "@Unionkreuzung", "-dinghofer", "@Hessenplatz"] }
+43 = { colour = "#3bb4e5", route = ["@Hessenplatz", "humboldt", "@Unionkreuzung", "bindermichl", "stadtfriedhof"], back = ["-stadtfriedhof", "-bindermichl", "@Unionkreuzung", "-dinghofer", "@Hessenplatz"] }
+45 = { colour = "#0b7f86", route = ["stieglbauern", "gruber", "@Mozartkreuzung", "mariendom", "@Hauptbahnhof", "froschberg"] }
+46 = { colour = "#7cc6be", route = ["hafen", "gruber", "@Mozartkreuzung", "mariendom", "@Hauptbahnhof", "froschberg"] }
+
+[[hubs]]
+name = "Mozartkreuzung"
+at = [150, 166]
+size = [20, 12]
+label = [161.8, 161, "start"]
+
+[[hubs]]
+name = "Hauptbahnhof"
+at = [147, 224.5]
+size = [32, 19]
+label = [165, 233.5, "start"]
+
+[[hubs]]
+name = "Unionkreuzung"
+at = [207, 226]
+size = [28, 16]
+label = [223, 220.5, "start"]
+
+[[hubs]]
+name = "Hessenplatz"
+at = [200, 176]
+size = [8, 8]
+label = [194.5, 177.5, "end"]
+start = { "41 dinghofer" = 0.55, "43 dinghofer" = -2.05, "41 humboldt" = -1.3, "43 humboldt" = 1.3 }   # there and back meet in a corner
+
+# --- North of the Danube ---------------------------------------------------------------------------
+
+[[corridors]]
+name = "nord"
+points = [[280, 44], [153.9, 44], [153.9, 112]]
+lanes = ["2", "1"]
+stops = [
+  { from = [274, 44], to = [174, 44], names = [["JKU | Universität", "a"], ["Schumpeterstraße", "b"], ["Dornach", "a"], ["Glaserstraße", "b"], ["St. Magdalena", "a"], ["Ferdinand-Markl-Straße", "b"]] },
+  { from = [153.9, 56], to = [153.9, 104], names = [["Gründberg", "r"], ["Harbachsiedlung", "r"], ["Harbach", "r"], ["Ontlstraße", "r"], ["Linke Brückenstraße", "r"], ["Peuerbachstraße", "r"], ["Wildbergstraße", "r"]] },
+]
+numbers = [[224, 44], [153.9, 68]]
+
+[[corridors]]
+name = "poestlingberg"
+points = [[32, 50], [32, 106.9], [94, 106.9]]
+lanes = ["50"]
+stops = [
+  { from = [32, 53], to = [32, 95.5], names = [["Pöstlingberg", "r"], ["Pöstlingberg Schlössl", "r"], ["Oberschableder", "r"], ["Einschnitt", "r"], ["Hoher Damm", "r"], ["Schableder", "r"]] },
+  { from = [49, 106.9], to = [81, 106.9], names = [["Tiergarten", "a"], ["Bruckneruniversität", "b"], ["Spazgasse", "a"]] },
+]
+numbers = [[73, 106.9]]
+
+[[corridors]]
+name = "urfahr"
+points = [[94, 104.3], [147.4, 104.3], [147.4, 112]]
+lanes = ["4", "3", "50"]
+stops = [{ from = [97, 104.3], to = [129, 104.3], names = [["Landgutstraße", "b"], ["Mühlkreisbahnhof", "a"], ["Biegung", "b"]] }]
+numbers = [[121, 104.3]]
+
+# --- Centre ----------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "bruecke"
+points = [[150, 112], [150, 147]]
+lanes = ["2", "1", "4", "3", "50"]
+stops = [{ from = [150, 119], to = [150, 143], names = [["Rudolfstraße", "r"], ["Hauptplatz", "r"]] }]
+numbers = [[150, 137.5]]
+
+[[corridors]]
+name = "landstrasse"
+points = [[150, 147], [150, 166]]
+lanes = ["2", "1", "4", "3", ""]
+stops = [{ from = [150, 152], to = [150, 152], names = [["Taubenmarkt", "r"]] }]
+
+[[corridors]]
+name = "buerger"
+points = [[150, 166], [150, 226]]
+lanes = ["2", "1", "4", "3", ""]
+stops = [{ from = [150, 183], to = [150, 200], names = [["Bürgerstraße", "r"], ["Goethekreuzung", "r"]] }]
+numbers = [[150, 191.5]]
+
+[[corridors]]
+name = "gruber"
+points = [[230, 166], [150, 166]]
+lanes = ["45", "46"]
+stops = [
+  { from = [219, 166], to = [204, 166], names = [["Garnisonstraße", "a"], ["Gruberstraße", "b"]] },
+  { from = [188, 166], to = [188, 166], names = [["Mozartschule", "b"]], towards = { 45 = "Stieglbauernstraße", 46 = "Hafenportal" } },
+  { from = [170.5, 166], to = [170.5, 166], names = [["Fadingerstraße", "b"]], towards = { 45 = "Froschberg", 46 = "Froschberg" } },
+]
+numbers = [[211.5, 166]]
+
+[[corridors]]
+name = "hafen"
+points = [[256, 138.7], [230, 164.7]]
+lanes = ["46"]
+stops = [{ from = [254, 140.7], to = [238, 156.7], names = [["Hafenportal", "l"], ["Hafen", "l"], ["Paul-Hahn-Straße", "l"]] }]
+
+[[corridors]]
+name = "stieglbauern"
+points = [[262, 199.3], [230, 167.3]]
+lanes = ["45"]
+stops = [{ from = [259, 196.3], to = [238, 175.3], names = [["Stieglbauernstraße", "r"], ["Prinz-Eugen-Straße", "r"], ["Darrgutstraße", "r"], ["Paula-Scherleitner-Weg", "r"]] }]
+
+[[corridors]]
+name = "mariendom"
+points = [[150, 166], [116, 166], [116, 193], [138, 215], [138, 226]]
+lanes = ["45", "46"]
+stops = [
+  { from = [130, 166], to = [130, 166], names = [["Mariendom", "a"]] },
+  { from = [116, 179], to = [116, 187], names = [["Auerspergplatz", "l"], ["Karl-Wiser-Straße", "l"]] },
+  { from = [122.5, 199.5], to = [122.5, 199.5], names = [["Volksgartenstraße", "l"]], towards = { 45 = "Stieglbauernstraße", 46 = "Hafenportal" } },
+  { from = [129.5, 206.5], to = [129.5, 206.5], names = [["Coulinstraße", "l"]], towards = { 45 = "Froschberg", 46 = "Froschberg" } },
+]
+
+[[corridors]]
+name = "froschberg"
+points = [[138, 226], [25, 226]]
+lanes = ["45", "46"]
+stops = [
+  { from = [116, 226], to = [68, 226], names = [["Waldeggstraße", "a"], ["Johann-Strauß-Straße", "b"], ["Stadion", "a"]] },
+  { from = [50, 226], to = [50, 226], names = [["Ziegeleistraße", "b"]], towards = { 45 = "Froschberg", 46 = "Froschberg" } },
+  { from = [30, 226], to = [30, 226], names = [["Froschberg", "a"]] },
+]
+numbers = [[104, 226]]
+
+[[corridors]]
+name = "humboldt"
+points = [[200, 176], [200, 226]]
+lanes = ["41", "43"]
+stops = [{ from = [200, 188], to = [200, 206], names = [["Humboldtstraße", "l"], ["Friedhofstraße", "l"], ["Hamerlingstraße", "l"]] }]
+arrows = [[200, 183.5]]
+numbers = [[200, 211.5]]
+
+[[corridors]]
+name = "dinghofer"
+points = [[200, 176], [214, 176], [214, 226]]
+lanes = ["41", "43"]
+stops = [{ from = [214, 186.5], to = [214, 206], names = [["Volksfeststraße", "r"], ["Dinghoferstraße", "r"], ["Friedhofstraße", "r"], ["Rilkestraße", "r"]] }]
+arrows = [[214, 202.75]]
+numbers = [[214, 211.5]]
+
+# --- South -----------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "union"
+points = [[150, 226], [207, 226]]
+lanes = ["2", "1"]
+numbers = [[178, 226]]
+
+[[corridors]]
+name = "wiener"
+points = [[207, 226], [232, 226], [232, 330]]
+lanes = ["2", "1"]
+stops = [{ from = [232, 240], to = [232, 322], names = [["Herz-Jesu-Kirche", "r"], ["Bulgariplatz", "r"], ["WIFI/Linz AG", "r"], ["Turmstraße", "r"], ["Neue Welt", "r"], ["Scharlinz", "r"], ["Wahringerstraße", "r"], ["Wimmerstraße", "r"], ["Remise Kleinmünchen", "r"], ["Simonystraße", "r"]] }]
+numbers = [[232, 281]]
+
+[[corridors]]
+name = "auwiesen"
+points = [[230.7, 330], [210, 350.7], [210, 386]]
+lanes = ["1"]
+stops = [{ from = [210, 357], to = [210, 384], names = [["Dürerstraße", "r"], ["Dauphinestraße", "r"], ["Rädlerweg", "r"], ["Auwiesen", "r"]] }]
+
+[[corridors]]
+name = "solarcity"
+points = [[233.3, 330], [240.3, 337], [240.3, 398], [266, 398], [266, 300]]
+lanes = ["2"]
+stops = [
+  { from = [240.3, 344], to = [240.3, 388], names = [["Saporoshjestraße", "r"], ["Ebelsberg Ort", "r"], ["Hauderweg", "r"], ["Wambacher Straße", "r"], ["Edmund-Aigner-Straße", "r"]] },
+  { from = [253.2, 398], to = [253.2, 398], names = [["Hartheimerstraße", "b"]] },
+  { from = [266, 386], to = [266, 308], names = [["Ennsfeld", "r"], ["Ebelsberg Kaserne", "r"], ["Hillerstraße", "r"], ["Ebelsberg Bahnhof", "r"], ["Neufelderstraße", "r"], ["solarCity-Zentrum", "r"], ["solarCity", "r"]] },
+]
+numbers = [[266, 353.5]]
+
+[[corridors]]
+name = "bindermichl"
+points = [[207, 226], [207, 236], [172, 271], [172, 349]]
+lanes = ["41", "43"]
+stops = [
+  { from = [200, 243], to = [183, 260], names = [["Novaragasse", "r"], ["Hanuschstraße", "r"], ["Wagner-Jauregg-Weg", "r"]] },
+  { from = [172, 278], to = [172, 342], names = [["Hatschekstraße", "r"], ["Am Bindermichl", "r"], ["Stadlerstraße", "r"], ["Ramsauerstraße", "r"], ["Landwiedstraße", "r"], ["Eichendorffstraße", "r"], ["Kaplitzstraße", "r"], ["Hörzingerstraße", "r"], ["Salzburger Straße", "r"]] },
+]
+numbers = [[172, 306]]
+
+[[corridors]]
+name = "baintwiese"
+points = [[173.3, 349], [173.3, 403]]
+lanes = ["41"]
+stops = [{ from = [173.3, 353], to = [173.3, 401], names = [["Laskahofstraße", "r"], ["Im Haidgattern", "r"], ["Neupeint", "r"], ["Siemensstraße", "r"], ["Binderlandweg", "r"], ["Spindelbaumweg", "r"], ["Baintwiese", "r"]] }]
+numbers = [[173.3, 381]]
+
+[[corridors]]
+name = "stadtfriedhof"
+points = [[170.7, 349], [120, 399.7]]
+lanes = ["43"]
+stops = [{ from = [164, 355.7], to = [122, 397.7], names = [["Neue Heimat", "l"], ["Pyhrnbahnbrücke", "l"], ["Bannerstraße", "l"], ["Wattstraße", "l"], ["St. Martin", "l"], ["Weinbergerstraße", "l"], ["Stadtfriedhof Linz", "l"]] }]
+
+[[corridors]]
+name = "leonding"
+points = [[148.7, 226], [148.7, 243], [88, 303.7], [88, 361]]
+lanes = ["4", "3"]
+stops = [
+  { from = [142, 249.7], to = [94, 297.7], names = [["Untergaumberg", "r"], ["Gaumberg", "r"], ["Larnhauserweg", "r"], ["Haag", "r"], ["Poststraße", "r"], ["Meixnerkreuzung", "r"], ["Harterfeldsiedlung", "r"]] },
+  { from = [88, 312], to = [88, 357], names = [["Doblerholz", "r"], ["Im Bäckerfeld", "r"], ["Langholzfeld", "r"], ["Plus-City", "r"], ["Wagram", "r"], ["Trauner Kreuzung", "r"]] },
+]
+numbers = [[122, 269.7], [88, 334.5]]
+
+[[corridors]]
+name = "traun"
+points = [[88, 361], [88, 386]]
+lanes = ["4", ""]
+stops = [{ from = [88, 366], to = [88, 384], names = [["Mitterfeldstraße", "r"], ["Hauptplatz Traun", "r"], ["Schloss Traun", "r"]] }]
