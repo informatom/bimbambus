@@ -64,6 +64,10 @@ Suggested by Claude, liked by the user; sheets 1 to 5 are decided in detail.
 - **The sea** isn't an area in OSM: `sea()` in `build_sheet.py` makes it from the coastline (layer `coast`, water on its right). `coast` in the JSON is the box it may use, a little inside the downloaded one.
 - **The funicular of Montenero** runs all year, run by Autolinee Toscane: 7:15 to 20:00, four times an hour ([intoscana](https://www.intoscana.it/it/storia-funicolare-montenero/)); at Easter 2026 only 8:30–13:30 and 16:00–19:30 ([Livorno Today](https://www.livornotoday.it/cronaca/modifiche-orari-bus-livorno-pasqua-2026.html)).
 
+## On the site (user, 2026-12-26)
+
+One page `florenz.md` (weight 10) with the overview, and **a subpage per walk** below it (`florenz/fiesole.md` …), all built the same way: key facts in a box, downloads (PDF and GPX), the way, one or two stories, sources at the end. `florenz` and `fiesole` came first, as the sample. Stories (user): 1 the flood of 1966, 2 Galileo in Arcetri, 3 Leonardo, 4 the funicular of 1898, 5 the canals of Venezia Nuova. A walk's box on `florenz.md` gets its button once its page exists. The user's travel dates stay off the site; the pages say that nobody has walked the ways yet: **change that after the trip**.
+
 ## How a sheet is made
 
 ```sh
