@@ -1,0 +1,37 @@
+{
+ "title": "Florenz 3: Fiesole und Settignano",
+ "osm": "assets/osm/firenze-3-2026-12-26",
+ "dem": "assets/dem/tinitaly-3.tif",
+ "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
+ "centre": [11.3085, 43.7863],
+ "scale": 22000,
+ "trams": [],
+ "trains": true,
+ "buses": ["7", "10", "14", "22", "47"],
+ "legend": "ne",
+ "points": [
+  {"name": "Fiesole, Piazza Mino", "lat": 43.8069, "lon": 11.2924},
+  {"name": "San Francesco", "lat": 43.8072, "lon": 11.2899, "view": true},
+  {"name": "Monte Ceceri", "lat": 43.8010, "lon": 11.3038, "view": true},
+  {"name": "Maiano", "lat": 43.79405, "lon": 11.30462},
+  {"name": "Castello di Vincigliata", "lat": 43.79437, "lon": 11.31512},
+  {"name": "Corbignano", "lat": 43.7857, "lon": 11.3145},
+  {"name": "Settignano", "lat": 43.7830, "lon": 11.3216, "rest": true},
+  {"name": "Villa Gamberaia", "lat": 43.77979, "lon": 11.32853},
+  {"lat": 43.76579, "lon": 11.32356},
+  {"name": "Am Arno", "lat": 43.76351, "lon": 11.31494},
+  {"lat": 43.76361, "lon": 11.30824},
+  {"name": "Stazione Rovezzano", "lat": 43.76888, "lon": 11.30884}
+ ],
+ "names": [
+  ["Teatro Romano", 43.8078, 11.29381, "sight"],
+  ["San Martino a Mensola", 43.78317, 11.30775, "sight"],
+  ["Villa Favard", 43.76744, 11.31671, "sight"],
+  ["San Domenico", 43.80129, 11.28543, "area"],
+  ["Ponte a Mensola", 43.78152, 11.30995, "area"],
+  ["Coverciano", 43.77874, 11.296, "area"],
+  ["Rovezzano", 43.76646, 11.31282, "area"],
+  ["Arno", 43.7660, 11.29437, "water", 2]
+ ],
+ "private_views": []
+}

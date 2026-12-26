@@ -5,6 +5,9 @@
  "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
  "centre": [11.24835, 43.76315],
  "scale": 15000,
+ "trams": ["T1", "T2"],
+ "buses": ["12", "13", "38"],
+ "legend": "sw",
  "points": [
   {"name": "Santa Maria Novella", "lat": 43.77607, "lon": 11.24698, "tram": true},
   {"lat": 43.7736, "lon": 11.2497},
@@ -35,7 +38,7 @@
   ["Arcetri", 43.7549, 11.2519, "area"],
   ["Pian dei Giullari", 43.7482, 11.254, "area"],
   ["San Frediano", 43.7694, 11.2432, "area"],
-  ["Arno", 43.7747, 11.2381, "water"]
+  ["Arno", 43.7747, 11.2381, "water", 26]
  ],
  "private_views": [13156069439]
 }

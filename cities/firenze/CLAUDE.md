@@ -4,7 +4,7 @@ This folder is **Florence's own copy** of the code: started on 2026-12-26 as a c
 
 **Inherited:** how lines, stations, labels and the page are drawn is described in [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md) and the files it names. What's written here wins for this folder. Still here but unused: the code for the U-Bahn, the S-Bahn, trolleybuses, own tracks and ships.
 
-**Status (2026-12-26):** **sheet 2 is done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheet on paper. Sheet 3 is next.
+**Status (2026-12-26):** **sheets 2 and 3 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
 
 ## The idea (user, 2026-12-26)
 
@@ -20,14 +20,14 @@ Not the usual tourist map of the city, which is in the travel guide anyway, but 
 
 ## Sheets
 
-Suggested by Claude, liked by the user; only sheet 2 is decided in detail.
+Suggested by Claude, liked by the user; sheets 2 and 3 are decided in detail.
 
 | Sheet | Walk |
 |---|---|
 | 0 | Overview: all tram lines, where the sheets lie |
 | 1 | Along the Arno, from the Cascine through the city and upstream |
 | **2** | **The southern hills (first)** |
-| 3 | Bus 7 to Fiesole, Monte Ceceri, Settignano, bus 22 back |
+| 3 | Bus 7 to Fiesole, Monte Ceceri, Settignano, bus 10 or 22 back |
 | 4 | Montecatini Terme: the funicular of 1898, by train |
 | 5 | More water: the coast or Lago di Bilancino |
 
@@ -37,6 +37,11 @@ Suggested by Claude, liked by the user; only sheet 2 is decided in detail.
 - **On the sheet** (user): the walk in purple, the height profile as a strip on the front, drinking fountains and toilets, an icon for viewpoints instead of the word.
 - **Lines:** T1, T2, buses 12, 13 (up to the Piazzale) and 38 (Porta Romana – Pian dei Giullari, with its variants 38 A and 38 B). Left out: the tram lines in OSM that aren't open; the T3.2.1 to Bagno a Ripoli is expected in summer 2027 (La Nazione, 2026).
 
+**Sheet 3** (walk and buses confirmed by the user), A4 portrait at 1:22,000: Fiesole, Piazza Mino (bus 7) – San Francesco – Monte Ceceri – Maiano – Castello di Vincigliata – Corbignano – Settignano (buses 10 and 22: a break, or the way out) – Villa Gamberaia – along the Arno – Rovezzano station (train; bus 14 close by). **12.9 km**, about 380 m of climbing, highest point 399 m, on Monte Ceceri.
+- **Along the Arno:** the shortest way there follows a main road; two points without a name keep the walk on the riverside path (Via delle Mulina di Sant'Andrea, Via della Funga).
+- **Lines:** buses 7, 10, 14, 22, 47, and the railway in black. No trams here.
+- **For the web page, Leonardo on Monte Ceceri:** he wrote in the Codex on the Flight of Birds (1505/06) that the "great bird" would take its first flight from there; that part is documented. That Tommaso Masini (Zoroastro) really flew and crashed is a legend without a source from the time ([Wikipedia](https://en.wikipedia.org/wiki/Monte_Ceceri), [La Toscana di Leonardo](https://www.latoscanadileonardo.it/en/places/metropolitan-city-of-florence/municipality-of-fiesole/monte-ceceri.html)).
+
 ## How a sheet is made
 
 ```sh
@@ -45,14 +50,14 @@ python3 -I scripts/build_sheet.py 2   # output/firenze-2-a4.svg, 11 s
 inkscape output/firenze-2-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/firenze-2-a4.pdf
 ```
 
-- **`assets/walks/<sheet>.json`**: the walk's points in order (those without a name only guide the route), the names beside it, the page's middle and scale, and the dates in the credits (typed by hand: change them when the sheet changes). A point beside the way makes a small stub there and back: look at the drawn walk.
+- **`assets/walks/<sheet>.json`**: the walk's points in order (those without a name only guide the route), the names beside it (a fifth value turns a name), the page's middle and scale, the lines (`trams`, `buses`, `trains`: the railway in black), the legend's corner, and the dates in the credits (typed by hand: change them when the sheet changes). A point beside the way makes a small stub there and back: look at the drawn walk.
 - **`route_walk.py`** finds the way on OSM's public streets and paths, quiet ones first, and takes the heights from TINITALY. The GPX has the walk as a track and the named points as waypoints.
 - **`build_sheet.py`** is new and draws only sheets, all sizes in mm on paper; of the inherited code it uses only the reading of the data (`transit/osm.py`, `transit/settings.py`). `build_map.py` and the steps aren't used here so far.
 - Numbers on the walk are the same as on the height profile. Viewpoints are an eye, small if they're off the walk; fountains and toilets are shown within 150 m of it.
 
 ## What's different here
 
-- **Cut by the sheet, not by the city limits:** the layers are downloaded for a box per sheet (`BOXES` in `fetch_osm.py`).
+- **Cut by the sheet, not by the city limits:** the layers are downloaded for a box per sheet (`SHEETS` in `fetch_osm.py`; the folder's name says which: `firenze-3-…`).
 - **Projection:** its own, with 11.25° E in the middle, so that north is up (UTM 32 is turned by about 1.5° here).
 - **The watch:** the Pace 2 follows a GPX route as a line, with an alert when you leave it; no real turn-by-turn directions, as far as a search showed. If the GPX has waypoints, it shows the distance and climb to the next one ([COROS](https://support.coros.com/hc/en-us/articles/360039841072)), so viewpoints and tricky corners should be waypoints.
 
@@ -65,6 +70,8 @@ Lines and background from OSM. **The user downloads:** `python3 -I scripts/fetch
 ```sh
 curl -L -o assets/dem/tinitaly-2.tif 'https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=TINItaly_1_1__tinitaly_dem&format=image/tiff&subset=E(678400,683700)&subset=N(4844600,4851300)'
 ```
+
+Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`.
 
 ## Tests
 

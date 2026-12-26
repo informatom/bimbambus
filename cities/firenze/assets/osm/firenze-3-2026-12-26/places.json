@@ -1,0 +1,3644 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T14:07:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 318680488,
+  "lat": 43.7625061,
+  "lon": 11.3366512,
+  "tags": {
+    "ele": "91",
+    "gfoss_id": "45369",
+    "istat_id": "2147483647",
+    "name": "Candeli",
+    "place": "hamlet",
+    "population": "203",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18486611"
+  }
+},
+{
+  "type": "node",
+  "id": 318680497,
+  "lat": 43.7646863,
+  "lon": 11.3301961,
+  "tags": {
+    "ele": "63",
+    "gfoss_id": "45381",
+    "istat_id": "2147483647",
+    "name": "Casa Vecchia",
+    "place": "hamlet",
+    "population": "62",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18486639"
+  }
+},
+{
+  "type": "node",
+  "id": 318680637,
+  "lat": 43.7939173,
+  "lon": 11.3040169,
+  "tags": {
+    "check_date": "2024-04-14",
+    "ele": "173",
+    "gfoss_id": "45669",
+    "istat_id": "2147483647",
+    "name": "Maiano",
+    "place": "hamlet",
+    "population": "20",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487093"
+  }
+},
+{
+  "type": "node",
+  "id": 318680672,
+  "lat": 43.7918874,
+  "lon": 11.3329824,
+  "tags": {
+    "ele": "316",
+    "gfoss_id": "45660",
+    "istat_id": "2147483647",
+    "name": "Montebeni",
+    "place": "hamlet",
+    "population": "268",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487143"
+  }
+},
+{
+  "type": "node",
+  "id": 318680678,
+  "lat": 43.8012545,
+  "lon": 11.3363343,
+  "tags": {
+    "ele": "238",
+    "gfoss_id": "45671",
+    "istat_id": "2147483647",
+    "name": "Ontignano",
+    "place": "hamlet",
+    "population": "13",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 318680698,
+  "lat": 43.7611596,
+  "lon": 11.3225473,
+  "tags": {
+    "ele": "62",
+    "gfoss_id": "45391",
+    "istat_id": "2147483647",
+    "name": "Podere la Nave-La Torre",
+    "place": "hamlet",
+    "population": "42",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487241"
+  }
+},
+{
+  "type": "node",
+  "id": 318680708,
+  "lat": 43.7831637,
+  "lon": 11.3034484,
+  "tags": {
+    "ele": "100",
+    "gfoss_id": "45663",
+    "istat_id": "2147483647",
+    "name": "Poggio Gherardo",
+    "place": "hamlet",
+    "population": "171",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487248"
+  }
+},
+{
+  "type": "node",
+  "id": 318680794,
+  "lat": 43.7690843,
+  "lon": 11.3385546,
+  "tags": {
+    "ele": "73",
+    "gfoss_id": "45665",
+    "istat_id": "2147483647",
+    "name": "San Jacopo al Girone",
+    "place": "village",
+    "population": "1605",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487352"
+  }
+},
+{
+  "type": "node",
+  "id": 318680866,
+  "lat": 43.7946498,
+  "lon": 11.3155861,
+  "tags": {
+    "ele": "262",
+    "gfoss_id": "45676",
+    "istat_id": "2147483647",
+    "name": "Vincigliata",
+    "place": "hamlet",
+    "population": "11",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487555"
+  }
+},
+{
+  "type": "node",
+  "id": 861479829,
+  "lat": 43.7664675,
+  "lon": 11.2902401,
+  "tags": {
+    "amenity": "drinking_water",
+    "bottle": "no",
+    "check_date": "2024-07-07",
+    "lit": "yes",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 861482218,
+  "lat": 43.7679432,
+  "lon": 11.2974168,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2025-01-07",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 1533896564,
+  "lat": 43.7629272,
+  "lon": 11.2962413,
+  "tags": {
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "check_date": "2021-10-20",
+    "description": "fontanello alta qualità",
+    "fountain": "bottle_refill"
+  }
+},
+{
+  "type": "node",
+  "id": 1536488980,
+  "lat": 43.7831038,
+  "lon": 11.3189087,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1634617100,
+  "lat": 43.7680197,
+  "lon": 11.2984364,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2023-04-20",
+    "description": "fontanello alta qualità",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 1636852533,
+  "lat": 43.7658340,
+  "lon": 11.2764619,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 1642606466,
+  "lat": 43.7989076,
+  "lon": 11.2751717,
+  "tags": {
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "cold_water": "no",
+    "fee": "no",
+    "fountain": "water_tap",
+    "hot_water": "no",
+    "iced_water": "no",
+    "opening_hours": "24/7",
+    "room_temperature_water": "yes",
+    "warm_water": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1645059382,
+  "lat": 43.7659997,
+  "lon": 11.2853653,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 1645059383,
+  "lat": 43.7671944,
+  "lon": 11.2773427,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 1645059384,
+  "lat": 43.7727820,
+  "lon": 11.2747412,
+  "tags": {
+    "amenity": "drinking_water",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1645059386,
+  "lat": 43.7765390,
+  "lon": 11.2811059,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 1645059388,
+  "lat": 43.7798707,
+  "lon": 11.2805016,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "covered": "no",
+    "fee": "no",
+    "indoor": "no",
+    "lit": "yes",
+    "man_made": "water_tap",
+    "operator": "Comune Di Firenze",
+    "source": "survey",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1645059389,
+  "lat": 43.7829550,
+  "lon": 11.3214334,
+  "tags": {
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "fee": "no",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 1742844057,
+  "lat": 43.7812481,
+  "lon": 11.3071541,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2026-09-27",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 1817473828,
+  "lat": 43.8074297,
+  "lon": 11.2754595,
+  "tags": {
+    "name": "La Lastra",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1907061958,
+  "lat": 43.7829916,
+  "lon": 11.3208169,
+  "tags": {
+    "addr:postcode": "50135",
+    "fixme": "The correct postal code is 50135",
+    "name": "Settignano",
+    "place": "village",
+    "wikidata": "Q942605",
+    "wikipedia": "it:Settignano"
+  }
+},
+{
+  "type": "node",
+  "id": 1937028080,
+  "lat": 43.7718472,
+  "lon": 11.2959721,
+  "tags": {
+    "amenity": "drinking_water",
+    "artwork_type": "sculpture",
+    "bottle": "yes",
+    "cold_water": "yes",
+    "covered": "yes",
+    "fee": "no",
+    "fountain": "bottle_refill;water_tap",
+    "hot_water": "no",
+    "iced_water": "no",
+    "room_temperature_water": "yes",
+    "subject:wikidata": "Q11946202",
+    "tourism": "artwork",
+    "warm_water": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1940801729,
+  "lat": 43.7817729,
+  "lon": 11.2857357,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2022-05-06"
+  }
+},
+{
+  "type": "node",
+  "id": 1962240810,
+  "lat": 43.7715712,
+  "lon": 11.2860904,
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:housenumber": "16",
+    "addr:postcode": "50135",
+    "addr:street": "Via di San Salvi",
+    "email": "pm-tos@beniculturali.it",
+    "museum": "art",
+    "name": "Cenacolo Andrea del Sarto",
+    "opening_hours": "Tu-Su 08:15-13:50; Mo off; Jan 01, Dec 25 off",
+    "phone": "+39 055 0649489",
+    "tourism": "museum",
+    "website": "https://www.polomusealetoscana.beniculturali.it/index.php?it/177/cenacolo-di-andrea-del-sarto-firenze",
+    "wikidata": "Q2591247"
+  }
+},
+{
+  "type": "node",
+  "id": 2040241807,
+  "lat": 43.8097740,
+  "lon": 11.3138544,
+  "tags": {
+    "name": "Baccano",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 2040315909,
+  "lat": 43.8053762,
+  "lon": 11.3258493,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2040315910,
+  "lat": 43.7945661,
+  "lon": 11.3300979,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2040315911,
+  "lat": 43.8151236,
+  "lon": 11.3201816,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2040580071,
+  "lat": 43.8032330,
+  "lon": 11.2824417,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2040580072,
+  "lat": 43.8063844,
+  "lon": 11.2863255,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2040580073,
+  "lat": 43.8104880,
+  "lon": 11.2928916,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2041059116,
+  "lat": 43.7791060,
+  "lon": 11.3386792,
+  "tags": {
+    "name": "Terenzano",
+    "place": "hamlet",
+    "wikidata": "Q136296719"
+  }
+},
+{
+  "type": "node",
+  "id": 2178143601,
+  "lat": 43.7880566,
+  "lon": 11.2796330,
+  "tags": {
+    "name": "parco del ventaglio",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2247750441,
+  "lat": 43.8010005,
+  "lon": 11.3038071,
+  "tags": {
+    "historic": "memorial",
+    "material": "stone",
+    "memorial": "stele",
+    "name": "Leonardo da Vinci - Monte Ceceri",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2282928840,
+  "lat": 43.7905159,
+  "lon": 11.3124014,
+  "tags": {
+    "amenity": "drinking_water",
+    "name": "Fonte di Gambinossi"
+  }
+},
+{
+  "type": "node",
+  "id": 2354240886,
+  "lat": 43.8052365,
+  "lon": 11.3353961,
+  "tags": {
+    "ele": "321.9",
+    "name": "I Carpi",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 2516073306,
+  "lat": 43.8066689,
+  "lon": 11.2930735,
+  "tags": {
+    "name": "Fiesole",
+    "place": "town",
+    "population": "13969",
+    "wikidata": "Q82670"
+  }
+},
+{
+  "type": "node",
+  "id": 2940269727,
+  "lat": 43.8047256,
+  "lon": 11.2942840,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2940269732,
+  "lat": 43.8072304,
+  "lon": 11.2899039,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3080842395,
+  "lat": 43.7826837,
+  "lon": 11.3218149,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 3103603538,
+  "lat": 43.7856570,
+  "lon": 11.3145351,
+  "tags": {
+    "name": "Corbignano",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 3110738246,
+  "lat": 43.7669314,
+  "lon": 11.3004707,
+  "tags": {
+    "name": "Varlungo",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 3140574523,
+  "lat": 43.8092196,
+  "lon": 11.3362376,
+  "tags": {
+    "ele": "277.5",
+    "historic": "yes",
+    "name": "Molino di Cucina"
+  }
+},
+{
+  "type": "node",
+  "id": 3140580182,
+  "lat": 43.8098895,
+  "lon": 11.3399836,
+  "tags": {
+    "ele": "346.9",
+    "name": "Casa Cucina",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 3387615348,
+  "lat": 43.7642875,
+  "lon": 11.2835905,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 3917135513,
+  "lat": 43.8064895,
+  "lon": 11.3019724,
+  "tags": {
+    "name": "Borgunto",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 3948680688,
+  "lat": 43.8071641,
+  "lon": 11.2972243,
+  "tags": {
+    "name": "Tabernacolo del Poggerello",
+    "tourism": "artwork",
+    "wikidata": "Q3979951",
+    "wikipedia": "it:Tabernacolo del Poggerello"
+  }
+},
+{
+  "type": "node",
+  "id": 3948680710,
+  "lat": 43.8070307,
+  "lon": 11.2966101,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 4445201890,
+  "lat": 43.7653511,
+  "lon": 11.3074097,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 4575571782,
+  "lat": 43.8109173,
+  "lon": 11.2807633,
+  "tags": {
+    "name": "Monterinaldi",
+    "place": "locality",
+    "wikidata": "Q3862333",
+    "wikipedia": "it:Monterinaldi"
+  }
+},
+{
+  "type": "node",
+  "id": 4899126981,
+  "lat": 43.7832387,
+  "lon": 11.3045244,
+  "tags": {
+    "description": "A viewpoint of the eastern part of Florence from Villa di Poggio Gherardo",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4939720570,
+  "lat": 43.7664606,
+  "lon": 11.3128162,
+  "tags": {
+    "name": "Rovezzano",
+    "place": "hamlet",
+    "wikidata": "Q3419795",
+    "wikipedia": "it:Rovezzano"
+  }
+},
+{
+  "type": "node",
+  "id": 5196736451,
+  "lat": 43.7854825,
+  "lon": 11.2921402,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 5292401486,
+  "lat": 43.7815170,
+  "lon": 11.3099527,
+  "tags": {
+    "name": "Ponte a Mensola",
+    "place": "hamlet",
+    "wikidata": "Q21282289",
+    "wikipedia": "it:Ponte a Mensola"
+  }
+},
+{
+  "type": "node",
+  "id": 5314883027,
+  "lat": 43.8012898,
+  "lon": 11.2854341,
+  "tags": {
+    "name": "San Domenico",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 5389116066,
+  "lat": 43.8042137,
+  "lon": 11.3006275,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 5640119091,
+  "lat": 43.8014470,
+  "lon": 11.3042003,
+  "tags": {
+    "ele": "414",
+    "name": "Monte Ceceri",
+    "natural": "peak",
+    "note": "Dalla mappa IGM 1:25000"
+  }
+},
+{
+  "type": "node",
+  "id": 5757259765,
+  "lat": 43.7648710,
+  "lon": 11.3005317,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 5827132952,
+  "lat": 43.8077323,
+  "lon": 11.2910852,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 6139016274,
+  "lat": 43.7624144,
+  "lon": 11.2827221,
+  "tags": {
+    "name": "Gavinana",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6139019843,
+  "lat": 43.7680502,
+  "lon": 11.2843365,
+  "tags": {
+    "name": "Bellariva",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6139019845,
+  "lat": 43.7787422,
+  "lon": 11.2959996,
+  "tags": {
+    "name": "Coverciano",
+    "place": "neighbourhood",
+    "wikidata": "Q3696313",
+    "wikipedia": "it:Coverciano"
+  }
+},
+{
+  "type": "node",
+  "id": 6139019846,
+  "lat": 43.7722346,
+  "lon": 11.2860360,
+  "tags": {
+    "name": "San Salvi",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6139022219,
+  "lat": 43.7817975,
+  "lon": 11.2864567,
+  "tags": {
+    "name": "Campo di Marte",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 6334066504,
+  "lat": 43.7620731,
+  "lon": 11.2740723,
+  "tags": {
+    "name": "Ricorboli",
+    "place": "neighbourhood",
+    "wikidata": "Q64684847"
+  }
+},
+{
+  "type": "node",
+  "id": 6438279585,
+  "lat": 43.8066766,
+  "lon": 11.2926560,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "covered": "no",
+    "fee": "no",
+    "fountain": "bottle_refill",
+    "indoor": "no",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 6438322688,
+  "lat": 43.8007353,
+  "lon": 11.2851295,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap",
+    "name": "Acqua Potabile"
+  }
+},
+{
+  "type": "node",
+  "id": 6857723442,
+  "lat": 43.7616430,
+  "lon": 11.3104835,
+  "tags": {
+    "name": "Nave a Rovezzano",
+    "place": "hamlet",
+    "wikidata": "Q3873403"
+  }
+},
+{
+  "type": "node",
+  "id": 6893716251,
+  "lat": 43.7767869,
+  "lon": 11.2767147,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 7192692023,
+  "lat": 43.7732640,
+  "lon": 11.2742633,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA LUCIA LEVI NATA 1879 ARRESTATA APR. 1944 DEPORTATA AUSCHWITZ ASSASSINATA 30.6.1944",
+    "memorial": "stolperstein",
+    "name": "LUCIA LEVI"
+  }
+},
+{
+  "type": "node",
+  "id": 7192698418,
+  "lat": 43.7729787,
+  "lon": 11.2745143,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA GIORGIO LEVI DELLE TREZZE NATO 1870 ARRESTATO 21.2.1944 DEPORTATO AUSCHWITZ ASSASSINATO 10.4.1944",
+    "memorial": "stolperstein",
+    "name": "GIORGIO LEVI DELLE TREZZE"
+  }
+},
+{
+  "type": "node",
+  "id": 7192731287,
+  "lat": 43.7729767,
+  "lon": 11.2745157,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA XENIA HAYA POLIAKOV NATA 1872 ARRESTATA 21.2.1944 DEPORTATA AUSCHWITZ ASSASSINATA 10.4.1944",
+    "memorial": "stolperstein",
+    "name": "XENIA HAYA POLIAKOV"
+  }
+},
+{
+  "type": "node",
+  "id": 7192784617,
+  "lat": 43.7747143,
+  "lon": 11.2855481,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA LUCIO GALLICO NATO 1933 ARRESTATO 6.11.1943 DEPORTATO AUSCHWITZ ASSASSINATO 14.11.1943",
+    "memorial": "stolperstein",
+    "name": "LUCIO GALLICO"
+  }
+},
+{
+  "type": "node",
+  "id": 7192785800,
+  "lat": 43.7747172,
+  "lon": 11.2855505,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA AMELIA GALLICO NATA 1893 ARRESTATA 6.11.1943 DEPORTATA AUSCHWITZ ASSASSINATA",
+    "memorial": "stolperstein",
+    "name": "AMELIA GALLICO"
+  }
+},
+{
+  "type": "node",
+  "id": 7192786614,
+  "lat": 43.7747132,
+  "lon": 11.2855471,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA SERGIO GALLICO NATO 1918 ARRESTATO 6.11.1943 DEPORTATO AUSCHWITZ ASSASSINATO 14.11.1943",
+    "memorial": "stolperstein",
+    "name": "SERGIO GALLICO"
+  }
+},
+{
+  "type": "node",
+  "id": 7192793306,
+  "lat": 43.7747156,
+  "lon": 11.2855493,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA AUGUSTO GALLICO NATO 1892 ARRESTATO 6.11.1943 DEPORTATO AUSCHWITZ ASSASSINATO",
+    "memorial": "stolperstein",
+    "name": "AUGUSTO GALLICO"
+  }
+},
+{
+  "type": "node",
+  "id": 7192797186,
+  "lat": 43.7747115,
+  "lon": 11.2855460,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "QUI ABITAVA GIULIA PACIFICI NATA 1884 ARRESTATA 27.4.1944 DEPORTATA AUSCHWITZ ASSASSINATA 23.5.1944",
+    "memorial": "stolperstein",
+    "name": "GIULIA PACIFICI"
+  }
+},
+{
+  "type": "node",
+  "id": 7292043806,
+  "lat": 43.7679152,
+  "lon": 11.3226812,
+  "tags": {
+    "name": "Sant'Andrea a Rovezzano",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7300138090,
+  "lat": 43.7863386,
+  "lon": 11.3012832,
+  "tags": {
+    "name": "Poggio Secco",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 7300138180,
+  "lat": 43.7900485,
+  "lon": 11.2997383,
+  "tags": {
+    "name": "Poggio Lieto",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 7300203044,
+  "lat": 43.7830469,
+  "lon": 11.3390807,
+  "tags": {
+    "name": "Palagetto",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 7319709134,
+  "lat": 43.8075961,
+  "lon": 11.2898231,
+  "tags": {
+    "addr:city": "Fiesole",
+    "fee": "no",
+    "name": "Museo Missionario Francescano",
+    "tourism": "museum",
+    "wikidata": "Q55373619"
+  }
+},
+{
+  "type": "node",
+  "id": 7319709135,
+  "lat": 43.8121785,
+  "lon": 11.2927170,
+  "tags": {
+    "addr:city": "Fiesole",
+    "name": "Museo della Fondazione Primo Conti",
+    "tourism": "museum",
+    "wikidata": "Q55373607"
+  }
+},
+{
+  "type": "node",
+  "id": 7319709136,
+  "lat": 43.8071205,
+  "lon": 11.2918272,
+  "tags": {
+    "addr:city": "Fiesole",
+    "name": "Museo della Cappella di San Jacopo Nel Seminario",
+    "tourism": "museum",
+    "wikidata": "Q55373601"
+  }
+},
+{
+  "type": "node",
+  "id": 7319709137,
+  "lat": 43.8036957,
+  "lon": 11.2869600,
+  "tags": {
+    "addr:city": "Fiesole",
+    "name": "Giardini di Villa Le Balze A Fiesole",
+    "tourism": "museum",
+    "wikidata": "Q92942936"
+  }
+},
+{
+  "type": "node",
+  "id": 7319709139,
+  "lat": 43.7865339,
+  "lon": 11.3098558,
+  "tags": {
+    "addr:city": "Fiesole",
+    "appointment": "yes",
+    "contact:email": "tours@itatti.harvard.edu",
+    "description": "Guided tours available Tue-Wed 15:00 by appointment (max 8 people)",
+    "fee": "no",
+    "museum": "renaissance_art",
+    "name": "Collezione Berenson",
+    "opening_hours": "off",
+    "tourism": "museum",
+    "website": "https://itatti.harvard.edu/visiting"
+  }
+},
+{
+  "type": "node",
+  "id": 7319709140,
+  "lat": 43.8012358,
+  "lon": 11.2857726,
+  "tags": {
+    "addr:city": "Fiesole",
+    "fee": "no",
+    "name": "Chiesa e Convento di San Domenico di Fiesole",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 7319882297,
+  "lat": 43.7849755,
+  "lon": 11.2848991,
+  "tags": {
+    "addr:city": "Firenze",
+    "name": "Museo Agrario Tropicale dell'Istituto Agronomico Per L'Oltremare",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 7486356926,
+  "lat": 43.7842525,
+  "lon": 11.3245208,
+  "tags": {
+    "artist_name": "Augusto Miniati",
+    "historic": "memorial",
+    "material": "bronze",
+    "memorial": "statue",
+    "name": "Soldato morente",
+    "start_date": "1927"
+  }
+},
+{
+  "type": "node",
+  "id": 7506242046,
+  "lat": 43.8011105,
+  "lon": 11.3014826,
+  "tags": {
+    "amenity": "bench",
+    "backrest": "yes",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7506260460,
+  "lat": 43.8081347,
+  "lon": 11.3106621,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7506260501,
+  "lat": 43.8008213,
+  "lon": 11.3041045,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7596336733,
+  "lat": 43.7874965,
+  "lon": 11.2804631,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 7798093871,
+  "lat": 43.8077535,
+  "lon": 11.3024252,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "bottle": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7855630739,
+  "lat": 43.7805772,
+  "lon": 11.2996507,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 7930411096,
+  "lat": 43.7686839,
+  "lon": 11.3351830,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 7930411097,
+  "lat": 43.7675471,
+  "lon": 11.3353464,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 7959119630,
+  "lat": 43.8009167,
+  "lon": 11.3020896,
+  "tags": {
+    "landuse": "quarry",
+    "name": "Cava Fratelli Braschi",
+    "resource": "stone;pietra_serena",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 8386812692,
+  "lat": 43.8072113,
+  "lon": 11.2897741,
+  "tags": {
+    "historic": "monument",
+    "name": "Monumento ai Tre Carabinieri",
+    "wikidata": "Q60339453",
+    "wikipedia": "it:Monumento ai tre carabinieri"
+  }
+},
+{
+  "type": "node",
+  "id": 8479866980,
+  "lat": 43.7779436,
+  "lon": 11.2758186,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 8479866995,
+  "lat": 43.7781555,
+  "lon": 11.2756845,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8669023184,
+  "lat": 43.7783952,
+  "lon": 11.3010730,
+  "tags": {
+    "access": "yes",
+    "historic": "monument",
+    "inscription": "Il consiglio comunale di Firenze Il cosiglio di quartiere N. 2 In ricordo di Enzo Micheli e Patrizia Giunti 31.7.1982 31.7.1992",
+    "material": "concrete",
+    "name": "In ricordo di Enzo Micheli e Patrizia Giunti"
+  }
+},
+{
+  "type": "node",
+  "id": 8866072238,
+  "lat": 43.7877262,
+  "lon": 11.3229228,
+  "tags": {
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "fee": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9054484270,
+  "lat": 43.7609166,
+  "lon": 11.3042594,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 9063946471,
+  "lat": 43.7696799,
+  "lon": 11.2819386,
+  "tags": {
+    "name": "Piazza Leon Battista Alberti",
+    "place": "square"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403673,
+  "lat": 43.7845768,
+  "lon": 11.3348116,
+  "tags": {
+    "name": "P. Casanova",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403674,
+  "lat": 43.7822711,
+  "lon": 11.3336872,
+  "tags": {
+    "name": "P. Doccia",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403795,
+  "lat": 43.7806335,
+  "lon": 11.3300770,
+  "tags": {
+    "name": "P. Conserva",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403844,
+  "lat": 43.7808170,
+  "lon": 11.3275376,
+  "tags": {
+    "direction": "260",
+    "image": "https://it.wikiloc.com/percorsi-escursionismo/compiobbi-lago-romena-bagazzano-villa-gamberaia-settignano-anello-95888473/photo-62631908",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403866,
+  "lat": 43.7815689,
+  "lon": 11.3262677,
+  "tags": {
+    "direction": "300",
+    "image": "https://it.wikiloc.com/percorsi-escursionismo/compiobbi-lago-romena-bagazzano-villa-gamberaia-settignano-anello-95888473/photo-62631918",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403880,
+  "lat": 43.7798019,
+  "lon": 11.3250407,
+  "tags": {
+    "name": "V. Viganò",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583403881,
+  "lat": 43.7815644,
+  "lon": 11.3245338,
+  "tags": {
+    "name": "il Bosco",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583493826,
+  "lat": 43.7819941,
+  "lon": 11.3224046,
+  "tags": {
+    "name": "i fancielli",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583493827,
+  "lat": 43.7810314,
+  "lon": 11.3218583,
+  "tags": {
+    "name": "il pianerottolo",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 9583493876,
+  "lat": 43.7784323,
+  "lon": 11.3337722,
+  "tags": {
+    "direction": "120",
+    "image": "https://it.wikiloc.com/percorsi-escursionismo/compiobbi-lago-romena-bagazzano-villa-gamberaia-settignano-anello-95888473/photo-62631951",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9583493877,
+  "lat": 43.7782625,
+  "lon": 11.3332369,
+  "tags": {
+    "direction": "280",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9663457512,
+  "lat": 43.8134538,
+  "lon": 11.2845273,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9695131366,
+  "lat": 43.7624677,
+  "lon": 11.3359949,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 10125197477,
+  "lat": 43.7681091,
+  "lon": 11.3232090,
+  "tags": {
+    "access": "yes",
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "inscription": "Il grande affresco staccato è attribuito a Niccolò di Pietro Gerini, ed è databile tra la fine del Tre e i primi anni del Quattrocento.\n\nLa scena principale mostra la Madonna col Bambino in trono tra i santi Giovanni Battista, Caterina d'Alessandria, Barb",
+    "name": "Tabernacolo di Rovezzano",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 10284901975,
+  "lat": 43.7614405,
+  "lon": 11.3097866,
+  "tags": {
+    "name": "Nave a Rovezzano",
+    "place": "neighbourhood",
+    "source": "C.T.R. Regione Toscana;Istituto Topografico Militare - Pianta di Firenze e dintorni (1873)",
+    "wikidata": "Q3873403",
+    "wikipedia": "it:Nave a Rovezzano"
+  }
+},
+{
+  "type": "node",
+  "id": 10284901995,
+  "lat": 43.7631971,
+  "lon": 11.3226887,
+  "tags": {
+    "name": "La Lama",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 10696549317,
+  "lat": 43.7656727,
+  "lon": 11.3059931,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11054580060,
+  "lat": 43.7762795,
+  "lon": 11.2939985,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 11162407620,
+  "lat": 43.7635548,
+  "lon": 11.3143519,
+  "tags": {
+    "amenity": "drinking_water",
+    "fountain": "drinking"
+  }
+},
+{
+  "type": "node",
+  "id": 11185418137,
+  "lat": 43.8084877,
+  "lon": 11.2918694,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11783935161,
+  "lat": 43.7903339,
+  "lon": 11.3197848,
+  "tags": {
+    "name": "Casa del Vento",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 11800196469,
+  "lat": 43.7762615,
+  "lon": 11.2896409,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 11816732313,
+  "lat": 43.8067452,
+  "lon": 11.2926972,
+  "tags": {
+    "historic": "memorial",
+    "material": "stone",
+    "memorial": "plaque",
+    "name": "Città Di Fiesole Rotary Club Fiesole",
+    "start_date": "2010-06-22"
+  }
+},
+{
+  "type": "node",
+  "id": 11964180190,
+  "lat": 43.7629195,
+  "lon": 11.2962947,
+  "tags": {
+    "amenity": "drinking_water",
+    "fountain": "bottle_refill"
+  }
+},
+{
+  "type": "node",
+  "id": 11986540075,
+  "lat": 43.8004118,
+  "lon": 11.3040581,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12040418042,
+  "lat": 43.7833990,
+  "lon": 11.2848711,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12100147894,
+  "lat": 43.8065955,
+  "lon": 11.2933437,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "fee": "no",
+    "fountain": "bubbler",
+    "survey:date": "2024-08-09",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12312455224,
+  "lat": 43.8124806,
+  "lon": 11.2809376,
+  "tags": {
+    "ele": "285",
+    "name": "Monte Rinaldi",
+    "natural": "peak",
+    "note": "Dalla mappa IGM 1:25000"
+  }
+},
+{
+  "type": "node",
+  "id": 12312455225,
+  "lat": 43.8080209,
+  "lon": 11.2900527,
+  "tags": {
+    "ele": "343",
+    "name": "Colle San Francesco",
+    "natural": "peak",
+    "note": "Dalla mappa IGM 1:25000. \"San Francesco\" è il nome del complesso sulla cima"
+  }
+},
+{
+  "type": "node",
+  "id": 12312455230,
+  "lat": 43.8064976,
+  "lon": 11.3057884,
+  "tags": {
+    "ele": "404",
+    "name": "Poggio Magrini",
+    "natural": "peak",
+    "note": "Dalla mappa IGM 1:25000"
+  }
+},
+{
+  "type": "node",
+  "id": 12312455231,
+  "lat": 43.8159691,
+  "lon": 11.3243859,
+  "tags": {
+    "ele": "566",
+    "name": "Monte Muscoli",
+    "natural": "peak",
+    "note": "Dalla mappa IGM 1:25.000"
+  }
+},
+{
+  "type": "node",
+  "id": 12445580041,
+  "lat": 43.7669952,
+  "lon": 11.3002001,
+  "tags": {
+    "historic": "memorial",
+    "name": "Monumento ai Caduti nelle guerre mondiali di Varlungo",
+    "website": "https://www.pietredellamemoria.it/pietre/monumento-ai-caduti-delle-guerre-mondiali-di-varlungo-firenze/"
+  }
+},
+{
+  "type": "node",
+  "id": 12471491704,
+  "lat": 43.7862977,
+  "lon": 11.2796511,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 12677250143,
+  "lat": 43.7679523,
+  "lon": 11.2894106,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12830168288,
+  "lat": 43.8058627,
+  "lon": 11.2888678,
+  "tags": {
+    "direction": "95",
+    "historic": "memorial",
+    "material": "stone",
+    "memorial": "plaque",
+    "name": "Lapide Martiri Cristiani"
+  }
+},
+{
+  "type": "node",
+  "id": 12832977829,
+  "lat": 43.7678962,
+  "lon": 11.3151120,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12852404845,
+  "lat": 43.7693958,
+  "lon": 11.2951793,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12852404869,
+  "lat": 43.7698470,
+  "lon": 11.2953986,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12852404874,
+  "lat": 43.7695385,
+  "lon": 11.2939315,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12852404889,
+  "lat": 43.7694679,
+  "lon": 11.2939531,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12852404895,
+  "lat": 43.7707358,
+  "lon": 11.2970034,
+  "tags": {
+    "man_made": "tower",
+    "tower:type": "communication"
+  }
+},
+{
+  "type": "node",
+  "id": 12852411408,
+  "lat": 43.7710587,
+  "lon": 11.2969732,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12882272044,
+  "lat": 43.7818291,
+  "lon": 11.2853805,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12882272049,
+  "lat": 43.7804160,
+  "lon": 11.2875619,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 12944889903,
+  "lat": 43.8076057,
+  "lon": 11.2956583,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "fountain": "bottle_refill",
+    "name": "Fontanelli n°135 via Marini - Fiesole",
+    "operator": "Publiacqua",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13009125327,
+  "lat": 43.7714330,
+  "lon": 11.2954077,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 13046729254,
+  "lat": 43.8138306,
+  "lon": 11.3043438,
+  "tags": {
+    "name": "Il Fossato",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 13046729255,
+  "lat": 43.8133847,
+  "lon": 11.3078970,
+  "tags": {
+    "name": "Tampucci",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 13046729256,
+  "lat": 43.8132145,
+  "lon": 11.2992579,
+  "tags": {
+    "name": "Riòrbico",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 13046729257,
+  "lat": 43.8106313,
+  "lon": 11.2982649,
+  "tags": {
+    "name": "Villa Vivai",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 13059293901,
+  "lat": 43.7862886,
+  "lon": 11.2797761,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 13059293902,
+  "lat": 43.7862660,
+  "lon": 11.2796627,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 13519273042,
+  "lat": 43.7753205,
+  "lon": 11.2950777,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 13607254539,
+  "lat": 43.7909037,
+  "lon": 11.3161630,
+  "tags": {
+    "access": "yes",
+    "description": "Postazione di artiglieria contraerea della seconda guerra mondiale costruita intorno al 1935. Rimangono visibili le casematte, dormitori per i militari e la postazione della mitragliatrice.",
+    "historic": "ruins",
+    "name": "Le Batterie",
+    "ruins": "military"
+  }
+},
+{
+  "type": "node",
+  "id": 13963471045,
+  "lat": 43.7654773,
+  "lon": 11.3156996,
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "fee": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13963471055,
+  "lat": 43.7655803,
+  "lon": 11.3167608,
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "child": "yes",
+    "fee": "no",
+    "female": "yes",
+    "male": "yes",
+    "shower": "yes",
+    "toilets:disposal": "flush",
+    "toilets:hands_drying": "electric_hand_dryer",
+    "toilets:handwashing": "yes",
+    "toilets:paper_supplied": "yes",
+    "toilets:position": "seated",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13963471078,
+  "lat": 43.7653425,
+  "lon": 11.3159127,
+  "tags": {
+    "access": "no",
+    "amenity": "drinking_water",
+    "bottle": "no",
+    "dog": "designated",
+    "fountain": "drinking",
+    "indoor": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13963471085,
+  "lat": 43.7655447,
+  "lon": 11.3156888,
+  "tags": {
+    "access": "no",
+    "amenity": "drinking_water",
+    "bottle": "no",
+    "dog": "designated",
+    "fountain": "drinking",
+    "indoor": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14066983947,
+  "lat": 43.7804770,
+  "lon": 11.2963698,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 14174336204,
+  "lat": 43.8044946,
+  "lon": 11.3000522,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 14197356482,
+  "lat": 43.7693076,
+  "lon": 11.2848625,
+  "tags": {
+    "historic": "wayside_shrine",
+    "name": "Madonnone"
+  }
+},
+{
+  "type": "node",
+  "id": 14210314556,
+  "lat": 43.8075301,
+  "lon": 11.2936086,
+  "tags": {
+    "direction": "20",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 14251443246,
+  "lat": 43.8067224,
+  "lon": 11.2928103,
+  "tags": {
+    "artist:wikidata": "Q141645266",
+    "artist_name": "Antonio Crivelli",
+    "artwork_type": "sculpture",
+    "material": "metal",
+    "name": "Fuga del Tempo",
+    "start_date": "2011",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "way",
+  "id": 140234638,
+  "center": {
+    "lat": 43.8072244,
+    "lon": 11.2925597
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "historic": "church",
+    "name": "Cattedrale di San Romolo",
+    "name:fr": "Cathédrale de Fiesole",
+    "religion": "christian",
+    "wikidata": "Q965018",
+    "wikipedia": "it:Duomo di Fiesole"
+  }
+},
+{
+  "type": "way",
+  "id": 140234645,
+  "center": {
+    "lat": 43.8083044,
+    "lon": 11.2939598
+  },
+  "tags": {
+    "fee": "yes",
+    "historic": "archaeological_site",
+    "name": "Area Archeologica",
+    "opening_hours": "May-Oct: 09:30-19:00 \"summer\"; Nov-Apr: 09:30-17:00 \"winter\"",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q3019577",
+    "wikipedia": "it:Area archeologica di Fiesole"
+  }
+},
+{
+  "type": "way",
+  "id": 153269054,
+  "center": {
+    "lat": 43.7601651,
+    "lon": 11.2919716
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-08-31",
+    "denomination": "roman_catholic",
+    "name": "Chiesa del Corpus Domini al Bandino",
+    "religion": "christian",
+    "wikidata": "Q3668531",
+    "wikipedia": "it:Chiesa del Corpus Domini al Bandino"
+  }
+},
+{
+  "type": "way",
+  "id": 155223641,
+  "center": {
+    "lat": 43.7738646,
+    "lon": 11.2778944
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-03-27",
+    "denomination": "catholic",
+    "name": "Sacro Cuore",
+    "religion": "christian",
+    "wheelchair": "yes",
+    "wikidata": "Q977104",
+    "wikipedia": "it:Chiesa del Sacro Cuore (Firenze)"
+  }
+},
+{
+  "type": "way",
+  "id": 166738736,
+  "center": {
+    "lat": 43.8074238,
+    "lon": 11.2937854
+  },
+  "tags": {
+    "addr:city": "Fiesole",
+    "addr:housenumber": "1",
+    "addr:postcode": "50014",
+    "addr:street": "Via Zanobi Portigiani",
+    "building": "yes",
+    "fee": "yes",
+    "museum": "archaeological",
+    "name": "Museo Civico Archeologico",
+    "operator": "Musei di Fiesole",
+    "operator:type": "public",
+    "tourism": "museum",
+    "wheelchair": "yes",
+    "wikidata": "Q55373590"
+  }
+},
+{
+  "type": "way",
+  "id": 166738737,
+  "center": {
+    "lat": 43.8085179,
+    "lon": 11.2929862
+  },
+  "tags": {
+    "archaeological_site": "temple",
+    "historic": "archaeological_site",
+    "historic:civilization": "etruscan",
+    "name": "Tempio di Fiesole",
+    "wikidata": "Q3517555"
+  }
+},
+{
+  "type": "way",
+  "id": 166738740,
+  "center": {
+    "lat": 43.8078017,
+    "lon": 11.2938050
+  },
+  "tags": {
+    "archaeological_site": "theatre",
+    "historic": "archaeological_site",
+    "historic:civilization": "ancient_roman",
+    "name": "Teatro Romano di Fiesole",
+    "wikidata": "Q2575871"
+  }
+},
+{
+  "type": "way",
+  "id": 166738741,
+  "center": {
+    "lat": 43.8080741,
+    "lon": 11.2951210
+  },
+  "tags": {
+    "archaeological_site": "baths",
+    "historic": "archaeological_site",
+    "historic:civilization": "ancient_roman",
+    "name": "Terme di Fiesole",
+    "wikidata": "Q111759028"
+  }
+},
+{
+  "type": "way",
+  "id": 173767392,
+  "center": {
+    "lat": 43.8069563,
+    "lon": 11.3230366
+  },
+  "tags": {
+    "addr:city": "Fiesole",
+    "addr:housenumber": "2",
+    "addr:street": "Strada Provinciale di Vincigliata",
+    "ele": "377",
+    "name": "Villa Peyron",
+    "operator": "Fondazione Parchi Monumentali Bardini e Peyron",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "way",
+  "id": 173848799,
+  "center": {
+    "lat": 43.7726101,
+    "lon": 11.2749723
+  },
+  "tags": {
+    "historic": "monument",
+    "name": "Guglielmo Oberdan"
+  }
+},
+{
+  "type": "way",
+  "id": 173926783,
+  "center": {
+    "lat": 43.8074919,
+    "lon": 11.2902180
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Basilica di Sant'Alessandro",
+    "tourism": "museum",
+    "wikidata": "Q3635733",
+    "wikipedia": "it:Basilica di Sant'Alessandro"
+  }
+},
+{
+  "type": "way",
+  "id": 173926785,
+  "center": {
+    "lat": 43.8079501,
+    "lon": 11.2899438
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Chiesa di San Francesco",
+    "religion": "christian",
+    "tourism": "attraction",
+    "wheelchair": "no",
+    "wikidata": "Q121345129"
+  }
+},
+{
+  "type": "way",
+  "id": 182818249,
+  "center": {
+    "lat": 43.8056754,
+    "lon": 11.2890920
+  },
+  "tags": {
+    "building": "yes",
+    "heritage": "1",
+    "heritage:operator": "whc",
+    "historic": "manor",
+    "name": "Villa Medici",
+    "name:br": "Villa Medicea",
+    "name:fr": "Villa Medicea",
+    "opening_hours": "Mo-Fr 09:00-13:00",
+    "ref:whc": "175-004",
+    "tourism": "attraction",
+    "whc:criteria": "(ii)(iv)(vi)",
+    "whc:inscription_date": "2013",
+    "wikidata": "Q206365",
+    "wikipedia": "it:Villa Medici (Fiesole)"
+  }
+},
+{
+  "type": "way",
+  "id": 196374482,
+  "center": {
+    "lat": 43.7719819,
+    "lon": 11.2866819
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "San Michele in San Salvi",
+    "religion": "christian",
+    "wikidata": "Q692591",
+    "wikipedia": "it:Chiesa di San Salvi"
+  }
+},
+{
+  "type": "way",
+  "id": 196374489,
+  "center": {
+    "lat": 43.7694444,
+    "lon": 11.2783521
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chiesa della Sacra Famiglia",
+    "religion": "christian",
+    "wikidata": "Q3669131",
+    "wikipedia": "it:Chiesa della Sacra Famiglia (Firenze)"
+  }
+},
+{
+  "type": "way",
+  "id": 199059406,
+  "center": {
+    "lat": 43.8027758,
+    "lon": 11.2984780
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa San Michele",
+    "tourism": "hotel",
+    "website": "http://www.villasanmichele.com",
+    "wikipedia": "it:Villa San Michele a Doccia"
+  }
+},
+{
+  "type": "way",
+  "id": 199067341,
+  "center": {
+    "lat": 43.8014163,
+    "lon": 11.2859890
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2024-10-05",
+    "name": "San Domenico",
+    "religion": "christian",
+    "wikidata": "Q474122"
+  }
+},
+{
+  "type": "way",
+  "id": 199902524,
+  "center": {
+    "lat": 43.8113106,
+    "lon": 11.2875766
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Santissimo Crocifisso a Fontelucente",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 204173255,
+  "center": {
+    "lat": 43.8074078,
+    "lon": 11.2929209
+  },
+  "tags": {
+    "addr:city": "Fiesole",
+    "addr:housenumber": "1",
+    "addr:postcode": "50014",
+    "addr:street": "Via Giovanni Duprè",
+    "building": "yes",
+    "fee": "yes",
+    "name": "Museo Bandini",
+    "opening_hours": "Jan-Feb, Nov-Dec 10:00-15:00; Mar,Oct 10:00-18:00; Apr-Sep 09:00-19:00",
+    "operator": "Musei di Fiesole",
+    "tourism": "museum",
+    "wikidata": "Q3329076",
+    "wikipedia": "it:Museo Bandini"
+  }
+},
+{
+  "type": "way",
+  "id": 222500622,
+  "center": {
+    "lat": 43.7769247,
+    "lon": 11.3026642
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "evangelical",
+    "name": "Chiesa di San Bartolomeo al Gignoro",
+    "religion": "christian",
+    "wikidata": "Q3669564",
+    "wikipedia": "it:Chiesa di San Bartolomeo al Gignoro"
+  }
+},
+{
+  "type": "way",
+  "id": 225670721,
+  "center": {
+    "lat": 43.8014904,
+    "lon": 11.3243411
+  },
+  "tags": {
+    "building": "yes",
+    "castle_type": "defensive",
+    "historic": "castle",
+    "name": "Castel di Poggio",
+    "wikidata": "Q3662195",
+    "wikimedia_commons": "Category:Castel di Poggio",
+    "wikipedia": "it:Castel di Poggio"
+  }
+},
+{
+  "type": "way",
+  "id": 226652685,
+  "center": {
+    "lat": 43.8127131,
+    "lon": 11.3319709
+  },
+  "tags": {
+    "building": "residential",
+    "historic": "yes",
+    "name": "Rio di Mezzo"
+  }
+},
+{
+  "type": "way",
+  "id": 237437861,
+  "center": {
+    "lat": 43.8073306,
+    "lon": 11.2930509
+  },
+  "tags": {
+    "amenity": "toilets",
+    "building": "yes",
+    "fee": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 238430737,
+  "center": {
+    "lat": 43.7983999,
+    "lon": 11.2814944
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Schifanoia",
+    "website": "http://eui.eu",
+    "wikidata": "Q4012532",
+    "wikipedia": "en:Villa Schifanoia"
+  }
+},
+{
+  "type": "way",
+  "id": 268393680,
+  "center": {
+    "lat": 43.7613065,
+    "lon": 11.3066273
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2026-07-02",
+    "denomination": "catholic",
+    "name": "Chiesa della Resurrezione di Nostro Signore Gesù Cristo",
+    "religion": "christian",
+    "wikidata": "Q3669127",
+    "wikipedia": "it:Chiesa della Resurrezione di Nostro Signore Gesù Cristo (Firenze)"
+  }
+},
+{
+  "type": "way",
+  "id": 276186307,
+  "center": {
+    "lat": 43.7666080,
+    "lon": 11.3133765
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "San Michele a Rovezzano",
+    "religion": "christian",
+    "wikidata": "Q24885558",
+    "wikipedia": "it:Chiesa di San Michele a Rovezzano"
+  }
+},
+{
+  "type": "way",
+  "id": 276191579,
+  "center": {
+    "lat": 43.7831676,
+    "lon": 11.3077539
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "San Martino a Mensola",
+    "religion": "christian",
+    "wikidata": "Q3671101",
+    "wikipedia": "it:Chiesa di San Martino a Mensola"
+  }
+},
+{
+  "type": "way",
+  "id": 280305482,
+  "center": {
+    "lat": 43.7793433,
+    "lon": 11.3383068
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "image": "https://it.wikiloc.com/percorsi-escursionismo/compiobbi-lago-romena-bagazzano-villa-gamberaia-settignano-anello-95888473/photo-62631976",
+    "name": "San Martino",
+    "religion": "christian",
+    "wikidata": "Q55140800",
+    "wikipedia": "it:Chiesa di San Martino a Terenzano"
+  }
+},
+{
+  "type": "way",
+  "id": 280307674,
+  "center": {
+    "lat": 43.8156355,
+    "lon": 11.3202977
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "historic": "yes",
+    "name": "San Michele a Muscoli",
+    "religion": "christian",
+    "wikidata": "Q3671353",
+    "wikipedia": "it:Chiesa di San Michele a Muscoli"
+  }
+},
+{
+  "type": "way",
+  "id": 292044228,
+  "center": {
+    "lat": 43.7940508,
+    "lon": 11.3046211
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "historic": "church",
+    "name": "San Martino",
+    "religion": "christian",
+    "wikidata": "Q3671099",
+    "wikipedia": "it:Chiesa di San Martino a Maiano"
+  }
+},
+{
+  "type": "way",
+  "id": 303676895,
+  "center": {
+    "lat": 43.7862383,
+    "lon": 11.3184746
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "check_date": "2026-06-06",
+    "denomination": "roman_catholic",
+    "name": "Oratorio della Vannella",
+    "religion": "christian",
+    "wikidata": "Q3884594",
+    "wikipedia": "it:Oratorio della Vannella"
+  }
+},
+{
+  "type": "way",
+  "id": 303679773,
+  "center": {
+    "lat": 43.7826948,
+    "lon": 11.3214636
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-06-06",
+    "name": "Cappella della Misericordia di Settignano",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 304006215,
+  "center": {
+    "lat": 43.7797890,
+    "lon": 11.3285287
+  },
+  "tags": {
+    "addr:housenumber": "72",
+    "addr:street": "Via del Rossellino",
+    "leisure": "garden",
+    "name": "Villa Gamberaia",
+    "tourism": "attraction",
+    "wikidata": "Q842414",
+    "wikipedia": "it:Villa Gamberaia"
+  }
+},
+{
+  "type": "way",
+  "id": 305689918,
+  "center": {
+    "lat": 43.7718926,
+    "lon": 11.3282187
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "castle",
+    "name": "Castello di Montalbano",
+    "wikidata": "Q3662712",
+    "wikipedia": "it:Castello di Montalbano"
+  }
+},
+{
+  "type": "way",
+  "id": 305689921,
+  "center": {
+    "lat": 43.7827376,
+    "lon": 11.3212334
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2026-05-29",
+    "denomination": "catholic",
+    "name": "Chiesa di Santa Maria Assunta",
+    "religion": "christian",
+    "wikidata": "Q48744312",
+    "wikipedia": "it:Chiesa di Santa Maria Assunta (Settignano)"
+  }
+},
+{
+  "type": "way",
+  "id": 305689923,
+  "center": {
+    "lat": 43.7674363,
+    "lon": 11.3167071
+  },
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:housenumber": "451",
+    "addr:street": "Via di Rocca Tedalda",
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Favard di Rovezzano",
+    "wikidata": "Q4011989",
+    "wikipedia": "it:Villa Favard di Rovezzano"
+  }
+},
+{
+  "type": "way",
+  "id": 305689924,
+  "center": {
+    "lat": 43.7679102,
+    "lon": 11.3224591
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chiesa di Sant'Andrea",
+    "religion": "christian",
+    "wikidata": "Q3672469",
+    "wikipedia": "it:Chiesa di Sant'Andrea a Rovezzano"
+  }
+},
+{
+  "type": "way",
+  "id": 305689932,
+  "center": {
+    "lat": 43.7855479,
+    "lon": 11.3148188
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Oratorio della Madonna del Carro",
+    "religion": "christian",
+    "wikidata": "Q3884523",
+    "wikipedia": "it:Oratorio della Madonna del Carro"
+  }
+},
+{
+  "type": "way",
+  "id": 305689939,
+  "center": {
+    "lat": 43.7713569,
+    "lon": 11.3240177
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa del Loretino",
+    "wikidata": "Q4012693",
+    "wikipedia": "it:Villa del Loretino"
+  }
+},
+{
+  "type": "way",
+  "id": 305721105,
+  "center": {
+    "lat": 43.7678408,
+    "lon": 11.2885155
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Sant'Antonino a Bellariva",
+    "religion": "christian",
+    "wikidata": "Q3672571",
+    "wikipedia": "it:Chiesa di Sant'Antonino a Bellariva"
+  }
+},
+{
+  "type": "way",
+  "id": 305721113,
+  "center": {
+    "lat": 43.7717197,
+    "lon": 11.2977912
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-04-18",
+    "name": "Santa Caterina da Siena a Coverciano",
+    "religion": "christian",
+    "wikidata": "Q3672937",
+    "wikipedia": "it:Chiesa di Santa Caterina da Siena a Coverciano"
+  }
+},
+{
+  "type": "way",
+  "id": 305721125,
+  "center": {
+    "lat": 43.7815310,
+    "lon": 11.3002075
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chiesa di Santa Maria a Coverciano",
+    "religion": "christian",
+    "wikipedia": "it:Chiesa di Santa Maria a Coverciano"
+  }
+},
+{
+  "type": "way",
+  "id": 305870361,
+  "center": {
+    "lat": 43.7979256,
+    "lon": 11.2741286
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2024-10-10",
+    "denomination": "catholic",
+    "name": "Chiesa di Santa Maria del Fiore a Lapo",
+    "religion": "christian",
+    "wheelchair": "yes",
+    "wikidata": "Q3673734",
+    "wikipedia": "it:Chiesa di Santa Maria del Fiore a Lapo"
+  }
+},
+{
+  "type": "way",
+  "id": 305870368,
+  "center": {
+    "lat": 43.7837018,
+    "lon": 11.2832268
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chiesa dei Santi Gervasio e Protasio",
+    "religion": "christian",
+    "wikidata": "Q3668164",
+    "wikipedia": "it:Chiesa dei Santi Gervasio e Protasio (Firenze)"
+  }
+},
+{
+  "type": "way",
+  "id": 305870412,
+  "center": {
+    "lat": 43.7888079,
+    "lon": 11.2752481
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2026-06-13",
+    "denomination": "catholic",
+    "name": "Chiesa della Beata Maria Vergine Madre della Divina Provvidenza",
+    "religion": "christian",
+    "wikidata": "Q3668827",
+    "wikipedia": "it:Chiesa della Beata Maria Vergine Madre della Divina Provvidenza"
+  }
+},
+{
+  "type": "way",
+  "id": 305870435,
+  "center": {
+    "lat": 43.7814229,
+    "lon": 11.2903116
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "Chiesa di San Zanobi e dei Santi Fiorentini",
+    "religion": "christian",
+    "survey:date": "2024-11-29",
+    "wikidata": "Q3672212",
+    "wikipedia": "it:Chiesa di San Zanobi e dei Santi Fiorentini"
+  }
+},
+{
+  "type": "way",
+  "id": 305870469,
+  "center": {
+    "lat": 43.7990166,
+    "lon": 11.2844114
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa delle Lune",
+    "wikidata": "Q4012708",
+    "wikipedia": "it:Villa della Luna"
+  }
+},
+{
+  "type": "way",
+  "id": 305870475,
+  "center": {
+    "lat": 43.7977813,
+    "lon": 11.2799343
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "building",
+    "name": "Il Villino"
+  }
+},
+{
+  "type": "way",
+  "id": 305870493,
+  "center": {
+    "lat": 43.7979131,
+    "lon": 11.2813444
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "building",
+    "name": "Il Casale"
+  }
+},
+{
+  "type": "way",
+  "id": 306224847,
+  "center": {
+    "lat": 43.7667893,
+    "lon": 11.3001271
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Chiesa di San Pietro a Varlungo",
+    "religion": "christian",
+    "wikidata": "Q3671752",
+    "wikipedia": "it:Chiesa di San Pietro a Varlungo"
+  }
+},
+{
+  "type": "way",
+  "id": 306224850,
+  "center": {
+    "lat": 43.7669650,
+    "lon": 11.2995356
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Chiesa di San Pietro a Varlungo",
+    "religion": "christian",
+    "wikidata": "Q121358402"
+  }
+},
+{
+  "type": "way",
+  "id": 307782854,
+  "center": {
+    "lat": 43.8159295,
+    "lon": 11.3243688
+  },
+  "tags": {
+    "historic": "wayside_cross",
+    "inscription": "RESTAURATA\nA. D. 2001\nDAI PARROCCHIANI\nDI MUSCOLI",
+    "material": "metal",
+    "name": "Croce di Monte Muscoli",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 308785267,
+  "center": {
+    "lat": 43.8001472,
+    "lon": 11.3369405
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Pieve di Santa Maria",
+    "religion": "christian",
+    "wikidata": "Q3673289",
+    "wikipedia": "it:Chiesa di Santa Maria Assunta (Fiesole)"
+  }
+},
+{
+  "type": "way",
+  "id": 325947925,
+  "center": {
+    "lat": 43.7807308,
+    "lon": 11.2784397
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "contact:website": "https://www.settesantifirenze.it/",
+    "denomination": "roman_catholic",
+    "historic": "church",
+    "name": "Chiesa dei Sette Santi Fondatori",
+    "religion": "christian",
+    "wikidata": "Q3668484",
+    "wikipedia": "it:Chiesa dei Sette Santi Fondatori"
+  }
+},
+{
+  "type": "way",
+  "id": 345126267,
+  "center": {
+    "lat": 43.7931207,
+    "lon": 11.3036496
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa di Maiano",
+    "wikidata": "Q4012741",
+    "wikipedia": "it:Villa di Maiano"
+  }
+},
+{
+  "type": "way",
+  "id": 388433592,
+  "center": {
+    "lat": 43.8072228,
+    "lon": 11.2928754
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 388433595,
+  "center": {
+    "lat": 43.8063821,
+    "lon": 11.2934889
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "historic": "church",
+    "name": "Santa Maria Primerana",
+    "religion": "christian",
+    "wheelchair": "no",
+    "wikidata": "Q3673515",
+    "wikipedia": "it:Chiesa di Santa Maria Primerana"
+  }
+},
+{
+  "type": "way",
+  "id": 388519169,
+  "center": {
+    "lat": 43.7960563,
+    "lon": 11.3182395
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Santa Maria",
+    "religion": "christian",
+    "wikidata": "Q55140833",
+    "wikipedia": "it:Chiesa di Santa Maria a Vincigliata"
+  }
+},
+{
+  "type": "way",
+  "id": 388519182,
+  "center": {
+    "lat": 43.7959840,
+    "lon": 11.3182783
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 388521851,
+  "center": {
+    "lat": 43.8068835,
+    "lon": 11.3024607
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 388521856,
+  "center": {
+    "lat": 43.8069225,
+    "lon": 11.3023838
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "San Bernardino a Borgunto",
+    "religion": "christian",
+    "wikidata": "Q48808308",
+    "wikipedia": "it:Chiesa di San Bernardino a Borgunto"
+  }
+},
+{
+  "type": "way",
+  "id": 388526514,
+  "center": {
+    "lat": 43.8177503,
+    "lon": 11.2944633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 388526525,
+  "center": {
+    "lat": 43.8177929,
+    "lon": 11.2946209
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "San Giovanni Battista Decollato",
+    "religion": "christian",
+    "wikidata": "Q121946372"
+  }
+},
+{
+  "type": "way",
+  "id": 406268883,
+  "center": {
+    "lat": 43.7626801,
+    "lon": 11.3369563
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chiesa di Sant'Andrea",
+    "religion": "christian",
+    "wikidata": "Q3672457",
+    "wikipedia": "it:Chiesa di Sant'Andrea a Candeli"
+  }
+},
+{
+  "type": "way",
+  "id": 406268885,
+  "center": {
+    "lat": 43.7627843,
+    "lon": 11.3371136
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 409043909,
+  "center": {
+    "lat": 43.8040085,
+    "lon": 11.2945521
+  },
+  "tags": {
+    "addr:city": "Fiesole",
+    "addr:housenumber": "15",
+    "addr:postcode": "50014",
+    "addr:street": "Via Beato Angelico",
+    "alt_name": "Villa Il Roseto",
+    "building": "yes",
+    "name": "Fondazione Giovanni Michelucci",
+    "tourism": "museum",
+    "website": "http://www.michelucci.it"
+  }
+},
+{
+  "type": "way",
+  "id": 420338018,
+  "center": {
+    "lat": 43.8165590,
+    "lon": 11.3336301
+  },
+  "tags": {
+    "building": "residential",
+    "historic": "yes",
+    "name": "Troghi"
+  }
+},
+{
+  "type": "way",
+  "id": 443027894,
+  "center": {
+    "lat": 43.7660393,
+    "lon": 11.3026049
+  },
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:housenumber": "8",
+    "addr:postcode": "50136",
+    "addr:street": "Via di Varlungo",
+    "addr:unit": "a",
+    "amenity": "university",
+    "building": "yes",
+    "historic": "building",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Residenza universitaria Varlungo",
+    "old_name": "Villa La Funga",
+    "wikidata": "Q97015895",
+    "wikipedia": "it:La Funga"
+  }
+},
+{
+  "type": "way",
+  "id": 462569462,
+  "center": {
+    "lat": 43.7624701,
+    "lon": 11.3172473
+  },
+  "tags": {
+    "access": "private",
+    "addr:city": "Firenze",
+    "addr:housenumber": "119",
+    "addr:postcode": "50126",
+    "addr:street": "Via di Villamagna",
+    "building": "yes",
+    "historic": "building",
+    "name": "Ex mulino della Nave a Rovezzano",
+    "old_name": "Molino Nuovo",
+    "old_name_1": "Molino delle Guazzine",
+    "website": "https://www.mulinodifirenze.com/storia-hotel-il-mulino-firenze/"
+  }
+},
+{
+  "type": "way",
+  "id": 462594641,
+  "center": {
+    "lat": 43.7611731,
+    "lon": 11.3215378
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "house",
+    "name": "Podere La Nave",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "way",
+  "id": 463513847,
+  "center": {
+    "lat": 43.7633506,
+    "lon": 11.2921808
+  },
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:postcode": "50126",
+    "addr:street": "Via di Villamagna",
+    "building": "apartments",
+    "building:levels": "3",
+    "historic": "building",
+    "name": "Villa il Casone"
+  }
+},
+{
+  "type": "way",
+  "id": 463513949,
+  "center": {
+    "lat": 43.7630590,
+    "lon": 11.2923297
+  },
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:postcode": "50126",
+    "addr:street": "Via di Villamagna",
+    "building": "yes",
+    "historic": "building",
+    "name": "Ex cappella di villa il Casone"
+  }
+},
+{
+  "type": "way",
+  "id": 464509039,
+  "center": {
+    "lat": 43.7776778,
+    "lon": 11.2953588
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Santa Maria a Coverciano",
+    "religion": "christian",
+    "wikidata": "Q3673557"
+  }
+},
+{
+  "type": "way",
+  "id": 464509077,
+  "center": {
+    "lat": 43.7777920,
+    "lon": 11.2953413
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 464756966,
+  "center": {
+    "lat": 43.8017378,
+    "lon": 11.2891266
+  },
+  "tags": {
+    "alt_name": "Il Pratellino",
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Sparta",
+    "wikidata": "Q630842",
+    "wikipedia": "it:Villa Sparta"
+  }
+},
+{
+  "type": "way",
+  "id": 464762455,
+  "center": {
+    "lat": 43.7727458,
+    "lon": 11.3367768
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Montegirone",
+    "old_name": "Villa Santini",
+    "source:old_name": "Istituto Topografico Militare - Pianta di Firenze e dintorni (1873)",
+    "wikidata": "Q4012333",
+    "wikipedia": "it:Villa Montegirone"
+  }
+},
+{
+  "type": "way",
+  "id": 464762461,
+  "center": {
+    "lat": 43.7716728,
+    "lon": 11.3335498
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Pezzuti",
+    "source": "Istituto Topografico Militare - Pianta di Firenze e dintorni (1873)"
+  }
+},
+{
+  "type": "way",
+  "id": 466071043,
+  "center": {
+    "lat": 43.7605562,
+    "lon": 11.2821820
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "house",
+    "name": "Podere della Mattonaia"
+  }
+},
+{
+  "type": "way",
+  "id": 466706980,
+  "center": {
+    "lat": 43.7706261,
+    "lon": 11.3258202
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "image": "https://picclick.it/LORETINO-DI-MONTALBANO-ROVEZZANO-FIRENZE-Villa-Pardo-274497253514.html",
+    "name": "Villa Pardo",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "way",
+  "id": 468375022,
+  "center": {
+    "lat": 43.7665157,
+    "lon": 11.3134389
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 537259949,
+  "center": {
+    "lat": 43.7607485,
+    "lon": 11.3233658
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "house",
+    "name": "La Torre",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "way",
+  "id": 675315018,
+  "center": {
+    "lat": 43.7693064,
+    "lon": 11.2848853
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "wayside_shrine",
+    "name": "Tabernacolo del Madonnone",
+    "religion": "christian",
+    "support": "wall",
+    "wikipedia": "it:Tabernacolo del Madonnone"
+  }
+},
+{
+  "type": "way",
+  "id": 677145740,
+  "center": {
+    "lat": 43.7720803,
+    "lon": 11.2867026
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 733653905,
+  "center": {
+    "lat": 43.7780212,
+    "lon": 11.3029259
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Museo del Calcio",
+    "operator": "Federazione Italiana Giuoco Calcio",
+    "operator:type": "public",
+    "tourism": "museum",
+    "wikidata": "Q3867937"
+  }
+},
+{
+  "type": "way",
+  "id": 751424726,
+  "center": {
+    "lat": 43.7607012,
+    "lon": 11.2810039
+  },
+  "tags": {
+    "historic": "memorial",
+    "landuse": "grass",
+    "material": "grass",
+    "memorial": "garden",
+    "name": "Canto degli Aretini",
+    "note": "Legalmente è registrato nel Catasto del Comune di Firenze, come evidenziato dalla particella identificata con la lettera \"A\" nel Foglio 125. Tuttavia, simbolicamente, questa area è considerata sotto la giurisdizione del Comune di Arezzo",
+    "subject:wikidata": "Q2888241",
+    "subject:wikipedia": "en:Battle of Campaldino",
+    "wikidata": "Q136566339"
+  }
+},
+{
+  "type": "way",
+  "id": 771606956,
+  "center": {
+    "lat": 43.7667833,
+    "lon": 11.3000363
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 781595520,
+  "center": {
+    "lat": 43.7837252,
+    "lon": 11.2833283
+  },
+  "tags": {
+    "building:part": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 799315912,
+  "center": {
+    "lat": 43.8029402,
+    "lon": 11.2831020
+  },
+  "tags": {
+    "building:part": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 878234292,
+  "center": {
+    "lat": 43.8076650,
+    "lon": 11.2995773
+  },
+  "tags": {
+    "access": "yes",
+    "archaeological_site": "necropolis",
+    "historic": "archaeological_site",
+    "historic:civilization": "etruscan",
+    "name": "Tombe Etrusche",
+    "wikidata": "Q48808317",
+    "wikipedia": "it:Tombe etrusche di via del Bargellino"
+  }
+},
+{
+  "type": "way",
+  "id": 1082921685,
+  "center": {
+    "lat": 43.8067210,
+    "lon": 11.3051355
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes",
+    "changing_table": "no",
+    "drinking_water": "yes",
+    "female": "yes",
+    "male": "yes",
+    "toilets:disposal": "flush",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1124689287,
+  "center": {
+    "lat": 43.7631413,
+    "lon": 11.3147958
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes",
+    "man_made": "water_works",
+    "name": "Porta foderaia",
+    "url": "https://www.echianti.it/la-via-dei-tronchi-a-rovezzano-tra-porte-foderaie-e-antichi-mulini/",
+    "water": "works"
+  }
+},
+{
+  "type": "way",
+  "id": 1124689288,
+  "center": {
+    "lat": 43.7632338,
+    "lon": 11.3144634
+  },
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:postcode": "50136",
+    "addr:street": "Via della Funga",
+    "building": "yes",
+    "historic": "watermill",
+    "name": "Ex mulino di Sant’Andrea a Rovezzano",
+    "source:alt_name": "C.T.R. Regione Toscana",
+    "url": "https://www.risorgimentofirenze.it/mulino-di-santandrea-a-rovezzano-a-firenze/",
+    "website": "https://www.risorgimentofirenze.it/mulino-di-santandrea-a-rovezzano-a-firenze/"
+  }
+},
+{
+  "type": "way",
+  "id": 1124689291,
+  "center": {
+    "lat": 43.7662573,
+    "lon": 11.3237272
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "watermill",
+    "name": "Molino Vitali",
+    "source": "Istituto Topografico Militare - Pianta di Firenze e dintorni (1873)"
+  }
+},
+{
+  "type": "way",
+  "id": 1346429829,
+  "center": {
+    "lat": 43.8101380,
+    "lon": 11.3390869
+  },
+  "tags": {
+    "description": "Tomba etrusca di casa Cùcina",
+    "historic": "archaeological_site",
+    "historic:civilization": "Etruscan",
+    "name": "Cùcina"
+  }
+},
+{
+  "type": "way",
+  "id": 1346429831,
+  "center": {
+    "lat": 43.8176029,
+    "lon": 11.3369759
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes",
+    "name": "le Balze"
+  }
+},
+{
+  "type": "way",
+  "id": 1419725817,
+  "center": {
+    "lat": 43.8180121,
+    "lon": 11.3054827
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:construction": "stone",
+    "tower:type": "defensive"
+  }
+},
+{
+  "type": "way",
+  "id": 1458842258,
+  "center": {
+    "lat": 43.7938483,
+    "lon": 11.3134962
+  },
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "relation",
+  "id": 2307222,
+  "center": {
+    "lat": 43.8039952,
+    "lon": 11.2734008
+  },
+  "tags": {
+    "historic": "manor",
+    "name": "Villa Salviati",
+    "type": "multipolygon",
+    "wikidata": "Q4012500",
+    "wikipedia": "it:Villa Salviati"
+  }
+},
+{
+  "type": "relation",
+  "id": 2322455,
+  "center": {
+    "lat": 43.8080671,
+    "lon": 11.2898275
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes",
+    "name": "Convento di San Francesco",
+    "type": "multipolygon",
+    "wikidata": "Q3689538",
+    "wikipedia": "it:Convento di San Francesco (Fiesole)"
+  }
+},
+{
+  "type": "relation",
+  "id": 4077489,
+  "center": {
+    "lat": 43.7833115,
+    "lon": 11.3048724
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa di Poggio Gherardo",
+    "type": "multipolygon",
+    "wikidata": "Q4012758",
+    "wikipedia": "it:Villa di Poggio Gherardo"
+  }
+},
+{
+  "type": "relation",
+  "id": 4079563,
+  "center": {
+    "lat": 43.7965047,
+    "lon": 11.2781014
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Palmieri",
+    "type": "multipolygon",
+    "wikidata": "Q4012385",
+    "wikipedia": "it:Villa Palmieri"
+  }
+},
+{
+  "type": "relation",
+  "id": 4084306,
+  "center": {
+    "lat": 43.7600861,
+    "lon": 11.2792491
+  },
+  "tags": {
+    "access": "private",
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa di Rusciano",
+    "type": "multipolygon",
+    "wikidata": "Q12072182",
+    "wikipedia": "it:Villa di Rusciano"
+  }
+},
+{
+  "type": "relation",
+  "id": 6264059,
+  "center": {
+    "lat": 43.7865131,
+    "lon": 11.3096953
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "I Tatti",
+    "operator": "Harvard University",
+    "type": "multipolygon",
+    "wikidata": "Q55373684"
+  }
+},
+{
+  "type": "relation",
+  "id": 6879639,
+  "center": {
+    "lat": 43.7943689,
+    "lon": 11.3151202
+  },
+  "tags": {
+    "building": "yes",
+    "castle_type": "defensive",
+    "historic": "castle",
+    "name": "Castello di Vincigliata",
+    "type": "multipolygon",
+    "wikidata": "Q3662963",
+    "wikimedia_commons": "Category:Vincigliata Castle",
+    "wikipedia": "it:Castello di Vincigliata"
+  }
+},
+{
+  "type": "relation",
+  "id": 11207153,
+  "center": {
+    "lat": 43.7676401,
+    "lon": 11.2984783
+  },
+  "tags": {
+    "addr:city": "Firenze",
+    "addr:housenumber": "194, 196",
+    "addr:postcode": "50136",
+    "addr:street": "Via Aretina",
+    "building": "yes",
+    "historic": "building",
+    "name": "Ex monastero domenicano della Santa Croce",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

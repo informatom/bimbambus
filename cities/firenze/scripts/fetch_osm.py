@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-    python3 -I scripts/fetch_osm.py $PWD/assets/osm/firenze-<YYYY-MM-DD> --curl [layer ...]   # the way to start
-    python3 -I scripts/fetch_osm.py assets/osm/firenze-<YYYY-MM-DD> [layer ...]
-    python3 -I scripts/fetch_osm.py assets/osm/firenze-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
+    python3 -I scripts/fetch_osm.py $PWD/assets/osm/firenze-<SHEET>-<YYYY-MM-DD> --curl [layer ...]   # the way to start
+    python3 -I scripts/fetch_osm.py assets/osm/firenze-<SHEET>-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py assets/osm/firenze-<SHEET>-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
 
 Give the folder as a full path with --curl, so that the commands work from any folder (Linz,
 2026-12-22: run from the repo's root, curl saved nothing).
@@ -32,32 +32,43 @@ MAX_DAYS = 2  # older data isn't kept
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
 MAX_MB = 40
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# One folder per sheet, cut by the sheet and not by the city limits: (south, west, north, east) with 400 m or more
-# around the paper. Sheet 2, the southern hills: A4 portrait at 1:15,000 (user, 2026-12-26).
-BOXES = {"2": (43.738, 11.222, 43.788, 11.276)}
-SHEET = "2"
-BOX = "(%s,%s,%s,%s)" % BOXES[SHEET]
-# The lines confirmed by the user from OSM's list: trams T1 and T2, buses 12, 13 and 38 (with its variants 38 A and 38 B).
-# Left out: the tram lines that aren't open yet (T3.2.1 is expected in summer 2027).
+# One folder per sheet, cut by the sheet and not by the city limits. box: south, west, north, east, with 400 m or more around
+# the paper; the lines that the user confirmed, or for a new sheet those to choose from.
+SHEETS = {
+    # The southern hills, 1:15,000. Trams T1 and T2; the tram lines that aren't open yet are left out (T3.2.1: summer 2027).
+    "2": dict(box=(43.738, 11.222, 43.788, 11.276), trams="1|2", buses="12|13|38"),
+    # Fiesole, Monte Ceceri, Settignano and down to the Arno, up to 1:20,000. No trams there.
+    "3": dict(box=(43.760, 11.274, 43.818, 11.340), trams=None, buses="7|10|14|22|47"),
+}
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 AREAS = "forest|orchard|vineyard|meadow|grass|farmland|cemetery|residential|commercial|industrial|retail|railway"
-LAYERS = {
-    "tram_routes": f'rel{BOX}[route=tram][ref~"^T[12]$"]' + WITH_WAYS,
-    "tram_tracks": f"way{BOX}[railway=tram];out geom;",
-    "bus_routes": f'rel{BOX}[route=bus][ref~"^(12|13|38)( [AB])?$"][operator~"Autolinee"]' + WITH_WAYS,
-    "rail": f'(way{BOX}[railway=rail][!service];node{BOX}[railway~"^(station|halt)$"];);out geom;',
-    "water": f'(way{BOX}[natural=water];rel{BOX}[natural=water];way{BOX}[waterway~"^(river|stream|canal)$"];);out geom;',
-    # Every street, path and flight of steps: the walk is routed on them
-    "paths": f'way{BOX}[highway][highway!~"^(construction|proposed|platform|elevator|motorway.*)$"];out geom;',
-    "green": f'(way{BOX}[natural~"^(wood|scrub)$"];rel{BOX}[natural~"^(wood|scrub)$"];'
-             f'way{BOX}[leisure~"^(park|garden)$"];rel{BOX}[leisure~"^(park|garden)$"];);out geom;',
-    "landuse": f'(way{BOX}[landuse~"^({AREAS})$"];rel{BOX}[landuse~"^({AREAS})$"];);out geom;',
-    "walls": f'way{BOX}[barrier=city_wall];out geom;',
-    # What a walker looks for: views, towers, gates, sights, drinking water, toilets; and the names of the quarters
-    "places": f'(nwr{BOX}[tourism~"^(viewpoint|attraction|museum|artwork)$"][name];nwr{BOX}[tourism=viewpoint];'
-              f'nwr{BOX}[historic][name];nwr{BOX}[man_made=tower];nwr{BOX}[amenity=place_of_worship][name];'
-              f'nwr{BOX}[amenity~"^(drinking_water|toilets)$"];node{BOX}[natural=peak];node{BOX}[place];);out tags center;',
-}
+MAY_BE_EMPTY = {"walls"}  # layers that a sheet may have nothing of
+
+
+def layers(sheet):
+    """The queries for a sheet: layer -> Overpass query."""
+    d = SHEETS[sheet]
+    BOX = "(%s,%s,%s,%s)" % d["box"]
+    out = {
+        "tram_routes": f'rel{BOX}[route=tram][ref~"^T({d["trams"]})$"]' + WITH_WAYS,
+        "tram_tracks": f"way{BOX}[railway=tram];out geom;",
+        "bus_routes": f'rel{BOX}[route=bus][ref~"^({d["buses"]})( [AB])?$"][operator~"Autolinee"]' + WITH_WAYS,
+        "rail": f'(way{BOX}[railway=rail][!service];node{BOX}[railway~"^(station|halt)$"];);out geom;',
+        "water": f'(way{BOX}[natural=water];rel{BOX}[natural=water];way{BOX}[waterway~"^(river|stream|canal)$"];);out geom;',
+        # Every street, path and flight of steps: the walk is routed on them
+        "paths": f'way{BOX}[highway][highway!~"^(construction|proposed|platform|elevator|motorway.*)$"];out geom;',
+        "green": f'(way{BOX}[natural~"^(wood|scrub)$"];rel{BOX}[natural~"^(wood|scrub)$"];'
+                 f'way{BOX}[leisure~"^(park|garden)$"];rel{BOX}[leisure~"^(park|garden)$"];);out geom;',
+        "landuse": f'(way{BOX}[landuse~"^({AREAS})$"];rel{BOX}[landuse~"^({AREAS})$"];);out geom;',
+        "walls": f'way{BOX}[barrier=city_wall];out geom;',
+        # What a walker looks for: views, towers, gates, sights, drinking water, toilets; and the names of the quarters
+        "places": f'(nwr{BOX}[tourism~"^(viewpoint|attraction|museum|artwork)$"][name];nwr{BOX}[tourism=viewpoint];'
+                  f'nwr{BOX}[historic][name];nwr{BOX}[man_made=tower];nwr{BOX}[amenity=place_of_worship][name];'
+                  f'nwr{BOX}[amenity~"^(drinking_water|toilets)$"];node{BOX}[natural=peak];node{BOX}[place];);out tags center;',
+    }
+    if not d["trams"]:
+        del out["tram_routes"], out["tram_tracks"]
+    return out
 
 
 def ask(query):
@@ -74,7 +85,7 @@ def problem(path):
     return data.get("remark") or (None if data.get("elements") else "no elements")
 
 
-def write_script(out, names):
+def write_script(out, queries):
     """work/fetch.sh for the user to run: up to five rounds over the HOSTS, for each layer that isn't there
     yet. A file is kept only if it's at most MAX_DAYS old, has elements and no remark (Overpass reports timeouts there, with HTTP 200)."""
     path = Path(__file__).resolve().parent.parent / "work" / "fetch.sh"
@@ -87,30 +98,30 @@ def write_script(out, names):
              """  base=$(grep -m1 -oE '"timestamp_osm_base": *"[0-9-]{10}' "$part" 2>/dev/null | grep -oE '[0-9-]{10}$')""",
              f"""  if [ -n "$base" ] && [[ "$base" < "$(date -u -d '{MAX_DAYS} days ago' +%F)" ]]; then""",
              '    rm -f "$part"; echo "  $2: data from $base, too old"',
-             """  elif [ -n "$base" ] && grep -q '"type"' "$part" && ! grep -q '"remark"' "$part"; then""",
+             f"""  elif [ -n "$base" ] && {{ grep -q '"type"' "$part" || [[ " {' '.join(sorted(MAY_BE_EMPTY))} " == *" $2 "* ]]; }} && ! grep -q '"remark"' "$part"; then""",
              '    mv "$part" "$out/$2.json"; echo "  $2: fine, data from $base"', "  else",
              '    rm -f "$part"; echo "  $2: not usable, next round"', "  fi", f"  sleep {PAUSE}", "}", "",
              "for round in 1 2 3 4 5; do", "  missing=0", f"  for host in {' '.join(HOSTS)}; do"]
-    for name in names:
-        lines.append(f'    [ -s "$out/{name}.json" ] || get "$host" {name} {shlex.quote(ask(LAYERS[name]))}')
-    lines += ["  done", f"  for layer in {' '.join(names)}; do", '    [ -s "$out/$layer.json" ] || missing=$((missing + 1))', "  done",
+    for name in queries:
+        lines.append(f'    [ -s "$out/{name}.json" ] || get "$host" {name} {shlex.quote(ask(queries[name]))}')
+    lines += ["  done", f"  for layer in {' '.join(queries)}; do", '    [ -s "$out/$layer.json" ] || missing=$((missing + 1))', "  done",
               '  if [ "$missing" = 0 ]; then echo "All layers are there."; exit 0; fi',
               '  echo "Round $round: $missing missing"', "done", 'echo "Run it again for the rest."; exit 1', ""]
     path.write_text("\n".join(lines))
     print(f"bash {path}")
 
 
-def print_curl(out, names):
+def print_curl(out, queries):
     """A curl command for each layer that's missing or broken, with PAUSE between them."""
     todo = []
-    for name in names:
+    for name in queries:
         path = out / f"{name}.json"
         wrong = problem(path) if path.exists() else "missing"
         print(f"# {name}: {wrong or f'fine, {path.stat().st_size / 1e6:.1f} MB'}")
         if wrong:
             todo.append(f"curl -f --max-time 180 --create-dirs -A '{HEADERS['User-Agent']}' -o {path} \\\n"
                         f"  -w '{name}: HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\\n"
-                        f"  --data-urlencode 'data={ask(LAYERS[name])}' \\\n  {URL}")
+                        f"  --data-urlencode 'data={ask(queries[name])}' \\\n  {URL}")
     print(f"\nsleep {PAUSE}\n".join(todo))
 
 
@@ -132,20 +143,25 @@ def fetch(query):
     return bytes(buf), len(data["elements"])
 
 
+def wanted(args):
+    """The queries for the sheet in the folder's name (firenze-3-2026-12-26), all or only the layers named after it."""
+    queries = layers(Path(args[0]).name.split("-")[1])
+    return {name: queries[name] for name in args[1:] or queries}
+
+
 def main():
     args = sys.argv[1:]
     if "--sh" in args:
         args.remove("--sh")
-        return write_script(Path(args[0]).resolve(), args[1:] or LAYERS)
+        return write_script(Path(args[0]).resolve(), wanted(args))
     curl = "--curl" in args
     args = [a for a in args if a != "--curl"]
-    out = Path(args[0])
+    out, queries = Path(args[0]), wanted(args)
     if curl:
-        return print_curl(out, args[1:] or LAYERS)
+        return print_curl(out, queries)
     out.mkdir(parents=True, exist_ok=True)
     failed = []
-    for name in args[1:] or LAYERS:
-        query = LAYERS[name]
+    for name, query in queries.items():
         path = out / f"{name}.json"
         if path.exists():
             print(f"{name}: already there")
