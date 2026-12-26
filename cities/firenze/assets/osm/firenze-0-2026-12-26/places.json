@@ -1,0 +1,437 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T15:17:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 61753360,
+  "lat": 43.7697955,
+  "lon": 11.2556404,
+  "tags": {
+    "alt_name:gl": "Florenza",
+    "capital": "4",
+    "ele": "50",
+    "gfoss_id": "4495",
+    "heritage": "1",
+    "heritage:operator": "whc",
+    "int_name": "Firenze",
+    "name": "Firenze",
+    "name:ar": "فلورنسا",
+    "name:be": "Фларэнцыя",
+    "name:bn": "ফ্লোরেন্স",
+    "name:ca": "Florència",
+    "name:cs": "Florencie",
+    "name:de": "Florenz",
+    "name:el": "Φλωρεντία",
+    "name:en": "Florence",
+    "name:eo": "Florenco",
+    "name:es": "Florencia",
+    "name:eu": "Florentzia",
+    "name:fa": "فلورانس",
+    "name:fr": "Florence",
+    "name:ga": "Flórans",
+    "name:gl": "Florencia",
+    "name:he": "פירנצה",
+    "name:hr": "Firenca",
+    "name:hu": "Firenze",
+    "name:is": "Flórens",
+    "name:it": "Firenze",
+    "name:ja": "フィレンツェ",
+    "name:kn": "ಫ್ಲೋರೆನ್ಸ",
+    "name:ko": "피렌체",
+    "name:la": "Florentia",
+    "name:lb": "Florenz",
+    "name:lt": "Florencija",
+    "name:ml": "ഫ്ലോറൻസ്",
+    "name:nl": "Florence",
+    "name:oc": "Florença",
+    "name:pl": "Florencja",
+    "name:pt": "Florença",
+    "name:ro": "Florența",
+    "name:ru": "Флоренция",
+    "name:sk": "Florencia",
+    "name:sl": "Firence",
+    "name:sv": "Florens",
+    "name:tt": "Флоренция",
+    "name:uk": "Флоренція",
+    "name:zh": "佛罗伦萨",
+    "old_name": "Florentia",
+    "place": "city",
+    "population": "382808",
+    "postal_code": "50100",
+    "rank": "20",
+    "ref:whc": "174",
+    "source": "geodati.gfoss.it",
+    "whc:criteria": "(i),(ii),(iii),(iv),(vi)",
+    "whc:inscription_date": "1982",
+    "wikidata": "Q2044",
+    "wikimedia_commons": "Category:Florence",
+    "wikipedia": "en:Florence"
+  }
+},
+{
+  "type": "node",
+  "id": 61753425,
+  "lat": 43.7521720,
+  "lon": 11.3199949,
+  "tags": {
+    "gfoss_id": "4481",
+    "name": "Bagno a Ripoli",
+    "place": "town",
+    "population": "25611",
+    "source": "geodati.gfoss.it",
+    "wikidata": "Q82612"
+  }
+},
+{
+  "type": "node",
+  "id": 61753468,
+  "lat": 43.7567104,
+  "lon": 11.1847619,
+  "tags": {
+    "gfoss_id": "4517",
+    "name": "Scandicci",
+    "place": "town",
+    "population": "50609",
+    "source": "geodati.gfoss.it",
+    "wikidata": "Q82842"
+  }
+},
+{
+  "type": "node",
+  "id": 61753471,
+  "lat": 43.8317210,
+  "lon": 11.1992239,
+  "tags": {
+    "gfoss_id": "4519",
+    "name": "Sesto Fiorentino",
+    "place": "town",
+    "population": "48958",
+    "source": "geodati.gfoss.it",
+    "wikidata": "Q82865"
+  }
+},
+{
+  "type": "node",
+  "id": 317055407,
+  "lat": 43.7815091,
+  "lon": 11.1788086,
+  "tags": {
+    "ele": "36",
+    "gfoss_id": "45701",
+    "istat_id": "2147483647",
+    "name": "Mantignano",
+    "place": "village",
+    "population": "1945",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 317055442,
+  "lat": 43.7955667,
+  "lon": 11.1501811,
+  "tags": {
+    "ele": "37",
+    "gfoss_id": "45500",
+    "istat_id": "2147483647",
+    "name": "San Donnino",
+    "place": "village",
+    "population": "4364",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q2209280",
+    "wikipedia": "it:San Donnino (Campi Bisenzio)"
+  }
+},
+{
+  "type": "node",
+  "id": 318680478,
+  "lat": 43.7272818,
+  "lon": 11.3227414,
+  "tags": {
+    "ele": "134",
+    "gfoss_id": "45366",
+    "istat_id": "2147483647",
+    "name": "Antella",
+    "place": "village",
+    "population": "2860",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18486358",
+    "wikipedia": "it:Antella (Bagno a Ripoli)"
+  }
+},
+{
+  "type": "node",
+  "id": 318680532,
+  "lat": 43.7843696,
+  "lon": 11.3611387,
+  "tags": {
+    "ele": "73",
+    "gfoss_id": "45657",
+    "istat_id": "2147483647",
+    "name": "Compiobbi",
+    "place": "village",
+    "population": "2051",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q3685134",
+    "wikipedia": "it:Compiobbi"
+  }
+},
+{
+  "type": "node",
+  "id": 318680794,
+  "lat": 43.7690843,
+  "lon": 11.3385546,
+  "tags": {
+    "ele": "73",
+    "gfoss_id": "45665",
+    "istat_id": "2147483647",
+    "name": "San Jacopo al Girone",
+    "place": "village",
+    "population": "1605",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18487352"
+  }
+},
+{
+  "type": "node",
+  "id": 500787212,
+  "lat": 43.8065474,
+  "lon": 11.1774673,
+  "tags": {
+    "name": "Osmannoro",
+    "place": "suburb",
+    "source": "web.rete.toscana.it WMS C.T.R. 2000;local knowledge",
+    "wikidata": "Q1992560",
+    "wikipedia": "it:Osmannoro"
+  }
+},
+{
+  "type": "node",
+  "id": 535156542,
+  "lat": 43.7353294,
+  "lon": 11.2570297,
+  "tags": {
+    "name": "Cascine del Riccio",
+    "place": "village",
+    "population": "433",
+    "wikidata": "Q18486665"
+  }
+},
+{
+  "type": "node",
+  "id": 535179504,
+  "lat": 43.7361018,
+  "lon": 11.2252832,
+  "tags": {
+    "name": "Galluzzo",
+    "place": "village",
+    "wikidata": "Q1062876",
+    "wikipedia": "it:Galluzzo"
+  }
+},
+{
+  "type": "node",
+  "id": 536707920,
+  "lat": 43.7526877,
+  "lon": 11.1549140,
+  "tags": {
+    "name": "Rinaldi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 537532144,
+  "lat": 43.7634184,
+  "lon": 11.1729349,
+  "tags": {
+    "name": "Casellina",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 537532952,
+  "lat": 43.7787111,
+  "lon": 11.1478571,
+  "tags": {
+    "name": "Badia a Settimo",
+    "place": "village",
+    "wikidata": "Q42402742"
+  }
+},
+{
+  "type": "node",
+  "id": 537533032,
+  "lat": 43.7822062,
+  "lon": 11.1674345,
+  "tags": {
+    "name": "Ugnano",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 543364087,
+  "lat": 43.7778699,
+  "lon": 11.2163739,
+  "tags": {
+    "name": "Isolotto",
+    "place": "suburb",
+    "wikidata": "Q3803281"
+  }
+},
+{
+  "type": "node",
+  "id": 1095167183,
+  "lat": 43.7943465,
+  "lon": 11.1677291,
+  "tags": {
+    "name": "Brozzi",
+    "place": "suburb",
+    "wikidata": "Q2194442",
+    "wikipedia": "it:Brozzi"
+  }
+},
+{
+  "type": "node",
+  "id": 1104890303,
+  "lat": 43.7401222,
+  "lon": 11.2976094,
+  "tags": {
+    "name": "Ponte a Ema",
+    "place": "village",
+    "wikidata": "Q1963104",
+    "wikipedia": "it:Ponte a Ema"
+  }
+},
+{
+  "type": "node",
+  "id": 1817473845,
+  "lat": 43.8221128,
+  "lon": 11.2549795,
+  "tags": {
+    "name": "Serpiolle",
+    "place": "village",
+    "wikidata": "Q2573492",
+    "wikipedia": "it:Serpiolle"
+  }
+},
+{
+  "type": "node",
+  "id": 1817473850,
+  "lat": 43.8209450,
+  "lon": 11.2830722,
+  "tags": {
+    "name": "Trespiano",
+    "place": "village",
+    "wikidata": "Q3998437"
+  }
+},
+{
+  "type": "node",
+  "id": 1864028715,
+  "lat": 43.8194435,
+  "lon": 11.2949779,
+  "tags": {
+    "name": "Pian di Mugnone",
+    "place": "village",
+    "wikidata": "Q3901889",
+    "wikipedia": "it:Pian di Mugnone"
+  }
+},
+{
+  "type": "node",
+  "id": 1907061958,
+  "lat": 43.7829916,
+  "lon": 11.3208169,
+  "tags": {
+    "addr:postcode": "50135",
+    "fixme": "The correct postal code is 50135",
+    "name": "Settignano",
+    "place": "village",
+    "wikidata": "Q942605",
+    "wikipedia": "it:Settignano"
+  }
+},
+{
+  "type": "node",
+  "id": 2516073306,
+  "lat": 43.8066689,
+  "lon": 11.2930735,
+  "tags": {
+    "name": "Fiesole",
+    "place": "town",
+    "population": "13969",
+    "wikidata": "Q82670"
+  }
+},
+{
+  "type": "node",
+  "id": 3727443425,
+  "lat": 43.8252954,
+  "lon": 11.2153507,
+  "tags": {
+    "name": "Quinto Basso",
+    "place": "suburb",
+    "population": "1000",
+    "wikidata": "Q16593838",
+    "wikipedia": "it:Quinto Basso"
+  }
+},
+{
+  "type": "node",
+  "id": 3727456743,
+  "lat": 43.8251268,
+  "lon": 11.2025744,
+  "tags": {
+    "ele": "43",
+    "name": "Zambra",
+    "place": "suburb"
+  }
+},
+{
+  "type": "node",
+  "id": 4419413224,
+  "lat": 43.7973619,
+  "lon": 11.1966117,
+  "tags": {
+    "name": "Peretola",
+    "place": "suburb",
+    "wikidata": "Q3899784",
+    "wikipedia": "it:Peretola"
+  }
+},
+{
+  "type": "node",
+  "id": 4419413225,
+  "lat": 43.7968716,
+  "lon": 11.1799260,
+  "tags": {
+    "name": "Quaracchi",
+    "place": "suburb",
+    "wikidata": "Q3927072",
+    "wikipedia": "it:Quaracchi"
+  }
+},
+{
+  "type": "node",
+  "id": 13673771449,
+  "lat": 43.7939702,
+  "lon": 11.2196816,
+  "tags": {
+    "name": "Novoli",
+    "place": "suburb",
+    "wikidata": "Q2003029",
+    "wikipedia": "it:Novoli (Firenze)"
+  }
+}
+
+  ]
+}

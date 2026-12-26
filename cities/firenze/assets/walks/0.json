@@ -1,0 +1,52 @@
+{
+ "title": "Florenz 0: Übersicht",
+ "osm": "assets/osm/firenze-0-2026-12-26",
+ "dem": "assets/dem/tinitaly-0.tif",
+ "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
+ "centre": [11.25, 43.7712],
+ "scale": 60000,
+ "trams": ["T1", "T2"],
+ "buses": ["7", "10", "14", "22"],
+ "walks": [
+  {"sheet": "1", "colour": "#00798c", "badge": [43.7862, 11.2080], "start": "Talenti (T1)", "end": "Bahnhof Rovezzano (Zug, Bus 14)"},
+  {"sheet": "2", "colour": "#e07800", "badge": [43.7560, 11.2480], "start": "Santa Maria Novella (T1, T2, Zug)", "end": "Porta al Prato (T1)"},
+  {"sheet": "3", "colour": "#7a2f9e", "badge": [43.7935, 11.3110], "start": "Fiesole, Piazza Mino (Bus 7)", "end": "Bahnhof Rovezzano (Zug, Bus 14)"},
+  {"sheet": "4", "colour": "#b5127a", "start": "Montecatini Centro (Zug)", "end": "Bahnhof Serravalle Pistoiese (Zug)"},
+  {"sheet": "5", "colour": "#5c6b00", "start": "Livorno Centrale (Zug)", "end": "Santuario di Montenero (Standseilbahn, Bus 2+)"}
+ ],
+ "names": [
+  ["Duomo", 43.7731, 11.2560, "sight"],
+  ["Ponte Vecchio", 43.7680, 11.2531, "sight"],
+  ["Piazzale Michelangiolo", 43.7629, 11.2650, "sight"],
+  ["Monte Ceceri", 43.8010, 11.3038, "sight"],
+  ["Fiesole", 43.8069, 11.2924, "place"],
+  ["Settignano", 43.7830, 11.3216, "place", -1, -2.6],
+  ["Rovezzano", 43.76888, 11.30884, "place"],
+  ["S. M. Novella", 43.77607, 11.24698, "place", 5.7, 3.4],
+  ["Scandicci", 43.7567, 11.1848, "area"],
+  ["Isolotto", 43.7779, 11.2100, "area"],
+  ["Le Cascine", 43.7835, 11.2150, "green"],
+  ["Novoli", 43.7940, 11.2196, "area"],
+  ["Galluzzo", 43.7361, 11.2300, "area"],
+  ["Arcetri", 43.7500, 11.2540, "area"],
+  ["Coverciano", 43.7787, 11.2960, "area"],
+  ["Osmannoro", 43.8065, 11.1775, "area"],
+  ["Arno", 43.7905, 11.1890, "water"],
+  ["Arno", 43.7660, 11.2944, "water"]
+ ],
+ "stops": {
+  "Lavagnini Poliziano": [-1.8, -2.7, "middle", "Lavagnini", "Poliziano"],
+  "Batoni": [0, -1.4, "middle", "Batoni"],
+  "Buonsignori": [0.9, -0.9, "start", "Buonsignori"]
+ },
+ "region": {
+  "box": [10.20, 43.468, 11.37, 43.965],
+  "hub": ["Florenz", 43.7768, 11.2480],
+  "trips": [
+   {"sheet": "4", "to": [43.9080, 10.8512], "via": [], "end": [43.88155, 10.7704]},
+   {"sheet": "5", "to": [43.5543, 10.3354], "via": [[43.7207, 10.9290], [43.7080, 10.3985]], "end": [43.5543, 10.3354]}
+  ],
+  "names": [["Prato", 43.8795, 11.1080], ["Pistoia", 43.9285, 10.9125], ["Serravalle", 43.9080, 10.8512], ["Montecatini", 43.88155, 10.7704],
+            ["Empoli", 43.7207, 10.9290], ["Pisa", 43.7080, 10.3985], ["Livorno", 43.5543, 10.3354]]
+ }
+}

@@ -4,7 +4,7 @@ This folder is **Florence's own copy** of the code: started on 2026-12-26 as a c
 
 **Inherited:** how lines, stations, labels and the page are drawn is described in [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md) and the files it names. What's written here wins for this folder. Still here but unused: the code for the U-Bahn, the S-Bahn, trolleybuses, own tracks and ships.
 
-**Status (2026-12-26):** **sheets 1 to 5 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
+**Status (2026-12-26):** **all six sheets are done and approved by the user** (0, the overview, as a PDF; 1 to 5 as PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
 
 ## The idea (user, 2026-12-26)
 
@@ -24,12 +24,18 @@ Suggested by Claude, liked by the user; sheets 1 to 5 are decided in detail.
 
 | Sheet | Walk |
 |---|---|
-| 0 | Overview: all tram lines, where the sheets lie |
+| 0 | Overview: all tram lines, the walks, where the sheets lie |
 | 1 | Along the Arno, from the Cascine through the city and upstream |
 | **2** | **The southern hills (first)** |
 | 3 | Bus 7 to Fiesole, Monte Ceceri, Settignano, bus 10 or 22 back |
 | 4 | Montecatini Terme: the funicular of 1898, by train |
 | 5 | More water: the coast or Lago di Bilancino |
+
+**Sheet 0** (plan and colours confirmed by the user), A4 landscape at 1:60,000, no GPX: T1 and T2 with every stop, walks 1 to 3 each in its own colour (striped where two share a path) with its sheet's outline, buses 7, 10, 14 and 22 only, the railway, contour lines every 50 m, a small map of the day trips (4 and 5), and a table of all five walks instead of the profile.
+- **Its own script**, `build_overview.py`, with the helpers of `build_sheet.py`; the table's figures come from `route_walk.py`, so they're the sheets' own. **If a walk changes, rebuild sheet 0 too.**
+- **`assets/walks/0.json`:** a fifth and sixth value of a name, or an entry in `stops`, sets its place by hand (in mm), where the search misled: names around the Fortezza stood beside the wrong stop.
+- **The legend is low and wide** so that the T1's end, Villa Costanza, stays free (a test checks the stops against both panels).
+- **The small map's railway** needs main and branch lines (`region_rail`, `region_branch`): Prato – Pistoia – Montecatini is a branch line in OSM. Parallel tracks aren't joined there; the script steps over to the next track within 8 m.
 
 **Sheet 1** (walk, lines and two sides confirmed by the user), A4 landscape on both sides at 1:20,000, west on the front, east on the back: Talenti (T1) – Isolotto – down the left bank – Ponte all'Indiano (its own path for walkers) – back along the Cascine – Ponte della Vittoria (T1 Cascine: a break, or the way out) – Ponte Vecchio – Ponte San Niccolò – Varlungo – Rovezzano station, where sheet 3 ends too. **About 14 km**, flat (the 50 m of climbing are mostly the ground under bridges and banks).
 - **Close to the water:** points without a name keep the walk on the riverside paths; the shortest way runs through the middle of the Cascine.
@@ -63,6 +69,7 @@ Suggested by Claude, liked by the user; sheets 1 to 5 are decided in detail.
 ```sh
 python3 -I scripts/route_walk.py 2    # output/firenze-2.gpx, 4 s
 python3 -I scripts/build_sheet.py 2   # output/firenze-2-a4.svg, 11 s
+python3 -I scripts/build_overview.py  # output/firenze-0-a4.svg, 20 s
 inkscape output/firenze-2-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/firenze-2-a4.pdf
 ```
 
@@ -88,8 +95,8 @@ Lines and background from OSM. **The user downloads:** `python3 -I scripts/fetch
 curl -L -o assets/dem/tinitaly-2.tif 'https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=TINItaly_1_1__tinitaly_dem&format=image/tiff&subset=E(678400,683700)&subset=N(4844600,4851300)'
 ```
 
-Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`; sheet 4's, `tinitaly-4.tif`, with `subset=E(640700,649600)&subset=N(4857900,4864800)`; sheet 5's, `tinitaly-5.tif`, with `subset=E(602400,611400)&subset=N(4814500,4825400)`.
+Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`; sheet 4's, `tinitaly-4.tif`, with `subset=E(640700,649600)&subset=N(4857900,4864800)`; sheet 5's, `tinitaly-5.tif`, with `subset=E(602400,611400)&subset=N(4814500,4825400)`; sheet 0's, `tinitaly-0.tif` (12.6 MB), with `subset=E(671900,691000)&subset=N(4843400,4856100)`.
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, ten now, run alone). No fingerprints yet.
+`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, ten now, run alone) and three for the overview (`tests/test_overview.py`). No fingerprints yet.

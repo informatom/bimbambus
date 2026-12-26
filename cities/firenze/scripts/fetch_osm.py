@@ -35,6 +35,9 @@ PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502
 # One folder per sheet, cut by the sheet and not by the city limits. box: south, west, north, east, with 400 m or more around
 # the paper; the lines that the user confirmed, or for a new sheet those to choose from.
 SHEETS = {
+    # The overview, about 1:60,000: all of T1 and T2, the buses at the ends of the walks, only the bigger streets; and for its
+    # small map of the day trips (region) the main railway lines and the coast from Livorno to Florence.
+    "0": dict(box=(43.725, 11.140, 43.832, 11.370), trams="1|2", buses="7|10|14|22", overview=True, region=(43.42, 10.15, 44.02, 11.45)),
     # Along the Arno, from the Ponte all'Indiano to Rovezzano. C1 to C4 are the small buses in the old town, to choose from.
     "1": dict(box=(43.748, 11.180, 43.802, 11.325), trams="1|2", buses="14|C1|C2|C3|C4"),
     # The southern hills, 1:15,000. Trams T1 and T2; the tram lines that aren't open yet are left out (T3.2.1: summer 2027).
@@ -74,6 +77,14 @@ def layers(sheet):
     }
     if not d["trams"]:
         del out["tram_routes"], out["tram_tracks"]
+    if d.get("overview"):
+        out["paths"] = f'way{BOX}[highway~"^(motorway|trunk|primary|secondary|tertiary|unclassified)$"];out geom;'
+        out["places"] = f"node{BOX}[place~\"^(city|town|village|suburb)$\"];out;"
+        del out["walls"]
+        region = "(%s,%s,%s,%s)" % d["region"]
+        out["region_rail"] = f"way{region}[railway=rail][usage=main][!service];out geom;"
+        out["region_branch"] = f"way{region}[railway=rail][usage=branch][!service];out geom;"  # Prato - Pistoia - Montecatini is one
+        out["region_coast"] = f"way{region}[natural=coastline];out geom;"
     if d.get("funicular"):
         out["funicular"] = f"way{BOX}[railway=funicular];out geom;"
         out["trails"] = f"rel{BOX}[route=hiking];out body;"  # which ways the marked trails run on
