@@ -1,0 +1,274 @@
+# The layout of Innsbruck's tram diagram: where everything goes, in mm on the page (x to the right, y down).
+# Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps, crossings outside
+# hubs and differences from the stops in OSM. Nothing here is computed from the city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   arrows   where the lines that run one way only show it.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all;
+#            "towards" = lines that stop there on the way to that end only.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far after the hub's middle a line changes its lane, in mm (negative: before it), if not there.
+#   start    how far after the hub's middle a line that begins there begins ("line corridor"), if not there.
+# [[crossings]]  where lines may cross outside a hub: "over" is drawn on top, with a white edge.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub; "back" if its way
+#                back is another one.
+# [names]        how a stop's name is written, "|" = a new line, if not as in OSM.
+
+[page]
+size = [420, 297]        # A3 landscape
+title = "Innsbruck und Rum"
+subtitle = "Straßenbahn, Stubaitalbahn und Hungerburgbahn: Linienschema"
+title_at = [14, 25]
+legend_at = [14, 163]
+data = "OpenStreetMap vom 24. 12. 2026"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 2.6             # the innermost lane of a full bundle; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[river]
+name = "Inn"
+points = [[-5, 148], [117.6, 148], [130.3, 135.3], [130.3, 92], [172.3, 50], [207, 50], [241, 16], [330, 16], [366, 52], [366, 68], [387, 89], [425, 89]]
+label_at = [60, 148]
+label_turn = 0
+
+[names]
+"Terminal Marktplatz" = "Terminal|Marktplatz"
+"Alois-Lugger-Platz" = "Alois-Lugger-|Platz"
+
+# Stops that OSM's route lacks, though the line does stop there ("towards": only on the way to that end).
+# Once OSM has them, the check says "missing", and the entry can go.
+[[osm_lacks]]
+line = "6"
+stop = "Bergisel"            # user, 2026-12-27: both ways
+towards = "Mühlauer Brücke"
+
+[lines]                  # OSM's colours are six shades of red and pink; these are ours, HBB as on the other maps
+1   = { colour = "#00b8ea", route = ["-bergisel", "@Stubaitalbahnhof", "-sued", "buerger", "museumstrasse", "@Landesmuseum", "saggen"] }
+2   = { colour = "#025191", route = ["-peerhof", "west", "innrain", "museumstrasse", "@Landesmuseum", "brunecker", "sillpark", "@Leipziger Platz", "reichenau", "lugger"] }
+3   = { colour = "#68ba45", route = ["anich", "buerger", "museumstrasse", "@Landesmuseum", "brunecker", "sillpark", "@Leipziger Platz", "amras"], back = ["-amras", "@Leipziger Platz", "-sillpark", "-suedtiroler", "@Hauptbahnhof", "triumph", "anich"] }
+5   = { colour = "#9462b1", route = ["-technikwest", "west", "-anich", "-triumph", "@Hauptbahnhof", "suedtiroler", "sillpark", "@Leipziger Platz", "reichenau", "rum"] }
+6   = { colour = "#19633a", route = ["-saggen", "@Landesmuseum", "-museumstrasse", "-buerger", "sued", "@Stubaitalbahnhof", "bergisel", "igls"] }
+STB = { colour = "#e42714", route = ["@Hauptbahnhof", "triumph", "anich", "sued", "@Stubaitalbahnhof", "stubai"], back = ["-stubai", "@Stubaitalbahnhof", "-sued", "buerger", "museumstrasse", "@Landesmuseum", "bahnhof", "@Hauptbahnhof"] }
+HBB = { colour = "#e8a317", route = ["hungerburg"] }
+
+[[hubs]]
+name = "Landesmuseum"
+at = [238, 92]
+size = [20, 20]
+label = [250, 84.6, "start"]
+
+[[hubs]]
+name = "Hauptbahnhof"
+at = [238, 127.5]
+size = [20, 16]
+label = [238, 140.5, "middle"]
+start = { "STB bahnhof" = 3.85 }   # as far as where it leaves again
+
+[[hubs]]
+name = "Leipziger Platz"
+at = [296, 92]
+size = [14, 14]
+label = [296, 103.7, "middle"]
+
+[[hubs]]
+name = "Stubaitalbahnhof"
+at = [190, 180]
+size = [15, 15]
+label = [199.5, 191.5, "start"]
+
+[[crossings]]            # Anichstraße / Bürgerstraße: no stop, just two streets
+at = [162, 128]
+radius = 6
+over = ["1", "6", "STB"]
+under = ["5"]
+
+# --- West ---------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "west"
+points = [[23, 126.7], [148, 126.7]]
+lanes = ["2", "5"]
+stops = [{ from = [30.5, 126.7], to = [138, 126.7], names = [["Technik", "a"], ["Lohbachsiedlung West", "b"], ["Lohbachsiedlung Ost", "a"], ["Vögelebichl", "b"], ["EKZ West", "a"], ["Höttinger Auffahrt", "b"], ["Fürstenweg", "a"], ["Klinik/Universität", "b"]] }]
+numbers = [[84.25, 126.7]]
+
+[[corridors]]
+name = "technikwest"
+points = [[23, 126.7], [14, 126.7]]
+lanes = ["5", ""]
+stops = [{ from = [15.5, 126.7], to = [15.5, 126.7], names = [["Technik West", "b"]] }]
+
+[[corridors]]
+name = "peerhof"
+points = [[21, 126.7], [21, 92]]
+lanes = ["2"]
+stops = [{ from = [21, 113], to = [21, 95], names = [["Luis-Zuegg-Straße", "r"], ["Lahntalweg", "r"], ["Peerhofsiedlung", "r"]] }]
+numbers = [[21, 108.5]]
+
+[[corridors]]
+name = "innrain"
+points = [[148, 125.4], [148, 86.8], [162, 86.8]]
+lanes = ["2"]
+numbers = [[148, 107]]
+
+# --- Centre: 3 and STB run around it clockwise ----------------------------------------------------
+
+[[corridors]]
+name = "buerger"
+points = [[162, 128], [162, 92]]
+lanes = ["1", "6", "STB", "3"]
+stops = [{ from = [162, 112], to = [162, 112], names = [["Bürgerstraße", "r"]], only = ["1", "6", "STB", "3"] }]
+numbers = [[162, 107]]
+arrows = [[162, 117]]
+
+[[corridors]]
+name = "museumstrasse"
+points = [[162, 92], [238, 92]]
+lanes = ["2", "1", "6", "STB", "3"]
+stops = [{ from = [177, 92], to = [217, 92], names = [["Terminal Marktplatz", "a"], ["Maria-Theresien-Straße", "a"], ["Museumstraße", "a"]] }]
+numbers = [[187, 92]]
+arrows = [[207, 92]]
+
+[[corridors]]
+name = "bahnhof"
+points = [[238, 92], [238, 127.5]]
+lanes = ["STB"]
+numbers = [[238, 107]]
+arrows = [[238, 114]]
+
+[[corridors]]
+name = "triumph"
+points = [[238, 128], [198, 128]]
+lanes = ["STB", "5", "3"]
+stops = [{ from = [211, 128], to = [211, 128], names = [["Triumphpforte/Casino", "a"]] }]
+numbers = [[221.5, 128]]
+arrows = [[202, 128]]
+
+[[corridors]]
+name = "anich"
+points = [[198, 128], [162, 128]]
+lanes = ["STB", "5", "3"]
+stops = [{ from = [185, 128], to = [185, 128], names = [["Anichstraße/Rathausgalerien", "a"]] }]
+arrows = [[176.5, 128]]
+
+[[corridors]]
+name = "suedtiroler"
+points = [[238, 126.7], [260, 126.7], [260, 93.3], [268, 93.3]]
+lanes = ["3", "5"]
+numbers = [[260, 113]]
+arrows = [[260, 107]]
+
+[[corridors]]
+name = "brunecker"
+points = [[238, 92], [268, 92]]
+lanes = ["2", "3", ""]
+arrows = [[252, 92]]
+
+[[corridors]]
+name = "sillpark"
+points = [[268, 92], [296, 92]]
+lanes = ["2", "3", "5"]
+stops = [{ from = [274, 92], to = [274, 92], names = [["Sillpark", "b"]] }]
+numbers = [[282, 92]]
+
+# --- North ---------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "saggen"
+points = [[238, 92], [238, 25]]
+lanes = ["1", "6"]
+stops = [
+  { from = [238, 75], to = [238, 43], names = [["Brunecker Straße/BFI", "r"], ["Ing.-Etzel-Straße", "r"], ["Messe/Zeughaus", "r"], ["Bundesbahndirektion", "r"], ["Claudiaplatz", "r"]] },
+  { from = [238, 35.5], to = [238, 35.5], names = [["Haydnplatz", "r"]], towards = { 1 = "Mühlauer Brücke", 6 = "Mühlauer Brücke" } },
+  { from = [238, 27.5], to = [238, 27.5], names = [["Mühlauer Brücke", "r"]] },
+]
+numbers = [[238, 63]]
+
+[[corridors]]
+name = "hungerburg"
+points = [[205, 74], [205, 22]]
+lanes = ["HBB"]
+stops = [{ from = [205, 71.5], to = [205, 24.5], names = [["Altstadt", "l"], ["ORF Tirol", "l"], ["Alpenzoo", "l"], ["Hungerburg", "l"]] }]
+numbers = [[205, 32.5]]
+
+# --- East ----------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "reichenau"
+points = [[296, 92], [296, 54], [388, 54], [388, 31]]
+lanes = ["5", "2"]
+stops = [
+  { from = [296, 77.5], to = [296, 64.5], names = [["Defreggerstraße", "r"], ["Gabelsbergerstraße", "r"], ["Rennerschule", "r"]] },
+  { from = [309, 54], to = [374, 54], names = [["Mitterhoferstraße", "a"], ["Pauluskirche", "b"], ["Radetzkystraße", "a"], ["Roßbachstraße", "b"], ["Jugendherberge", "a"], ["Grenobler Brücke", "b"]] },
+  { from = [388, 45], to = [388, 37.5], names = [["Piuskirche", "r"], ["Josef-Kerschbaumer-Straße", "l"]] },
+]
+numbers = [[341.5, 54]]
+
+[[corridors]]
+name = "rum"
+points = [[388, 31], [388, 12]]
+lanes = ["5", ""]
+stops = [{ from = [388, 29], to = [388, 14], names = [["Neu-Rum Volksschule Serlesstraße", "l"], ["Neu-Rum Glungezerstraße", "l"], ["Rum Bahnhof", "l"]] }]
+
+[[corridors]]
+name = "lugger"
+points = [[388, 29], [404, 29]]
+lanes = ["2"]
+stops = [{ from = [402, 29], to = [402, 29], names = [["Alois-Lugger-Platz", "a"]] }]
+
+[[corridors]]
+name = "amras"
+points = [[296, 92], [306, 92], [358, 144]]
+lanes = ["3"]
+stops = [{ from = [314, 100], to = [356, 142], names = [["Sonnpark", "r"], ["Dr.-Glatz-Straße", "r"], ["Rudolf-Greinz-Straße", "r"], ["Südring", "r"], ["Pradler Friedhof", "r"], ["Philippine-Welser-Straße", "r"], ["Amras", "r"]] }]
+numbers = [[331.5, 117.5]]
+
+# --- South ---------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "sued"
+points = [[162, 128], [162, 164], [178, 180], [190, 180]]
+lanes = ["", "STB", "6", "1"]
+stops = [
+  { from = [162, 141], to = [162, 158], names = [["Landesgericht", "r"], ["Franz-Fischer-Straße", "r"], ["Westbahnhof", "r"]] },
+  { from = [170, 172], to = [170, 172], names = [["Cineplexx", "r"]] },
+]
+numbers = [[162, 153.5]]
+
+[[corridors]]
+name = "bergisel"
+points = [[190, 182.6], [222, 182.6]]
+lanes = ["6", "1"]
+stops = [{ from = [214, 182.6], to = [214, 182.6], names = [["Bergisel", "a"]] }]
+numbers = [[205, 182.6]]
+
+[[corridors]]
+name = "igls"
+points = [[222, 182.6], [276, 182.6], [299, 205.6], [299, 213.6], [260, 252.6]]
+lanes = ["6", ""]
+stops = [
+  { from = [232, 182.6], to = [266, 182.6], names = [["Bretterkeller", "a"], ["Tummelplatz", "a"], ["Schönruh", "a"]] },
+  { from = [284, 190.6], to = [293, 199.6], names = [["Tantegert", "r"], ["Aldrans Waldbahnhof", "r"]] },
+  { from = [293, 219.6], to = [266, 246.6], names = [["Lans Mühlsee", "r"], ["Lans Waldbahnhof", "r"], ["Lanser See", "r"], ["Igls Waldbahnhof", "r"]] },
+]
+numbers = [[240.5, 182.6]]
+
+[[corridors]]
+name = "stubai"
+points = [[190, 180], [190, 222], [144, 268], [18, 268]]
+lanes = ["STB"]
+stops = [
+  { from = [190, 200], to = [190, 217], names = [["Sonnenburgerhof", "r"], ["Natters Gärberbach", "r"], ["Natters Hölltal", "r"]] },
+  { from = [183, 229], to = [151, 261], names = [["Natters", "r"], ["Mutters Burgstall", "r"], ["Mutters", "r"], ["Mutters Birchfeld", "r"], ["Mutters Nockhofweg/Muttereralmbahn", "r"]] },
+  { from = [134.5, 268], to = [21, 268], names = [["Mutters Raitis", "a"], ["Mutters Feldeler", "b"], ["Mutters Außerkreith", "a"], ["Mutters Kreith", "b"], ["Mutters Brandeck", "a"], ["Telfes Telfer Wiesen", "b"], ["Telfes Luimes", "a"], ["Telfes Ort", "b"], ["Telfes StuBay", "a"], ["Fulpmes", "b"]] },
+]
+numbers = [[190, 204.25], [103, 268]]
