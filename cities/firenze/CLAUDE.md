@@ -16,7 +16,7 @@ Not the usual tourist map of the city, which is in the travel guide anyway, but 
 - **Day trips** are fine if public transport goes there.
 - **A GPS track per walk** for the user's watch, a **COROS Pace 2**, so that they needn't check the map at every corner.
 - **A short text or two** per walk, such as Leonardo on Monte Ceceri, maybe with a drawing of one of his machines: **on the web page, not on the map** (user). Check each story against a source.
-- **An Italian mascot and a song**, at the end.
+- **An Italian mascot and a song**, at the end. The mascot is **Dindon**, the old tram to Fiesole (user's find), on the site since 2026-12-26.
 
 ## Sheets
 
@@ -66,7 +66,7 @@ Suggested by Claude, liked by the user; sheets 1 to 5 are decided in detail.
 
 ## On the site (user, 2026-12-26)
 
-One page `florenz.md` (weight 10) with the overview, and **a subpage per walk** below it (`florenz/fiesole.md` …), all built the same way: key facts in a box, downloads (PDF and GPX), the way, one or two stories, sources at the end. `florenz` and `fiesole` came first, as the sample (user: "i like them"); then `arno`, `huegel`, `montecatini`, `livorno`. Stories (user): 1 the flood of 1966, 2 Galileo in Arcetri, 3 Leonardo, 4 the funicular of 1898, 5 the canals of Venezia Nuova. The user's travel dates stay off the site; the pages say that nobody has walked the ways yet: **change that after the trip**, in all three languages.
+One page `florenz.md` (weight 10) with the overview, and **a subpage per walk** below it (`florenz/fiesole.md` …), all built the same way: key facts in a box, downloads (PDF and GPX), the way, one or two stories, sources at the end. `florenz` and `fiesole` came first, as the sample (user: "i like them"); then `arno`, `huegel`, `montecatini`, `livorno`. Stories (user): 1 the flood of 1966, 2 Galileo in Arcetri, 3 Leonardo, and the tram to Fiesole (Italy's first electric one, 19 September 1890; Dindon's story), 4 the funicular of 1898, 5 the canals of Venezia Nuova. The user's travel dates stay off the site; the pages say that nobody has walked the ways yet: **change that after the trip**, in all three languages.
 - **Italian** (user's idea) is the site's third language, only for Florence: `florenz.it.md`, the five walks, a start page of its own (`index.it.md`, with links to the English and German pages of the other cities) and `footer.it.md`. No native speaker has read it yet. **A change to a Florence page goes into all three languages.**
 - **Dates that go out of date:** the page on Montecatini says that the funicular is closed until 19 March 2027.
 - **Sources that disagree:** for 1966 the pages use the Italian Civil Protection's figures (4.92 m in Via dei Neri, 35 dead); others say up to 6.7 m and up to 101 dead.
