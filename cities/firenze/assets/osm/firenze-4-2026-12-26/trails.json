@@ -1,0 +1,4961 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T14:44:04Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 8159823,
+  "members": [
+    {
+      "type": "way",
+      "ref": 816583926,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584213,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583924,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 344106477,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584225,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588418,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583889,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 76130943,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1004581403,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 838033443,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 428857887,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 428857886,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588402,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102860417,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1464193354,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1464193353,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1335561032,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1335561031,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1205939329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1297151599,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1443658470,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 354043471,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 798113464,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102860414,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 354043450,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102860411,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539600,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1463990691,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1463990690,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1463990688,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 179858139,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539599,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539597,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 161110569,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 161110526,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539595,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539593,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539592,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 179858125,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1466261853,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 204009700,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1464193361,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 307688883,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 307688882,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 307688881,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 397336113,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 397336112,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 160002185,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 40713480,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 160480046,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1080560602,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 160926157,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574534144,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 160925915,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1080535413,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 385687784,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 179858134,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574534130,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574534128,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574534125,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 127430492,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184631359,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 523455296,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 283450010,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184631363,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162482,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162484,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162483,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 247689508,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 981611544,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 981611545,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325688319,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 247685965,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243010238,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162460,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243010237,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 284657980,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285066868,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285066859,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285066863,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574540532,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 314620751,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 314620750,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574519472,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 982208654,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1081202639,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574519470,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1268112736,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574519469,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1081202622,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 282458674,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574516692,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 202560963,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102717628,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 425855329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 425855330,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574516687,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 275852759,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574740111,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 820371355,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 202560961,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574513574,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1237893958,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239806637,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239807663,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239807662,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 294033404,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 294033403,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574510379,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574510371,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574510366,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574510365,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "from": "Serravalle",
+    "name": "Alta Via della Valdinievole",
+    "network": "lwn",
+    "operator": "CAI Pescia",
+    "osmc:symbol": "red:red:white_stripe:240:black",
+    "ref": "240",
+    "ref:REI": "LPTN2400",
+    "roundtrip": "no",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226026",
+    "to": "Macchino",
+    "type": "route",
+    "via": "La Colonna- Montecatini Alto - Canfittori - Verruca - Macchino"
+  }
+},
+{
+  "type": "relation",
+  "id": 8162394,
+  "members": [
+    {
+      "type": "way",
+      "ref": 1102705980,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 819163088,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184631359,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 523455296,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 283450010,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184631363,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162482,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162484,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162483,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 247689508,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 981611544,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 981611545,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 325688319,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574529499,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184631364,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 283450011,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 283450008,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184631360,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102705977,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574529494,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162459,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162457,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243010238,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162460,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 138432464,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162466,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184629632,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102705979,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102705978,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162469,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162474,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 283450009,
+      "role": "backward"
+    },
+    {
+      "type": "way",
+      "ref": 283450009,
+      "role": "forward"
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "6.4",
+    "name": "Anello Croci Marliana",
+    "network": "lwn",
+    "old_ref": "42",
+    "operator": "CAI Pescia",
+    "osmc:symbol": "red:red:white_stripe:242:black",
+    "ref": "242",
+    "ref:REI": "LPTN2420",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226026",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 11202396,
+  "members": [
+    {
+      "type": "way",
+      "ref": 898417719,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 871646725,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1035367794,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 818585902,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 76916873,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 171601208,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 86873458,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1465376308,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 86873452,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1099896953,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843215,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843214,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843213,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 74500743,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 86873451,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 439456900,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1293095049,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1293095050,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 67359218,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1293095048,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 152858145,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 173154350,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 173154351,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843212,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 899646537,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 208600028,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 208600360,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205757843,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205757525,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 185413547,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843210,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 127436598,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843209,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 127436597,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843207,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843206,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843205,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 358379096,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843204,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 815843203,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 168454674,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1219498822,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1465375111,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1465375109,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1465375110,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1219498826,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 28712830,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816287864,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816287860,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 288044398,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816287861,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816287859,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1338570832,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1338570833,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816287858,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205116077,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1294685069,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816287857,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1465375108,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583939,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 168454676,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583937,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1033417848,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 168454677,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1409422154,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583936,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 347892028,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1441918375,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1441918376,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1033417845,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583933,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583931,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 270881964,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243556176,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48064394,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583930,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584210,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583929,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583921,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584115,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994000405,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 518590916,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583920,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584169,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584138,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583925,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584222,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 269984614,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583923,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102860420,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583924,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 344106477,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584225,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588418,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583889,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 838033442,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525688,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525686,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 424081171,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525685,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525687,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 169459667,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 61847101,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48064413,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48064414,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525694,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525693,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583916,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 30997203,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 30997204,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583915,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225408897,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225408938,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 30997023,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583912,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 180137898,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1121724211,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1121724214,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 337803665,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1121724212,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 260805422,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 26375225,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1348957661,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1416800623,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1289103536,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1416918632,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1289103534,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583911,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 143384674,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 782430389,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 301102343,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 301102341,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 60762278,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583908,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 229780420,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 782438410,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 623565138,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583906,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1321881096,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1321881095,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1321881093,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 40713488,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1270464095,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1270464094,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 136353832,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 136353840,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583901,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 41594323,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 338359899,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 41594331,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 41594328,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 40713464,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 380433498,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 380433497,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583899,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583897,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583896,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 485526279,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583894,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 41594082,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 901941154,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184984045,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 37574006,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 41594327,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1247786848,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1247786849,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623447,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623469,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623468,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1247786850,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623467,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623466,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623471,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1336623470,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1172476508,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1247786851,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1459546934,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1459546935,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 272903493,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 227372358,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1247786853,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225239262,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817822911,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817822909,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 202421631,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 143458401,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 250735356,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1324943968,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1324943969,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 820371350,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 820371349,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175624009,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817837166,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175624014,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 602684086,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817892769,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817892770,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 820416257,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817892773,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 143458386,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1324653250,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1324653249,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 340098135,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1043687904,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1003914041,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 143458402,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817837163,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 427643908,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239340475,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239340476,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 266620877,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 422398173,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817837160,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718915,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 418329290,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 418329291,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 418329289,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 144987148,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 203446507,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 297325084,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718918,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 351939807,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 351939808,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 143621793,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 351941899,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 238624938,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 238624939,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 238624940,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 418254598,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285781510,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718926,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 40711452,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817900520,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 143461103,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 275503852,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 164182203,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 164173671,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718968,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718973,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817900518,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 817900516,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 693925258,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 324206916,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718979,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 321363769,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574718985,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 129712923,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 255421165,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 255421164,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 340098020,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 143458393,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 261738401,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1267988737,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574712835,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 820371346,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 278832122,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 275771140,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 338148547,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 602684084,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 105759800,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 278829656,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 144017854,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 175590873,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1237787056,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 819895797,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 391877166,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 819895801,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 819895799,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 418331160,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 145005032,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 199083574,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 418331158,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 334073278,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1461844107,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1461844105,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 143570059,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1461844109,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1454480651,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1454480652,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1461844110,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 143570038,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 40711421,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 199084089,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 199084088,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463989877,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463989878,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 127419963,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 248046257,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463989879,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 127419974,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463989881,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 42368541,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463989883,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1314860417,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 23067758,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463989884,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 40713465,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1102421087,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 165372327,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574729411,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 165372329,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 165372331,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 602684083,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1102421169,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1102422951,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 881352855,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 204009690,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 142717121,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 881325547,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193364,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 204009682,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 200264156,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1466261854,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 271842534,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1466261853,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 179858125,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574539592,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574539593,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574539595,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 161110526,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 161110569,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574539597,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 574539599,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 179858139,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463990688,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463990690,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1463990691,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 343879525,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193350,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 338499670,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193351,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193352,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193354,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 338499671,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193355,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 496490946,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 496491555,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 496491554,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193356,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1004581404,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1102860419,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 621801278,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 344113959,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 1464193360,
+      "role": "alternative"
+    },
+    {
+      "type": "way",
+      "ref": 350324563,
+      "role": "alternative"
+    }
+  ],
+  "tags": {
+    "colour": "orange-yellow",
+    "description": "Main direction (yellow) is to Livorno, end goal Santiago de Compostela. Return direction (orange) is to Firenze. The colours are mostly combined in one symbol. Additional signage with yellow shell, and with arrow stickers.",
+    "distance": "29.3",
+    "from": "Pistoia",
+    "name": "Il Cammino di San Jacopo - Tappa 3",
+    "network": "iwn",
+    "osmc:symbol": "blue:blue:shell_modern",
+    "route": "hiking",
+    "survey:date": "2023-10",
+    "symbol": "yellow (main direction) and yellow (backward direction)",
+    "to": "Pescia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 12685272,
+  "members": [
+    {
+      "type": "way",
+      "ref": 940549981,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1259698850,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1049260694,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1259698851,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1259698853,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513948527,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1259698836,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 53635802,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 686578075,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1257486871,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1257486870,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513948525,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513948523,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513948522,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513946894,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513946891,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 514241050,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513946889,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513946888,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945961,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945957,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945955,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945661,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945627,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945551,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1259698859,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513945491,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513952272,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513384066,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 311038308,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 517127502,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513944087,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513944086,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513944085,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513941594,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 945118182,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 37134235,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 945118183,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513941498,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513941254,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 218421093,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513268599,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513941250,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513941249,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513940315,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513940243,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513936067,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513935872,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513935706,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 251612230,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 384147362,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513935375,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 514233702,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 940549991,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 513889973,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50319799,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 940549993,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 47656068,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 45064343,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 47741467,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1565269643,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1260605516,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253937,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 108495393,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 202546843,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48400199,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48400329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 319413171,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48401460,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 108496173,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253720,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253713,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 128988766,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1576042168,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1412279938,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48402171,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 269909209,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 234417032,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 269906621,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253559,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50304284,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953993,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953994,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253143,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 931819055,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 899646541,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 439893171,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953997,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953985,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589253137,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252961,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252960,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953989,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953986,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252958,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 234094595,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48954333,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48954332,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48954331,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 234094598,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48954328,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48953990,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252857,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252646,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252247,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252246,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252245,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 219981578,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252243,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970758,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 219981557,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 206268293,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 49227854,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 899646539,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50282610,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994014833,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 128910375,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994014834,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50302732,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589251469,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 439814042,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588368,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1430226414,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 441793527,
+      "role": ""
+    },
+    {
+      "type": "node",
+      "ref": 9756072480,
+      "role": "guidepost"
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "from": "Parcheggio via Buricchi La Malvax Stazione di Carmignano",
+    "network": "lwn",
+    "old_ref": "300",
+    "osmc:symbol": "red:red:white_stripe:800:black",
+    "ref": "800",
+    "ref:REI": "LPTC8000",
+    "route": "hiking",
+    "rwn:name": "Rete Escursionistica Toscana (RET)",
+    "source": "survey:CAI;survey",
+    "source:ref": "9226007;9226008",
+    "to": "Serravalle Pistoiese",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13103462,
+  "members": [
+    {
+      "type": "way",
+      "ref": 40713465,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102421087,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165372327,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574729411,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165372329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165372331,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "name": "[B] Via Amore",
+    "network": "lwn",
+    "note": "NGTREKKING",
+    "ref": "B",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13103463,
+  "members": [
+    {
+      "type": "way",
+      "ref": 574729410,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 160004773,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 974335256,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "name": "[C] Via Colloredo",
+    "network": "lwn",
+    "network:type": "lwn",
+    "ref": "C",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13103464,
+  "members": [
+    {
+      "type": "way",
+      "ref": 1464193363,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 200264156,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1466261854,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 189587250,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1464193362,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 307688882,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 307688881,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 974335257,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 160004819,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "name": "[D] Via della Foresta",
+    "network": "lwn",
+    "network:type": "lwn",
+    "ref": "D",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13342794,
+  "members": [
+    {
+      "type": "way",
+      "ref": 383972669,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970747,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 383972652,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 438283565,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994852071,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994852070,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970749,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205967605,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205967606,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205967588,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 222916981,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970751,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 186050441,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970753,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 227462864,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970754,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243556165,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970756,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 206270069,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 462285078,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 219981557,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 206268293,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 49227854,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 899646539,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50301405,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50301462,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243232232,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 267936877,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 267936876,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 911846967,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970762,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970761,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970764,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970765,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 222042206,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 205530110,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970768,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "11.820",
+    "duration:forward": "05:20",
+    "from": "Cantagrillo",
+    "network": "lwn",
+    "old_ref": "17",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:817:black",
+    "ref": "817",
+    "ref:REI": "LPTC8170",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "to": "Cantagrillo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13342937,
+  "members": [
+    {
+      "type": "way",
+      "ref": 337809830,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 337809823,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 337809831,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1180381498,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 894939804,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1292479985,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 935899111,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525684,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993979550,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525683,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993979551,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225426676,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225427098,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993979553,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993979557,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993979555,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993979556,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225426230,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 335952959,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 335951392,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "4.45",
+    "duration:forward": "02:20",
+    "from": "Stazione Masotti FFSS",
+    "network": "lwn",
+    "old_ref": "21",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:821:black",
+    "ref": "821",
+    "ref:REI": "LPTC8210",
+    "roundtrip": "no",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "to": "innesto sentiero 817",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13342946,
+  "members": [
+    {
+      "type": "way",
+      "ref": 993980283,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993980284,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 952659044,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "1.95",
+    "duration:forward": "01:00",
+    "from": "Montalto innesto sentiero 821",
+    "network": "lwn",
+    "old_ref": "21A",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:821A:black",
+    "ref": "821A",
+    "ref:REI": "LPTC821A",
+    "roundtrip": "no",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "to": "innesto sentiero 800",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13343103,
+  "members": [
+    {
+      "type": "way",
+      "ref": 219981583,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 219981556,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993209,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993212,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993210,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993213,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 24696586,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993215,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993217,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 261730403,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 261730401,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 742034218,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 320809113,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 687271886,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1242376358,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993220,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 24696579,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 129149174,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 250843712,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 204824644,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 150928763,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1576057278,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993224,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 218869175,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 783263720,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 129149173,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 236038110,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 150928769,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 261734574,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993993207,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 50282610,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 899646539,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 49227854,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 206268293,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 219981557,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993970758,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252243,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 219981578,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 589252244,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993985649,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 993995892,
+      "role": ""
+    },
+    {
+      "type": "node",
+      "ref": 12650850934,
+      "role": "guidepost"
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "12.95",
+    "duration:forward": "05:00",
+    "from": "Monsummano",
+    "network": "lwn",
+    "old_ref": "30",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:830:black",
+    "ref": "830",
+    "ref:REI": "LPTC8300",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "to": "Monsummano",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13343146,
+  "members": [
+    {
+      "type": "way",
+      "ref": 994003028,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994003027,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994000403,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 439071204,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994000402,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584201,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584143,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583928,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994000405,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 518590916,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583920,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584169,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584138,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 816583925,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 269984612,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175584162,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 225398679,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 49229240,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588913,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994000407,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 264309212,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 994000409,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 169467596,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 894581500,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 894932258,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588386,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588370,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175588385,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "3.95",
+    "duration": "01:50",
+    "from": "Passo Serravalle Pistoiese",
+    "network": "lwn",
+    "old_ref": "31",
+    "operator": "CAI Pistoia",
+    "osmc:symbol": "red:red:white_stripe:231:black",
+    "ref": "231",
+    "ref:REI": "LPTN2310",
+    "roundtrip": "no",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226007",
+    "survey:date": "2014-09-04",
+    "to": "Castellina",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13347963,
+  "members": [
+    {
+      "type": "way",
+      "ref": 167235782,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 250843713,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037700,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 783263726,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 166264556,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 166264550,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 306488719,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 176193866,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 48064424,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 306488722,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1262178741,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1262178739,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175873835,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037699,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 236038109,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175873808,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037698,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175873823,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 783263735,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 261731490,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037697,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 261731597,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037693,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037695,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037694,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1576057278,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 150928763,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 204824644,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 250843712,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1273937518,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 129149179,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037690,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 995037688,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 188608361,
+      "role": ""
+    },
+    {
+      "type": "node",
+      "ref": 12650850934,
+      "role": "guidepost"
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "6.4",
+    "duration": "03:00",
+    "from": "Monsummano Terme",
+    "network": "lwn",
+    "old_ref": "32",
+    "operator": "CAI Pistoia",
+    "osmc:symbol": "red:red:white_stripe:832:black",
+    "ref": "832",
+    "ref:REI": "LPTC8320",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226007",
+    "to": "Monsummano Terme",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13347964,
+  "members": [
+    {
+      "type": "way",
+      "ref": 783263729,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "T",
+    "distance": "0.5",
+    "duration": "00:20",
+    "network": "lwn",
+    "old_ref": "32A",
+    "operator": "CAI Pistoia",
+    "osmc:symbol": "red:red:white_stripe:832A:black",
+    "ref": "832A",
+    "ref:REI": "LPTC832A",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226007",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 14675550,
+  "members": [
+    {
+      "type": "way",
+      "ref": 574729409,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 161113718,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1443759912,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 161113706,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 697685295,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 161113722,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 602684083,
+      "role": "backward"
+    },
+    {
+      "type": "way",
+      "ref": 602684083,
+      "role": "forward"
+    },
+    {
+      "type": "way",
+      "ref": 165372331,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165372329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574729411,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165372327,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102421087,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "2.3",
+    "from": "Montecatini Terme",
+    "network": "lwn",
+    "old_ref": "39",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:239:black",
+    "ref": "239",
+    "ref:REI": "LPTN2390",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226026",
+    "to": "Montecatini Terme",
+    "type": "route",
+    "via": "La Funicolare - La Corta - Montecatini Alto - Via Amore"
+  }
+},
+{
+  "type": "relation",
+  "id": 14675624,
+  "members": [
+    {
+      "type": "way",
+      "ref": 1102422948,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165467939,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102422949,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 201150006,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 352625538,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 352625537,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165407405,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102421169,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 204009708,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 204009689,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 238970905,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574539591,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "E",
+    "distance": "3.53",
+    "from": "Via Fra Carlo (Pieve a NIevole)",
+    "network": "lwn",
+    "old_ref": "38",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:238:black",
+    "ref": "238",
+    "ref:REI": "LPTN2380",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226026",
+    "to": "Montecatini  Alto (Ospizio San Francesco)",
+    "type": "route",
+    "via": "La Funicolare  - Pietre Cavate"
+  }
+},
+{
+  "type": "relation",
+  "id": 14677980,
+  "members": [
+    {
+      "type": "way",
+      "ref": 165356139,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525662,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 177525663,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 165356027,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1249456932,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "cai_scale": "T",
+    "network": "lwn",
+    "operator": "Club Alpino Italiano",
+    "osmc:symbol": "red:red:white_stripe:238B:black",
+    "ref": "238B",
+    "ref:REI": "LPTN238B",
+    "route": "hiking",
+    "source": "survey:CAI",
+    "source:ref": "9226026",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 17413038,
+  "members": [
+    {
+      "type": "way",
+      "ref": 283450009,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184627588,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184627584,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184627580,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285468819,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184627586,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285066862,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 351511503,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 386704302,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 584414760,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 184622999,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 282546876,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 40711400,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 281608753,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175651208,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 281770381,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175651236,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102719085,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 819163091,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 382848736,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 820242833,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 422818501,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 242742071,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240164767,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 40711438,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 820242835,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 144017844,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 819895796,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 105759800,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 278829656,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 144017854,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 175590873,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1237787056,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 819895797,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 391877166,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 819895801,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1461844115,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 819895799,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1461844114,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574712816,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 244584893,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 334073353,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 334073354,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 239908243,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240674429,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 418378951,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 427891428,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240692329,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 272998017,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240674435,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1257144869,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1257144868,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240674432,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574740109,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243566914,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240674434,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 241809093,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 241809094,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240164765,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240637359,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 240822926,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 878950367,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1268112735,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 282458674,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1081202623,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 989160452,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 982202746,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1268112736,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574519470,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574519471,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 424829959,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1268112737,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1268112739,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 334073351,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 275850343,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1268112741,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 285066868,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 284657980,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243010237,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162460,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 243010238,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162457,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 971162459,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 574529494,
+      "role": ""
+    },
+    {
+      "type": "way",
+      "ref": 1102705977,
+      "role": ""
+    }
+  ],
+  "tags": {
+    "colour": "blue",
+    "name": "Sentiero 9 \"Colle e dintorni\"",
+    "network": "lwn",
+    "operator": "Comune di Buggiano",
+    "osmc:symbol": "blue:blue:white_dot:9:black",
+    "ref": "9",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "type": "route",
+    "website": "https://www.facebook.com/colleedintorni"
+  }
+}
+
+  ]
+}

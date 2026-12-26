@@ -2,14 +2,16 @@
 import math
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
 from shapely.geometry import Point, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from build_sheet import MAP, Labels, contour, corner  # noqa: E402
-from route_walk import climbing, public, shortest  # noqa: E402
+from build_sheet import MAP, Labels, contour, corner, legend_rows  # noqa: E402
+import route_walk  # noqa: E402
+from route_walk import climbing, public, ride, shortest  # noqa: E402
 
 
 class Walk(unittest.TestCase):
@@ -34,7 +36,25 @@ class Walk(unittest.TestCase):
         self.assertEqual(shortest(graph, "a", "b"), [("c", 2), ("b", 3)])
 
 
+    def test_ride(self):
+        """The funicular's line, from the lower to the upper place, over one side of its passing loop."""
+        def w(i, *nodes):
+            return {"id": i, "type": "way", "nodes": list(nodes), "geometry": nodes}
+        places = {1: (0, 0), 2: (10, 0), 3: (15, 1), 4: (15, -3), 5: (20, 0), 6: (30, 0)}
+        ways = [w(1, 6, 5), w(2, 2, 3, 5), w(3, 2, 4, 5), w(4, 1, 2)]
+        with mock.patch.object(route_walk, "load", lambda osm, layer: ways), \
+                mock.patch.object(route_walk, "way", lambda e: [places[n] for n in e["nodes"]]):
+            self.assertEqual(ride(None, (1, 1), (29, 1)), [places[n] for n in (1, 2, 3, 5, 6)])
+
+
 class Sheet(unittest.TestCase):
+    def test_legend_rows(self):
+        """The legend explains only what the sheet has."""
+        data = dict(trams=[], buses=[], points=[{"ride": True}], ride_words="Standseilbahn")
+        words = [w for _, w in legend_rows(data, False, False)]
+        self.assertIn("Standseilbahn", words)
+        self.assertFalse([w for w in words if w.startswith(("Bus", "Straßenbahn", "Toilette", "Stadtmauer"))])
+
     def test_contour(self):
         """Around a round hill, a contour line is one closed circle at the right distance."""
         x = np.arange(-50, 51, 2.0)

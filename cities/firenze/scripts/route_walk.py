@@ -51,6 +51,20 @@ class Heights:
                                order=1, mode="nearest")
 
 
+def ride(osm, a, b):
+    """The funicular's line between the places nearest to a and b, without them."""
+    graph, at = {}, {}
+    for w in load(osm, "funicular"):
+        for n, p in zip(w["nodes"], way(w)):
+            at[n] = p
+        for m, n in zip(w["nodes"], w["nodes"][1:]):
+            d = math.dist(at[m], at[n])
+            graph.setdefault(m, []).append((n, d, w["id"], d))
+            graph.setdefault(n, []).append((m, d, w["id"], d))
+    a, b = (min(graph, key=lambda n: math.dist(at[n], p)) for p in (a, b))
+    return [at[a]] + [at[n] for n, _ in shortest(graph, a, b)]
+
+
 def network(paths):
     """The public ways as a graph, without parts that don't connect: node -> [(node, m, way id, cost)]; and the nodes' places."""
     graph, at = {}, {}
@@ -114,27 +128,41 @@ def climbing(h):
 
 def walk(sheet):
     """The walk: xy (points in m), at (m along it, per point), street (the way that leads to each point), marks (its
-    points from the JSON with their place, m and height), and the profile s, h."""
+    points from the JSON with their place, m and height), and the profile s, h. rides: where it goes by funicular (from m, to m),
+    to a point with "ride" in the JSON; foot and climb leave that out. "follow" in the JSON names a marked trail to prefer."""
     data = json.loads((ROOT / f"assets/walks/{sheet}.json").read_text())
     osm = ROOT / data["osm"]
     paths = load(osm, "paths")
     graph, at = network(paths)
     ids = {w["id"]: w["tags"] for w in paths}
+    if data.get("follow"):
+        trail = {m["ref"] for e in load(osm, "trails") if e["tags"].get("name") == data["follow"] for m in e["members"]}
+        graph = {n: [(m, d, w, c * (.5 if w in trail else 1)) for m, d, w, c in v] for n, v in graph.items()}
     stops = [min(graph, key=lambda n: math.dist(at[n], TO_M.transform(p["lon"], p["lat"]))) for p in data["points"]]
-    nodes, street, marks = [stops[0]], [{}], [0]
-    for a, b in zip(stops, stops[1:]):
-        for n, w in shortest(graph, a, b):
-            nodes.append(n)
-            street.append(ids[w])
-        marks.append(len(nodes) - 1)
-    xy = np.array([at[n] for n in nodes])
+    xy, street, marks, rides = [at[stops[0]]], [{}], [0], []
+    for a, b, p in zip(stops, stops[1:], data["points"][1:]):
+        if p.get("ride"):
+            line = ride(osm, at[a], at[b]) + [at[b]]
+            rides.append((len(xy) - 1, len(xy) - 1 + len(line)))
+            xy += line
+            street += [{}] * len(line)
+        else:
+            for n, w in shortest(graph, a, b):
+                xy.append(at[n])
+                street.append(ids[w])
+        marks.append(len(xy) - 1)
+    xy = np.array(xy)
     m = np.r_[0, np.cumsum(np.hypot(*np.diff(xy, axis=0).T))]
     heights = Heights(ROOT / data["dem"])
     s = np.arange(0, m[-1] + STEP, STEP).clip(max=m[-1])
     h = gaussian_filter(heights.at(np.interp(s, m, xy[:, 0]), np.interp(s, m, xy[:, 1])), 40 / STEP)
     points = [dict(p, xy=xy[k], at=m[k], height=float(np.interp(m[k], s, h)),
                    off=math.dist(xy[k], TO_M.transform(p["lon"], p["lat"]))) for p, k in zip(data["points"], marks)]
-    return dict(data=data, osm=osm, heights=heights, xy=xy, at=m, street=street, marks=points, s=s, h=h, climb=climbing(h))
+    rides_m = [(m[a], m[b]) for a, b in rides]
+    ends = [0, *(v for r in rides_m for v in r), m[-1]]
+    on_foot = [h[(s >= a) & (s <= b)] for a, b in zip(ends[::2], ends[1::2])]
+    return dict(data=data, osm=osm, heights=heights, xy=xy, at=m, street=street, marks=points, s=s, h=h, rides=rides, rides_m=rides_m,
+                foot=m[-1] - sum(b - a for a, b in rides_m), climb=sum(climbing(v) for v in on_foot if len(v)))
 
 
 def gpx(w):
@@ -162,7 +190,7 @@ def main():
     out.write_text(gpx(w), encoding="utf-8")
     for p in w["marks"]:
         print(f"{p['at'] / 1000:5.1f} km {p['height']:4.0f} m  {p.get('name', '-')}  ({p['off']:.0f} m from the given point)")
-    print(f"{out.name}: {w['at'][-1] / 1000:.1f} km, {w['climb']:.0f} m uphill, highest {w['h'].max():.0f} m, {len(w['xy'])} points")
+    print(f"{out.name}: {w['foot'] / 1000:.1f} km on foot, {w['climb']:.0f} m uphill, highest {w['h'].max():.0f} m, {len(w['xy'])} points")
 
 
 if __name__ == "__main__":

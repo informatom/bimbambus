@@ -1,0 +1,2825 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T14:43:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 344649004,
+  "lat": 43.9081456,
+  "lon": 10.8516385,
+  "tags": {
+    "name": "Serravalle Pistoiese",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "public_transport": "station",
+    "railway": "station",
+    "source": "https://github.com/trainline-eu/stations",
+    "train": "yes",
+    "uic_ref": "8306413",
+    "website": "https://www.rfi.it/it/stazioni/serravalle-pistoiese.html",
+    "wikidata": "Q3970951",
+    "wikimedia_commons": "Category:Serravalle_Pistoiese_train_station",
+    "wikipedia": "it:Stazione di Serravalle Pistoiese"
+  }
+},
+{
+  "type": "node",
+  "id": 587959193,
+  "lat": 43.8792973,
+  "lon": 10.7807207,
+  "tags": {
+    "name": "Montecatini Terme-Monsummano",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "public_transport": "station",
+    "railway": "station",
+    "source": "https://github.com/trainline-eu/stations",
+    "train": "yes",
+    "uic_ref": "8306411",
+    "website": "https://www.rfi.it/it/stazioni/montecatini-terme-monsummano.html",
+    "wheelchair": "limited",
+    "wikidata": "Q3970199",
+    "wikimedia_commons": "Category:Montecatini_Terme-Monsummano_train_station",
+    "wikipedia": "it:Stazione di Montecatini Terme-Monsummano"
+  }
+},
+{
+  "type": "node",
+  "id": 12294243029,
+  "lat": 43.8814006,
+  "lon": 10.7704108,
+  "tags": {
+    "addr:city": "Montecatini Terme",
+    "addr:postcode": "51016",
+    "addr:street": "Piazza Antonio Gramsci",
+    "name": "Montecatini Centro",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "public_transport": "station",
+    "railway": "halt",
+    "source": "https://github.com/trainline-eu/stations",
+    "train": "yes",
+    "uic_ref": "8306412",
+    "website": "https://www.rfi.it/it/stazioni/montecatini-centro.html",
+    "wikidata": "Q3970198",
+    "wikimedia_commons": "Category:Montecatini_Centro_train_station",
+    "wikipedia": "it:Stazione di Montecatini Centro"
+  }
+},
+{
+  "type": "node",
+  "id": 12294243030,
+  "lat": 43.8901264,
+  "lon": 10.7789734,
+  "tags": {
+    "funicular": "yes",
+    "name": "Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "funicular",
+    "website": "https://funicolaremontecatini.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12294243031,
+  "lat": 43.8956409,
+  "lon": 10.7891874,
+  "tags": {
+    "funicular": "yes",
+    "name": "Montecatini Alto",
+    "operator": "Funicolare di Montecatini Srl",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "funicular",
+    "website": "https://funicolaremontecatini.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 136530194,
+  "bounds": {
+    "minlat": 43.8779392,
+    "minlon": 10.7782112,
+    "maxlat": 43.8798747,
+    "maxlon": 10.7982402
+  },
+  "nodes": [
+    288955543,
+    11615959986,
+    4428876664,
+    288952321,
+    2498427763,
+    11615959987,
+    288952314,
+    5888727881,
+    11615959988,
+    5888727879,
+    2498427876,
+    288952310,
+    11615106427,
+    343789104,
+    11615106426,
+    12616529104,
+    288952308,
+    11615106428,
+    11615106429,
+    1497513170,
+    3522423217,
+    11615106430,
+    288952306,
+    11615106431,
+    9268730828,
+    288952301,
+    11615106413,
+    11615106418,
+    288952298
+  ],
+  "geometry": [
+    { "lat": 43.8798747, "lon": 10.7782112 },
+    { "lat": 43.8796710, "lon": 10.7791275 },
+    { "lat": 43.8793282, "lon": 10.7806898 },
+    { "lat": 43.8790491, "lon": 10.7820298 },
+    { "lat": 43.8788651, "lon": 10.7829013 },
+    { "lat": 43.8786063, "lon": 10.7841080 },
+    { "lat": 43.8784855, "lon": 10.7847422 },
+    { "lat": 43.8784371, "lon": 10.7850525 },
+    { "lat": 43.8783953, "lon": 10.7853262 },
+    { "lat": 43.8783282, "lon": 10.7858711 },
+    { "lat": 43.8782739, "lon": 10.7862643 },
+    { "lat": 43.8781773, "lon": 10.7870249 },
+    { "lat": 43.8781106, "lon": 10.7876348 },
+    { "lat": 43.8780700, "lon": 10.7881908 },
+    { "lat": 43.8780158, "lon": 10.7892426 },
+    { "lat": 43.8779940, "lon": 10.7897289 },
+    { "lat": 43.8779659, "lon": 10.7903534 },
+    { "lat": 43.8779446, "lon": 10.7909043 },
+    { "lat": 43.8779392, "lon": 10.7913835 },
+    { "lat": 43.8779489, "lon": 10.7918793 },
+    { "lat": 43.8779729, "lon": 10.7922856 },
+    { "lat": 43.8780032, "lon": 10.7926764 },
+    { "lat": 43.8780441, "lon": 10.7930853 },
+    { "lat": 43.8780782, "lon": 10.7933346 },
+    { "lat": 43.8781196, "lon": 10.7936084 },
+    { "lat": 43.8782109, "lon": 10.7941721 },
+    { "lat": 43.8786383, "lon": 10.7964624 },
+    { "lat": 43.8788461, "lon": 10.7974573 },
+    { "lat": 43.8790379, "lon": 10.7982402 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 136530195,
+  "bounds": {
+    "minlat": 43.8820985,
+    "minlon": 10.7646078,
+    "maxlat": 43.8821037,
+    "maxlon": 10.7647397
+  },
+  "nodes": [
+    1497621684,
+    494571828
+  ],
+  "geometry": [
+    { "lat": 43.8821037, "lon": 10.7646078 },
+    { "lat": 43.8820985, "lon": 10.7647397 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 177525645,
+  "bounds": {
+    "minlat": 43.8915166,
+    "minlon": 10.8164206,
+    "maxlat": 43.8944448,
+    "maxlon": 10.8194468
+  },
+  "nodes": [
+    1879470950,
+    288952269,
+    5882000894,
+    12087963524,
+    288952264,
+    5768967473,
+    288952258,
+    9592213792
+  ],
+  "geometry": [
+    { "lat": 43.8915166, "lon": 10.8164206 },
+    { "lat": 43.8921702, "lon": 10.8172027 },
+    { "lat": 43.8927233, "lon": 10.8178704 },
+    { "lat": 43.8930337, "lon": 10.8182138 },
+    { "lat": 43.8932463, "lon": 10.8184385 },
+    { "lat": 43.8934640, "lon": 10.8186492 },
+    { "lat": 43.8939833, "lon": 10.8190992 },
+    { "lat": 43.8944448, "lon": 10.8194468 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 177525648,
+  "bounds": {
+    "minlat": 43.8912858,
+    "minlon": 10.8161385,
+    "maxlat": 43.8915166,
+    "maxlon": 10.8164206
+  },
+  "nodes": [
+    1879470949,
+    1879470950
+  ],
+  "geometry": [
+    { "lat": 43.8912858, "lon": 10.8161385 },
+    { "lat": 43.8915166, "lon": 10.8164206 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 177525649,
+  "bounds": {
+    "minlat": 43.8988148,
+    "minlon": 10.8207648,
+    "maxlat": 43.8989134,
+    "maxlon": 10.8207700
+  },
+  "nodes": [
+    1879470955,
+    1879470957
+  ],
+  "geometry": [
+    { "lat": 43.8988148, "lon": 10.8207648 },
+    { "lat": 43.8989134, "lon": 10.8207700 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 180137890,
+  "bounds": {
+    "minlat": 43.8821656,
+    "minlon": 10.8049769,
+    "maxlat": 43.8822822,
+    "maxlon": 10.8051470
+  },
+  "nodes": [
+    1905699369,
+    1905699371
+  ],
+  "geometry": [
+    { "lat": 43.8821656, "lon": 10.8049769 },
+    { "lat": 43.8822822, "lon": 10.8051470 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 180137891,
+  "bounds": {
+    "minlat": 43.8822822,
+    "minlon": 10.8051470,
+    "maxlat": 43.8884734,
+    "maxlon": 10.8127148
+  },
+  "nodes": [
+    1905699371,
+    288952276,
+    13050623848
+  ],
+  "geometry": [
+    { "lat": 43.8822822, "lon": 10.8051470 },
+    { "lat": 43.8824996, "lon": 10.8054284 },
+    { "lat": 43.8884734, "lon": 10.8127148 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 206895629,
+  "bounds": {
+    "minlat": 43.8819653,
+    "minlon": 10.7593059,
+    "maxlat": 43.8820697,
+    "maxlon": 10.7609538
+  },
+  "nodes": [
+    2169569723,
+    2169569724
+  ],
+  "geometry": [
+    { "lat": 43.8819653, "lon": 10.7593059 },
+    { "lat": 43.8820697, "lon": 10.7609538 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 206895630,
+  "bounds": {
+    "minlat": 43.8819580,
+    "minlon": 10.7591911,
+    "maxlat": 43.8819653,
+    "maxlon": 10.7593059
+  },
+  "nodes": [
+    2169569722,
+    2169569723
+  ],
+  "geometry": [
+    { "lat": 43.8819580, "lon": 10.7591911 },
+    { "lat": 43.8819653, "lon": 10.7593059 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 206895631,
+  "bounds": {
+    "minlat": 43.8817879,
+    "minlon": 10.7566759,
+    "maxlat": 43.8817961,
+    "maxlon": 10.7567795
+  },
+  "nodes": [
+    2169569720,
+    2169569721
+  ],
+  "geometry": [
+    { "lat": 43.8817879, "lon": 10.7566759 },
+    { "lat": 43.8817961, "lon": 10.7567795 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 206895632,
+  "bounds": {
+    "minlat": 43.8820697,
+    "minlon": 10.7609538,
+    "maxlat": 43.8820790,
+    "maxlon": 10.7611009
+  },
+  "nodes": [
+    2169569724,
+    2169569725
+  ],
+  "geometry": [
+    { "lat": 43.8820697, "lon": 10.7609538 },
+    { "lat": 43.8820790, "lon": 10.7611009 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 206895633,
+  "bounds": {
+    "minlat": 43.8817961,
+    "minlon": 10.7567795,
+    "maxlat": 43.8819580,
+    "maxlon": 10.7591911
+  },
+  "nodes": [
+    2169569721,
+    288952368,
+    2169569722
+  ],
+  "geometry": [
+    { "lat": 43.8817961, "lon": 10.7567795 },
+    { "lat": 43.8818780, "lon": 10.7579283 },
+    { "lat": 43.8819580, "lon": 10.7591911 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 206895634,
+  "bounds": {
+    "minlat": 43.8820790,
+    "minlon": 10.7611009,
+    "maxlat": 43.8821433,
+    "maxlon": 10.7646078
+  },
+  "nodes": [
+    2169569725,
+    288952366,
+    288952362,
+    1497621684
+  ],
+  "geometry": [
+    { "lat": 43.8820790, "lon": 10.7611009 },
+    { "lat": 43.8821433, "lon": 10.7621165 },
+    { "lat": 43.8821431, "lon": 10.7636192 },
+    { "lat": 43.8821037, "lon": 10.7646078 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 230578453,
+  "bounds": {
+    "minlat": 43.9072867,
+    "minlon": 10.8439056,
+    "maxlat": 43.9082136,
+    "maxlon": 10.8522218
+  },
+  "nodes": [
+    2390689521,
+    2390689515,
+    2390689557,
+    2390689559,
+    2390689502,
+    2390689491,
+    2390689524,
+    2390689564,
+    2390689555,
+    2390689511,
+    2390689499,
+    2390689553,
+    2390689519,
+    2390689507,
+    2390689526,
+    2390689546,
+    2390689496,
+    2390689549,
+    2390689534,
+    2390689488,
+    2390689566,
+    2390689509,
+    13945524318,
+    2390689513
+  ],
+  "geometry": [
+    { "lat": 43.9074665, "lon": 10.8439056 },
+    { "lat": 43.9074162, "lon": 10.8445707 },
+    { "lat": 43.9073867, "lon": 10.8449743 },
+    { "lat": 43.9073568, "lon": 10.8453860 },
+    { "lat": 43.9073418, "lon": 10.8456088 },
+    { "lat": 43.9073080, "lon": 10.8461023 },
+    { "lat": 43.9072964, "lon": 10.8463973 },
+    { "lat": 43.9072867, "lon": 10.8467607 },
+    { "lat": 43.9072867, "lon": 10.8471041 },
+    { "lat": 43.9072939, "lon": 10.8474956 },
+    { "lat": 43.9073128, "lon": 10.8478699 },
+    { "lat": 43.9073442, "lon": 10.8482693 },
+    { "lat": 43.9073800, "lon": 10.8486516 },
+    { "lat": 43.9074360, "lon": 10.8490808 },
+    { "lat": 43.9075012, "lon": 10.8495289 },
+    { "lat": 43.9075553, "lon": 10.8498250 },
+    { "lat": 43.9076131, "lon": 10.8501173 },
+    { "lat": 43.9076623, "lon": 10.8503224 },
+    { "lat": 43.9077287, "lon": 10.8506097 },
+    { "lat": 43.9078280, "lon": 10.8509855 },
+    { "lat": 43.9079137, "lon": 10.8512838 },
+    { "lat": 43.9079883, "lon": 10.8515254 },
+    { "lat": 43.9080445, "lon": 10.8516991 },
+    { "lat": 43.9082136, "lon": 10.8522218 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 242352627,
+  "bounds": {
+    "minlat": 43.8782405,
+    "minlon": 10.7806798,
+    "maxlat": 43.8793011,
+    "maxlon": 10.7862407
+  },
+  "nodes": [
+    4428876676,
+    2498427838,
+    11615959983,
+    2498427759,
+    2498427776,
+    11615959984,
+    11615959985,
+    11615959989
+  ],
+  "geometry": [
+    { "lat": 43.8793011, "lon": 10.7806798 },
+    { "lat": 43.8790873, "lon": 10.7817008 },
+    { "lat": 43.8788049, "lon": 10.7830171 },
+    { "lat": 43.8786025, "lon": 10.7839500 },
+    { "lat": 43.8785155, "lon": 10.7843811 },
+    { "lat": 43.8784311, "lon": 10.7848549 },
+    { "lat": 43.8783719, "lon": 10.7852337 },
+    { "lat": 43.8782405, "lon": 10.7862407 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 242357485,
+  "bounds": {
+    "minlat": 43.8810622,
+    "minlon": 10.7463756,
+    "maxlat": 43.8817879,
+    "maxlon": 10.7566759
+  },
+  "nodes": [
+    2498447317,
+    288952377,
+    11659528065,
+    288952371,
+    2169569720
+  ],
+  "geometry": [
+    { "lat": 43.8810622, "lon": 10.7463756 },
+    { "lat": 43.8811030, "lon": 10.7469973 },
+    { "lat": 43.8812001, "lon": 10.7482234 },
+    { "lat": 43.8816738, "lon": 10.7551252 },
+    { "lat": 43.8817879, "lon": 10.7566759 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 245536757,
+  "bounds": {
+    "minlat": 43.9095969,
+    "minlon": 10.8562090,
+    "maxlat": 43.9122227,
+    "maxlon": 10.8638844
+  },
+  "nodes": [
+    279379171,
+    8676721190,
+    8676721192,
+    8676721193,
+    8676721194,
+    3052696094
+  ],
+  "geometry": [
+    { "lat": 43.9095969, "lon": 10.8562090 },
+    { "lat": 43.9103705, "lon": 10.8585094 },
+    { "lat": 43.9106103, "lon": 10.8592049 },
+    { "lat": 43.9111670, "lon": 10.8608595 },
+    { "lat": 43.9117843, "lon": 10.8626248 },
+    { "lat": 43.9122227, "lon": 10.8638844 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 337801738,
+  "bounds": {
+    "minlat": 43.9043290,
+    "minlon": 10.8231540,
+    "maxlat": 43.9081548,
+    "maxlon": 10.8424558
+  },
+  "nodes": [
+    3448592331,
+    3448592311,
+    6350994457,
+    3448592322,
+    6350994393,
+    3448592312,
+    6350994427,
+    3448592302,
+    6350994410,
+    3448592305,
+    3448592320,
+    3448592325,
+    6350994409,
+    6350994482,
+    3448592301,
+    11628061127,
+    3448592316,
+    6350994700,
+    3448592297,
+    3448592306,
+    6350994426,
+    3448592321,
+    3448592307
+  ],
+  "geometry": [
+    { "lat": 43.9076106, "lon": 10.8424558 },
+    { "lat": 43.9080471, "lon": 10.8371937 },
+    { "lat": 43.9081003, "lon": 10.8363477 },
+    { "lat": 43.9081279, "lon": 10.8356163 },
+    { "lat": 43.9081474, "lon": 10.8349523 },
+    { "lat": 43.9081515, "lon": 10.8343364 },
+    { "lat": 43.9081548, "lon": 10.8338194 },
+    { "lat": 43.9081277, "lon": 10.8332844 },
+    { "lat": 43.9080739, "lon": 10.8326823 },
+    { "lat": 43.9080121, "lon": 10.8320285 },
+    { "lat": 43.9078691, "lon": 10.8312124 },
+    { "lat": 43.9075288, "lon": 10.8293150 },
+    { "lat": 43.9073671, "lon": 10.8286125 },
+    { "lat": 43.9072119, "lon": 10.8281346 },
+    { "lat": 43.9070417, "lon": 10.8276410 },
+    { "lat": 43.9068620, "lon": 10.8271769 },
+    { "lat": 43.9066789, "lon": 10.8267390 },
+    { "lat": 43.9064294, "lon": 10.8262159 },
+    { "lat": 43.9060569, "lon": 10.8254837 },
+    { "lat": 43.9056016, "lon": 10.8246768 },
+    { "lat": 43.9053813, "lon": 10.8243574 },
+    { "lat": 43.9051223, "lon": 10.8240165 },
+    { "lat": 43.9043290, "lon": 10.8231540 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "tunnel:name": "Galleria Serravalle",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 337801740,
+  "bounds": {
+    "minlat": 43.9073275,
+    "minlon": 10.8424558,
+    "maxlat": 43.9093237,
+    "maxlon": 10.8553034
+  },
+  "nodes": [
+    2390692001,
+    11614976294,
+    11614976293,
+    11981662541,
+    11614976292,
+    13945524317,
+    11614976291,
+    11614976295,
+    9268722110,
+    5882000917,
+    5882000902,
+    11981662558,
+    9268722111,
+    11981662559,
+    5882000886,
+    5882000885,
+    5882000893,
+    11981662562,
+    5881999782,
+    11981662560,
+    11981662561,
+    5882000908,
+    3448592331
+  ],
+  "geometry": [
+    { "lat": 43.9093237, "lon": 10.8553034 },
+    { "lat": 43.9089450, "lon": 10.8542327 },
+    { "lat": 43.9085890, "lon": 10.8531975 },
+    { "lat": 43.9082473, "lon": 10.8522064 },
+    { "lat": 43.9081759, "lon": 10.8519935 },
+    { "lat": 43.9080754, "lon": 10.8516828 },
+    { "lat": 43.9079460, "lon": 10.8512825 },
+    { "lat": 43.9078265, "lon": 10.8508694 },
+    { "lat": 43.9077299, "lon": 10.8504782 },
+    { "lat": 43.9076162, "lon": 10.8499490 },
+    { "lat": 43.9075419, "lon": 10.8495423 },
+    { "lat": 43.9074716, "lon": 10.8490794 },
+    { "lat": 43.9074216, "lon": 10.8486828 },
+    { "lat": 43.9073796, "lon": 10.8482566 },
+    { "lat": 43.9073543, "lon": 10.8479051 },
+    { "lat": 43.9073322, "lon": 10.8474073 },
+    { "lat": 43.9073275, "lon": 10.8468695 },
+    { "lat": 43.9073312, "lon": 10.8464621 },
+    { "lat": 43.9073486, "lon": 10.8460869 },
+    { "lat": 43.9073733, "lon": 10.8456809 },
+    { "lat": 43.9074671, "lon": 10.8443641 },
+    { "lat": 43.9075195, "lon": 10.8436857 },
+    { "lat": 43.9076106, "lon": 10.8424558 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 337801741,
+  "bounds": {
+    "minlat": 43.9035467,
+    "minlon": 10.8224095,
+    "maxlat": 43.9043290,
+    "maxlon": 10.8231540
+  },
+  "nodes": [
+    3448592307,
+    3448592317,
+    13888933509,
+    1709025709,
+    13019510151,
+    7787302558
+  ],
+  "geometry": [
+    { "lat": 43.9043290, "lon": 10.8231540 },
+    { "lat": 43.9042107, "lon": 10.8230361 },
+    { "lat": 43.9040970, "lon": 10.8229287 },
+    { "lat": 43.9038632, "lon": 10.8227078 },
+    { "lat": 43.9037202, "lon": 10.8225700 },
+    { "lat": 43.9035467, "lon": 10.8224095 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 337801742,
+  "bounds": {
+    "minlat": 43.9043049,
+    "minlon": 10.8231935,
+    "maxlat": 43.9080927,
+    "maxlon": 10.8424522
+  },
+  "nodes": [
+    3448592315,
+    3448592326,
+    6350994388,
+    3448592309,
+    6350994698,
+    3448592310,
+    6350994447,
+    3448592303,
+    6350994466,
+    3448592328,
+    3448592299,
+    3448592332,
+    6350994472,
+    3448592330,
+    6350994462,
+    11628061126,
+    6350994701,
+    3448592327,
+    3448592313,
+    3448592314,
+    6350994473,
+    3448592300,
+    3448592318
+  ],
+  "geometry": [
+    { "lat": 43.9075739, "lon": 10.8424522 },
+    { "lat": 43.9079960, "lon": 10.8372076 },
+    { "lat": 43.9080469, "lon": 10.8363030 },
+    { "lat": 43.9080732, "lon": 10.8356008 },
+    { "lat": 43.9080844, "lon": 10.8349361 },
+    { "lat": 43.9080900, "lon": 10.8343345 },
+    { "lat": 43.9080927, "lon": 10.8337876 },
+    { "lat": 43.9080749, "lon": 10.8332830 },
+    { "lat": 43.9080328, "lon": 10.8327815 },
+    { "lat": 43.9079629, "lon": 10.8320435 },
+    { "lat": 43.9078258, "lon": 10.8312237 },
+    { "lat": 43.9074874, "lon": 10.8293241 },
+    { "lat": 43.9073197, "lon": 10.8286235 },
+    { "lat": 43.9071667, "lon": 10.8281461 },
+    { "lat": 43.9069958, "lon": 10.8276630 },
+    { "lat": 43.9068138, "lon": 10.8271880 },
+    { "lat": 43.9066395, "lon": 10.8267656 },
+    { "lat": 43.9063832, "lon": 10.8262304 },
+    { "lat": 43.9060252, "lon": 10.8255328 },
+    { "lat": 43.9056091, "lon": 10.8248037 },
+    { "lat": 43.9053511, "lon": 10.8244118 },
+    { "lat": 43.9051064, "lon": 10.8240916 },
+    { "lat": 43.9043049, "lon": 10.8231935 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-2",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "tunnel:name": "Galleria Serravalle",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 337801743,
+  "bounds": {
+    "minlat": 43.9074665,
+    "minlon": 10.8424522,
+    "maxlat": 43.9075739,
+    "maxlon": 10.8439056
+  },
+  "nodes": [
+    2390689521,
+    3448592315
+  ],
+  "geometry": [
+    { "lat": 43.9074665, "lon": 10.8439056 },
+    { "lat": 43.9075739, "lon": 10.8424522 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 338499672,
+  "bounds": {
+    "minlat": 43.8902692,
+    "minlon": 10.8148970,
+    "maxlat": 43.8903348,
+    "maxlon": 10.8149772
+  },
+  "nodes": [
+    3455802523,
+    3455802529
+  ],
+  "geometry": [
+    { "lat": 43.8902692, "lon": 10.8148970 },
+    { "lat": 43.8903348, "lon": 10.8149772 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 338499677,
+  "bounds": {
+    "minlat": 43.8903348,
+    "minlon": 10.8149772,
+    "maxlat": 43.8912858,
+    "maxlon": 10.8161385
+  },
+  "nodes": [
+    3455802529,
+    1879470949
+  ],
+  "geometry": [
+    { "lat": 43.8903348, "lon": 10.8149772 },
+    { "lat": 43.8912858, "lon": 10.8161385 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 609022712,
+  "bounds": {
+    "minlat": 43.8989119,
+    "minlon": 10.8208166,
+    "maxlat": 43.9024133,
+    "maxlon": 10.8217021
+  },
+  "nodes": [
+    770650543,
+    13020554333,
+    11613247976,
+    5881999781,
+    13019510169,
+    3448612796,
+    13020554334,
+    11613247977,
+    3448612561,
+    3448612798,
+    3448612564,
+    13020554335,
+    7787302568
+  ],
+  "geometry": [
+    { "lat": 43.8989119, "lon": 10.8208166 },
+    { "lat": 43.8994343, "lon": 10.8208418 },
+    { "lat": 43.8998542, "lon": 10.8208866 },
+    { "lat": 43.9000644, "lon": 10.8209156 },
+    { "lat": 43.9002991, "lon": 10.8209440 },
+    { "lat": 43.9005477, "lon": 10.8209896 },
+    { "lat": 43.9007846, "lon": 10.8210451 },
+    { "lat": 43.9010199, "lon": 10.8211103 },
+    { "lat": 43.9013881, "lon": 10.8212332 },
+    { "lat": 43.9017373, "lon": 10.8213660 },
+    { "lat": 43.9020037, "lon": 10.8214840 },
+    { "lat": 43.9021829, "lon": 10.8215805 },
+    { "lat": 43.9024133, "lon": 10.8217021 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 609022717,
+  "bounds": {
+    "minlat": 43.8779861,
+    "minlon": 10.7862407,
+    "maxlat": 43.8782405,
+    "maxlon": 10.7891698
+  },
+  "nodes": [
+    11615959989,
+    5888727987,
+    5888727884,
+    11615959993,
+    5888727989,
+    12616529103
+  ],
+  "geometry": [
+    { "lat": 43.8782405, "lon": 10.7862407 },
+    { "lat": 43.8781725, "lon": 10.7867524 },
+    { "lat": 43.8781036, "lon": 10.7873434 },
+    { "lat": 43.8780648, "lon": 10.7877801 },
+    { "lat": 43.8780299, "lon": 10.7882579 },
+    { "lat": 43.8779861, "lon": 10.7891698 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 622753932,
+  "bounds": {
+    "minlat": 43.8822746,
+    "minlon": 10.8052161,
+    "maxlat": 43.8884474,
+    "maxlon": 10.8127638
+  },
+  "nodes": [
+    5768964449,
+    5768967460,
+    5768967466,
+    5768964402,
+    5768967459,
+    13050623849
+  ],
+  "geometry": [
+    { "lat": 43.8822746, "lon": 10.8052161 },
+    { "lat": 43.8833760, "lon": 10.8065828 },
+    { "lat": 43.8843462, "lon": 10.8077627 },
+    { "lat": 43.8862020, "lon": 10.8100319 },
+    { "lat": 43.8879341, "lon": 10.8121294 },
+    { "lat": 43.8884474, "lon": 10.8127638 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 745712032,
+  "bounds": {
+    "minlat": 43.8967293,
+    "minlon": 10.8205091,
+    "maxlat": 43.8971778,
+    "maxlon": 10.8206087
+  },
+  "nodes": [
+    288952249,
+    6979850429
+  ],
+  "geometry": [
+    { "lat": 43.8967293, "lon": 10.8205091 },
+    { "lat": 43.8971778, "lon": 10.8206087 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 745712033,
+  "bounds": {
+    "minlat": 43.8971778,
+    "minlon": 10.8206087,
+    "maxlat": 43.8988148,
+    "maxlon": 10.8207648
+  },
+  "nodes": [
+    6979850429,
+    1497513168,
+    13019510172,
+    13019510170,
+    1879470955
+  ],
+  "geometry": [
+    { "lat": 43.8971778, "lon": 10.8206087 },
+    { "lat": 43.8974701, "lon": 10.8206564 },
+    { "lat": 43.8979990, "lon": 10.8207166 },
+    { "lat": 43.8984208, "lon": 10.8207458 },
+    { "lat": 43.8988148, "lon": 10.8207648 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 745712034,
+  "bounds": {
+    "minlat": 43.8967182,
+    "minlon": 10.8205609,
+    "maxlat": 43.8971724,
+    "maxlon": 10.8206629
+  },
+  "nodes": [
+    6979850430,
+    5882000891
+  ],
+  "geometry": [
+    { "lat": 43.8971724, "lon": 10.8206629 },
+    { "lat": 43.8967182, "lon": 10.8205609 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 745712035,
+  "bounds": {
+    "minlat": 43.8955244,
+    "minlon": 10.8201207,
+    "maxlat": 43.8967182,
+    "maxlon": 10.8205609
+  },
+  "nodes": [
+    5882000891,
+    5881999776,
+    5882000903,
+    11613247966
+  ],
+  "geometry": [
+    { "lat": 43.8967182, "lon": 10.8205609 },
+    { "lat": 43.8963673, "lon": 10.8204577 },
+    { "lat": 43.8959448, "lon": 10.8203031 },
+    { "lat": 43.8955244, "lon": 10.8201207 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 745712036,
+  "bounds": {
+    "minlat": 43.8914853,
+    "minlon": 10.8164642,
+    "maxlat": 43.8955244,
+    "maxlon": 10.8201207
+  },
+  "nodes": [
+    5768967472,
+    5768964419,
+    5882000906,
+    5768964415,
+    5768964433,
+    12087963525,
+    5768967464,
+    12087963526,
+    5768964436,
+    5882000911,
+    9268730820,
+    11613247966
+  ],
+  "geometry": [
+    { "lat": 43.8914853, "lon": 10.8164642 },
+    { "lat": 43.8920750, "lon": 10.8171677 },
+    { "lat": 43.8926719, "lon": 10.8178895 },
+    { "lat": 43.8929772, "lon": 10.8182294 },
+    { "lat": 43.8932988, "lon": 10.8185601 },
+    { "lat": 43.8935209, "lon": 10.8187683 },
+    { "lat": 43.8939965, "lon": 10.8191730 },
+    { "lat": 43.8943584, "lon": 10.8194435 },
+    { "lat": 43.8946325, "lon": 10.8196274 },
+    { "lat": 43.8948048, "lon": 10.8197366 },
+    { "lat": 43.8951974, "lon": 10.8199636 },
+    { "lat": 43.8955244, "lon": 10.8201207 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 745712037,
+  "bounds": {
+    "minlat": 43.8912557,
+    "minlon": 10.8161862,
+    "maxlat": 43.8914853,
+    "maxlon": 10.8164642
+  },
+  "nodes": [
+    5768964386,
+    5768967472
+  ],
+  "geometry": [
+    { "lat": 43.8912557, "lon": 10.8161862 },
+    { "lat": 43.8914853, "lon": 10.8164642 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207462,
+  "bounds": {
+    "minlat": 43.9035210,
+    "minlon": 10.8224529,
+    "maxlat": 43.9043049,
+    "maxlon": 10.8231935
+  },
+  "nodes": [
+    7787302582,
+    13019510152,
+    7787302561,
+    13020554330,
+    13888933510,
+    3448592318
+  ],
+  "geometry": [
+    { "lat": 43.9035210, "lon": 10.8224529 },
+    { "lat": 43.9037058, "lon": 10.8226134 },
+    { "lat": 43.9038320, "lon": 10.8227336 },
+    { "lat": 43.9040480, "lon": 10.8229403 },
+    { "lat": 43.9040758, "lon": 10.8229677 },
+    { "lat": 43.9043049, "lon": 10.8231935 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207463,
+  "bounds": {
+    "minlat": 43.9029321,
+    "minlon": 10.8219610,
+    "maxlat": 43.9035467,
+    "maxlon": 10.8224095
+  },
+  "nodes": [
+    7787302558,
+    13019510162,
+    7787302569
+  ],
+  "geometry": [
+    { "lat": 43.9035467, "lon": 10.8224095 },
+    { "lat": 43.9032351, "lon": 10.8221601 },
+    { "lat": 43.9029321, "lon": 10.8219610 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207464,
+  "bounds": {
+    "minlat": 43.8971724,
+    "minlon": 10.8206629,
+    "maxlat": 43.8988134,
+    "maxlon": 10.8208106
+  },
+  "nodes": [
+    5882000907,
+    11613247968,
+    5882000889,
+    13019510171,
+    5881999780,
+    6979850430
+  ],
+  "geometry": [
+    { "lat": 43.8988134, "lon": 10.8208106 },
+    { "lat": 43.8986059, "lon": 10.8208058 },
+    { "lat": 43.8982393, "lon": 10.8207856 },
+    { "lat": 43.8978347, "lon": 10.8207518 },
+    { "lat": 43.8974550, "lon": 10.8207090 },
+    { "lat": 43.8971724, "lon": 10.8206629 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207465,
+  "bounds": {
+    "minlat": 43.9024133,
+    "minlon": 10.8217021,
+    "maxlat": 43.9029178,
+    "maxlon": 10.8220020
+  },
+  "nodes": [
+    7787302568,
+    7787302571
+  ],
+  "geometry": [
+    { "lat": 43.9024133, "lon": 10.8217021 },
+    { "lat": 43.9029178, "lon": 10.8220020 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207468,
+  "bounds": {
+    "minlat": 43.9093237,
+    "minlon": 10.8553034,
+    "maxlat": 43.9122427,
+    "maxlon": 10.8638322
+  },
+  "nodes": [
+    5882000921,
+    8676721195,
+    5882000916,
+    8676721191,
+    5882000890,
+    8676721188,
+    5882000898,
+    2390692001
+  ],
+  "geometry": [
+    { "lat": 43.9122427, "lon": 10.8638322 },
+    { "lat": 43.9118178, "lon": 10.8626011 },
+    { "lat": 43.9111187, "lon": 10.8606050 },
+    { "lat": 43.9106293, "lon": 10.8591607 },
+    { "lat": 43.9104009, "lon": 10.8584903 },
+    { "lat": 43.9099806, "lon": 10.8572300 },
+    { "lat": 43.9095526, "lon": 10.8559531 },
+    { "lat": 43.9093237, "lon": 10.8553034 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207469,
+  "bounds": {
+    "minlat": 43.8988134,
+    "minlon": 10.8208106,
+    "maxlat": 43.8989119,
+    "maxlon": 10.8208166
+  },
+  "nodes": [
+    770650543,
+    5882000907
+  ],
+  "geometry": [
+    { "lat": 43.8989119, "lon": 10.8208166 },
+    { "lat": 43.8988134, "lon": 10.8208106 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207472,
+  "bounds": {
+    "minlat": 43.9024282,
+    "minlon": 10.8216572,
+    "maxlat": 43.9029321,
+    "maxlon": 10.8219610
+  },
+  "nodes": [
+    7787302569,
+    7787302556
+  ],
+  "geometry": [
+    { "lat": 43.9029321, "lon": 10.8219610 },
+    { "lat": 43.9024282, "lon": 10.8216572 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 834207473,
+  "bounds": {
+    "minlat": 43.9029178,
+    "minlon": 10.8220020,
+    "maxlat": 43.9035210,
+    "maxlon": 10.8224529
+  },
+  "nodes": [
+    7787302571,
+    13019510163,
+    7787302582
+  ],
+  "geometry": [
+    { "lat": 43.9029178, "lon": 10.8220020 },
+    { "lat": 43.9032161, "lon": 10.8221980 },
+    { "lat": 43.9035210, "lon": 10.8224529 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1004581405,
+  "bounds": {
+    "minlat": 43.8903022,
+    "minlon": 10.8150399,
+    "maxlat": 43.8912557,
+    "maxlon": 10.8161862
+  },
+  "nodes": [
+    5768964448,
+    5768964386
+  ],
+  "geometry": [
+    { "lat": 43.8903022, "lon": 10.8150399 },
+    { "lat": 43.8912557, "lon": 10.8161862 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1004581406,
+  "bounds": {
+    "minlat": 43.8902334,
+    "minlon": 10.8149542,
+    "maxlat": 43.8903022,
+    "maxlon": 10.8150399
+  },
+  "nodes": [
+    4440584125,
+    5768964448
+  ],
+  "geometry": [
+    { "lat": 43.8902334, "lon": 10.8149542 },
+    { "lat": 43.8903022, "lon": 10.8150399 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1004581407,
+  "bounds": {
+    "minlat": 43.8803553,
+    "minlon": 10.8020326,
+    "maxlat": 43.8821537,
+    "maxlon": 10.8050509
+  },
+  "nodes": [
+    11175106874,
+    5768964381,
+    5768964403,
+    5768964423,
+    5768964412
+  ],
+  "geometry": [
+    { "lat": 43.8803553, "lon": 10.8020326 },
+    { "lat": 43.8805766, "lon": 10.8025112 },
+    { "lat": 43.8810174, "lon": 10.8033105 },
+    { "lat": 43.8816436, "lon": 10.8043080 },
+    { "lat": 43.8821537, "lon": 10.8050509 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1004581408,
+  "bounds": {
+    "minlat": 43.8821537,
+    "minlon": 10.8050509,
+    "maxlat": 43.8822746,
+    "maxlon": 10.8052161
+  },
+  "nodes": [
+    5768964412,
+    5768964449
+  ],
+  "geometry": [
+    { "lat": 43.8821537, "lon": 10.8050509 },
+    { "lat": 43.8822746, "lon": 10.8052161 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1041968568,
+  "bounds": {
+    "minlat": 43.9082136,
+    "minlon": 10.8522218,
+    "maxlat": 43.9095969,
+    "maxlon": 10.8562090
+  },
+  "nodes": [
+    2390689513,
+    2390689517,
+    2390689528,
+    279379171
+  ],
+  "geometry": [
+    { "lat": 43.9082136, "lon": 10.8522218 },
+    { "lat": 43.9085635, "lon": 10.8532167 },
+    { "lat": 43.9087924, "lon": 10.8538883 },
+    { "lat": 43.9095969, "lon": 10.8562090 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1041968569,
+  "bounds": {
+    "minlat": 43.8955369,
+    "minlon": 10.8200741,
+    "maxlat": 43.8967293,
+    "maxlon": 10.8205091
+  },
+  "nodes": [
+    5882000897,
+    288952252,
+    5881999774,
+    11613247967,
+    288952249
+  ],
+  "geometry": [
+    { "lat": 43.8955369, "lon": 10.8200741 },
+    { "lat": 43.8959616, "lon": 10.8202621 },
+    { "lat": 43.8962545, "lon": 10.8203669 },
+    { "lat": 43.8964741, "lon": 10.8204347 },
+    { "lat": 43.8967293, "lon": 10.8205091 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1205940293,
+  "bounds": {
+    "minlat": 43.8803925,
+    "minlon": 10.8020027,
+    "maxlat": 43.8821656,
+    "maxlon": 10.8049769
+  },
+  "nodes": [
+    11175106871,
+    288952282,
+    494572690,
+    288952279,
+    494572692,
+    1905699369
+  ],
+  "geometry": [
+    { "lat": 43.8803925, "lon": 10.8020027 },
+    { "lat": 43.8806220, "lon": 10.8024780 },
+    { "lat": 43.8810307, "lon": 10.8032309 },
+    { "lat": 43.8814547, "lon": 10.8039201 },
+    { "lat": 43.8819608, "lon": 10.8046668 },
+    { "lat": 43.8821656, "lon": 10.8049769 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1205940294,
+  "bounds": {
+    "minlat": 43.8803187,
+    "minlon": 10.8018435,
+    "maxlat": 43.8803925,
+    "maxlon": 10.8020027
+  },
+  "nodes": [
+    11175106872,
+    11175106871
+  ],
+  "geometry": [
+    { "lat": 43.8803187, "lon": 10.8018435 },
+    { "lat": 43.8803925, "lon": 10.8020027 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1205940295,
+  "bounds": {
+    "minlat": 43.8802760,
+    "minlon": 10.8018704,
+    "maxlat": 43.8803553,
+    "maxlon": 10.8020326
+  },
+  "nodes": [
+    11175106873,
+    11175106874
+  ],
+  "geometry": [
+    { "lat": 43.8802760, "lon": 10.8018704 },
+    { "lat": 43.8803553, "lon": 10.8020326 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1249463877,
+  "bounds": {
+    "minlat": 43.8944448,
+    "minlon": 10.8194468,
+    "maxlat": 43.8955369,
+    "maxlon": 10.8200741
+  },
+  "nodes": [
+    9592213792,
+    288952256,
+    1497513169,
+    5882000897
+  ],
+  "geometry": [
+    { "lat": 43.8944448, "lon": 10.8194468 },
+    { "lat": 43.8947319, "lon": 10.8196326 },
+    { "lat": 43.8952447, "lon": 10.8199320 },
+    { "lat": 43.8955369, "lon": 10.8200741 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1249463878,
+  "bounds": {
+    "minlat": 43.8989134,
+    "minlon": 10.8207700,
+    "maxlat": 43.9010280,
+    "maxlon": 10.8210614
+  },
+  "nodes": [
+    1879470957,
+    13020554332,
+    11613247975,
+    11613247974,
+    11613247973,
+    11613247972,
+    11613247970
+  ],
+  "geometry": [
+    { "lat": 43.8989134, "lon": 10.8207700 },
+    { "lat": 43.8994830, "lon": 10.8208059 },
+    { "lat": 43.8998777, "lon": 10.8208431 },
+    { "lat": 43.9002630, "lon": 10.8208913 },
+    { "lat": 43.9004383, "lon": 10.8209262 },
+    { "lat": 43.9007874, "lon": 10.8210023 },
+    { "lat": 43.9010280, "lon": 10.8210614 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1249463879,
+  "bounds": {
+    "minlat": 43.9010280,
+    "minlon": 10.8210614,
+    "maxlat": 43.9024282,
+    "maxlon": 10.8216572
+  },
+  "nodes": [
+    7787302556,
+    12216428106,
+    3448612584,
+    3448612585,
+    11613247970
+  ],
+  "geometry": [
+    { "lat": 43.9024282, "lon": 10.8216572 },
+    { "lat": 43.9022109, "lon": 10.8215437 },
+    { "lat": 43.9019490, "lon": 10.8214124 },
+    { "lat": 43.9015766, "lon": 10.8212623 },
+    { "lat": 43.9010280, "lon": 10.8210614 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1249630767,
+  "bounds": {
+    "minlat": 43.8800680,
+    "minlon": 10.7766003,
+    "maxlat": 43.8802182,
+    "maxlon": 10.7771519
+  },
+  "nodes": [
+    2498427768,
+    11615959979
+  ],
+  "geometry": [
+    { "lat": 43.8802182, "lon": 10.7766003 },
+    { "lat": 43.8800680, "lon": 10.7771519 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "60",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1249630770,
+  "bounds": {
+    "minlat": 43.8779071,
+    "minlon": 10.7907878,
+    "maxlat": 43.8783775,
+    "maxlon": 10.7952526
+  },
+  "nodes": [
+    11615106435,
+    5881999764,
+    11615106411,
+    5881999784,
+    9268730824,
+    11615106412,
+    9268730825,
+    9268730826,
+    9268730827,
+    9268730823
+  ],
+  "geometry": [
+    { "lat": 43.8779112, "lon": 10.7907878 },
+    { "lat": 43.8779071, "lon": 10.7911368 },
+    { "lat": 43.8779097, "lon": 10.7915385 },
+    { "lat": 43.8779333, "lon": 10.7921978 },
+    { "lat": 43.8779870, "lon": 10.7928681 },
+    { "lat": 43.8780327, "lon": 10.7932685 },
+    { "lat": 43.8780838, "lon": 10.7936309 },
+    { "lat": 43.8781521, "lon": 10.7940146 },
+    { "lat": 43.8782734, "lon": 10.7947008 },
+    { "lat": 43.8783775, "lon": 10.7952526 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1289103537,
+  "bounds": {
+    "minlat": 43.8791660,
+    "minlon": 10.7987171,
+    "maxlat": 43.8803187,
+    "maxlon": 10.8018435
+  },
+  "nodes": [
+    11953688960,
+    288952291,
+    288952288,
+    9268730821,
+    288952285,
+    11175106872
+  ],
+  "geometry": [
+    { "lat": 43.8791660, "lon": 10.7987171 },
+    { "lat": 43.8792929, "lon": 10.7991541 },
+    { "lat": 43.8795893, "lon": 10.8000609 },
+    { "lat": 43.8799099, "lon": 10.8008959 },
+    { "lat": 43.8802460, "lon": 10.8016826 },
+    { "lat": 43.8803187, "lon": 10.8018435 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1289103538,
+  "bounds": {
+    "minlat": 43.8790379,
+    "minlon": 10.7982402,
+    "maxlat": 43.8791660,
+    "maxlon": 10.7987171
+  },
+  "nodes": [
+    288952298,
+    11953688960
+  ],
+  "geometry": [
+    { "lat": 43.8790379, "lon": 10.7982402 },
+    { "lat": 43.8791660, "lon": 10.7987171 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1289103539,
+  "bounds": {
+    "minlat": 43.8783775,
+    "minlon": 10.7952526,
+    "maxlat": 43.8789987,
+    "maxlon": 10.7982652
+  },
+  "nodes": [
+    9268730823,
+    5881999766,
+    5768964399,
+    5768964440,
+    11953688963
+  ],
+  "geometry": [
+    { "lat": 43.8783775, "lon": 10.7952526 },
+    { "lat": 43.8785902, "lon": 10.7964113 },
+    { "lat": 43.8786738, "lon": 10.7968232 },
+    { "lat": 43.8788877, "lon": 10.7978401 },
+    { "lat": 43.8789987, "lon": 10.7982652 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1289103540,
+  "bounds": {
+    "minlat": 43.8789987,
+    "minlon": 10.7982652,
+    "maxlat": 43.8791246,
+    "maxlon": 10.7987379
+  },
+  "nodes": [
+    11953688963,
+    11953688962
+  ],
+  "geometry": [
+    { "lat": 43.8789987, "lon": 10.7982652 },
+    { "lat": 43.8791246, "lon": 10.7987379 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "-1",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tunnel": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1362672789,
+  "bounds": {
+    "minlat": 43.8779112,
+    "minlon": 10.7891698,
+    "maxlat": 43.8779861,
+    "maxlon": 10.7907878
+  },
+  "nodes": [
+    12616529103,
+    5882000914,
+    11615106435
+  ],
+  "geometry": [
+    { "lat": 43.8779861, "lon": 10.7891698 },
+    { "lat": 43.8779610, "lon": 10.7896935 },
+    { "lat": 43.8779112, "lon": 10.7907878 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1416800621,
+  "bounds": {
+    "minlat": 43.8791246,
+    "minlon": 10.7987379,
+    "maxlat": 43.8802760,
+    "maxlon": 10.8018704
+  },
+  "nodes": [
+    11953688962,
+    5768964438,
+    5768967461,
+    9268730822,
+    5768967465,
+    11175106873
+  ],
+  "geometry": [
+    { "lat": 43.8791246, "lon": 10.7987379 },
+    { "lat": 43.8792385, "lon": 10.7991367 },
+    { "lat": 43.8795865, "lon": 10.8001935 },
+    { "lat": 43.8798757, "lon": 10.8009326 },
+    { "lat": 43.8802305, "lon": 10.8017656 },
+    { "lat": 43.8802760, "lon": 10.8018704 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1417915879,
+  "bounds": {
+    "minlat": 43.8798747,
+    "minlon": 10.7766003,
+    "maxlat": 43.8802182,
+    "maxlon": 10.7782112
+  },
+  "nodes": [
+    2498427768,
+    288955543
+  ],
+  "geometry": [
+    { "lat": 43.8802182, "lon": 10.7766003 },
+    { "lat": 43.8798747, "lon": 10.7782112 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1417915880,
+  "bounds": {
+    "minlat": 43.8802182,
+    "minlon": 10.7647397,
+    "maxlat": 43.8820985,
+    "maxlon": 10.7766003
+  },
+  "nodes": [
+    494571828,
+    288952360,
+    288952359,
+    2498447439,
+    288952354,
+    1726439841,
+    13945645464,
+    288952342,
+    1726440778,
+    11615959977,
+    770599494,
+    1726439894,
+    1890216494,
+    12616529105,
+    2498427768
+  ],
+  "geometry": [
+    { "lat": 43.8820985, "lon": 10.7647397 },
+    { "lat": 43.8820776, "lon": 10.7650879 },
+    { "lat": 43.8819501, "lon": 10.7664295 },
+    { "lat": 43.8818672, "lon": 10.7670595 },
+    { "lat": 43.8815696, "lon": 10.7688674 },
+    { "lat": 43.8813858, "lon": 10.7699090 },
+    { "lat": 43.8813060, "lon": 10.7704022 },
+    { "lat": 43.8810602, "lon": 10.7719223 },
+    { "lat": 43.8808400, "lon": 10.7732309 },
+    { "lat": 43.8806182, "lon": 10.7745824 },
+    { "lat": 43.8805103, "lon": 10.7752057 },
+    { "lat": 43.8804664, "lon": 10.7754239 },
+    { "lat": 43.8804458, "lon": 10.7755266 },
+    { "lat": 43.8803436, "lon": 10.7760259 },
+    { "lat": 43.8802182, "lon": 10.7766003 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "140",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1420235310,
+  "bounds": {
+    "minlat": 43.8884474,
+    "minlon": 10.8127638,
+    "maxlat": 43.8902334,
+    "maxlon": 10.8149542
+  },
+  "nodes": [
+    13050623849,
+    5768964389,
+    4440584125
+  ],
+  "geometry": [
+    { "lat": 43.8884474, "lon": 10.8127638 },
+    { "lat": 43.8892795, "lon": 10.8137923 },
+    { "lat": 43.8902334, "lon": 10.8149542 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1420235311,
+  "bounds": {
+    "minlat": 43.8884734,
+    "minlon": 10.8127148,
+    "maxlat": 43.8902692,
+    "maxlon": 10.8148970
+  },
+  "nodes": [
+    13050623848,
+    288952273,
+    3455802523
+  ],
+  "geometry": [
+    { "lat": 43.8884734, "lon": 10.8127148 },
+    { "lat": 43.8890642, "lon": 10.8134355 },
+    { "lat": 43.8902692, "lon": 10.8148970 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1459347294,
+  "bounds": {
+    "minlat": 43.8793011,
+    "minlon": 10.7771519,
+    "maxlat": 43.8800680,
+    "maxlon": 10.7806798
+  },
+  "nodes": [
+    11615959979,
+    11615959981,
+    2498427754,
+    11615959982,
+    2498427825,
+    4428876676
+  ],
+  "geometry": [
+    { "lat": 43.8800680, "lon": 10.7771519 },
+    { "lat": 43.8799731, "lon": 10.7775940 },
+    { "lat": 43.8798981, "lon": 10.7779415 },
+    { "lat": 43.8797090, "lon": 10.7788159 },
+    { "lat": 43.8794441, "lon": 10.7800410 },
+    { "lat": 43.8793011, "lon": 10.7806798 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "60",
+    "name": "Viareggio - Lucca - Pistoia - Prato",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "branch",
+    "voltage": "3000"
+  }
+}
+
+  ]
+}

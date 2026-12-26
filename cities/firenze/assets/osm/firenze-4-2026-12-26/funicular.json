@@ -1,0 +1,262 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T14:44:04Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 60973949,
+  "bounds": {
+    "minlat": 43.8953133,
+    "minlon": 10.7885662,
+    "maxlat": 43.8956151,
+    "maxlon": 10.7891126
+  },
+  "nodes": [
+    1716575545,
+    1769229315
+  ],
+  "geometry": [
+    { "lat": 43.8956151, "lon": 10.7891126 },
+    { "lat": 43.8953133, "lon": 10.7885662 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 165372515,
+  "bounds": {
+    "minlat": 43.8952922,
+    "minlon": 10.7885270,
+    "maxlat": 43.8953133,
+    "maxlon": 10.7885662
+  },
+  "nodes": [
+    1769229315,
+    1769229319
+  ],
+  "geometry": [
+    { "lat": 43.8953133, "lon": 10.7885662 },
+    { "lat": 43.8952922, "lon": 10.7885270 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "capacity": "40",
+    "electrified": "yes",
+    "layer": "1",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 165372516,
+  "bounds": {
+    "minlat": 43.8901273,
+    "minlon": 10.7790726,
+    "maxlat": 43.8927481,
+    "maxlon": 10.7838763
+  },
+  "nodes": [
+    11627436395,
+    11573210072,
+    11627436456
+  ],
+  "geometry": [
+    { "lat": 43.8927481, "lon": 10.7838763 },
+    { "lat": 43.8926417, "lon": 10.7836746 },
+    { "lat": 43.8901273, "lon": 10.7790726 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 1250867148,
+  "bounds": {
+    "minlat": 43.8930698,
+    "minlon": 10.7844590,
+    "maxlat": 43.8952922,
+    "maxlon": 10.7885270
+  },
+  "nodes": [
+    1769229319,
+    7536990648,
+    11573210076,
+    11573210075
+  ],
+  "geometry": [
+    { "lat": 43.8952922, "lon": 10.7885270 },
+    { "lat": 43.8946842, "lon": 10.7874145 },
+    { "lat": 43.8939715, "lon": 10.7860979 },
+    { "lat": 43.8930698, "lon": 10.7844590 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 1250867149,
+  "bounds": {
+    "minlat": 43.8927481,
+    "minlon": 10.7838763,
+    "maxlat": 43.8930698,
+    "maxlon": 10.7844590
+  },
+  "nodes": [
+    11573210075,
+    11573210074,
+    11573210073,
+    11627436399,
+    11627436396,
+    11627436395
+  ],
+  "geometry": [
+    { "lat": 43.8930698, "lon": 10.7844590 },
+    { "lat": 43.8929974, "lon": 10.7843060 },
+    { "lat": 43.8929116, "lon": 10.7841428 },
+    { "lat": 43.8928557, "lon": 10.7840426 },
+    { "lat": 43.8928040, "lon": 10.7839554 },
+    { "lat": 43.8927481, "lon": 10.7838763 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 1250867150,
+  "bounds": {
+    "minlat": 43.8927481,
+    "minlon": 10.7838763,
+    "maxlat": 43.8930698,
+    "maxlon": 10.7844590
+  },
+  "nodes": [
+    11573210075,
+    11627436397,
+    11627436398,
+    11627436400,
+    13248239089,
+    11627436395
+  ],
+  "geometry": [
+    { "lat": 43.8930698, "lon": 10.7844590 },
+    { "lat": 43.8929781, "lon": 10.7843226 },
+    { "lat": 43.8928900, "lon": 10.7841580 },
+    { "lat": 43.8928376, "lon": 10.7840616 },
+    { "lat": 43.8927922, "lon": 10.7839698 },
+    { "lat": 43.8927481, "lon": 10.7838763 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 1250867152,
+  "bounds": {
+    "minlat": 43.8900850,
+    "minlon": 10.7789934,
+    "maxlat": 43.8901273,
+    "maxlon": 10.7790726
+  },
+  "nodes": [
+    11627436456,
+    1495838657
+  ],
+  "geometry": [
+    { "lat": 43.8901273, "lon": 10.7790726 },
+    { "lat": 43.8900850, "lon": 10.7789934 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "layer": "-1",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+},
+{
+  "type": "way",
+  "id": 1250869260,
+  "bounds": {
+    "minlat": 43.8956151,
+    "minlon": 10.7891126,
+    "maxlat": 43.8956275,
+    "maxlon": 10.7891366
+  },
+  "nodes": [
+    763366087,
+    1716575545
+  ],
+  "geometry": [
+    { "lat": 43.8956275, "lon": 10.7891366 },
+    { "lat": 43.8956151, "lon": 10.7891126 }
+  ],
+  "tags": {
+    "capacity": "40",
+    "electrified": "yes",
+    "layer": "-1",
+    "name": "Funicolare di Montecatini Terme",
+    "operator": "Funicolare di Montecatini Srl",
+    "railway": "funicular",
+    "start_date": "1898",
+    "wikidata": "Q3090917",
+    "wikipedia": "it:Funicolare di Montecatini Terme"
+  }
+}
+
+  ]
+}

@@ -4,7 +4,7 @@ This folder is **Florence's own copy** of the code: started on 2026-12-26 as a c
 
 **Inherited:** how lines, stations, labels and the page are drawn is described in [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md) and the files it names. What's written here wins for this folder. Still here but unused: the code for the U-Bahn, the S-Bahn, trolleybuses, own tracks and ships.
 
-**Status (2026-12-26):** **sheets 1, 2 and 3 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
+**Status (2026-12-26):** **sheets 1 to 4 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
 
 ## The idea (user, 2026-12-26)
 
@@ -20,7 +20,7 @@ Not the usual tourist map of the city, which is in the travel guide anyway, but 
 
 ## Sheets
 
-Suggested by Claude, liked by the user; sheets 1 to 3 are decided in detail.
+Suggested by Claude, liked by the user; sheets 1 to 4 are decided in detail.
 
 | Sheet | Walk |
 |---|---|
@@ -45,6 +45,13 @@ Suggested by Claude, liked by the user; sheets 1 to 3 are decided in detail.
 - **Along the Arno:** the shortest way there follows a main road; two points without a name keep the walk on the riverside path (Via delle Mulina di Sant'Andrea, Via della Funga).
 - **Lines:** buses 7, 10, 14, 22, 47, and the railway in black. No trams here.
 - **For the web page, Leonardo on Monte Ceceri:** he wrote in the Codex on the Flight of Birds (1505/06) that the "great bird" would take its first flight from there; that part is documented. That Tommaso Masini (Zoroastro) really flew and crashed is a legend without a source from the time ([Wikipedia](https://en.wikipedia.org/wiki/Monte_Ceceri), [La Toscana di Leonardo](https://www.latoscanadileonardo.it/en/places/metropolitan-city-of-florence/municipality-of-fiesole/monte-ceceri.html)).
+
+**Sheet 4** (walk confirmed by the user, plan B too), A4 landscape at 1:25,000: Montecatini Centro (train) – spa park, Terme Tettuccio – **the funicular of 1898** up to Montecatini Alto – Rocca – Falciano – Ponte di Serravalle – Rocca di Serravalle – Serravalle Pistoiese station (train). **10.9 km on foot**, about 310 m of climbing without the funicular.
+- **Plan B**, if no train stops at Serravalle: a loop by Monsummano Alto back to Montecatini. Not drawn.
+- **The way** follows the marked Cammino di San Jacopo between Montecatini Alto and Serravalle (`follow` in the JSON). To the station it ends on the street on the north side; the platforms are only joined to the south side in OSM, and the way there has 45 m of main road closed to walkers.
+- **The funicular in 2027:** closed for maintenance until 19 March, then every 30 minutes from 9:30 ([the operator](https://www.funicolaremontecatini.com/), read on 2026-12-26); [the town's page](https://www.comune.montecatini-terme.pt.it/it/vivere/funicolare-di-montecatini) lists a break from 13:00 to 14:30 (2026). funicolare-montecatini.it, which other sites still name, now belongs to a casino page: **never link it**.
+- **The evening before** (user: "it's italy"): check for strikes and for closed lines; Pistoia – Montecatini was closed on two weekends in April 2026 ([RFI](https://www.rfi.it/it/news-e-media/comunicati-stampa-e-news/2026/3/31/rfi---linea-firenze-pistoia-viareggio--lavori-per-il-completamen.html)), and the buses instead didn't stop in Serravalle.
+- **The funicular in the scripts:** a point with `ride` is reached on the funicular's line; the kilometres and climb in the legend leave it out, the profile's axis and the GPX have it.
 
 ## How a sheet is made
 
@@ -76,8 +83,8 @@ Lines and background from OSM. **The user downloads:** `python3 -I scripts/fetch
 curl -L -o assets/dem/tinitaly-2.tif 'https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=TINItaly_1_1__tinitaly_dem&format=image/tiff&subset=E(678400,683700)&subset=N(4844600,4851300)'
 ```
 
-Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`.
+Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`; sheet 4's, `tinitaly-4.tif`, with `subset=E(640700,649600)&subset=N(4857900,4864800)`.
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, six now, run alone). No fingerprints yet.
+`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, eight now, run alone). No fingerprints yet.

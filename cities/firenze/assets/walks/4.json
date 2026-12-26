@@ -1,0 +1,33 @@
+{
+ "title": "Florenz 4: Montecatini und Serravalle",
+ "osm": "assets/osm/firenze-4-2026-12-26",
+ "dem": "assets/dem/tinitaly-4.tif",
+ "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
+ "centre": [10.8110, 43.8955],
+ "scale": 25000,
+ "landscape": true,
+ "trams": [],
+ "trains": true,
+ "buses": [],
+ "legend": "se",
+ "ride_words": "Standseilbahn von 1898",
+ "follow": "Il Cammino di San Jacopo - Tappa 3",
+ "points": [
+  {"name": "Montecatini Centro", "lat": 43.88155, "lon": 10.7704},
+  {"name": "Terme Tettuccio", "lat": 43.88863, "lon": 10.7770},
+  {"name": "Funicolare", "lat": 43.89008, "lon": 10.77899},
+  {"name": "Montecatini Alto", "lat": 43.89564, "lon": 10.78919, "ride": true, "rest": true},
+  {"name": "Rocca di Montecatini", "lat": 43.8970, "lon": 10.7888, "view": true},
+  {"name": "Rocca di Serravalle", "lat": 43.90537, "lon": 10.83013, "view": true},
+  {"name": "Stazione Serravalle", "lat": 43.90835, "lon": 10.85120}
+ ],
+ "names": [
+  ["Falciano", 43.89263, 10.80145, "area"],
+  ["Vergaiolo", 43.8884, 10.80641, "area"],
+  ["Nievole", 43.9115, 10.79252, "area"],
+  ["Ponte di Serravalle", 43.89769, 10.82295, "area"],
+  ["Serravalle Pistoiese", 43.90585, 10.83302, "area"],
+  ["Pieve a Nievole", 43.8800, 10.79611, "area"]
+ ],
+ "private_views": []
+}

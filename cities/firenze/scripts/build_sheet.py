@@ -27,7 +27,7 @@ PAGE_W, PAGE_H = 210, 297
 MAP = box(8, 8, 202, 252)            # the map's frame on the page
 PROFILE = box(8, 255, 202, 283)      # the strip with the heights
 WALK, BUS, TRAM, WATER = "#7a2f9e", "#2a52be", "#C00808", "#a9c8d6"
-RAIL = "#333"
+RAIL, FUNICULAR = "#333", "#e07800"
 CONTOUR, CONTOUR_50 = "#d3b48c", "#b88a55"
 LAND = {"forest": "#cfe3c4", "orchard": "#e4ecd3", "vineyard": "#e4ecd3", "meadow": "#e6efd9", "grass": "#dcebd0", "farmland": "#f3f0dd",
         "cemetery": "#d9e4d0", "residential": "#ebe7e1", "commercial": "#ebe7e1", "retail": "#ebe7e1", "industrial": "#e9e2e2",
@@ -213,8 +213,9 @@ def draw(sheet, page=None):
                if e["tags"].get("waterway") in ("stream", "canal") and not e["tags"].get("tunnel") and len(way(e)) > 1]
     svg.append(f'<path d="{path(clip(unary_union(streams)))}" fill="none" stroke="{WATER}" stroke-width=".35"/>')
 
-    # Contour lines, every 10 m, not on the water
-    x0, y0, x1, y1 = (cx - 97.5 / k, cy - 122.5 / k, cx + 97.5 / k, cy + 122.5 / k)
+    # Contour lines, every 10 m, not on the water, over the whole map (portrait or landscape)
+    half_w, half_h = (MAP.bounds[2] - MAP.bounds[0]) / 2, (MAP.bounds[3] - MAP.bounds[1]) / 2
+    x0, y0, x1, y1 = (cx - (half_w + .5) / k, cy - (half_h + .5) / k, cx + (half_w + .5) / k, cy + (half_h + .5) / k)
     gx, gy = np.arange(x0, x1 + 10, 10), np.arange(y0, y1 + 10, 10)
     smooth = gaussian_filter(w["heights"].z, 1.3)
     z = w["heights"].at(*(v.ravel() for v in np.meshgrid(gx, gy)), smooth).reshape(len(gy), len(gx))
@@ -247,13 +248,21 @@ def draw(sheet, page=None):
     svg.append(f'<path id="rail" d="{path(rails.simplify(.03))}" fill="none" {look}/></g>')
 
     # Buses and trams
-    route = LineString([px(p) for p in w["xy"]])
+    feet = [px(p) for p in w["xy"]]
+    route = LineString(feet)
+    if w["rides"]:  # only what's walked
+        ends = [0, *(v for r in w["rides"] for v in r), len(feet) - 1]
+        route = MultiLineString([feet[a:b + 1] for a, b in zip(ends[::2], ends[1::2]) if b > a])
     svg.append('<g id="lines" fill="none" stroke-linejoin="round" stroke-linecap="round">')
     buses, trams = lines_of(osm, "bus_routes", data["buses"]), lines_of(osm, "tram_routes", data["trams"]) if data["trams"] else {}
     bus = clip(unary_union([onto(g) for g, _ in buses.values()]))
     svg.append(f'<path id="bus" d="{path(bus.simplify(.03))}" stroke="{BUS}" stroke-width=".5"/>')
     tram = clip(unary_union([onto(g) for g, _ in trams.values()]))
     svg.append(f'<path d="{path(tram.simplify(.03))}" stroke="#5e0404" stroke-width="1.25"/><path id="tram" d="{path(tram.simplify(.03))}" stroke="{TRAM}" stroke-width=".95"/>')
+    for a, b in w["rides"]:
+        d = path(LineString(feet[a:b + 1]))
+        svg.append(f'<path d="{d}" stroke="#000" stroke-width="1.5"/><path id="funicular" d="{d}" stroke="{FUNICULAR}" stroke-width="1.1"/>')
+        labels.add(LineString(feet[a:b + 1]).buffer(.9), 12)
     svg.append(f'<path d="{path(route.simplify(.03))}" stroke="#fff" stroke-width="1.7" stroke-opacity=".8"/>'
                f'<path id="walk" d="{path(route.simplify(.03))}" stroke="{WALK}" stroke-width="1.05"/>')
     for at in np.arange(9, route.length - 4, 17):  # which way it goes
@@ -267,7 +276,10 @@ def draw(sheet, page=None):
     labels.add(water, .3)
 
     # The legend, in the corner where the walk doesn't go
-    rows = legend_rows(data, not walls.is_empty)
+    walked = LineString(w["xy"])
+    toilets = any(e["tags"].get("amenity") == "toilets" and e["tags"].get("access") not in ("private", "customers", "no") and walked.distance(Point(TO_M.transform(c["lon"], c["lat"]))) < NEAR
+                  for e in load(osm, "places") for c in [e.get("center", e)])
+    rows = legend_rows(data, not walls.is_empty, toilets)
     panel = corner(data["legend"], 62, 34.6 + 4.3 * len(rows))
     labels.add(panel, 1000)
 
@@ -319,6 +331,10 @@ def draw(sheet, page=None):
         labels.add(Point(p).buffer(1.9), 40)
     shown = []
     for kind, p in wells:
+        host = next((m for m in marks if math.dist(m["p"], p) < 3.5), None)
+        if host and kind == "toilets":  # under a number: beside it
+            spots = [(host["p"][0] + 4.4 * math.cos(v), host["p"][1] + 3.6 * math.sin(v)) for v in np.arange(0, 6.2, .39)]
+            p = min(spots, key=lambda q: labels.cost(Point(q).buffer(1.5)))
         if any(math.dist(p, o) < 3 for o in shown) or labels.cost(Point(p).buffer(1)) > 60:
             continue
         shown.append(p)
@@ -451,7 +467,7 @@ def corner(where, wide, high):
     return box(x, y, x + wide, y + high)
 
 
-def legend_rows(data, walls):
+def legend_rows(data, walls, toilets=True):
     """What the legend explains: only what's on this sheet. Each row is a drawing (from its left end, x and y) and its words."""
     def line(x, y, colour, wide, casing=None):
         return (f'<path d="M{x} {y}h9" stroke="{casing}" stroke-width="{wide + .3}"/>' if casing else "") + \
@@ -465,10 +481,14 @@ def legend_rows(data, walls):
         rows.append((lambda x, y: line(x, y, TRAM, .95, "#5e0404") + stop(x, y, .8, "#000", .35), "Straßenbahn " + ", ".join(data["trams"])))
     if data.get("trains"):
         rows.append((lambda x, y: line(x, y, RAIL, .5), "Bahn"))
-    rows += [(lambda x, y: line(x, y, BUS, .5) + stop(x, y, .48, BUS, .25), "Bus " + ", ".join(data["buses"])),
-             (lambda x, y: eye(x + 4.5, y), "Aussicht (klein: abseits des Weges)"),
-             (lambda x, y: drop(x + 4.5, y), "Trinkbrunnen"),
-             (lambda x, y: toilet(x + 4.5, y), "Toilette")]
+    if any(p.get("ride") for p in data["points"]):
+        rows.append((lambda x, y: line(x, y, FUNICULAR, 1.1, "#000"), data["ride_words"]))
+    if data["buses"]:
+        rows.append((lambda x, y: line(x, y, BUS, .5) + stop(x, y, .48, BUS, .25), "Bus " + ", ".join(data["buses"])))
+    rows += [(lambda x, y: eye(x + 4.5, y), "Aussicht (klein: abseits des Weges)"),
+             (lambda x, y: drop(x + 4.5, y), "Trinkbrunnen")]
+    if toilets:
+        rows.append((lambda x, y: toilet(x + 4.5, y), "Toilette"))
     if walls:
         rows.append((lambda x, y: line(x, y, "#8a6d55", .55), "Stadtmauer"))
     rows.append((lambda x, y: f'<path d="M{x} {y - .8}h9" stroke="{CONTOUR_50}" stroke-width=".28"/><path d="M{x} {y + .8}h9" stroke="{CONTOUR}" stroke-width=".12"/>',
@@ -480,10 +500,11 @@ def legend(panel, rows, data, w, k):
     x0, y0, x1, y1 = panel.bounds
     out = [f'<g id="legend"><rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="2.5" fill="#fff" fill-opacity=".95" stroke="#aaa" stroke-width=".2"/>']
     title, sub = data["title"].split(": ")
-    out.append(text(x0 + 4, y0 + 8, sub, 5, weight=700, halo=False))
+    size = min(5, round(5 * (x1 - x0 - 8) / width(sub, 5, True), 2))  # a long title gets smaller
+    out.append(text(x0 + 4, y0 + 8, sub, size, weight=700, halo=False))
     out.append(text(x0 + 4, y0 + 12.5, f"{title.split()[0]}, Blatt {title.split()[1]}" + (f", {data['words']}" if data.get("words") else ""), 3, "#555", halo=False))
-    km = f"{w['at'][-1] / 1000:.1f}".replace(".", ",")
-    out.append(text(x0 + 4, y0 + 17.6, f"{km} km, {round(w['climb'], -1):.0f} m bergauf", 3.2, WALK, weight=700, halo=False))
+    km = f"{w['foot'] / 1000:.1f}".replace(".", ",")
+    out.append(text(x0 + 4, y0 + 17.6, f"{km} km{' zu Fuß' if w['rides'] else ''}, {round(w['climb'], -1):.0f} m bergauf", 3.2, WALK, weight=700, halo=False))
     y = y0 + 24
 
     for sample, words in rows:
@@ -515,6 +536,10 @@ def profile(w, marks, here=None):
         part = [(m, h) for m, h in zip(w["s"], w["h"]) if min(here) <= m <= max(here)]
         out.append(f'<path d="M{at(part[0][0], 0)[0]:.2f},{base} ' + " ".join("{:.2f},{:.2f}".format(*at(*p)) for p in part)
                    + f' {at(part[-1][0], 0)[0]:.2f},{base}Z" fill="{WALK}" fill-opacity=".25"/>')
+    for a, b in w["rides_m"]:  # the funicular's part, in its colour
+        part = [(m, h) for m, h in zip(w["s"], w["h"]) if a <= m <= b]
+        out.append(f'<path d="M{at(a, 0)[0]:.2f},{base} ' + " ".join("{:.2f},{:.2f}".format(*at(*p)) for p in part)
+                   + f' {at(b, 0)[0]:.2f},{base}Z" fill="{FUNICULAR}" fill-opacity=".6"/>')
     for h in range(low, high + 1, step):
         y = at(0, h)[1]
         out.append(f'<path d="M{left} {y:.2f}H{right}" stroke="#bbb" stroke-width=".12"/>' + text(left - 3, y + .7, f"{h} m", 2, "#555", "end", halo=False))

@@ -41,10 +41,12 @@ SHEETS = {
     "2": dict(box=(43.738, 11.222, 43.788, 11.276), trams="1|2", buses="12|13|38"),
     # Fiesole, Monte Ceceri, Settignano and down to the Arno, up to 1:20,000. No trams there.
     "3": dict(box=(43.760, 11.274, 43.818, 11.340), trams=None, buses="7|10|14|22|47"),
+    # Montecatini Terme with its funicular, Montecatini Alto, Monsummano Alto, Serravalle Pistoiese. All buses, to choose from.
+    "4": dict(box=(43.862, 10.755, 43.920, 10.860), trams=None, buses=".*", funicular=True),
 }
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 AREAS = "forest|orchard|vineyard|meadow|grass|farmland|cemetery|residential|commercial|industrial|retail|railway"
-MAY_BE_EMPTY = {"walls"}  # layers that a sheet may have nothing of
+MAY_BE_EMPTY = {"walls", "trails"}  # layers that a sheet may have nothing of
 
 
 def layers(sheet):
@@ -70,6 +72,9 @@ def layers(sheet):
     }
     if not d["trams"]:
         del out["tram_routes"], out["tram_tracks"]
+    if d.get("funicular"):
+        out["funicular"] = f"way{BOX}[railway=funicular];out geom;"
+        out["trails"] = f"rel{BOX}[route=hiking];out body;"  # which ways the marked trails run on
     return out
 
 

@@ -1,0 +1,2608 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T14:43:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 61753665,
+  "lat": 43.8791124,
+  "lon": 10.7961119,
+  "tags": {
+    "gfoss_id": "4471",
+    "name": "Pieve a Nievole",
+    "place": "village",
+    "population": "9266",
+    "source": "geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 61753692,
+  "lat": 43.9058503,
+  "lon": 10.8330195,
+  "tags": {
+    "gfoss_id": "4478",
+    "name": "Serravalle Pistoiese",
+    "place": "town",
+    "population": "11659",
+    "source": "ISTAT",
+    "wikidata": "Q102780",
+    "wikipedia": "it:Serravalle Pistoiese"
+  }
+},
+{
+  "type": "node",
+  "id": 61753695,
+  "lat": 43.8831790,
+  "lon": 10.7709533,
+  "tags": {
+    "alt_name": "Montecatini-Terme",
+    "gfoss_id": "4469",
+    "heritage": "1",
+    "heritage:operator": "whc",
+    "heritage:ref": "1613",
+    "heritage:website": "https://whc.unesco.org/en/list/1613/",
+    "name": "Montecatini Terme",
+    "place": "town",
+    "population": "20409",
+    "ref:whc": "1613-010",
+    "source": "geodati.gfoss.it",
+    "whc:criteria": "(ii)(iii)",
+    "whc:inscription_date": "2021",
+    "wikidata": "Q49605",
+    "wikipedia": "it:Montecatini Terme"
+  }
+},
+{
+  "type": "node",
+  "id": 61753697,
+  "lat": 43.8707438,
+  "lon": 10.8140162,
+  "tags": {
+    "gfoss_id": "4467",
+    "name": "Monsummano Terme",
+    "place": "town",
+    "population": "21338",
+    "source": "geodati.gfoss.it",
+    "wikidata": "Q102634"
+  }
+},
+{
+  "type": "node",
+  "id": 495242211,
+  "lat": 43.9035373,
+  "lon": 10.8173901,
+  "tags": {
+    "ele": "59",
+    "gfoss_id": "45337",
+    "istat_id": "2147483647",
+    "name": "Chiesina",
+    "place": "hamlet",
+    "population": "31",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18490809"
+  }
+},
+{
+  "type": "node",
+  "id": 495242216,
+  "lat": 43.8926257,
+  "lon": 10.8014454,
+  "tags": {
+    "ele": "93",
+    "gfoss_id": "45078",
+    "istat_id": "2147483647",
+    "name": "Falciano",
+    "place": "hamlet",
+    "population": "34",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18490870"
+  }
+},
+{
+  "type": "node",
+  "id": 495242221,
+  "lat": 43.8656434,
+  "lon": 10.8291419,
+  "tags": {
+    "ele": "70",
+    "gfoss_id": "45025",
+    "istat_id": "2147483647",
+    "name": "Grotta Giusti",
+    "place": "hamlet",
+    "population": "343",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q3777000",
+    "wikipedia": "it:Grotta Giusti"
+  }
+},
+{
+  "type": "node",
+  "id": 495242224,
+  "lat": 43.8915576,
+  "lon": 10.8219578,
+  "tags": {
+    "ele": "36",
+    "gfoss_id": "45345",
+    "istat_id": "2147483647",
+    "name": "La Magione",
+    "place": "hamlet",
+    "population": "30",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18490945"
+  }
+},
+{
+  "type": "node",
+  "id": 495242239,
+  "lat": 43.9147899,
+  "lon": 10.8381052,
+  "tags": {
+    "ele": "194",
+    "gfoss_id": "45338",
+    "istat_id": "2147483647",
+    "name": "Marrazzano",
+    "place": "hamlet",
+    "population": "32",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18491017"
+  }
+},
+{
+  "type": "node",
+  "id": 495242245,
+  "lat": 43.8976865,
+  "lon": 10.8229540,
+  "tags": {
+    "ele": "50",
+    "gfoss_id": "45332",
+    "istat_id": "2147483647",
+    "name": "Ponte di Serravalle",
+    "place": "hamlet",
+    "population": "689",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 495242254,
+  "lat": 43.9114973,
+  "lon": 10.7925232,
+  "tags": {
+    "ele": "112",
+    "gfoss_id": "45045",
+    "istat_id": "2147483647",
+    "name": "Nievole",
+    "place": "hamlet",
+    "population": "296",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 495242259,
+  "lat": 43.8621957,
+  "lon": 10.7809562,
+  "tags": {
+    "ele": "18",
+    "gfoss_id": "45079",
+    "istat_id": "2147483647",
+    "name": "Porrione",
+    "place": "hamlet",
+    "population": "16",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18491134"
+  }
+},
+{
+  "type": "node",
+  "id": 495242261,
+  "lat": 43.8835332,
+  "lon": 10.7896412,
+  "tags": {
+    "ele": "106",
+    "gfoss_id": "45080",
+    "istat_id": "2147483647",
+    "name": "Saette",
+    "place": "hamlet",
+    "population": "49",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18491180"
+  }
+},
+{
+  "type": "node",
+  "id": 495242262,
+  "lat": 43.9079405,
+  "lon": 10.8366532,
+  "tags": {
+    "ele": "114",
+    "gfoss_id": "45343",
+    "istat_id": "2147483647",
+    "name": "Rio II",
+    "place": "hamlet",
+    "population": "26",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18491166"
+  }
+},
+{
+  "type": "node",
+  "id": 495242266,
+  "lat": 43.9120018,
+  "lon": 10.8567176,
+  "tags": {
+    "ele": "76",
+    "gfoss_id": "45334",
+    "istat_id": "2147483647",
+    "name": "Stazione Masotti",
+    "place": "village",
+    "population": "1148",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 495242274,
+  "lat": 43.9032252,
+  "lon": 10.7881270,
+  "tags": {
+    "ele": "215",
+    "gfoss_id": "45046",
+    "istat_id": "2147483647",
+    "name": "Vico",
+    "place": "hamlet",
+    "population": "430",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 495242280,
+  "lat": 43.8883968,
+  "lon": 10.8064065,
+  "tags": {
+    "ele": "51",
+    "gfoss_id": "45081",
+    "istat_id": "2147483647",
+    "name": "Vergaiolo",
+    "place": "hamlet",
+    "population": "114",
+    "source": "Istat 2001 - geodati.gfoss.it"
+  }
+},
+{
+  "type": "node",
+  "id": 495242282,
+  "lat": 43.8956138,
+  "lon": 10.8501856,
+  "tags": {
+    "ele": "172",
+    "gfoss_id": "45342",
+    "istat_id": "2147483647",
+    "name": "Ville",
+    "place": "hamlet",
+    "population": "40",
+    "source": "Istat 2001 - geodati.gfoss.it",
+    "wikidata": "Q18491292"
+  }
+},
+{
+  "type": "node",
+  "id": 639831711,
+  "lat": 43.8858574,
+  "lon": 10.8102295,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2024-04-12",
+    "fountain": "drinking"
+  }
+},
+{
+  "type": "node",
+  "id": 639831730,
+  "lat": 43.8663418,
+  "lon": 10.8175560,
+  "tags": {
+    "amenity": "drinking_water",
+    "working": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 639831740,
+  "lat": 43.8713536,
+  "lon": 10.8112160,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 763366053,
+  "lat": 43.8964308,
+  "lon": 10.7894754,
+  "tags": {
+    "name": "Montecatini Alto",
+    "place": "village",
+    "wikidata": "Q767338",
+    "wikipedia": "it:Montecatini Alto"
+  }
+},
+{
+  "type": "node",
+  "id": 1410416609,
+  "lat": 43.9034694,
+  "lon": 10.7679368,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 1423258891,
+  "lat": 43.8833205,
+  "lon": 10.8512448,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1430838159,
+  "lat": 43.8861723,
+  "lon": 10.7553964,
+  "tags": {
+    "name": "Margine Coperta",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1528866025,
+  "lat": 43.8926012,
+  "lon": 10.7583006,
+  "tags": {
+    "name": "Mortineto",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1528866027,
+  "lat": 43.8713663,
+  "lon": 10.7800157,
+  "tags": {
+    "name": "Gallo",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1528866067,
+  "lat": 43.8655652,
+  "lon": 10.7665832,
+  "tags": {
+    "name": "Biscolla",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1528866128,
+  "lat": 43.8946136,
+  "lon": 10.7783327,
+  "tags": {
+    "name": "Casina Rossa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1542041875,
+  "lat": 43.8728385,
+  "lon": 10.8271497,
+  "tags": {
+    "name": "Monsummano Alto",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1542041893,
+  "lat": 43.8802495,
+  "lon": 10.8146431,
+  "tags": {
+    "name": "Grotta Parlanti",
+    "place": "hamlet",
+    "wikidata": "Q3777008",
+    "wikipedia": "it:Grotta Parlanti"
+  }
+},
+{
+  "type": "node",
+  "id": 1569045253,
+  "lat": 43.8746015,
+  "lon": 10.8158832,
+  "tags": {
+    "name": "Museo di arte Contemporanea e del Novecento",
+    "tourism": "museum",
+    "website": "https://www.macn.it/",
+    "wikidata": "Q3868197",
+    "wikipedia": "it:Museo di arte contemporanea e del Novecento"
+  }
+},
+{
+  "type": "node",
+  "id": 1569045257,
+  "lat": 43.8707160,
+  "lon": 10.8142784,
+  "tags": {
+    "name": "Museo della Città e del Territorio",
+    "tourism": "museum",
+    "wikidata": "Q3868078",
+    "wikipedia": "it:Museo della città e del territorio (Monsummano)"
+  }
+},
+{
+  "type": "node",
+  "id": 1707587095,
+  "lat": 43.8828131,
+  "lon": 10.8083156,
+  "tags": {
+    "name": "La Colonna",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1720659883,
+  "lat": 43.8965615,
+  "lon": 10.7893416,
+  "tags": {
+    "historic": "memorial",
+    "name": "Monumento ai Caduti di Montecatini Alto",
+    "website": "https://www.pietredellamemoria.it/pietre/monumento-ai-caduti-di-montecatini-alto/",
+    "wikidata": "Q56640594"
+  }
+},
+{
+  "type": "node",
+  "id": 1722978912,
+  "lat": 43.9084701,
+  "lon": 10.7695085,
+  "tags": {
+    "name": "Montaccolle",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1723011313,
+  "lat": 43.8876978,
+  "lon": 10.7748980,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2026-11-28",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 1729153614,
+  "lat": 43.8846388,
+  "lon": 10.7721149,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "war_memorial",
+    "name": "Monumento ai Caduti di Guerra",
+    "wikidata": "Q98307852"
+  }
+},
+{
+  "type": "node",
+  "id": 1731888939,
+  "lat": 43.8831692,
+  "lon": 10.7824465,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2024-10-07",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 1864292449,
+  "lat": 43.8738617,
+  "lon": 10.8257737,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1868358882,
+  "lat": 43.8792000,
+  "lon": 10.8454208,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2091258828,
+  "lat": 43.8965511,
+  "lon": 10.7593408,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2140207338,
+  "lat": 43.8968425,
+  "lon": 10.7872790,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2140207358,
+  "lat": 43.8933127,
+  "lon": 10.7882291,
+  "tags": {
+    "direction": "250",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2140207369,
+  "lat": 43.8933654,
+  "lon": 10.7886733,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2140207515,
+  "lat": 43.8942274,
+  "lon": 10.7896443,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2245317726,
+  "lat": 43.8829597,
+  "lon": 10.7709120,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2026-11-28",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 2294610221,
+  "lat": 43.8733894,
+  "lon": 10.8330598,
+  "tags": {
+    "historic": "wayside_shrine",
+    "name": "Madonnina"
+  }
+},
+{
+  "type": "node",
+  "id": 2360684516,
+  "lat": 43.8872740,
+  "lon": 10.7550007,
+  "tags": {
+    "amenity": "drinking_water",
+    "drinking_water": "treated",
+    "drinking_water:legal": "yes",
+    "name": "Fontanello di Massa e Cozzile",
+    "operator": "Acque Spa"
+  }
+},
+{
+  "type": "node",
+  "id": 2412879522,
+  "lat": 43.9051597,
+  "lon": 10.8302409,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2441134429,
+  "lat": 43.8668306,
+  "lon": 10.8090170,
+  "tags": {
+    "amenity": "drinking_water",
+    "drinking_water": "treated",
+    "drinking_water:legal": "yes",
+    "fountain": "bottle_refill",
+    "name": "Fontanello di Monsummano Terme",
+    "operator": "Acque Spa"
+  }
+},
+{
+  "type": "node",
+  "id": 2488291090,
+  "lat": 43.9116351,
+  "lon": 10.7584615,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2488292643,
+  "lat": 43.9035370,
+  "lon": 10.7680440,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2488293124,
+  "lat": 43.8965225,
+  "lon": 10.7593398,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2488293686,
+  "lat": 43.8905764,
+  "lon": 10.7584292,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2595616743,
+  "lat": 43.9100016,
+  "lon": 10.8512853,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 2636635442,
+  "lat": 43.9196240,
+  "lon": 10.7844565,
+  "tags": {
+    "name": "Renaggio",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 2674566432,
+  "lat": 43.9073767,
+  "lon": 10.7970865,
+  "tags": {
+    "name": "Sacchi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 2682333469,
+  "lat": 43.8925288,
+  "lon": 10.7966286,
+  "tags": {
+    "historic": "memorial",
+    "name": "Ponte di Dante"
+  }
+},
+{
+  "type": "node",
+  "id": 3148918834,
+  "lat": 43.8943283,
+  "lon": 10.7898069,
+  "tags": {
+    "ele": "289.5",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3148918835,
+  "lat": 43.8722769,
+  "lon": 10.8277378,
+  "tags": {
+    "ele": "340.7",
+    "name": "Colle di Monsummano",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3148918842,
+  "lat": 43.8972930,
+  "lon": 10.7888042,
+  "tags": {
+    "ele": "286.2",
+    "name": "Rocca di Montecatini",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3148918849,
+  "lat": 43.8984677,
+  "lon": 10.8094318,
+  "tags": {
+    "ele": "261.4",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3148918857,
+  "lat": 43.8776947,
+  "lon": 10.8575908,
+  "tags": {
+    "ele": "492.6",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3148918859,
+  "lat": 43.8967437,
+  "lon": 10.8079083,
+  "tags": {
+    "ele": "251.9",
+    "name": "Poggio della Guardia",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3148923849,
+  "lat": 43.9132786,
+  "lon": 10.7708713,
+  "tags": {
+    "ele": "472.4",
+    "name": "Montaccolle",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3298156331,
+  "lat": 43.8770482,
+  "lon": 10.7680453,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 3646168023,
+  "lat": 43.8847560,
+  "lon": 10.8499544,
+  "tags": {
+    "name": "Fuso",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 3646168024,
+  "lat": 43.8949058,
+  "lon": 10.8523240,
+  "tags": {
+    "name": "Molinaccio",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 3646168025,
+  "lat": 43.8925630,
+  "lon": 10.8510177,
+  "tags": {
+    "name": "Poderino",
+    "place": "isolated_dwelling"
+  }
+},
+{
+  "type": "node",
+  "id": 3651013513,
+  "lat": 43.8833759,
+  "lon": 10.7663331,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 4218544989,
+  "lat": 43.8684011,
+  "lon": 10.8124863,
+  "tags": {
+    "name": "Construzione di um pensiero",
+    "tourism": "artwork"
+  }
+},
+{
+  "type": "node",
+  "id": 4366951750,
+  "lat": 43.9005197,
+  "lon": 10.8390495,
+  "tags": {
+    "name": "Poggio Caro",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4366956131,
+  "lat": 43.8982971,
+  "lon": 10.8378050,
+  "tags": {
+    "name": "Podere Ribetta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4366963215,
+  "lat": 43.8981425,
+  "lon": 10.8344361,
+  "tags": {
+    "name": "Poderi Trimpella",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4366966475,
+  "lat": 43.9013159,
+  "lon": 10.8296591,
+  "tags": {
+    "name": "Podere Vignaccia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374464461,
+  "lat": 43.8733052,
+  "lon": 10.8333384,
+  "tags": {
+    "name": "Podere alla Vergine",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374465193,
+  "lat": 43.8737460,
+  "lon": 10.8348511,
+  "tags": {
+    "name": "Poderaccio",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374470599,
+  "lat": 43.8710467,
+  "lon": 10.8391963,
+  "tags": {
+    "name": "Podere Fognano",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374472740,
+  "lat": 43.8741066,
+  "lon": 10.8433591,
+  "tags": {
+    "name": "Podere Autore",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374482695,
+  "lat": 43.8748123,
+  "lon": 10.8460842,
+  "tags": {
+    "name": "Podere Poggio Tondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374482967,
+  "lat": 43.8763591,
+  "lon": 10.8450435,
+  "tags": {
+    "name": "Casa Nuova",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374484192,
+  "lat": 43.8764132,
+  "lon": 10.8496891,
+  "tags": {
+    "name": "Poggio Tondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4374498289,
+  "lat": 43.8706320,
+  "lon": 10.8446680,
+  "tags": {
+    "name": "Colle di Sotto",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4378209761,
+  "lat": 43.9024466,
+  "lon": 10.8327697,
+  "tags": {
+    "name": "Villa Ulivelli",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4839053180,
+  "lat": 43.8802750,
+  "lon": 10.7962269,
+  "tags": {
+    "amenity": "drinking_water",
+    "drinking_water": "treated",
+    "drinking_water:legal": "yes",
+    "name": "Fontanello di Pieve a Nievole",
+    "operator": "Acque Spa"
+  }
+},
+{
+  "type": "node",
+  "id": 5932473585,
+  "lat": 43.8900181,
+  "lon": 10.7790275,
+  "tags": {
+    "amenity": "toilets"
+  }
+},
+{
+  "type": "node",
+  "id": 5932473586,
+  "lat": 43.8955222,
+  "lon": 10.7890824,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6515052623,
+  "lat": 43.8974420,
+  "lon": 10.7906210,
+  "tags": {
+    "amenity": "drinking_water",
+    "check_date": "2026-02-01",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 7148682279,
+  "lat": 43.8839658,
+  "lon": 10.7726697,
+  "tags": {
+    "museum_type": "municipal",
+    "name": "MO.C.A. Montecatini Contemporary Art",
+    "subject": "arts",
+    "tourism": "museum",
+    "website": "http://www.mocamontecatini.it",
+    "wikidata": "Q63485287"
+  }
+},
+{
+  "type": "node",
+  "id": 7314744237,
+  "lat": 43.8746990,
+  "lon": 10.8313654,
+  "tags": {
+    "name": "Località Meazzino",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 7314744240,
+  "lat": 43.8713801,
+  "lon": 10.8286890,
+  "tags": {
+    "barrier": "sally_port",
+    "historic": "city_gate",
+    "name": "Porta del Mercato",
+    "wikidata": "Q114457310"
+  }
+},
+{
+  "type": "node",
+  "id": 7354625155,
+  "lat": 43.8801856,
+  "lon": 10.8407792,
+  "tags": {
+    "name": "Vaticano",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 7354625156,
+  "lat": 43.8781332,
+  "lon": 10.8383995,
+  "tags": {
+    "name": "Case Selva",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 7487008989,
+  "lat": 43.8827447,
+  "lon": 10.8082370,
+  "tags": {
+    "historic": "monument",
+    "name": "Colonna leopoldina di Pieve a Nievole",
+    "wikidata": "Q141454094"
+  }
+},
+{
+  "type": "node",
+  "id": 8197054287,
+  "lat": 43.8929473,
+  "lon": 10.7901386,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 8197115933,
+  "lat": 43.8942161,
+  "lon": 10.7896541,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 8277159575,
+  "lat": 43.8995182,
+  "lon": 10.7896091,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 8277159576,
+  "lat": 43.8997865,
+  "lon": 10.7896189,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 8871987316,
+  "lat": 43.9184594,
+  "lon": 10.7612996,
+  "tags": {
+    "name": "Querceto",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 8988076795,
+  "lat": 43.9181528,
+  "lon": 10.7561859,
+  "tags": {
+    "direction": "180",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9881460234,
+  "lat": 43.8775022,
+  "lon": 10.8579746,
+  "tags": {
+    "historic": "wayside_cross",
+    "material": "concrete,iron,stone",
+    "name": "Croce di Belvedere"
+  }
+},
+{
+  "type": "node",
+  "id": 9992781884,
+  "lat": 43.8793200,
+  "lon": 10.8179302,
+  "tags": {
+    "name": "La Valle",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 9992781885,
+  "lat": 43.8792274,
+  "lon": 10.8214630,
+  "tags": {
+    "name": "Podere Pacino",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 9992781886,
+  "lat": 43.8874345,
+  "lon": 10.8231837,
+  "tags": {
+    "name": "Podere dell'Uccelliera",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 9992781887,
+  "lat": 43.8847481,
+  "lon": 10.8156477,
+  "tags": {
+    "name": "Molino Chiavacci",
+    "place": "isolated_dwelling",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "node",
+  "id": 10082467885,
+  "lat": 43.8734322,
+  "lon": 10.8258964,
+  "tags": {
+    "barrier": "sally_port",
+    "historic": "city_gate",
+    "name": "Porta di Nostra Donna",
+    "wikidata": "Q114457341"
+  }
+},
+{
+  "type": "node",
+  "id": 10082481250,
+  "lat": 43.8729952,
+  "lon": 10.8270385,
+  "tags": {
+    "castle_type": "defensive",
+    "historic": "castle",
+    "name": "Castello di Monsummano Alto",
+    "wikidata": "Q3662711",
+    "wikipedia": "it:Castello di Monsummano Alto"
+  }
+},
+{
+  "type": "node",
+  "id": 10539081316,
+  "lat": 43.8805767,
+  "lon": 10.7770625,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "IN RICORDO DEGLI ITALIANI UCCISI NELLE FOIBE E DEGLI ESULI ISTRIANI FIUMANI E DALMATI",
+    "material": "stone",
+    "memorial": "stone",
+    "name": "Monumento alle vittime delle Foibe"
+  }
+},
+{
+  "type": "node",
+  "id": 11544780999,
+  "lat": 43.8666570,
+  "lon": 10.8309665,
+  "tags": {
+    "amenity": "drinking_water",
+    "indoor": "yes",
+    "level": "0"
+  }
+},
+{
+  "type": "node",
+  "id": 11811342453,
+  "lat": 43.8733471,
+  "lon": 10.7709321,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 11811409625,
+  "lat": 43.8974119,
+  "lon": 10.8224824,
+  "tags": {
+    "amenity": "drinking_water",
+    "man_made": "water_tap"
+  }
+},
+{
+  "type": "node",
+  "id": 11929203452,
+  "lat": 43.9059283,
+  "lon": 10.8340162,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "survey:date": "2024-05-23",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11929240005,
+  "lat": 43.9055442,
+  "lon": 10.8313958,
+  "tags": {
+    "amenity": "drinking_water",
+    "survey:date": "2024-05-23"
+  }
+},
+{
+  "type": "node",
+  "id": 11929241672,
+  "lat": 43.9055659,
+  "lon": 10.8303917,
+  "tags": {
+    "amenity": "drinking_water",
+    "survey:date": "2024-05-23"
+  }
+},
+{
+  "type": "node",
+  "id": 13020554365,
+  "lat": 43.8783149,
+  "lon": 10.7954417,
+  "tags": {
+    "amenity": "drinking_water"
+  }
+},
+{
+  "type": "node",
+  "id": 13725259386,
+  "lat": 43.8954093,
+  "lon": 10.7892600,
+  "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13889003727,
+  "lat": 43.8860484,
+  "lon": 10.7552953,
+  "tags": {
+    "name": "Guglielmo Maltagliati",
+    "place": "square"
+  }
+},
+{
+  "type": "node",
+  "id": 14029093276,
+  "lat": 43.8700008,
+  "lon": 10.8111773,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "operator": "comune di monsummano",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14029093830,
+  "lat": 43.8674923,
+  "lon": 10.8178958,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "operator": "comune monsummano terme",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14029097793,
+  "lat": 43.8704077,
+  "lon": 10.8139852,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "operator": "comune di monsummano",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14029100188,
+  "lat": 43.8693754,
+  "lon": 10.8136377,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "fee": "no",
+    "operator": "comune di monsummano",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14167172508,
+  "lat": 43.8959468,
+  "lon": 10.7898490,
+  "tags": {
+    "amenity": "drinking_water",
+    "image": "https://images.giope.re/features/192073.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 136339594,
+  "center": {
+    "lat": 43.8877936,
+    "lon": 10.7776844
+  },
+  "tags": {
+    "architect": "U. Giovannozzi",
+    "building": "yes",
+    "name": "Padiglione Regina",
+    "start_date": "1927",
+    "tourism": "attraction",
+    "wikidata": "Q55647497",
+    "wikipedia": "it:Terme Regina"
+  }
+},
+{
+  "type": "way",
+  "id": 136354835,
+  "center": {
+    "lat": 43.8868523,
+    "lon": 10.7755250
+  },
+  "tags": {
+    "architect": "U. Giovannozzi",
+    "building": "yes",
+    "name": "Terme Leopoldine",
+    "start_date": "1917",
+    "tourism": "attraction",
+    "wikidata": "Q30889418",
+    "wikipedia": "it:Terme Leopoldine"
+  }
+},
+{
+  "type": "way",
+  "id": 139460760,
+  "center": {
+    "lat": 43.8852442,
+    "lon": 10.7811911
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2024-12-08",
+    "name": "Chiesa di San Francesco",
+    "religion": "christian",
+    "wheelchair": "yes",
+    "wikidata": "Q55807503"
+  }
+},
+{
+  "type": "way",
+  "id": 139460761,
+  "center": {
+    "lat": 43.8835952,
+    "lon": 10.7768688
+  },
+  "tags": {
+    "architect": "G. L. Giordani, I. Malaguzzi Valeri",
+    "building": "yes",
+    "name": "Terme Redi",
+    "start_date": "1964",
+    "tourism": "attraction",
+    "website": "https://www.termemontecatini.it/le-terme/terme-redi/",
+    "wheelchair": "yes",
+    "wikidata": "Q56653917",
+    "wikipedia": "it:Terme nuove Redi"
+  }
+},
+{
+  "type": "way",
+  "id": 139460770,
+  "center": {
+    "lat": 43.8826714,
+    "lon": 10.7701838
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "architect": "P. Spadolini",
+    "basilica": "minor",
+    "building": "church",
+    "name": "Basilica di Santa Maria Assunta",
+    "religion": "christian",
+    "start_date": "1958",
+    "wheelchair": "limited",
+    "wikidata": "Q3673308",
+    "wikipedia": "it:Chiesa di Santa Maria Assunta (Montecatini Terme)"
+  }
+},
+{
+  "type": "way",
+  "id": 139460783,
+  "center": {
+    "lat": 43.8874536,
+    "lon": 10.7744297
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Stabilimento Tamerici",
+    "tourism": "attraction",
+    "website": "https://www.termemontecatini.it/",
+    "wikidata": "Q55807511",
+    "wikipedia": "it:Terme Tamerici"
+  }
+},
+{
+  "type": "way",
+  "id": 143383203,
+  "center": {
+    "lat": 43.8746510,
+    "lon": 10.8158884
+  },
+  "tags": {
+    "building": "public",
+    "name": "Villa Renatico Martini",
+    "tourism": "attraction",
+    "wikidata": "Q4012459",
+    "wikipedia": "it:Villa Renatico Martini"
+  }
+},
+{
+  "type": "way",
+  "id": 143383211,
+  "center": {
+    "lat": 43.8696524,
+    "lon": 10.8141080
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "basilica": "minor",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Basilica di Maria Santissima della Fontenuova",
+    "religion": "christian",
+    "tourism": "attraction",
+    "wikidata": "Q3950070",
+    "wikipedia": "it:Santuario di Santa Maria della Fontenuova"
+  }
+},
+{
+  "type": "way",
+  "id": 143384635,
+  "center": {
+    "lat": 43.8741212,
+    "lon": 10.8258731
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "defensive",
+    "wikidata": "Q114457263"
+  }
+},
+{
+  "type": "way",
+  "id": 143384653,
+  "center": {
+    "lat": 43.9053708,
+    "lon": 10.8301313
+  },
+  "tags": {
+    "castle_type": "fortress",
+    "historic": "castle",
+    "name": "Rocca Nuova",
+    "ruins": "yes",
+    "tourism": "attraction",
+    "wikidata": "Q3939400",
+    "wikipedia": "it:Rocca Nuova"
+  }
+},
+{
+  "type": "way",
+  "id": 143384692,
+  "center": {
+    "lat": 43.8795858,
+    "lon": 10.7952376
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "Chiesa dei Santi Pietro apostolo e Marco evangelista",
+    "religion": "christian",
+    "wikidata": "Q3668324",
+    "wikipedia": "it:Chiesa dei Santi Pietro apostolo e Marco evangelista"
+  }
+},
+{
+  "type": "way",
+  "id": 143384697,
+  "center": {
+    "lat": 43.8724488,
+    "lon": 10.8275463
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Chiesa di San Nicolao",
+    "religion": "christian",
+    "wikidata": "Q3671488",
+    "wikipedia": "it:Chiesa di San Nicolao (Monsummano Alto)"
+  }
+},
+{
+  "type": "way",
+  "id": 143455028,
+  "center": {
+    "lat": 43.8843095,
+    "lon": 10.7693237
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Kursaal",
+    "start_date": "1907",
+    "tourism": "attraction",
+    "wheelchair": "limited",
+    "wikidata": "Q46504610"
+  }
+},
+{
+  "type": "way",
+  "id": 159409747,
+  "center": {
+    "lat": 43.8828024,
+    "lon": 10.7705099
+  },
+  "tags": {
+    "building": "yes",
+    "height": "25 m",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 159490359,
+  "center": {
+    "lat": 43.8877180,
+    "lon": 10.7683153
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "architect": "G.Bernardini, U.Giusti",
+    "building": "church",
+    "name": "Sant'Antonio",
+    "religion": "christian",
+    "start_date": "1926",
+    "wikidata": "Q55990116"
+  }
+},
+{
+  "type": "way",
+  "id": 159490399,
+  "center": {
+    "lat": 43.8908030,
+    "lon": 10.7726096
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Stabilimento Torretta",
+    "tourism": "attraction",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 159491286,
+  "center": {
+    "lat": 43.8771475,
+    "lon": 10.7684188
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Corpus Domini",
+    "religion": "christian",
+    "wikidata": "Q56011721"
+  }
+},
+{
+  "type": "way",
+  "id": 159545779,
+  "center": {
+    "lat": 43.8829433,
+    "lon": 10.7669284
+  },
+  "tags": {
+    "building": "yes",
+    "height": "18 m",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 159547240,
+  "center": {
+    "lat": 43.8971558,
+    "lon": 10.7881671
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Chiesa di San Pietro",
+    "religion": "christian",
+    "wikidata": "Q3671658",
+    "wikipedia": "it:Chiesa di San Pietro (Montecatini Alto)"
+  }
+},
+{
+  "type": "way",
+  "id": 159547284,
+  "center": {
+    "lat": 43.8970582,
+    "lon": 10.7884360
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 159922053,
+  "center": {
+    "lat": 43.8709750,
+    "lon": 10.7774525
+  },
+  "tags": {
+    "building": "yes",
+    "height": "15 m",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 159988049,
+  "center": {
+    "lat": 43.8993481,
+    "lon": 10.7897365
+  },
+  "tags": {
+    "building": "yes",
+    "height": "20 m",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 159988056,
+  "center": {
+    "lat": 43.8994237,
+    "lon": 10.7897526
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Santa Maria a Ripa",
+    "religion": "christian",
+    "wikidata": "Q3689642",
+    "wikipedia": "it:Convento e chiesa di Santa Maria a Ripa (Montecatini Terme)"
+  }
+},
+{
+  "type": "way",
+  "id": 160002074,
+  "center": {
+    "lat": 43.8943541,
+    "lon": 10.7902988
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 160002136,
+  "center": {
+    "lat": 43.8972551,
+    "lon": 10.7887739
+  },
+  "tags": {
+    "historic": "castle",
+    "name": "Rocca di Montecatini",
+    "wikidata": "Q55647075"
+  }
+},
+{
+  "type": "way",
+  "id": 160002153,
+  "center": {
+    "lat": 43.8943670,
+    "lon": 10.7897831
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "name": "Torre dell'Orologio",
+    "tower:type": "bell_tower",
+    "wikidata": "Q55647102"
+  }
+},
+{
+  "type": "way",
+  "id": 160002209,
+  "center": {
+    "lat": 43.8971382,
+    "lon": 10.7888145
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "defensive"
+  }
+},
+{
+  "type": "way",
+  "id": 160002216,
+  "center": {
+    "lat": 43.8943699,
+    "lon": 10.7900958
+  },
+  "tags": {
+    "alt_name": "Carmine",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Chesa dei Santi Jacopo e Filippo",
+    "religion": "christian",
+    "wikidata": "Q3668237",
+    "wikipedia": "it:Chiesa dei Santi Jacopo e Filippo (Montecatini Terme)"
+  }
+},
+{
+  "type": "way",
+  "id": 160191833,
+  "center": {
+    "lat": 43.8737404,
+    "lon": 10.7697302
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "romanian_orthodox",
+    "name": "Chiesa ortodossa S. Pelagia",
+    "name:ro": "Biserica Ortodoxă Română \"Sfânta Pelaghia\"",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 160593809,
+  "center": {
+    "lat": 43.8773425,
+    "lon": 10.7687300
+  },
+  "tags": {
+    "building": "yes",
+    "height": "20 m",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 160946783,
+  "center": {
+    "lat": 43.8861364,
+    "lon": 10.7779770
+  },
+  "tags": {
+    "building": "yes",
+    "name": "La Salute",
+    "tourism": "attraction",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 160948539,
+  "center": {
+    "lat": 43.8853713,
+    "lon": 10.7728149
+  },
+  "tags": {
+    "amenity": "theatre",
+    "building": "yes",
+    "name": "Teatro Verdi",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q3982188",
+    "wikipedia": "it:Teatro Verdi (Montecatini Terme)"
+  }
+},
+{
+  "type": "way",
+  "id": 161172680,
+  "center": {
+    "lat": 43.9054757,
+    "lon": 10.7883294
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172683,
+  "center": {
+    "lat": 43.9056487,
+    "lon": 10.7880710
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172684,
+  "center": {
+    "lat": 43.9059071,
+    "lon": 10.7889070
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172685,
+  "center": {
+    "lat": 43.9060513,
+    "lon": 10.7887076
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172686,
+  "center": {
+    "lat": 43.9057267,
+    "lon": 10.7882127
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172691,
+  "center": {
+    "lat": 43.9065715,
+    "lon": 10.7894173
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes",
+    "name": "Showers, Toilets"
+  }
+},
+{
+  "type": "way",
+  "id": 161172698,
+  "center": {
+    "lat": 43.9052878,
+    "lon": 10.7880783
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172701,
+  "center": {
+    "lat": 43.9053933,
+    "lon": 10.7882068
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172703,
+  "center": {
+    "lat": 43.9059330,
+    "lon": 10.7885526
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172712,
+  "center": {
+    "lat": 43.9053603,
+    "lon": 10.7878273
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172715,
+  "center": {
+    "lat": 43.9060228,
+    "lon": 10.7890606
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172716,
+  "center": {
+    "lat": 43.9068232,
+    "lon": 10.7886503
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes",
+    "name": "Showers, Toilets"
+  }
+},
+{
+  "type": "way",
+  "id": 161172722,
+  "center": {
+    "lat": 43.9057893,
+    "lon": 10.7887578
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172724,
+  "center": {
+    "lat": 43.9061637,
+    "lon": 10.7888656
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172734,
+  "center": {
+    "lat": 43.9057971,
+    "lon": 10.7883548
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172738,
+  "center": {
+    "lat": 43.9054814,
+    "lon": 10.7879131
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172742,
+  "center": {
+    "lat": 43.9055570,
+    "lon": 10.7884501
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 161172746,
+  "center": {
+    "lat": 43.9056466,
+    "lon": 10.7885703
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 165512051,
+  "center": {
+    "lat": 43.8861542,
+    "lon": 10.7556022
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "mansion",
+    "name": "Villa Maltagliati",
+    "source": "Schedatura edifici di valore testimoniale Massa e Cozzile"
+  }
+},
+{
+  "type": "way",
+  "id": 174311650,
+  "center": {
+    "lat": 43.8867002,
+    "lon": 10.7553532
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Chiesa di Santa Rita da Cascia",
+    "religion": "christian",
+    "source": "Schedatura edifici di valore testimoniale Massa e Cozzile",
+    "start_date": "1958"
+  }
+},
+{
+  "type": "way",
+  "id": 175584153,
+  "center": {
+    "lat": 43.9060688,
+    "lon": 10.8330732
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "historic": "yes",
+    "name": "Oratorio della Vergine Assunta",
+    "religion": "christian",
+    "wikidata": "Q3884434"
+  }
+},
+{
+  "type": "way",
+  "id": 175584160,
+  "center": {
+    "lat": 43.9051643,
+    "lon": 10.8302405
+  },
+  "tags": {
+    "building": "yes",
+    "height": "18 m",
+    "man_made": "tower",
+    "tower:type": "defensive"
+  }
+},
+{
+  "type": "way",
+  "id": 175584167,
+  "center": {
+    "lat": 43.9056815,
+    "lon": 10.8322548
+  },
+  "tags": {
+    "building": "yes",
+    "height": "18 m",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 175584173,
+  "center": {
+    "lat": 43.9052893,
+    "lon": 10.8298493
+  },
+  "tags": {
+    "building": "yes",
+    "height": "20 m",
+    "man_made": "tower",
+    "tower:type": "defensive"
+  }
+},
+{
+  "type": "way",
+  "id": 175584187,
+  "center": {
+    "lat": 43.9061145,
+    "lon": 10.8328857
+  },
+  "tags": {
+    "building": "yes",
+    "height": "18 m",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 175584196,
+  "center": {
+    "lat": 43.9056293,
+    "lon": 10.8321437
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "Chiesa di San Michele Arcangelo",
+    "religion": "christian",
+    "wikidata": "Q3671316",
+    "wikipedia": "it:Chiesa di San Michele Arcangelo (Serravalle)"
+  }
+},
+{
+  "type": "way",
+  "id": 175584204,
+  "center": {
+    "lat": 43.9062407,
+    "lon": 10.8330152
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "Chiesa di Santo Stefano",
+    "religion": "christian",
+    "wikidata": "Q3674309",
+    "wikipedia": "it:Chiesa di Santo Stefano (Serravalle Pistoiese)"
+  }
+},
+{
+  "type": "way",
+  "id": 175584209,
+  "center": {
+    "lat": 43.9064611,
+    "lon": 10.8330183
+  },
+  "tags": {
+    "addr:city": "Serravalle Pistoiese",
+    "addr:postcode": "51130",
+    "addr:street": "Via Romana",
+    "alt_name": "Torre del Barbarossa",
+    "building": "yes",
+    "height": "42 m",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Torre Longobarda",
+    "tower:type": "defensive",
+    "wikidata": "Q3995654",
+    "wikipedia": "it:Torre longobarda (Serravalle Pistoiese)"
+  }
+},
+{
+  "type": "way",
+  "id": 175584223,
+  "center": {
+    "lat": 43.9055184,
+    "lon": 10.8301865
+  },
+  "tags": {
+    "building": "yes",
+    "height": "18 m",
+    "man_made": "tower",
+    "tower:type": "defensive"
+  }
+},
+{
+  "type": "way",
+  "id": 175873812,
+  "center": {
+    "lat": 43.8724934,
+    "lon": 10.8273977
+  },
+  "tags": {
+    "building": "yes",
+    "height": "18 m",
+    "man_made": "tower",
+    "roof:shape": "pyramidal",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 176193882,
+  "center": {
+    "lat": 43.8669070,
+    "lon": 10.8317309
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 176200687,
+  "center": {
+    "lat": 43.8715161,
+    "lon": 10.8135448
+  },
+  "tags": {
+    "addr:city": "Monsummano Terme",
+    "addr:housenumber": "18",
+    "addr:postcode": "51015",
+    "addr:street": "Viale Ferdinando Martini",
+    "building": "yes",
+    "email": "pm-tos@beniculturali.it",
+    "name": "Museo Nazionale di Casa Giusti",
+    "opening_hours": "We-Mo 08:00-14:00,15:00-18:00; Tu off; Jan 1 off; Dec 25 off",
+    "phone": "+39 0572 950960",
+    "tourism": "museum",
+    "website": "https://www.polomusealetoscana.beniculturali.it/index.php?it/224/monsummano-terme-pt-museo-nazionale-di-casa-giusti",
+    "wikidata": "Q3868168",
+    "wikipedia": "it:Museo di casa Giusti"
+  }
+},
+{
+  "type": "way",
+  "id": 261834486,
+  "center": {
+    "lat": 43.8942516,
+    "lon": 10.7898619
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Chiesa del Carmine",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 270885447,
+  "center": {
+    "lat": 43.9001196,
+    "lon": 10.8253848
+  },
+  "tags": {
+    "building": "yes",
+    "height": "20 m",
+    "man_made": "tower",
+    "roof:shape": "pyramidal",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 301102333,
+  "center": {
+    "lat": 43.8796303,
+    "lon": 10.7948624
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower",
+    "tower:type": "bell_tower"
+  }
+},
+{
+  "type": "way",
+  "id": 304643688,
+  "center": {
+    "lat": 43.8710752,
+    "lon": 10.7579851
+  },
+  "tags": {
+    "building": "yes",
+    "description": "Villa edificata tra il 1897 e 1954",
+    "historic": "mansion",
+    "name": "Villa Doretti",
+    "source": "Schedatura edifici di valore testimoniale Massa e Cozzile"
+  }
+},
+{
+  "type": "way",
+  "id": 329740108,
+  "center": {
+    "lat": 43.8847358,
+    "lon": 10.7613436
+  },
+  "tags": {
+    "historic": "monument",
+    "name": "ex Pronao della Basilica di S. Maria Assunta"
+  }
+},
+{
+  "type": "way",
+  "id": 329740440,
+  "center": {
+    "lat": 43.8830561,
+    "lon": 10.7668868
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Chiesa di San Giovanni Bosco",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 343047045,
+  "center": {
+    "lat": 43.8854199,
+    "lon": 10.7991632
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Pitti Amerighi"
+  }
+},
+{
+  "type": "way",
+  "id": 345596440,
+  "center": {
+    "lat": 43.8850372,
+    "lon": 10.8191629
+  },
+  "tags": {
+    "building": "ruins",
+    "historic": "ruins",
+    "name": "Podere Luparinga",
+    "ruins": "building",
+    "source": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "way",
+  "id": 346625850,
+  "center": {
+    "lat": 43.8624450,
+    "lon": 10.7854686
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Beata Vergine Madre della Chiesa",
+    "religion": "christian",
+    "wikidata": "Q121140961"
+  }
+},
+{
+  "type": "way",
+  "id": 350613259,
+  "center": {
+    "lat": 43.8850482,
+    "lon": 10.8168329
+  },
+  "tags": {
+    "alt_name": "Il Poggetto",
+    "building": "yes",
+    "historic": "manor",
+    "name": "Villa Migliorini",
+    "source": "Cartografia Catastale Toscana",
+    "source:alt_name": "C.T.R. Regione Toscana"
+  }
+},
+{
+  "type": "way",
+  "id": 352157152,
+  "center": {
+    "lat": 43.9001222,
+    "lon": 10.8252739
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Sacro Cuore",
+    "religion": "christian",
+    "wikidata": "Q55189300"
+  }
+},
+{
+  "type": "way",
+  "id": 371574619,
+  "center": {
+    "lat": 43.9121806,
+    "lon": 10.7933561
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "tower"
+  }
+},
+{
+  "type": "way",
+  "id": 371574620,
+  "center": {
+    "lat": 43.9121260,
+    "lon": 10.7931913
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Santissima Trinità",
+    "religion": "christian",
+    "wikidata": "Q56475621"
+  }
+},
+{
+  "type": "way",
+  "id": 438933252,
+  "center": {
+    "lat": 43.9035147,
+    "lon": 10.8581404
+  },
+  "tags": {
+    "building": "residential",
+    "historic": "manor",
+    "name": "Villa Il Salicone"
+  }
+},
+{
+  "type": "way",
+  "id": 881325545,
+  "center": {
+    "lat": 43.8963941,
+    "lon": 10.7894747
+  },
+  "tags": {
+    "area": "yes",
+    "highway": "pedestrian",
+    "name": "Piazza Giuseppe Giusti",
+    "name:etymology:wikidata": "Q982512",
+    "surface": "paving_stones",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "relation",
+  "id": 2156570,
+  "center": {
+    "lat": 43.8856417,
+    "lon": 10.7741090
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Terme Excelsior",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "website": "https://www.termemontecatini.it/le-terme/terme-excelsior/",
+    "wikidata": "Q55807512",
+    "wikipedia": "it:Terme Excelsior"
+  }
+},
+{
+  "type": "relation",
+  "id": 2156572,
+  "center": {
+    "lat": 43.8886302,
+    "lon": 10.7769956
+  },
+  "tags": {
+    "architect": "U. Giovannozzi",
+    "building": "yes",
+    "historic": "yes",
+    "name": "Terme Tettuccio",
+    "start_date": "1928",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "website": "https://www.termemontecatini.it/le-terme/terme-tettuccio/",
+    "wikidata": "Q3984388",
+    "wikipedia": "it:Terme Tettuccio"
+  }
+}
+
+  ]
+}
