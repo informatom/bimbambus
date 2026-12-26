@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Download the OSM layers for the map from Overpass, once per date.
 
-    python3 -I scripts/fetch_osm.py $PWD/assets/osm/gmunden-<YYYY-MM-DD> --curl [layer ...]   # the way to start
-    python3 -I scripts/fetch_osm.py assets/osm/gmunden-<YYYY-MM-DD> [layer ...]
-    python3 -I scripts/fetch_osm.py assets/osm/gmunden-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
-    python3 -I scripts/fetch_osm.py --overview   # first: the curl command for the list of lines
+    python3 -I scripts/fetch_osm.py $PWD/assets/osm/firenze-<YYYY-MM-DD> --curl [layer ...]   # the way to start
+    python3 -I scripts/fetch_osm.py assets/osm/firenze-<YYYY-MM-DD> [layer ...]
+    python3 -I scripts/fetch_osm.py assets/osm/firenze-<YYYY-MM-DD> --sh [layer ...]   # writes work/fetch.sh, which retries in rounds
 
 Give the folder as a full path with --curl, so that the commands work from any folder (Linz,
 2026-12-22: run from the repo's root, curl saved nothing).
@@ -16,8 +15,6 @@ too, so rerun it for what's missing). Without --curl, the script
 downloads them itself. Each layer becomes <dir>/<layer>.json; layers already there are skipped, so
 reruns use the same data. Each download stops at MAX_MB.
 
-If Overpass fails for the boundary, the script takes it from the OSM API (relation/<id>/full) and
-saves it in Overpass's "out geom" form (needed for Graz on 2026-12-05).
 """
 import json
 import shlex
@@ -33,36 +30,33 @@ URL = "https://overpass-api.de/api/interpreter"
 HOSTS = (URL, "https://maps.vk.com/osm/tools/overpass/api/interpreter")
 MAX_DAYS = 2  # older data isn't kept
 HEADERS = {"User-Agent": "transit-map-prototype/0.1"}
-MAX_MB = 25
+MAX_MB = 40
 PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502s)
-# The map is Gmunden alone, without neighbouring towns (user, 2026-12-25). The lines confirmed by the user from OSM's
-# list (--overview): tram 161 and Citybus 511, 512 and 513. Left out: 516 (school days), the Salzkammergut-Shuttles,
-# the regional buses and the railway R170.
-RELATION = 60687
-AREA = f"area({3600000000 + RELATION})->.a;"
-# OSM has the tram twice: as a tram to Engelhof and as a Lokalbahn (route=train) all the way to Vorchdorf.
-TRAMS = "rel(id:367053,8636191,378902,2396713)"
-# Tags only: every line that runs in the town, for the user to choose from.
-OVERVIEW = ('rel[boundary=administrative][admin_level=8][name="Gmunden"](47.8,13.6,48.0,14.0)->.c;.c out tags;.c map_to_area->.a;'
-            'rel(area.a)[type=route][route~"^(train|light_rail|tram|bus)$"];out tags;')
+# One folder per sheet, cut by the sheet and not by the city limits: (south, west, north, east) with 400 m or more
+# around the paper. Sheet 2, the southern hills: A4 portrait at 1:15,000 (user, 2026-12-26).
+BOXES = {"2": (43.738, 11.222, 43.788, 11.276)}
+SHEET = "2"
+BOX = "(%s,%s,%s,%s)" % BOXES[SHEET]
+# The lines confirmed by the user from OSM's list: trams T1 and T2, buses 12, 13 and 38 (with its variants 38 A and 38 B).
+# Left out: the tram lines that aren't open yet (T3.2.1 is expected in summer 2027).
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
+AREAS = "forest|orchard|vineyard|meadow|grass|farmland|cemetery|residential|commercial|industrial|retail|railway"
 LAYERS = {
-    "boundary": f"rel({RELATION});out geom;",
-    "tram_routes": TRAMS + WITH_WAYS,  # also outside the town
-    # Every tram track in the town, including turning loops and sidings, and the line's own tracks beyond it
-    "tram_tracks": AREA + TRAMS + '->.r;(way(area.a)[railway~"^(tram|light_rail|narrow_gauge)$"];'
-                   'way(r.r)[railway~"^(tram|light_rail|narrow_gauge|rail)$"];);out geom;',
-    # Main-line tracks (no sidings) and stations
-    "rail": AREA + '(way(area.a)[railway=rail][!service];way(area.a)[railway=construction][construction=rail][!service];'
-                   'node(area.a)[railway~"^(station|halt)$"];);out geom;',
-    "water": AREA + '(way(area.a)[natural=water];rel(area.a)[natural=water];);out geom;',
-    "green": AREA + '(way(area.a)[landuse=forest];rel(area.a)[landuse=forest];'
-                    'way(area.a)[natural=wood];rel(area.a)[natural=wood];'
-                    'way(area.a)[leisure=park];rel(area.a)[leisure=park];);out geom;',
-    "roads": AREA + 'way(area.a)[highway~"^(motorway|trunk|primary|secondary)$"];out geom;',
-    # The ships on the Traunsee, with their landing stages, also outside the town (2026-12-25)
-    "ferry": "rel(12227129)" + WITH_WAYS + "way(id:844808801,844808807);out geom;",  # and their two piers in the town
-    "bus_routes": AREA + 'rel(area.a)[route=bus][ref~"^51[123]$"]' + WITH_WAYS,
+    "tram_routes": f'rel{BOX}[route=tram][ref~"^T[12]$"]' + WITH_WAYS,
+    "tram_tracks": f"way{BOX}[railway=tram];out geom;",
+    "bus_routes": f'rel{BOX}[route=bus][ref~"^(12|13|38)( [AB])?$"][operator~"Autolinee"]' + WITH_WAYS,
+    "rail": f'(way{BOX}[railway=rail][!service];node{BOX}[railway~"^(station|halt)$"];);out geom;',
+    "water": f'(way{BOX}[natural=water];rel{BOX}[natural=water];way{BOX}[waterway~"^(river|stream|canal)$"];);out geom;',
+    # Every street, path and flight of steps: the walk is routed on them
+    "paths": f'way{BOX}[highway][highway!~"^(construction|proposed|platform|elevator|motorway.*)$"];out geom;',
+    "green": f'(way{BOX}[natural~"^(wood|scrub)$"];rel{BOX}[natural~"^(wood|scrub)$"];'
+             f'way{BOX}[leisure~"^(park|garden)$"];rel{BOX}[leisure~"^(park|garden)$"];);out geom;',
+    "landuse": f'(way{BOX}[landuse~"^({AREAS})$"];rel{BOX}[landuse~"^({AREAS})$"];);out geom;',
+    "walls": f'way{BOX}[barrier=city_wall];out geom;',
+    # What a walker looks for: views, towers, gates, sights, drinking water, toilets; and the names of the quarters
+    "places": f'(nwr{BOX}[tourism~"^(viewpoint|attraction|museum|artwork)$"][name];nwr{BOX}[tourism=viewpoint];'
+              f'nwr{BOX}[historic][name];nwr{BOX}[man_made=tower];nwr{BOX}[amenity=place_of_worship][name];'
+              f'nwr{BOX}[amenity~"^(drinking_water|toilets)$"];node{BOX}[natural=peak];node{BOX}[place];);out tags center;',
 }
 
 
@@ -78,14 +72,6 @@ def problem(path):
     except ValueError:
         return "not JSON"
     return data.get("remark") or (None if data.get("elements") else "no elements")
-
-
-def print_overview():
-    """The curl command for the list of lines: tags only, small."""
-    path = Path(__file__).resolve().parent.parent / "work" / "overview.json"
-    print(f"curl -f --max-time 180 --create-dirs -A '{HEADERS['User-Agent']}' -o {path} \\\n"
-          f"  -w 'overview: HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\\n"
-          f"  --data-urlencode 'data={ask(OVERVIEW)}' \\\n  {URL}")
 
 
 def write_script(out, names):
@@ -146,28 +132,8 @@ def fetch(query):
     return bytes(buf), len(data["elements"])
 
 
-def fetch_boundary(rel):
-    """The city relation from the OSM API, with each way's geometry, like Overpass's out geom."""
-    r = requests.get(f"https://api.openstreetmap.org/api/0.6/relation/{rel}/full.json", headers=HEADERS, timeout=120)
-    r.raise_for_status()
-    elements = r.json()["elements"]
-    nodes = {e["id"]: e for e in elements if e["type"] == "node"}
-    ways = {e["id"]: e for e in elements if e["type"] == "way"}
-    city = next(e for e in elements if e["type"] == "relation" and e["id"] == rel)
-    members = []
-    for m in city["members"]:
-        if m["type"] == "way":
-            m = dict(m, geometry=[{"lat": nodes[n]["lat"], "lon": nodes[n]["lon"]} for n in ways[m["ref"]]["nodes"]])
-        members.append(m)
-    data = {"generator": f"api.openstreetmap.org relation/{rel}/full, as Overpass out geom",
-            "elements": [{"type": "relation", "id": rel, "members": members, "tags": city["tags"]}]}
-    return json.dumps(data).encode(), len(members)
-
-
 def main():
     args = sys.argv[1:]
-    if "--overview" in args:
-        return print_overview()
     if "--sh" in args:
         args.remove("--sh")
         return write_script(Path(args[0]).resolve(), args[1:] or LAYERS)
@@ -194,16 +160,7 @@ def main():
                 print(f"{name}: attempt {attempt + 1} failed: {e}", flush=True)
                 time.sleep(15)
         else:
-            if name != "boundary":
-                failed.append(name)
-            else:
-                try:
-                    raw, n = fetch_boundary(RELATION)
-                    path.write_bytes(raw)
-                    print(f"{name}: {n} members from the OSM API, {len(raw) / 1e6:.1f} MB", flush=True)
-                except (requests.RequestException, StopIteration, KeyError) as e:
-                    print(f"{name}: OSM API failed too: {e}", flush=True)
-                    failed.append(name)
+            failed.append(name)
         time.sleep(PAUSE)
     if failed:
         sys.exit("Missing layers: " + ", ".join(failed))

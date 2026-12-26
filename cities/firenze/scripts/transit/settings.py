@@ -25,7 +25,7 @@ SHARED_MIN = 200         # m, ... if it goes on for at least this long
 SHARED_FADE = 250        # m, over which lines return to their own route
 PARALLEL_GAP = 10.5      # px between the middles of parallel lines
 # Exceptions at single places. Vienna's and Graz's were taken out on 2026-12-21 (what each was for is in
-# ../../handover/rules.md); Gmunden's own come here as the user decides them.
+# ../../handover/rules.md); Florence's own come here as the user decides them.
 # Lines that run beside each other at a station, although further apart than SHARED_DIST: (line, line, station)
 BESIDE = []
 BESIDE_DIST, BESIDE_MIN = 90, 100  # m, used there instead of SHARED_DIST and SHARED_MIN
@@ -44,8 +44,7 @@ BB_COLOR, BB_CASING = "#0A295D", "#04122b"  # Badner Bahn, colour from the feed
 BB_DASH = 8              # px, length of each stripe where it shares track with trams
 CUT, CUT_LABEL = {}, {}  # line: last stop drawn, and its exit label
 # (line, stop): the same stop's name on other lines. One stop with several names in OSM (user, 2026-12-25).
-STOP_ALIAS = {("161", "Gmundner Keramik"): "Keramik", ("512", "Keramik/Kraftwerkgasse"): "Keramik",
-              ("512", "Kleinreith Gewerbepark"): "Salzkammergut Einkaufspark"}
+STOP_ALIAS = {}
 LOOP_TUNNEL = {}         # end: the lines that turn in the tunnel there, where all others turn above ground
 NUMBERS_LEFT = {}        # (page, stop): {lines: "below" or "above" the stop's dot}, for one end label per level
 NUMBERS_LEFT_R = 250     # m, how far from the dot it may go
@@ -185,8 +184,9 @@ DASH = 9                 # px, length of each stripe
 BASE, OUTSIDE, GREEN, WATER = "#f2efe9", "#fafafa", "#d5e5cc", "#a9c8d6"
 ROADS = [("secondary", 2.2), ("primary", 3.2), ("trunk", 4.2), ("motorway", 4.2)]
 
-# Austria central (MGI / GK Central, 13°20' E), 0.3° from Gmunden's true north.
-TO_M = Transformer.from_crs(4326, 31255, always_xy=True)
+# A projection of its own, with Florence's meridian in the middle: north is up, and lengths are true.
+# Italy's usual ones (UTM 32, Monte Mario) are turned by about 1.5° here.
+TO_M = Transformer.from_crs(4326, "+proj=tmerc +lat_0=0 +lon_0=11.25 +k=1 +ellps=WGS84 +units=m", always_xy=True)
 
 
 # Colour poster (`farben`): Tableau 10 (Tableau's default since 2016), chosen by the
@@ -197,7 +197,7 @@ OWN_PALETTE = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948",
 SPREAD_ROUNDS, SPREAD_SEEDS = 60, range(1, 21)  # local search for spread_colours(), once per seed
 
 # The city's values: setup() sets them from CITIES before anything reads them, so they're in PER_MAP
-# and read as S.NAME. The ones here are still the defaults from Vienna's copy; Gmunden's are in CITIES.
+# and read as S.NAME. The ones here are still the defaults from Vienna's copy; Florence's are in CITIES.
 CITY_NAME = "Wien"       # taken off station names ("Wien Mitte"), and the legend's title unless CITY_TITLE
 CITY_TITLE = None        # the legend's title, if it isn't CITY_NAME
 LINES_DIR = "work/lines"  # where extract_line.py and extract_sbahn.py wrote the lines
@@ -212,7 +212,7 @@ TRAM_LAYERS = ("tram_tracks",)  # the OSM layers with the ways that the trams ru
 # Trolleybuses beside trams (Linz, 2026-12-22): drawn like trams, but in a colour of their own, routed
 # on their own layers, moved beside the trams where they share a street, and a row of their own in the legend.
 OBUS_LINES = ()
-NO_LOOPS = ("161",)     # lines that just reverse at their ends: no turning loops (user, 2026-12-25)
+NO_LOOPS = ()            # lines that just reverse at their ends: no turning loops
 BACKGROUND_ONLY = ()  # boundary relations with a background but outside the city: lines leave the city before them
 OBUS_COLOR, OBUS_CASING = "#e8a317", "#6b4a06"  # amber, Linz's O-Bus colour
 OBUS_WORD, OBUS_COLOR_WORD = "O-Bus", "Gelb"
@@ -223,38 +223,29 @@ TRAM_EXIT = {}           # tram lines cut at the city limits, like the S-Bahn (l
 TRAM_COLOR_WORD = "Rot"  # the trams' colour in the legend ("alle in Rot")
 LEGEND_BUS_NUMBERS = ("13A", ("13A", "14A"))  # the same for buses: an end, a fork
 HINT_LABEL_RIGHT = ()  # labels beside a stretch (HINT_LABEL_MIN) that only go right of it
-LEGEND_BESIDE = ("161", "511 512")  # trams, buses: the numbers beside a stretch in the legend's sample
+LEGEND_BESIDE = ("T1", "12 13")  # trams, buses: the numbers beside a stretch in the legend's sample
 LEGEND_TRAM_NUMBERS = ("43", ("37", "38"), "5")  # tram lines in the legend's samples: an end, a fork, one way
 # Stop names in the legend on a map without U-Bahn and S-Bahn: (name, an end, what it shows)
-LEGEND_NAMES = (("Klosterplatz", False, "Haltestelle"), ("Krankenhaus", True, "Endstelle"),
-                ("Georgstr.", False, "g. = gasse, str. = straße"))
+LEGEND_NAMES = ()
 RAIL_COLOR, RAIL_W = "#000", 3  # the railway in the background, a black line (user, 2026-12-25); px
-# The ships on the Traunsee (user, 2026-12-25): in summer only, from the layer "ferry"
+# Ships (Gmunden's, not used here; steps/ships.py)
 SHIP_COLOR, SHIP_W, SHIP_DASH, SHIP_STOP_R = "#1b3f6b", 2.8, "10 6", 4  # px
 SHIP_SMOOTH = 60         # m
-SHIP_WAYS = (844808800, 844808798, 120279786, 844808804, 844808794)
-# Where they leave the sheet: destination, its ways, and where its label ends or has its middle (below their ends)
-SHIP_EXIT = (("Altmünster", (844808798,), "end"), ("Altmünster", (120279786,), "end"),
-             ("Hoisn", (844808804, 844808794), "middle"))
-# Landing stages (OSM nodes) and their names here (the tram stop shows Rathausplatz). Seeschloss Orth and Toscana
-# aren't served any more (user).
-SHIP_PIERS, SHIP_PIER_W = (844808801, 844808807), 2.5  # their piers (Grünbergseilbahn's is 90 m long), and px around them
-SHIP_STOPS = {7881580415: "Rathausplatz", 1349039177: "Grünbergseilbahn"}
+SHIP_WAYS, SHIP_EXIT, SHIP_PIERS, SHIP_PIER_W, SHIP_STOPS = (), (), (), 2.5, {}
 SCALE_KM = 1            # km, the scale bar's length, in five parts (5 on the larger cities' maps)
 OSM_ONLY = False         # all data from OSM (Graz): the credit line names only OSM
 CITIES = {
-    # Gmunden (2026-12-25): all lines from OSM, confirmed by the user.
-    "gmunden": dict(
-        CITY_NAME="Gmunden", CITY_TITLE="Gmunden", LINES_DIR="work/lines",
-        BUS_DIR="work/lines/bus", BUS_NAME=r"51[123]",
+    # Florence (2026-12-26): all lines from OSM, confirmed by the user.
+    "firenze": dict(
+        CITY_NAME="Firenze", CITY_TITLE="Florenz", LINES_DIR="work/lines",
+        BUS_DIR="work/lines/bus", BUS_NAME=r"(12|13|38)",
         S_LINES=[], S_COLOR={}, S_FOLLOW={}, S_EASE={}, STAMM_LINES=set(), RAPID_SAME={}, RAPID_LABEL_AT={}, S_STRIPED=set(),
-        LEGEND_STAND=["Datenstand: OpenStreetMap vom 25. 12. 2026"],
-        TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",  # as in Vienna, Linz and Innsbruck
+        LEGEND_STAND=[],  # with the data
+        TRAM_COLOR="#C00808", TRAM_CASING="#5e0404", TRAM_COLOR_WORD="Rot",
         OBUS_LINES=(), BACKGROUND_ONLY=(), LEVEL_S_TOP=True,
-        LEGEND_TRAM_NUMBERS=("161", ("161", "161"), "161"), LEGEND_BUS_NUMBERS=("511", ("511", "512")), OSM_ONLY=True,
+        LEGEND_TRAM_NUMBERS=("T1", ("T1", "T2"), "T2"), LEGEND_BUS_NUMBERS=("12", ("12", "13")), OSM_ONLY=True,
         DISTRICT_NUMBERS={},
-        # The tram runs on past the town limits as far as the sheet has room (user, 2026-12-25; Spec.beyond)
-        TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={"161": "Vorchdorf"}, BUS_EXIT={}, LOOP_TURN=70,
+        TRAM_WORD="Straßenbahn", TRAM_LAYERS=("tram_tracks",), TRAM_EXIT={}, BUS_EXIT={}, LOOP_TURN=70,
         S_OUTSIDE=set(), FULL_NAMES=set(), HINT_LABEL_RIGHT=(),
     ),
 }

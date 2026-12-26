@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import numpy as np  # noqa: E402
 import shapely  # noqa: E402
 
-OSM = "assets/osm/gmunden"  # the folder with its date, once the layers are there
+OSM = "assets/osm/firenze"  # the folder with its date, once the layers are there
 # The maps test_steps.py checks: all approved ones that build quickly.
 QUICK = []  # none yet
 DATA = ROOT / "tests" / "data"

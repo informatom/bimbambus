@@ -5,7 +5,7 @@ Run from the project folder: python3 -I scripts/check_subway_shapes.py
 import csv,collections,math,json,sys
 from pyproj import Transformer
 from shapely.geometry import LineString
-T=Transformer.from_crs(4326,31255,always_xy=True)
+T=Transformer.from_crs(4326,"+proj=tmerc +lat_0=0 +lon_0=11.25 +k=1 +ellps=WGS84 +units=m",always_xy=True)
 o=lambda f:csv.DictReader(open('assets/gtfs/'+f,encoding='utf-8-sig',newline=''))
 R={r['route_id']:r for r in o('routes.txt') if r['route_type']=='1'}
 print('colours',sorted({(r['route_short_name'],r['route_color'],r['route_text_color']) for r in R.values()}))
