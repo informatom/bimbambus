@@ -4,7 +4,7 @@ This folder is **Florence's own copy** of the code: started on 2026-12-26 as a c
 
 **Inherited:** how lines, stations, labels and the page are drawn is described in [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md) and the files it names. What's written here wins for this folder. Still here but unused: the code for the U-Bahn, the S-Bahn, trolleybuses, own tracks and ships.
 
-**Status (2026-12-26):** sheet 2 has its data (ten OSM layers, heights) and a routed walk, seen by the user on a rough sketch (`work/sketch.png`, not in git). No sheet yet.
+**Status (2026-12-26):** **sheet 2 is done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheet on paper. Sheet 3 is next.
 
 ## The idea (user, 2026-12-26)
 
@@ -31,15 +31,28 @@ Suggested by Claude, liked by the user; only sheet 2 is decided in detail.
 | 4 | Montecatini Terme: the funicular of 1898, by train |
 | 5 | More water: the coast or Lago di Bilancino |
 
-**Sheet 2** (walk and lines confirmed by the user), A4 portrait at about 1:15,000: Santa Maria Novella (T1, T2) – Arno – Ponte Vecchio – San Niccolò – Piazzale Michelangiolo – San Miniato – Arcetri, Pian dei Giullari – Porta Romana – Bellosguardo – Santa Rosa – Porta al Prato (T1). **13.1 km** on the real paths, about 220 m of climbing, highest point 174 m (user: 13 km is fine, with a break; no short variant). Routed through the points in `assets/walks/2-via.json`, on public ways only (`work/walk.py`, not in git yet).
+**Sheet 2** (walk and lines confirmed by the user), A4 portrait at about 1:15,000: Santa Maria Novella (T1, T2) – Arno – Ponte Vecchio – San Niccolò – Piazzale Michelangiolo – San Miniato – Arcetri, Pian dei Giullari – Porta Romana – Bellosguardo – Santa Rosa – Porta al Prato (T1). **13.4 km** on the real paths, about 230 m of climbing, highest point 174 m (user: 13 km is fine, with a break; no short variant).
 - **Bellosguardo:** the viewpoint on Via Roti Michelozzi, beside the square (OSM node 6629576600). The other one (13156069439), east of it, is on a private path.
-- **Start and end** still have to go to the tram stops themselves.
+- **The two short detours** to viewpoints, there and back, before and after Arcetri, stay (user).
 - **On the sheet** (user): the walk in purple, the height profile as a strip on the front, drinking fountains and toilets, an icon for viewpoints instead of the word.
 - **Lines:** T1, T2, buses 12, 13 (up to the Piazzale) and 38 (Porta Romana – Pian dei Giullari, with its variants 38 A and 38 B). Left out: the tram lines in OSM that aren't open; the T3.2.1 to Bagno a Ripoli is expected in summer 2027 (La Nazione, 2026).
 
+## How a sheet is made
+
+```sh
+python3 -I scripts/route_walk.py 2    # output/firenze-2.gpx, 4 s
+python3 -I scripts/build_sheet.py 2   # output/firenze-2-a4.svg, 11 s
+inkscape output/firenze-2-a4.svg --export-type=pdf --export-text-to-path --export-filename=output/firenze-2-a4.pdf
+```
+
+- **`assets/walks/<sheet>.json`**: the walk's points in order (those without a name only guide the route), the names beside it, the page's middle and scale, and the dates in the credits (typed by hand: change them when the sheet changes). A point beside the way makes a small stub there and back: look at the drawn walk.
+- **`route_walk.py`** finds the way on OSM's public streets and paths, quiet ones first, and takes the heights from TINITALY. The GPX has the walk as a track and the named points as waypoints.
+- **`build_sheet.py`** is new and draws only sheets, all sizes in mm on paper; of the inherited code it uses only the reading of the data (`transit/osm.py`, `transit/settings.py`). `build_map.py` and the steps aren't used here so far.
+- Numbers on the walk are the same as on the height profile. Viewpoints are an eye, small if they're off the walk; fountains and toilets are shown within 150 m of it.
+
 ## What's different here
 
-- **Cut by the sheet, not by the city limits:** the layers are downloaded for a box per sheet (`BOXES` in `fetch_osm.py`). `setup()` in `steps/base.py` still wants a boundary.
+- **Cut by the sheet, not by the city limits:** the layers are downloaded for a box per sheet (`BOXES` in `fetch_osm.py`).
 - **Projection:** its own, with 11.25° E in the middle, so that north is up (UTM 32 is turned by about 1.5° here).
 - **The watch:** the Pace 2 follows a GPX route as a line, with an alert when you leave it; no real turn-by-turn directions, as far as a search showed. If the GPX has waypoints, it shows the distance and climb to the next one ([COROS](https://support.coros.com/hc/en-us/articles/360039841072)), so viewpoints and tricky corners should be waypoints.
 
@@ -55,4 +68,4 @@ curl -L -o assets/dem/tinitaly-2.tif 'https://tinitaly.pi.ingv.it/TINItaly_1_1/w
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .`: all 79 pass (2026-12-26). No quick maps and no fingerprints yet.
+`python3 -I -m unittest discover -s tests -t .`: all 84 pass (2026-12-26), five of them for the sheets (`tests/test_walk.py`). No fingerprints yet.

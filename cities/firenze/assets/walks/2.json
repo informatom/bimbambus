@@ -1,0 +1,41 @@
+{
+ "title": "Florenz 2: Die südlichen Hügel",
+ "osm": "assets/osm/firenze-2-2026-12-26",
+ "dem": "assets/dem/tinitaly-2.tif",
+ "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
+ "centre": [11.24835, 43.76315],
+ "scale": 15000,
+ "points": [
+  {"name": "Santa Maria Novella", "lat": 43.77607, "lon": 11.24698, "tram": true},
+  {"lat": 43.7736, "lon": 11.2497},
+  {"lat": 43.77007, "lon": 11.24915},
+  {"lat": 43.7694, "lon": 11.2505},
+  {"name": "Ponte Vecchio", "lat": 43.768, "lon": 11.2531},
+  {"name": "Porta San Niccolò", "lat": 43.7645, "lon": 11.2649},
+  {"name": "Piazzale Michelangiolo", "lat": 43.7631, "lon": 11.2649, "view": true},
+  {"name": "San Miniato al Monte", "lat": 43.7593, "lon": 11.265, "view": true},
+  {"lat": 43.7581, "lon": 11.2584, "view": true},
+  {"name": "Torre del Gallo", "lat": 43.7518, "lon": 11.2583},
+  {"name": "Villa Il Gioiello (Galileo)", "lat": 43.7476, "lon": 11.2574},
+  {"lat": 43.7547, "lon": 11.253, "view": true},
+  {"name": "Porta Romana", "lat": 43.7607, "lon": 11.2419, "rest": true},
+  {"lat": 43.7586, "lon": 11.2335},
+  {"name": "Bellosguardo", "lat": 43.76396, "lon": 11.23311, "view": true},
+  {"name": "Torrino di Santa Rosa", "lat": 43.7719, "lon": 11.2408},
+  {"name": "Porta al Prato", "lat": 43.77732, "lon": 11.23866, "tram": true}
+ ],
+ "names": [
+  ["Duomo", 43.7731, 11.256, "sight"],
+  ["Palazzo Vecchio", 43.7693, 11.256, "sight"],
+  ["Santa Croce", 43.7685, 11.2624, "sight"],
+  ["Palazzo Pitti", 43.7652, 11.25, "sight"],
+  ["Santo Spirito", 43.767, 11.248, "sight"],
+  ["Forte di Belvedere", 43.7631, 11.2537, "sight"],
+  ["Giardino di Boboli", 43.7622, 11.2478, "green"],
+  ["Arcetri", 43.7549, 11.2519, "area"],
+  ["Pian dei Giullari", 43.7482, 11.254, "area"],
+  ["San Frediano", 43.7694, 11.2432, "area"],
+  ["Arno", 43.7747, 11.2381, "water"]
+ ],
+ "private_views": [13156069439]
+}

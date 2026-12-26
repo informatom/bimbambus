@@ -1,0 +1,58 @@
+"""The helpers of the walking sheets (route_walk.py, build_sheet.py) on made-up inputs."""
+import math
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+from shapely.geometry import Point, box
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from build_sheet import Labels, contour  # noqa: E402
+from route_walk import climbing, public, shortest  # noqa: E402
+
+
+class Walk(unittest.TestCase):
+    def test_public(self):
+        """Private ways are left out, unless walkers may use them."""
+        self.assertTrue(public({"highway": "footway"}))
+        self.assertFalse(public({"highway": "footway", "access": "private"}))
+        self.assertTrue(public({"highway": "track", "access": "private", "foot": "yes"}))
+        self.assertFalse(public({"highway": "residential", "foot": "no"}))
+        self.assertFalse(public({"highway": "motorway"}))
+
+    def test_climbing(self):
+        """Only real climbs count, each from its lowest to its highest point."""
+        self.assertEqual(climbing([50, 51, 50, 51, 50]), 0)
+        self.assertEqual(climbing([50, 100, 50, 80]), 80)
+        self.assertEqual(climbing([50, 80, 79, 100]), 50)  # a dip of 1 m doesn't matter
+        self.assertEqual(climbing([100, 50]), 0)
+
+    def test_shortest(self):
+        """The way with the lowest cost, not the fewest metres."""
+        graph = {"a": [("b", 10, 1, 17), ("c", 7, 2, 7)], "b": [], "c": [("b", 7, 3, 7)]}
+        self.assertEqual(shortest(graph, "a", "b"), [("c", 2), ("b", 3)])
+
+
+class Sheet(unittest.TestCase):
+    def test_contour(self):
+        """Around a round hill, a contour line is one closed circle at the right distance."""
+        x = np.arange(-50, 51, 2.0)
+        z = 100 - np.hypot(*np.meshgrid(x, x))
+        lines = contour(z, x, x, 70)
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].is_ring)
+        for p in lines[0].coords:
+            self.assertAlmostEqual(math.hypot(*p), 30, delta=.1)
+
+    def test_names_keep_clear(self):
+        """A name goes to the side that's free."""
+        labels = Labels(box(0, 0, 100, 100))
+        labels.add(box(50, 0, 100, 100))
+        x, _ = labels.place(48, 50, "Arcetri", 3, 1)
+        self.assertLess(x, 40)
+        self.assertFalse(labels.problems)
+
+
+if __name__ == "__main__":
+    unittest.main()
