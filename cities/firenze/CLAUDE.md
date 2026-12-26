@@ -66,7 +66,10 @@ Suggested by Claude, liked by the user; sheets 1 to 5 are decided in detail.
 
 ## On the site (user, 2026-12-26)
 
-One page `florenz.md` (weight 10) with the overview, and **a subpage per walk** below it (`florenz/fiesole.md` …), all built the same way: key facts in a box, downloads (PDF and GPX), the way, one or two stories, sources at the end. `florenz` and `fiesole` came first, as the sample. Stories (user): 1 the flood of 1966, 2 Galileo in Arcetri, 3 Leonardo, 4 the funicular of 1898, 5 the canals of Venezia Nuova. A walk's box on `florenz.md` gets its button once its page exists. The user's travel dates stay off the site; the pages say that nobody has walked the ways yet: **change that after the trip**.
+One page `florenz.md` (weight 10) with the overview, and **a subpage per walk** below it (`florenz/fiesole.md` …), all built the same way: key facts in a box, downloads (PDF and GPX), the way, one or two stories, sources at the end. `florenz` and `fiesole` came first, as the sample (user: "i like them"); then `arno`, `huegel`, `montecatini`, `livorno`. Stories (user): 1 the flood of 1966, 2 Galileo in Arcetri, 3 Leonardo, 4 the funicular of 1898, 5 the canals of Venezia Nuova. The user's travel dates stay off the site; the pages say that nobody has walked the ways yet: **change that after the trip**, in all three languages.
+- **Italian** (user's idea) is the site's third language, only for Florence: `florenz.it.md`, the five walks, a start page of its own (`index.it.md`, with links to the English and German pages of the other cities) and `footer.it.md`. No native speaker has read it yet. **A change to a Florence page goes into all three languages.**
+- **Dates that go out of date:** the page on Montecatini says that the funicular is closed until 19 March 2027.
+- **Sources that disagree:** for 1966 the pages use the Italian Civil Protection's figures (4.92 m in Via dei Neri, 35 dead); others say up to 6.7 m and up to 101 dead.
 
 ## How a sheet is made
 
