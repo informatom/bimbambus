@@ -226,7 +226,11 @@ def check(layout, paths, boxes, stops_drawn):
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             near = shapes[a].buffer(layout["style"]["width"] / 2).intersection(shapes[b].buffer(layout["style"]["width"] / 2))
-            for h in hubs:
+            for h in hubs:  # in a hub, lines may cross, but not run on top of each other
+                over = near.intersection(h)
+                for g in getattr(over, "geoms", [over]):
+                    if g.area > 2 * layout["style"]["width"] ** 2:
+                        out.append(f"lines {a} and {b} overlap in a hub at {g.centroid.x:.0f},{g.centroid.y:.0f} ({g.area:.1f} mm²)")
                 near = near.difference(h)
             for g in getattr(near, "geoms", [near]):
                 if g.area > .01:

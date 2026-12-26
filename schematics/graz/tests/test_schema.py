@@ -5,8 +5,11 @@ import sys
 import unittest
 from pathlib import Path
 
+from shapely.geometry import LineString
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import build  # noqa: E402
 import schema  # noqa: E402
 
 STYLE = {"pitch": 2, "width": 1, "radius": 3}
@@ -68,6 +71,11 @@ class Graz(unittest.TestCase):
     def setUp(self):
         self.layout = schema.load(ROOT / "layout.toml")
 
+    def test_23_begins_after_6(self):  # it needn't cross it (user, 2026-12-27)
+        half = self.layout["style"]["width"] / 2
+        six, new = (LineString(schema.outline(schema.path(self.layout, v))).buffer(half, cap_style="flat") for v in ("6", "23"))
+        self.assertGreater(six.distance(new), .5)
+
     def test_every_line_has_osms_stops_in_order(self):
         self.assertEqual(schema.compare(self.layout, ROOT / "assets/lines"), [])
 
@@ -89,6 +97,22 @@ class Graz(unittest.TestCase):
         v["corridors"]["krenngasse"]["stops"][0]["names"][1:3] = v["corridors"]["krenngasse"]["stops"][0]["names"][2:0:-1]
         self.assertTrue(all("other order" in d for d in schema.compare(v, ROOT / "assets/lines")))
         self.assertEqual(len(schema.compare(v, ROOT / "assets/lines")), 4)
+
+
+class Checks(unittest.TestCase):
+    def found(self, layout):
+        _, paths, boxes, drawn = build.draw(layout)
+        return build.check(layout, paths, boxes, drawn)
+
+    def test_the_real_map_has_nothing(self):
+        self.assertEqual(self.found(schema.load(ROOT / "layout.toml")), [])
+
+    def test_lines_on_top_of_each_other_in_a_hub_are_found(self):
+        v = schema.load(ROOT / "layout.toml")
+        del v["hubs"]["Jakominiplatz"]["change"]  # 16 ran on top of 4 (user, 2026-12-27)
+        found = self.found(v)
+        self.assertEqual(len(found), 1)
+        self.assertIn("lines 4 and 16 overlap in a hub", found[0])
 
 
 if __name__ == "__main__":

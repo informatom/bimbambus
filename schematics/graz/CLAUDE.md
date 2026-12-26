@@ -32,6 +32,8 @@ By costamiri (2024 edition), continued by adridoesthings, techtoto and julian_b 
 
 - Colours are those in OSM, where 6 and 16 share one, and so do 7 and 17. **16 and 17 are lighter shades** of them (user, 2026-12-27).
 - Two hubs, Hauptbahnhof and Jakominiplatz. Lines cross nowhere else. At Hauptbahnhof, 16 and 17 move to the side where they later leave for Andreas-Hofer-Platz.
+- At Jakominiplatz, 16 changes its lane a little earlier (`change` of the hub), one lane beside 4 instead of on top of it (user, 2026-12-27, who saw it through the translucent box and likes that it shines through). The check now also finds lines on top of each other in hubs.
+- **23 begins just after 6** at Jakominiplatz (`start` of the hub), so that it needn't cross it (user, 2026-12-27).
 - The Mur is drawn for orientation, its course by eye from the geographic map.
 - Asperngasse has a stop only towards Eggenberg (OSM), shown with an arrow.
 - **16 stops at Münzgrabenkirche** (user, 2026-12-27); OSM lists that stop for 6 only. `osm_lacks` in `layout.toml` holds such corrections, so the check still compares everything else.

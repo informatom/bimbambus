@@ -10,6 +10,8 @@
 #   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
 #            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all.
 # [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far after the hub's middle a line changes its lane, in mm (negative: before it), if not there.
+#   start    how far after the hub's middle a line that begins there begins, in mm, if not there.
 # [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub.
 
 [page]
@@ -60,6 +62,8 @@ label = [131.5, 129.5, "middle"]
 name = "Jakominiplatz"
 at = [232, 156]
 size = [22, 31]
+change = { 16 = -2.7 }   # one lane beside 4, not on top of it (user, 2026-12-27)
+start = { 23 = 8 }       # just after 6, so that it needn't cross it (user, 2026-12-27)
 label = [218.5, 167.5, "end"]
 
 # --- West ---------------------------------------------------------------------------------------

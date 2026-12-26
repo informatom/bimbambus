@@ -86,11 +86,12 @@ def sequence(layout, line):
 
 def lanes_of(layout, line):
     """The lanes a line runs in: (point, direction, how far right of the middle), and where a lane
-    change on the same straight happens (the hub's middle)."""
+    change on the same straight happens (the hub's middle, and how far after it)."""
     pitch, out, hub = layout["style"]["pitch"], [], None
     for step in layout["lines"][line]["route"]:
         if step[0] == "@":
-            hub = layout["hubs"][step[1:]]["at"]
+            h = layout["hubs"][step[1:]]
+            hub = (*h["at"], h.get("change", {}).get(line, 0))
             continue
         c = layout["corridors"][step.lstrip("-")]
         pts, o = c["points"], lane(c, line, pitch)
@@ -128,7 +129,7 @@ def corners(layout, line):
                     continue
                 if hub is None:
                     raise ValueError(f"line {line} changes its lane by {shift:.1f} mm at {p}, outside a hub")
-                at = (hub[0] - p[0]) * d[0] + (hub[1] - p[1]) * d[1]  # the diagonal's middle, along the line
+                at = (hub[0] - p[0]) * d[0] + (hub[1] - p[1]) * d[1] + hub[2]  # the diagonal's middle, along the line
                 for s, side in ((-1, 0), (1, 1)):
                     k = at + s * abs(shift) / 2
                     out.append(((p[0] + d[0] * k - r[0] * shift * (1 - side), p[1] + d[1] * k - r[1] * shift * (1 - side)), None, None))
@@ -141,13 +142,14 @@ def ends(layout, line):
     out = []
     route = layout["lines"][line]["route"]
     for step, i in ((route[0], 0), (route[-1], -1)):
-        if step[0] == "@":  # it starts in the hub: from the hub's middle, in the next corridor's lane
+        if step[0] == "@":  # it starts in the hub: from the hub's middle (or "start" after it), in the next corridor's lane
             c = layout["corridors"][route[1 if i == 0 else -2].lstrip("-")]
-            at = layout["hubs"][step[1:]]["at"]
+            h = layout["hubs"][step[1:]]
+            at = h["at"]
             a, b = c["points"][:2]
             d, r = unit(a, b), right(unit(a, b))
             o = lane(c, line, layout["style"]["pitch"])
-            t = (at[0] - a[0]) * d[0] + (at[1] - a[1]) * d[1]
+            t = (at[0] - a[0]) * d[0] + (at[1] - a[1]) * d[1] + h.get("start", {}).get(line, 0)
             out.append((a[0] + d[0] * t + r[0] * o, a[1] + d[1] * t + r[1] * o))
             continue
         c = layout["corridors"][step.lstrip("-")]
