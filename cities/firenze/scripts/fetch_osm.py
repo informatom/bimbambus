@@ -35,6 +35,8 @@ PAUSE = 5  # s between two requests (user, 2026-12-21; 60 didn't prevent the 502
 # One folder per sheet, cut by the sheet and not by the city limits. box: south, west, north, east, with 400 m or more around
 # the paper; the lines that the user confirmed, or for a new sheet those to choose from.
 SHEETS = {
+    # Along the Arno, from the Ponte all'Indiano to Rovezzano. C1 to C4 are the small buses in the old town, to choose from.
+    "1": dict(box=(43.748, 11.180, 43.802, 11.325), trams="1|2", buses="14|C1|C2|C3|C4"),
     # The southern hills, 1:15,000. Trams T1 and T2; the tram lines that aren't open yet are left out (T3.2.1: summer 2027).
     "2": dict(box=(43.738, 11.222, 43.788, 11.276), trams="1|2", buses="12|13|38"),
     # Fiesole, Monte Ceceri, Settignano and down to the Arno, up to 1:20,000. No trams there.

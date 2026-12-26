@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Draw a walking sheet: A4 portrait, the walk with its height profile, on a background with contour lines.
+"""Draw a walking sheet: A4, the walk with its height profile, on a background with contour lines.
 
     python3 -I scripts/build_sheet.py 2        # output/firenze-2-a4.svg
+    python3 -I scripts/build_sheet.py 1 west   # one page of a sheet that has two: output/firenze-1-west-a4.svg
 
 What's on it comes from assets/walks/<sheet>.json; the walk itself from route_walk.py. All sizes are in mm on paper."""
 import json
@@ -165,9 +166,19 @@ def stops_of(osm, layer, refs):
     return {k: list(v.values()) for k, v in out.items()}
 
 
-def draw(sheet):
+def turn_page():
+    """Landscape instead of portrait."""
+    global PAGE_W, PAGE_H, MAP, PROFILE
+    PAGE_W, PAGE_H, MAP, PROFILE = 297, 210, box(8, 8, 289, 165), box(8, 168, 289, 196)
+
+
+def draw(sheet, page=None):
     w = walk(sheet)
     data, osm = w["data"], w["osm"]
+    if page:  # a page has its own middle, legend corner and words for the legend
+        data = w["data"] = data | next(p for p in data["pages"] if p["file"] == page)
+    if data.get("landscape"):
+        turn_page()
     k = 1000 / data["scale"]  # mm per m
     cx, cy = TO_M.transform(*data["centre"])
     mx, my = MAP.centroid.x, MAP.centroid.y
@@ -274,9 +285,11 @@ def draw(sheet):
             tram_stops[name] = p
             icons.append(f'<circle cx="{p[0]:.2f}" cy="{p[1]:.2f}" r=".8" fill="#fff" stroke="#000" stroke-width=".35"/>')
             labels.add(Point(p).buffer(1), 20)
-    marks = [m for m in w["marks"] if m.get("name")]
-    for i, m in enumerate(marks, 1):
+    every = [m for m in w["marks"] if m.get("name")]
+    for i, m in enumerate(every, 1):
         m["n"], m["p"] = i, px(m["xy"])
+    marks = [m for m in every if MAP.contains(Point(m["p"]))]
+    for m in marks:
         labels.add(Point(m["p"]).buffer(2.1), 50)
     views, wells = [], []
     for e in load(osm, "places"):
@@ -317,14 +330,18 @@ def draw(sheet):
     for m in marks:
         x, y = labels.place(*m["p"], m["name"], NAME, 2.4, True)
         over.append(text(x, y, m["name"], NAME, weight=700))
+    first = [name.split(" - ")[0] for name in tram_stops]
     for name, p in tram_stops.items():
-        short = name.split(" - ")[0].split(" (")[0].replace(" Università", "")
+        parts = name.split(" - ")  # "Novoli - Torre degli Agli": the second part, if several stops begin with the first
+        short = parts[-1 if first.count(parts[0]) > 1 else 0].split(" (")[0].replace(" Università", "")
         if any(m.get("tram") and math.dist(m["p"], p) < 5 for m in marks):
             continue
         x, y = labels.place(*p, short, SMALL, 1.2)
         over.append(text(x, y, short, SMALL))
     for name, lat, lon, kind, *turn in data["names"]:
         p = px(TO_M.transform(lon, lat))
+        if not MAP.contains(Point(p)):
+            continue
         if kind == "sight":
             over.append(f'<rect x="{p[0] - .6:.2f}" y="{p[1] - .6:.2f}" width="1.2" height="1.2" fill="#555"/>')
             labels.add(Point(p).buffer(.8), 20)
@@ -337,6 +354,8 @@ def draw(sheet):
         spots = [(dx, dy) for dx in np.arange(-6, 6.1, 1.5) for dy in np.arange(-5, 5.1, 1.25)] if not turn else [(0, 0)]
         b = {s: affinity.rotate(box(p[0] + s[0] - long / 2, p[1] + s[1] - size * .7, p[0] + s[0] + long / 2, p[1] + s[1] + size * .2), turn) for s in spots}
         s = min(spots, key=lambda s: labels.cost(b[s]) + .2 * math.hypot(*s))
+        if not MAP.contains(b[s]):  # cut by the edge: it's on the other page
+            continue
         labels.add(b[s])
         x, y = p[0] + s[0], p[1] + s[1]
         over.append(text(x, y, name, size, fill, "middle", extra=f'font-style="italic" letter-spacing=".1em" transform="rotate({turn} {x:.2f} {y:.2f})"', halo=not turn))
@@ -416,11 +435,11 @@ def draw(sheet):
             break
     svg += ['<g id="icons">', *icons, "</g>", '<g id="names">', *over, "</g></g>"]
     svg.append(f'<path d="{path(MAP)}" fill="none" stroke="#777" stroke-width=".3"/>')
-    svg += legend(panel, rows, data, w, k) + profile(w, marks)
-    svg.append(text(8, 287.5, "Karte und Linien: © OpenStreetMap contributors (ODbL), www.openstreetmap.org/copyright · Höhen: TINITALY 1.1, Tarquini u. a., INGV (CC BY 4.0), "
+    svg += legend(panel, rows, data, w, k) + profile(w, every, [m for m, p in zip(w["at"], w["xy"]) if MAP.contains(Point(px(p)))] if page else None)
+    svg.append(text(8, PAGE_H - 9.5, "Karte und Linien: © OpenStreetMap contributors (ODbL), www.openstreetmap.org/copyright · Höhen: TINITALY 1.1, Tarquini u. a., INGV (CC BY 4.0), "
                     "doi.org/10.13127/tinitaly/1.1", 1.95, "#444", halo=False))
-    svg.append(text(8, 290.3, data["dates"] + " · maps.mittenin.at", 1.95, "#444", halo=False) + "</svg>")
-    out = ROOT / f"output/firenze-{sheet}-a4.svg"
+    svg.append(text(8, PAGE_H - 6.7, data["dates"] + " · maps.mittenin.at", 1.95, "#444", halo=False) + "</svg>")
+    out = ROOT / f"output/firenze-{sheet}{f'-{page}' if page else ''}-a4.svg"
     out.write_text("\n".join(svg), encoding="utf-8")
     print(f"{out.name}: {out.stat().st_size / 1e6:.1f} MB; names that touch something: {labels.problems or 'none'}; street names: {len(done)}")
 
@@ -462,7 +481,7 @@ def legend(panel, rows, data, w, k):
     out = [f'<g id="legend"><rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="2.5" fill="#fff" fill-opacity=".95" stroke="#aaa" stroke-width=".2"/>']
     title, sub = data["title"].split(": ")
     out.append(text(x0 + 4, y0 + 8, sub, 5, weight=700, halo=False))
-    out.append(text(x0 + 4, y0 + 12.5, f"{title.split()[0]}, Blatt {title.split()[1]}", 3, "#555", halo=False))
+    out.append(text(x0 + 4, y0 + 12.5, f"{title.split()[0]}, Blatt {title.split()[1]}" + (f", {data['words']}" if data.get("words") else ""), 3, "#555", halo=False))
     km = f"{w['at'][-1] / 1000:.1f}".replace(".", ",")
     out.append(text(x0 + 4, y0 + 17.6, f"{km} km, {round(w['climb'], -1):.0f} m bergauf", 3.2, WALK, weight=700, halo=False))
     y = y0 + 24
@@ -479,8 +498,8 @@ def legend(panel, rows, data, w, k):
     return out + ["</g>"]
 
 
-def profile(w, marks):
-    """The strip with the heights along the walk."""
+def profile(w, marks, here=None):
+    """The strip with the heights along the walk; here: the metres that this page shows, which are darker."""
     x0, y0, x1, y1 = PROFILE.bounds
     left, right, base, top = x0 + 11, x1 - 4, y1 - 5, y0 + 7
     step = 50 if w["h"].max() <= 200 else 100
@@ -492,6 +511,10 @@ def profile(w, marks):
     out = ['<g id="profile">']
     line = " ".join("{:.2f},{:.2f}".format(*at(m, h)) for m, h in zip(w["s"], w["h"]))
     out.append(f'<path d="M{left},{base} {line} {right},{base}Z" fill="{WALK}" fill-opacity=".18"/>')
+    if here:
+        part = [(m, h) for m, h in zip(w["s"], w["h"]) if min(here) <= m <= max(here)]
+        out.append(f'<path d="M{at(part[0][0], 0)[0]:.2f},{base} ' + " ".join("{:.2f},{:.2f}".format(*at(*p)) for p in part)
+                   + f' {at(part[-1][0], 0)[0]:.2f},{base}Z" fill="{WALK}" fill-opacity=".25"/>')
     for h in range(low, high + 1, step):
         y = at(0, h)[1]
         out.append(f'<path d="M{left} {y:.2f}H{right}" stroke="#bbb" stroke-width=".12"/>' + text(left - 3, y + .7, f"{h} m", 2, "#555", "end", halo=False))
@@ -506,4 +529,4 @@ def profile(w, marks):
 
 
 if __name__ == "__main__":
-    draw(sys.argv[1])
+    draw(*sys.argv[1:])

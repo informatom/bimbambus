@@ -1,0 +1,53 @@
+{
+ "title": "Florenz 1: Am Arno",
+ "osm": "assets/osm/firenze-1-2026-12-26",
+ "dem": "assets/dem/tinitaly-1.tif",
+ "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
+ "scale": 20000,
+ "landscape": true,
+ "pages": [
+  {"file": "west", "words": "Vorderseite: Westen", "centre": [11.2235, 43.7805], "legend": "sw"},
+  {"file": "ost", "words": "Rückseite: Osten", "centre": [11.2775, 43.7700], "legend": "ne"}
+ ],
+ "trams": ["T1", "T2"],
+ "trains": true,
+ "buses": ["14", "C1", "C2", "C3", "C4"],
+ "points": [
+  {"name": "Talenti", "lat": 43.7736, "lon": 11.217, "tram": true},
+  {"lat": 43.77966, "lon": 11.21764},
+  {"lat": 43.7854, "lon": 11.20484},
+  {"name": "Ponte all'Indiano", "lat": 43.78935, "lon": 11.19574},
+  {"name": "Monumento all'Indiano", "lat": 43.79044, "lon": 11.19788},
+  {"lat": 43.78431, "lon": 11.21014},
+  {"name": "Le Cascine", "lat": 43.7811, "lon": 11.21768},
+  {"lat": 43.77791, "lon": 11.22544},
+  {"name": "Ponte della Vittoria", "lat": 43.7756, "lon": 11.2344, "tram": true, "rest": true},
+  {"lat": 43.77399, "lon": 11.23949},
+  {"name": "Ponte Vecchio", "lat": 43.7684, "lon": 11.2535},
+  {"name": "Ponte San Niccolò", "lat": 43.7658, "lon": 11.2712},
+  {"name": "Varlungo", "lat": 43.76414, "lon": 11.30369},
+  {"lat": 43.76381, "lon": 11.30678},
+  {"lat": 43.7643, "lon": 11.3085},
+  {"name": "Stazione Rovezzano", "lat": 43.76888, "lon": 11.30884}
+ ],
+ "names": [
+  ["Bahnhof S. M. Novella", 43.7768, 11.248, "sight"],
+  ["Duomo", 43.7731, 11.256, "sight"],
+  ["Santa Maria Novella", 43.7746, 11.2494, "sight"],
+  ["Palazzina Reale", 43.78262, 11.22005, "sight"],
+  ["Piramide", 43.77956, 11.22502, "sight"],
+  ["Palazzo Vecchio", 43.7693, 11.256, "sight"],
+  ["Santa Croce", 43.7685, 11.2624, "sight"],
+  ["Palazzo Pitti", 43.7652, 11.25, "sight"],
+  ["San Miniato al Monte", 43.7593, 11.265, "sight"],
+  ["Isolotto", 43.77787, 11.21637, "area"],
+  ["San Frediano", 43.7694, 11.2432, "area"],
+  ["San Niccolò", 43.7643, 11.2614, "area"],
+  ["Bellariva", 43.76805, 11.28434, "area"],
+  ["Gavinana", 43.76241, 11.28272, "area"],
+  ["Campo di Marte", 43.7788, 11.281, "area"],
+  ["Arno", 43.78505, 11.2067, "water", 27],
+  ["Arno", 43.7644, 11.279, "water", -5]
+ ],
+ "private_views": [13156069439]
+}

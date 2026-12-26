@@ -4,7 +4,7 @@ This folder is **Florence's own copy** of the code: started on 2026-12-26 as a c
 
 **Inherited:** how lines, stations, labels and the page are drawn is described in [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md) and the files it names. What's written here wins for this folder. Still here but unused: the code for the U-Bahn, the S-Bahn, trolleybuses, own tracks and ships.
 
-**Status (2026-12-26):** **sheets 2 and 3 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
+**Status (2026-12-26):** **sheets 1, 2 and 3 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
 
 ## The idea (user, 2026-12-26)
 
@@ -20,7 +20,7 @@ Not the usual tourist map of the city, which is in the travel guide anyway, but 
 
 ## Sheets
 
-Suggested by Claude, liked by the user; sheets 2 and 3 are decided in detail.
+Suggested by Claude, liked by the user; sheets 1 to 3 are decided in detail.
 
 | Sheet | Walk |
 |---|---|
@@ -30,6 +30,10 @@ Suggested by Claude, liked by the user; sheets 2 and 3 are decided in detail.
 | 3 | Bus 7 to Fiesole, Monte Ceceri, Settignano, bus 10 or 22 back |
 | 4 | Montecatini Terme: the funicular of 1898, by train |
 | 5 | More water: the coast or Lago di Bilancino |
+
+**Sheet 1** (walk, lines and two sides confirmed by the user), A4 landscape on both sides at 1:20,000, west on the front, east on the back: Talenti (T1) – Isolotto – down the left bank – Ponte all'Indiano (its own path for walkers) – back along the Cascine – Ponte della Vittoria (T1 Cascine: a break, or the way out) – Ponte Vecchio – Ponte San Niccolò – Varlungo – Rovezzano station, where sheet 3 ends too. **About 14 km**, flat (the 50 m of climbing are mostly the ground under bridges and banks).
+- **Close to the water:** points without a name keep the walk on the riverside paths; the shortest way runs through the middle of the Cascine.
+- **Lines:** T1, T2, the railway, bus 14 and the small buses C1 to C4 of the old town (user). C1 has more branches from June to October; they're drawn too.
 
 **Sheet 2** (walk and lines confirmed by the user), A4 portrait at about 1:15,000: Santa Maria Novella (T1, T2) – Arno – Ponte Vecchio – San Niccolò – Piazzale Michelangiolo – San Miniato – Arcetri, Pian dei Giullari – Porta Romana – Bellosguardo – Santa Rosa – Porta al Prato (T1). **13.4 km** on the real paths, about 230 m of climbing, highest point 174 m (user: 13 km is fine, with a break; no short variant).
 - **Bellosguardo:** the viewpoint on Via Roti Michelozzi, beside the square (OSM node 6629576600). The other one (13156069439), east of it, is on a private path.
@@ -53,6 +57,7 @@ inkscape output/firenze-2-a4.svg --export-type=pdf --export-text-to-path --expor
 - **`assets/walks/<sheet>.json`**: the walk's points in order (those without a name only guide the route), the names beside it (a fifth value turns a name), the page's middle and scale, the lines (`trams`, `buses`, `trains`: the railway in black), the legend's corner, and the dates in the credits (typed by hand: change them when the sheet changes). A point beside the way makes a small stub there and back: look at the drawn walk.
 - **`route_walk.py`** finds the way on OSM's public streets and paths, quiet ones first, and takes the heights from TINITALY. The GPX has the walk as a track and the named points as waypoints.
 - **`build_sheet.py`** is new and draws only sheets, all sizes in mm on paper; of the inherited code it uses only the reading of the data (`transit/osm.py`, `transit/settings.py`). `build_map.py` and the steps aren't used here so far.
+- **A sheet with two sides** (sheet 1): `pages` in its JSON, each with its own middle, legend corner and words; `landscape` turns the paper. Draw each side (`build_sheet.py 1 west`, `build_sheet.py 1 ost`), make a PDF of each and join them with `pdfunite` (poppler-utils). The profile shows the whole walk, this side's part darker.
 - Numbers on the walk are the same as on the height profile. Viewpoints are an eye, small if they're off the walk; fountains and toilets are shown within 150 m of it.
 
 ## What's different here
@@ -71,8 +76,8 @@ Lines and background from OSM. **The user downloads:** `python3 -I scripts/fetch
 curl -L -o assets/dem/tinitaly-2.tif 'https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=TINItaly_1_1__tinitaly_dem&format=image/tiff&subset=E(678400,683700)&subset=N(4844600,4851300)'
 ```
 
-Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`.
+Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`.
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .`: all 84 pass (2026-12-26), five of them for the sheets (`tests/test_walk.py`). No fingerprints yet.
+`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, six now, run alone). No fingerprints yet.

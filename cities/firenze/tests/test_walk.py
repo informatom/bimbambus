@@ -8,7 +8,7 @@ import numpy as np
 from shapely.geometry import Point, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from build_sheet import Labels, contour  # noqa: E402
+from build_sheet import MAP, Labels, contour, corner  # noqa: E402
 from route_walk import climbing, public, shortest  # noqa: E402
 
 
@@ -44,6 +44,15 @@ class Sheet(unittest.TestCase):
         self.assertTrue(lines[0].is_ring)
         for p in lines[0].coords:
             self.assertAlmostEqual(math.hypot(*p), 30, delta=.1)
+
+    def test_corner(self):
+        """The legend stays inside the map, in the corner that the sheet names."""
+        for where in ("sw", "ne"):
+            b = corner(where, 60, 70)
+            self.assertTrue(MAP.contains(b))
+            self.assertAlmostEqual(b.area, 60 * 70)
+        self.assertLess(corner("ne", 60, 70).centroid.y, corner("sw", 60, 70).centroid.y)
+        self.assertGreater(corner("ne", 60, 70).centroid.x, corner("sw", 60, 70).centroid.x)
 
     def test_names_keep_clear(self):
         """A name goes to the side that's free."""
