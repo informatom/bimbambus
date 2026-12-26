@@ -1,0 +1,227 @@
+"""The geometry of a transit diagram: corridors with lanes in, each line's path out.
+
+A corridor's lane is an endless straight line beside each piece of the corridor's middle. A line's path
+is the list of lanes it runs in, and its bends are where one lane cuts the next: so bundles split,
+join and turn without any case of their own. Only where a line changes its lane on the same straight
+(allowed in hubs) is a diagonal put in between."""
+import json
+import math
+import tomllib
+from pathlib import Path
+
+EPS = 1e-6
+
+
+def load(path):
+    with open(path, "rb") as f:
+        layout = tomllib.load(f)
+    layout["corridors"] = {c["name"]: c for c in layout["corridors"]}
+    layout["hubs"] = {h["name"]: h for h in layout["hubs"]}
+    for c in layout["corridors"].values():
+        for a, b in zip(c["points"], c["points"][1:]):
+            dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
+            if min(dx, dy) > EPS and abs(dx - dy) > EPS:
+                raise ValueError(f"{c['name']}: {a} to {b} isn't at 0, 45 or 90 degrees")
+    return layout
+
+
+def unit(a, b):
+    d = math.dist(a, b)
+    return (b[0] - a[0]) / d, (b[1] - a[1]) / d
+
+
+def right(d):
+    """The direction to the right of d (y points down)."""
+    return -d[1], d[0]
+
+
+def lane(corridor, line, pitch):
+    """How far to the right of the corridor's middle the line runs."""
+    lanes = corridor["lanes"]
+    return (lanes.index(line) - (len(lanes) - 1) / 2) * pitch
+
+
+def place(corridor, at, pitch, lines):
+    """For a point on the corridor's middle: the direction there and each line's point beside it."""
+    pts = corridor["points"]
+    best = None
+    for a, b in zip(pts, pts[1:]):
+        d = unit(a, b)
+        t = (at[0] - a[0]) * d[0] + (at[1] - a[1]) * d[1]
+        off = abs((at[0] - a[0]) * d[1] - (at[1] - a[1]) * d[0])
+        if -EPS <= t <= math.dist(a, b) + EPS and (best is None or off < best[0]):
+            best = off, d
+    if best is None or best[0] > .01:
+        raise ValueError(f"{corridor['name']}: {at} isn't on its middle")
+    d, r = best[1], right(best[1])
+    out = {}
+    for line in lines:
+        o = lane(corridor, line, pitch)
+        out[line] = (at[0] + r[0] * o, at[1] + r[1] * o)
+    return d, out
+
+
+def stops(corridor):
+    """The corridor's stops along its points: (name, label side, point, lines, only towards)."""
+    for row in corridor.get("stops", []):
+        n = len(row["names"])
+        for i, (name, side) in enumerate(row["names"]):
+            t = i / (n - 1) if n > 1 else 0
+            at = [row["from"][k] + t * (row["to"][k] - row["from"][k]) for k in (0, 1)]
+            lines = row.get("only") or [v for v in corridor["lanes"] if v]
+            yield name, side, at, lines, row.get("towards")
+
+
+def sequence(layout, line):
+    """The line's stops in order: (name, only towards), hubs included."""
+    out = []
+    for step in layout["lines"][line]["route"]:
+        if step[0] == "@":
+            out.append((step[1:], None))
+            continue
+        found = [(s[0], s[4]) for s in stops(layout["corridors"][step.lstrip("-")]) if line in s[3]]
+        out += found[::-1] if step[0] == "-" else found
+    return out
+
+
+def lanes_of(layout, line):
+    """The lanes a line runs in: (point, direction, how far right of the middle), and where a lane
+    change on the same straight happens (the hub's middle)."""
+    pitch, out, hub = layout["style"]["pitch"], [], None
+    for step in layout["lines"][line]["route"]:
+        if step[0] == "@":
+            hub = layout["hubs"][step[1:]]["at"]
+            continue
+        c = layout["corridors"][step.lstrip("-")]
+        pts, o = c["points"], lane(c, line, pitch)
+        if step[0] == "-":
+            pts, o = pts[::-1], -o
+        for a, b in zip(pts, pts[1:]):
+            d = unit(a, b)
+            r = right(d)
+            out.append(((a[0] + r[0] * o, a[1] + r[1] * o), d, o, hub))
+            hub = None
+    return out
+
+
+def cut(p, d, q, e):
+    """Where the straight through p along d cuts the one through q along e."""
+    det = d[0] * e[1] - d[1] * e[0]
+    t = ((q[0] - p[0]) * e[1] - (q[1] - p[1]) * e[0]) / det
+    return p[0] + d[0] * t, p[1] + d[1] * t
+
+
+def corners(layout, line):
+    """The line's bends, without its two ends: (point, lane before, lane after)."""
+    out, last = [], None
+    for p, d, o, hub in lanes_of(layout, line):
+        if last is not None:
+            q, e, u = last
+            if abs(d[0] * e[1] - d[1] * e[0]) > EPS:
+                out.append((cut(q, e, p, d), u, o))
+            else:
+                r = right(d)
+                shift = (p[0] - q[0]) * r[0] + (p[1] - q[1]) * r[1]
+                if d[0] * e[0] + d[1] * e[1] < 0:
+                    raise ValueError(f"line {line} turns back on itself at {p}")
+                if abs(shift) < .01:
+                    continue
+                if hub is None:
+                    raise ValueError(f"line {line} changes its lane by {shift:.1f} mm at {p}, outside a hub")
+                at = (hub[0] - p[0]) * d[0] + (hub[1] - p[1]) * d[1]  # the diagonal's middle, along the line
+                for s, side in ((-1, 0), (1, 1)):
+                    k = at + s * abs(shift) / 2
+                    out.append(((p[0] + d[0] * k - r[0] * shift * (1 - side), p[1] + d[1] * k - r[1] * shift * (1 - side)), None, None))
+        last = p, d, o
+    return out
+
+
+def ends(layout, line):
+    """Where the line starts and stops: beside its first and last stop."""
+    out = []
+    route = layout["lines"][line]["route"]
+    for step, i in ((route[0], 0), (route[-1], -1)):
+        if step[0] == "@":  # it starts in the hub: from the hub's middle, in the next corridor's lane
+            c = layout["corridors"][route[1 if i == 0 else -2].lstrip("-")]
+            at = layout["hubs"][step[1:]]["at"]
+            a, b = c["points"][:2]
+            d, r = unit(a, b), right(unit(a, b))
+            o = lane(c, line, layout["style"]["pitch"])
+            t = (at[0] - a[0]) * d[0] + (at[1] - a[1]) * d[1]
+            out.append((a[0] + d[0] * t + r[0] * o, a[1] + d[1] * t + r[1] * o))
+            continue
+        c = layout["corridors"][step.lstrip("-")]
+        on = [s for s in stops(c) if line in s[3]]
+        at = on[0 if (step[0] == "-") == (i == -1) else -1][2]
+        out.append(place(c, at, layout["style"]["pitch"], [line])[1][line])
+    return out
+
+
+def path(layout, line):
+    """The line as pieces: ("L", end) and ("A", start, end, radius, sweep). Bends of a bundle share their
+    centre: the radius grows with the lane's distance from the inside."""
+    style = layout["style"]
+    widest = max(len(c["lanes"]) for c in layout["corridors"].values())
+    middle = style["radius"] + (widest - 1) / 2 * style["pitch"]
+    start, end = ends(layout, line)
+    bends = corners(layout, line)
+    pts = [start] + [b[0] for b in bends] + [end]
+    out = [("M", start)]
+    half = [0] * len(pts)
+    want = []
+    for i in range(1, len(pts) - 1):
+        d, e = unit(pts[i - 1], pts[i]), unit(pts[i], pts[i + 1])
+        turn = d[0] * e[1] - d[1] * e[0]
+        angle = math.atan2(turn, d[0] * e[0] + d[1] * e[1])
+        _, before, after = bends[i - 1]
+        r = style["radius"] if before is None else middle - math.copysign(1, angle) * (before + after) / 2
+        want.append((i, d, e, angle, r * math.tan(abs(angle) / 2)))
+        half[i] = want[-1][4]
+    for i, d, e, angle, t in want:  # no more than the room to the next bend
+        for j in (i - 1, i + 1):
+            room = math.dist(pts[i], pts[j])
+            if half[i] + half[j] > room:
+                t = min(t, room * half[i] / (half[i] + half[j]))
+        a = pts[i][0] - d[0] * t, pts[i][1] - d[1] * t
+        b = pts[i][0] + e[0] * t, pts[i][1] + e[1] * t
+        out += [("L", a), ("A", a, b, t / math.tan(abs(angle) / 2), angle)]
+    return out + [("L", end)]
+
+
+def outline(pieces, step=.1):
+    """The path as many short straight pieces, for the checks."""
+    out = []
+    for p in pieces:
+        if p[0] in "ML":
+            out.append(p[1])
+            continue
+        _, a, b, r, angle = p
+        mx, my, c = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.dist(a, b)
+        if c < EPS:
+            continue
+        n = right(unit(a, b))
+        h = math.copysign(math.sqrt(max(r * r - c * c / 4, 0)), angle)
+        cx, cy = mx + n[0] * h, my + n[1] * h
+        t0 = math.atan2(a[1] - cy, a[0] - cx)
+        k = max(2, int(abs(angle) / step))
+        out += [(cx + r * math.cos(t0 + angle * i / k), cy + r * math.sin(t0 + angle * i / k)) for i in range(1, k + 1)]
+    return out
+
+
+def compare(layout, folder):
+    """Each line's stops against OSM's, both ways: a list of differences (empty: the same).
+    Stops in the layout's osm_lacks are left out of the layout's side."""
+    out = []
+    for line in layout["lines"]:
+        data = json.loads((Path(folder) / f"{line}.json").read_text())["directions"]
+        lacks = [v["stop"] for v in layout.get("osm_lacks", []) if v["line"] == line]
+        seq = [s for s in sequence(layout, line) if s[0] not in lacks]
+        for d in data.values():
+            names = [s["name"] for s in d["stops"]]
+            names = [n for i, n in enumerate(names) if i == 0 or n != names[i - 1]]  # an end with two platforms
+            mine = seq if names[0] == seq[0][0] else seq[::-1]
+            mine = [n for n, towards in mine if towards in (None, names[-1])]
+            if mine != names:
+                out.append(f"line {line} to {names[-1]}: missing {[n for n in names if n not in mine]}, "
+                           f"too many {[n for n in mine if n not in names]}" + (", other order" if set(mine) == set(names) else ""))
+    return out

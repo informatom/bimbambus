@@ -12,3 +12,6 @@ __pycache__/
 # Development environment (shell.nix, .envrc)
 .venv/
 .direnv/
+
+# Deutschlandkarte 2027: local style reference only, no licence found
+handover/Deutschlandkarte-2027.pdf

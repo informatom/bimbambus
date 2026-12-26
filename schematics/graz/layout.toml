@@ -1,0 +1,251 @@
+# The layout of Graz's tram diagram: where everything goes, in mm on the page (x to the right, y down).
+# Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps, crossings outside
+# hubs and differences from the stops in OSM. Nothing here is computed from the city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub.
+
+[page]
+size = [420, 297]        # A3 landscape
+title = "Graz"
+subtitle = "Straßenbahn: Linienschema"
+title_at = [14, 25]
+legend_at = [14, 200]
+data = "OpenStreetMap vom 19. 12. 2026"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 2.6             # the innermost lane of a full bundle; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[river]
+name = "Mur"
+points = [[152, -5], [152, 24], [199, 71], [199, 188], [186, 201], [186, 209], [207, 230], [207, 302]]
+label_at = [207, 262]
+
+# Stops that OSM's route lacks, though the line does stop there. Once OSM has them, the check says
+# "missing", and the entry can go.
+[[osm_lacks]]
+line = "16"
+stop = "Münzgrabenkirche"    # user, 2026-12-27
+
+[lines]                      # colours from OSM; 16 and 17 are lighter shades of 6 and 7 (user, 2026-12-27)
+1  = { colour = "#00b8ea", route = ["-eggenberg", "-asperngasse", "west", "@Hauptbahnhof", "annenstrasse", "suedtirol", "herrengasse", "@Jakominiplatz", "oper", "hilmteich"] }
+3  = { colour = "#68ba45", route = ["andritz", "herrengasse", "@Jakominiplatz", "dietrichstein", "krenngasse"] }
+4  = { colour = "#deaa2e", route = ["-reininghaus", "-poststrasse", "west", "@Hauptbahnhof", "annenstrasse", "suedtirol", "herrengasse", "@Jakominiplatz", "finanzamt", "murpark"] }
+5  = { colour = "#025191", route = ["andritz", "herrengasse", "@Jakominiplatz", "finanzamt", "puntigam"] }
+6  = { colour = "#19633a", route = ["-smartcity", "-asperngasse", "west", "@Hauptbahnhof", "annenstrasse", "suedtirol", "herrengasse", "@Jakominiplatz", "dietrichstein", "muenzgraben"] }
+16 = { colour = "#5fa883", route = ["-smartcity", "-asperngasse", "west", "@Hauptbahnhof", "annenstrasse", "joanneum", "@Jakominiplatz", "dietrichstein", "muenzgraben", "sanktpeter"] }
+7  = { colour = "#e42714", route = ["-wetzelsdorf", "-poststrasse", "west", "@Hauptbahnhof", "annenstrasse", "suedtirol", "herrengasse", "@Jakominiplatz", "oper", "lkh"] }
+17 = { colour = "#f28b7d", route = ["-wetzelsdorf", "-poststrasse", "west", "@Hauptbahnhof", "annenstrasse", "joanneum", "@Jakominiplatz", "oper", "lkh"] }
+23 = { colour = "#9462b1", route = ["@Jakominiplatz", "dietrichstein", "krenngasse"] }
+
+[[hubs]]
+name = "Hauptbahnhof"
+at = [129, 114]
+size = [20, 19]
+label = [131.5, 129.5, "middle"]
+
+[[hubs]]
+name = "Jakominiplatz"
+at = [232, 156]
+size = [22, 31]
+label = [218.5, 167.5, "end"]
+
+# --- West ---------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "west"
+points = [[96, 114], [129, 114]]
+lanes = ["16", "6", "1", "7", "17", "4"]
+stops = [{ from = [105.5, 114], to = [105.5, 114], names = [["Köflacher Gasse/PVA", "b"]] }]
+numbers = [[115, 114]]
+
+[[corridors]]
+name = "asperngasse"
+points = [[96, 114], [96, 90]]
+lanes = ["1", "6", "16"]
+stops = [
+  { from = [96, 100.5], to = [96, 100.5], names = [["Asperngasse", "l"]], only = ["1"], towards = "Eggenberg/UKH" },
+  { from = [96, 98], to = [96, 98], names = [["Daungasse/Hauptbahnhof", "r"]], only = ["6", "16"] },
+]
+
+[[corridors]]
+name = "eggenberg"
+points = [[96, 90], [38, 90], [18, 70], [28, 60]]
+lanes = ["1"]
+stops = [
+  { from = [83, 90], to = [45, 90], names = [["Georgigasse", "a"], ["Vinzenzgasse", "b"], ["Auster Sport- und Wellnessbad", "b"]] },
+  { from = [31, 83], to = [23, 75], names = [["Schloss Eggenberg", "r"], ["Alt-Eggenberg", "r"]] },
+  { from = [26, 62], to = [26, 62], names = [["Eggenberg/UKH", "r"]] },
+]
+numbers = [[54.5, 90]]
+
+[[corridors]]
+name = "smartcity"
+points = [[96, 90], [96, 50]]
+lanes = ["", "6", "16"]
+stops = [{ from = [96, 86], to = [96, 53], names = [["Starhemberggasse", "r"], ["Dreierschützengasse/Helmut-List-Halle", "r"], ["Nikolaus-Harnoncourt-Park", "r"], ["Smart City/Peter-Tunner-Gasse", "r"]] }]
+numbers = [[96, 58.5]]
+
+[[corridors]]
+name = "poststrasse"
+points = [[96, 114], [74, 114]]
+lanes = ["4", "17", "7", "", "", ""]
+stops = [{ from = [84, 114], to = [84, 114], names = [["Alte Poststraße", "a"]] }]
+
+[[corridors]]
+name = "wetzelsdorf"
+points = [[74, 114], [16, 114], [16, 150]]
+lanes = ["", "17", "7", "", "", ""]
+stops = [
+  { from = [63, 114], to = [27, 114], names = [["Fachhochschule Joanneum", "b"], ["Eggenberger Allee", "a"], ["Karl-Morre-Straße", "b"], ["Absengerstraße", "a"]] },
+  { from = [16, 130], to = [16, 148], names = [["Baierdorf", "r"], ["Johann-Haiden-Straße", "r"], ["Wetzelsdorf", "r"]] },
+]
+numbers = [[57, 114]]
+
+[[corridors]]
+name = "reininghaus"
+points = [[74, 114], [74, 162]]
+lanes = ["4"]
+stops = [{ from = [74, 130], to = [74, 157], names = [["Reininghausstraße", "r"], ["Reininghauspark", "r"], ["Jochen-Rindt-Platz", "r"], ["Reininghaus", "r"]] }]
+numbers = [[74, 143.5]]
+
+# --- Centre -------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "annenstrasse"
+points = [[129, 114], [184, 114]]
+lanes = ["6", "1", "7", "4", "17", "16"]
+stops = [{ from = [151, 114], to = [173, 114], names = [["Esperantoplatz/Arbeiterkammer", "a"], ["Roseggerhaus", "a"]] }]
+numbers = [[162, 114]]
+
+[[corridors]]
+name = "suedtirol"
+points = [[184, 114], [208, 114]]
+lanes = ["6", "1", "7", "4", "", ""]
+stops = [{ from = [191.5, 114], to = [191.5, 114], names = [["Südtiroler Platz/Kunsthaus", "a"]] }]
+
+[[corridors]]
+name = "herrengasse"
+points = [[208, 114], [232, 138], [232, 156]]
+lanes = ["3", "5", "6", "1", "7", "4"]
+stops = [{ from = [220, 126], to = [220, 126], names = [["Hauptplatz/Congress", "r"]] }]
+
+[[corridors]]
+name = "joanneum"
+points = [[184, 119.2], [215.7, 150.9], [232, 150.9]]
+lanes = ["17", "16"]
+stops = [{ from = [193, 128.2], to = [208, 143.2], names = [["Bad zur Sonne/Stadtbibliothek", "l"], ["Andreas-Hofer-Platz/Joanneumsviertel", "l"]] }]
+numbers = [[202.5, 137.7]]
+
+# --- North ---------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "andritz"
+points = [[172, 14], [172, 30], [212, 70], [212, 118]]
+lanes = ["3", "5"]
+stops = [
+  { from = [172, 17], to = [172, 25.5], names = [["Andritz", "r"], ["Grazer Straße", "r"]] },
+  { from = [177, 35], to = [207, 65], names = [["Maut Andritz", "r"], ["Robert-Stolz-Gasse", "r"], ["Carnerigasse", "r"], ["Senior:innenzentrum und Salon Stolz", "r"], ["Hasnerplatz/Pädagogische Hochschule", "r"]] },
+  { from = [212, 74], to = [212, 98], names = [["Lange Gasse", "r"], ["Keplerbrücke", "r"], ["Schloßbergbahn", "r"], ["Schloßbergplatz/Murinsel", "r"]] },
+]
+numbers = [[212, 78]]
+
+# --- East ----------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "oper"
+points = [[232, 147], [250, 147], [299, 98]]
+lanes = ["1", "7", "17"]
+stops = [{ from = [257, 140], to = [293, 104], names = [["Kaiser-Josef-Platz/Oper", "r"], ["Maiffredygasse", "r"], ["Lichtenfelsgasse/Kunstuniversität", "r"], ["Merangasse", "r"], ["Reiterkaserne", "r"]] }]
+numbers = [[247.5, 147]]
+
+[[corridors]]
+name = "hilmteich"
+points = [[299, 98], [299, 68]]
+lanes = ["1"]
+stops = [{ from = [299, 87], to = [299, 70], names = [["Tegetthoffplatz", "l"], ["Lenaugasse", "l"], ["Hilmteich/Botanischer Garten", "l"]] }]
+numbers = [[299, 82.7]]
+
+[[corridors]]
+name = "lkh"
+points = [[299, 98], [330, 67]]
+lanes = ["", "7", "17"]
+stops = [{ from = [309, 88], to = [327, 70], names = [["Odilien-Institut/Klinikum Süd", "r"], ["Sankt Leonhard/Klinikum Mitte", "r"], ["LKH Med Uni/Klinikum Nord", "r"]] }]
+numbers = [[313.5, 83.5]]
+
+[[corridors]]
+name = "dietrichstein"
+points = [[232, 163], [264, 163]]
+lanes = ["3", "23", "6", "16"]
+stops = [{ from = [255, 163], to = [255, 163], names = [["Dietrichsteinplatz", "a"]] }]
+numbers = [[247.5, 163]]
+
+[[corridors]]
+name = "krenngasse"
+points = [[264, 163], [372, 163]]
+lanes = ["3", "23", "", ""]
+stops = [{ from = [277, 163], to = [369, 163], names = [["Mandellstraße", "a"], ["Rechbauerstraße", "a"], ["Herz-Jesu-Kirche", "a"], ["Schillerplatz", "a"], ["Krenngasse", "a"]] }]
+numbers = [[334.5, 163]]
+
+[[corridors]]
+name = "muenzgraben"
+points = [[264, 165.6], [299.4, 201], [344, 201]]
+lanes = ["6", "16"]
+stops = [
+  { from = [274, 175.6], to = [274, 175.6], names = [["Neue Technik", "r"]] },
+  { from = [283, 184.6], to = [283, 184.6], names = [["Münzgrabenkirche", "r"]] },
+  { from = [292, 193.6], to = [292, 193.6], names = [["Moserhofgasse", "r"]] },
+  { from = [315, 201], to = [340, 201], names = [["Sankt Peter Friedhof", "b"], ["Schulzentrum St. Peter", "b"]] },
+]
+numbers = [[327.5, 201]]
+
+[[corridors]]
+name = "sanktpeter"
+points = [[344, 201], [370, 201], [408, 239]]
+lanes = ["", "16"]
+stops = [
+  { from = [362, 201], to = [362, 201], names = [["Plüddemanngasse", "a"]] },
+  { from = [377, 208], to = [404, 235], names = [["Eisteichgasse", "l"], ["Breitenweg", "l"], ["Prof.-Franz-Spath-Ring", "l"], ["Sankt Peter", "l"]] },
+]
+numbers = [[351, 201]]
+
+# --- South ---------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "finanzamt"
+points = [[232, 156], [232, 205]]
+lanes = ["4", "5"]
+stops = [{ from = [232, 180], to = [232, 196], names = [["Finanzamt", "r"], ["Steyrergasse", "r"], ["Jakominigürtel", "r"]] }]
+numbers = [[232, 184]]
+
+[[corridors]]
+name = "puntigam"
+points = [[232, 205], [166, 205], [166, 277]]
+lanes = ["5"]
+stops = [
+  { from = [215, 205], to = [176, 205], names = [["Josefkirche", "a"], ["Neuholdaugasse/Augartenbad", "a"], ["Karlauer Gürtel", "a"]] },
+  { from = [166, 214], to = [166, 274], names = [["Puchstraße", "r"], ["Dornschneidergasse", "r"], ["Lauzilgasse", "r"], ["Zentralfriedhof", "r"], ["Plachelhofstraße", "r"], ["Maut Puntigam", "r"], ["Brauquartier", "r"], ["Brauhaus Puntigam", "r"], ["Puntigam Bahnhof", "r"]] },
+]
+numbers = [[166, 240.25]]
+
+[[corridors]]
+name = "murpark"
+points = [[232, 205], [232, 235], [270, 273]]
+lanes = ["4", ""]
+stops = [
+  { from = [232, 206], to = [232, 230], names = [["Stadthalle", "r"], ["Fröhlichgasse/Messe", "r"], ["Ostbahnhof", "r"], ["Jauerburggasse", "r"]] },
+  { from = [238, 241], to = [267, 270], names = [["Stadion Liebenau/Bertha-von-Suttner-Platz", "r"], ["Dr.-Lister-Gasse", "r"], ["Karl-Huber-Gasse", "r"], ["P+R Murpark", "r"], ["Liebenau Murpark", "r"]] },
+]
+numbers = [[232, 218]]
