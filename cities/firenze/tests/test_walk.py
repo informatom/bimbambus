@@ -9,7 +9,7 @@ import numpy as np
 from shapely.geometry import Point, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from build_sheet import MAP, Labels, contour, corner, legend_rows  # noqa: E402
+from build_sheet import MAP, Labels, contour, corner, legend_rows, sea  # noqa: E402
 import route_walk  # noqa: E402
 from route_walk import climbing, public, ride, shortest  # noqa: E402
 
@@ -54,6 +54,21 @@ class Sheet(unittest.TestCase):
         words = [w for _, w in legend_rows(data, False, False)]
         self.assertIn("Standseilbahn", words)
         self.assertFalse([w for w in words if w.startswith(("Bus", "Straßenbahn", "Toilette", "Stadtmauer"))])
+
+    def test_sea(self):
+        """The water is on the right of the coastline; an island in it stays dry."""
+        coast = [[(50, -10), (50, 110)][::-1], [(20, 20), (30, 20), (30, 30), (20, 30), (20, 20)]]  # southwards: the sea is in the west
+        wet = sea(coast, box(0, 0, 100, 100))
+        self.assertAlmostEqual(wet.area, 50 * 100 - 10 * 10)
+        self.assertTrue(wet.contains(Point(5, 5)))
+        self.assertFalse(wet.contains(Point(25, 25)) or wet.contains(Point(70, 50)))
+
+    def test_sea_with_a_thin_quay(self):
+        """A quay narrower than the look to the side doesn't flood the land (Livorno, 2026-12-26)."""
+        coast = [[(50, 110), (50, 60), (30, 60), (30, 59.9), (50, 59.9), (50, -10)]]
+        wet = sea(coast, box(0, 0, 100, 100))
+        self.assertTrue(wet.contains(Point(10, 50)))
+        self.assertFalse(wet.contains(Point(70, 50)))
 
     def test_contour(self):
         """Around a round hill, a contour line is one closed circle at the right distance."""

@@ -43,6 +43,8 @@ SHEETS = {
     "3": dict(box=(43.760, 11.274, 43.818, 11.340), trams=None, buses="7|10|14|22|47"),
     # Montecatini Terme with its funicular, Montecatini Alto, Monsummano Alto, Serravalle Pistoiese. All buses, to choose from.
     "4": dict(box=(43.862, 10.755, 43.920, 10.860), trams=None, buses=".*", funicular=True),
+    # Livorno: the station, the canals, the seafront to Antignano, the funicular of Montenero. All buses, to choose from.
+    "5": dict(box=(43.478, 10.270, 43.572, 10.375), trams=None, buses=".*", funicular=True, coast=True),
 }
 WITH_WAYS = "->.r;.r out body;way(r.r);out geom;node(r.r);out;"  # relations, their ways, their stops and platforms
 AREAS = "forest|orchard|vineyard|meadow|grass|farmland|cemetery|residential|commercial|industrial|retail|railway"
@@ -75,6 +77,8 @@ def layers(sheet):
     if d.get("funicular"):
         out["funicular"] = f"way{BOX}[railway=funicular];out geom;"
         out["trails"] = f"rel{BOX}[route=hiking];out body;"  # which ways the marked trails run on
+    if d.get("coast"):
+        out["coast"] = f"way{BOX}[natural=coastline];out geom;"  # the sea isn't an area in OSM: it's on the right of this line
     return out
 
 
@@ -98,7 +102,7 @@ def write_script(out, queries):
     path = Path(__file__).resolve().parent.parent / "work" / "fetch.sh"
     path.parent.mkdir(exist_ok=True)
     lines = ["#!/usr/bin/env bash", "# Made by scripts/fetch_osm.py --sh. Run it again for what's missing.",
-             f"out={shlex.quote(str(out))}", 'mkdir -p "$out"', "", "get() {  # server, layer, query",
+             f"out={shlex.quote(str(out))}", f"echo 'Sheet {out.name.split('-')[1]}, {len(queries)} layers, into {out.name}'", 'mkdir -p "$out"', "", "get() {  # server, layer, query",
              '  local part="$out/$2.part" base', '  rm -f "$part"', '  echo "$2 from $1 ..."',
              f"  curl -sS --max-time 180 -A '{HEADERS['User-Agent']}' -o \"$part\" -w '  HTTP %{{http_code}}, %{{size_download}} bytes\\n' \\",
              '    --data-urlencode "data=$3" "$1"',

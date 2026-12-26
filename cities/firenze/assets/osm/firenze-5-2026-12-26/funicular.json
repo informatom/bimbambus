@@ -1,0 +1,232 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T15:02:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 40646430,
+  "bounds": {
+    "minlat": 43.4963832,
+    "minlon": 10.3448753,
+    "maxlat": 43.4974802,
+    "maxlon": 10.3473511
+  },
+  "nodes": [
+    13052253613,
+    13052253612,
+    493703892,
+    493703898,
+    1025351942,
+    1025351921,
+    1025351997,
+    1025351951,
+    1025351982,
+    1025351944,
+    1802902703
+  ],
+  "geometry": [
+    { "lat": 43.4974802, "lon": 10.3448753 },
+    { "lat": 43.4974212, "lon": 10.3449425 },
+    { "lat": 43.4974081, "lon": 10.3449588 },
+    { "lat": 43.4972193, "lon": 10.3452040 },
+    { "lat": 43.4971073, "lon": 10.3453939 },
+    { "lat": 43.4969859, "lon": 10.3456847 },
+    { "lat": 43.4968804, "lon": 10.3460387 },
+    { "lat": 43.4967610, "lon": 10.3464584 },
+    { "lat": 43.4966584, "lon": 10.3467714 },
+    { "lat": 43.4964881, "lon": 10.3471780 },
+    { "lat": 43.4963832, "lon": 10.3473511 }
+  ],
+  "tags": {
+    "capacity": "50",
+    "electrified": "yes",
+    "incline": "17%",
+    "name": "Funicolare di Montenero",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "railway": "funicular",
+    "railway:maximum_current": "200",
+    "start_date": "1908"
+  }
+},
+{
+  "type": "way",
+  "id": 169123192,
+  "bounds": {
+    "minlat": 43.4960396,
+    "minlon": 10.3474374,
+    "maxlat": 43.4963269,
+    "maxlon": 10.3478388
+  },
+  "nodes": [
+    1025351923,
+    1025351999,
+    3165007367
+  ],
+  "geometry": [
+    { "lat": 43.4963269, "lon": 10.3474374 },
+    { "lat": 43.4960903, "lon": 10.3477808 },
+    { "lat": 43.4960396, "lon": 10.3478388 }
+  ],
+  "tags": {
+    "capacity": "50",
+    "electrified": "yes",
+    "incline": "17%",
+    "name": "Funicolare di Montenero",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "railway": "funicular",
+    "railway:maximum_current": "200",
+    "start_date": "1908"
+  }
+},
+{
+  "type": "way",
+  "id": 169123193,
+  "bounds": {
+    "minlat": 43.4963269,
+    "minlon": 10.3473511,
+    "maxlat": 43.4963832,
+    "maxlon": 10.3474374
+  },
+  "nodes": [
+    1802902703,
+    1025351923
+  ],
+  "geometry": [
+    { "lat": 43.4963832, "lon": 10.3473511 },
+    { "lat": 43.4963269, "lon": 10.3474374 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "capacity": "50",
+    "electrified": "yes",
+    "incline": "17%",
+    "layer": "1",
+    "name": "Funicolare di Montenero",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "railway": "funicular",
+    "railway:maximum_current": "200",
+    "start_date": "1908"
+  }
+},
+{
+  "type": "way",
+  "id": 310989992,
+  "bounds": {
+    "minlat": 43.4931140,
+    "minlon": 10.3480827,
+    "maxlat": 43.4957758,
+    "maxlon": 10.3490632
+  },
+  "nodes": [
+    1025351975,
+    1025351934,
+    1025351909,
+    1025351932,
+    1025351906,
+    1025351978,
+    1025351936,
+    1025351953,
+    1025351928,
+    13052253615,
+    13052253616
+  ],
+  "geometry": [
+    { "lat": 43.4957758, "lon": 10.3480827 },
+    { "lat": 43.4955967, "lon": 10.3482143 },
+    { "lat": 43.4953599, "lon": 10.3483734 },
+    { "lat": 43.4951230, "lon": 10.3485325 },
+    { "lat": 43.4948862, "lon": 10.3486560 },
+    { "lat": 43.4946932, "lon": 10.3487383 },
+    { "lat": 43.4944862, "lon": 10.3487904 },
+    { "lat": 43.4942911, "lon": 10.3488370 },
+    { "lat": 43.4939349, "lon": 10.3489056 },
+    { "lat": 43.4931780, "lon": 10.3490503 },
+    { "lat": 43.4931140, "lon": 10.3490632 }
+  ],
+  "tags": {
+    "capacity": "50",
+    "electrified": "yes",
+    "incline": "17%",
+    "name": "Funicolare di Montenero",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "railway": "funicular",
+    "railway:maximum_current": "200",
+    "start_date": "1908"
+  }
+},
+{
+  "type": "way",
+  "id": 310989993,
+  "bounds": {
+    "minlat": 43.4957758,
+    "minlon": 10.3478388,
+    "maxlat": 43.4960396,
+    "maxlon": 10.3480827
+  },
+  "nodes": [
+    1025351975,
+    13052253614,
+    3165007367
+  ],
+  "geometry": [
+    { "lat": 43.4957758, "lon": 10.3480827 },
+    { "lat": 43.4958852, "lon": 10.3480047 },
+    { "lat": 43.4960396, "lon": 10.3478388 }
+  ],
+  "tags": {
+    "capacity": "50",
+    "electrified": "yes",
+    "incline": "17%",
+    "name": "Funicolare di Montenero",
+    "oneway": "yes",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "railway": "funicular",
+    "railway:maximum_current": "200",
+    "start_date": "1908"
+  }
+},
+{
+  "type": "way",
+  "id": 310989994,
+  "bounds": {
+    "minlat": 43.4957758,
+    "minlon": 10.3478388,
+    "maxlat": 43.4960396,
+    "maxlon": 10.3480827
+  },
+  "nodes": [
+    3165007367,
+    3165007366,
+    1025351975
+  ],
+  "geometry": [
+    { "lat": 43.4960396, "lon": 10.3478388 },
+    { "lat": 43.4958742, "lon": 10.3479805 },
+    { "lat": 43.4957758, "lon": 10.3480827 }
+  ],
+  "tags": {
+    "capacity": "50",
+    "electrified": "yes",
+    "incline": "17%",
+    "name": "Funicolare di Montenero",
+    "oneway": "yes",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "railway": "funicular",
+    "railway:maximum_current": "200",
+    "start_date": "1908"
+  }
+}
+
+  ]
+}

@@ -43,6 +43,7 @@ class Heights:
         im = Image.open(path)
         t = im.tag_v2[34264]
         self.z, self.cell, self.e0, self.n0 = np.array(im).astype(float), t[0], t[3], t[7]
+        self.z[self.z < -100] = 0  # the sea has no heights
         self.to_utm = Transformer.from_crs(TO_M.target_crs, 32632, always_xy=True)
 
     def at(self, x, y, z=None):

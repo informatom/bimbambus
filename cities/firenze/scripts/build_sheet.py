@@ -14,9 +14,9 @@ from pathlib import Path
 import numpy as np
 from PIL import ImageFont
 from scipy.ndimage import gaussian_filter
-from shapely import affinity
+from shapely import STRtree, affinity
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
-from shapely.ops import linemerge, substring, unary_union
+from shapely.ops import linemerge, polygonize, substring, unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from route_walk import ROOT, public, walk  # noqa: E402
@@ -65,6 +65,21 @@ def contour(z, x, y, level):
                 segments.append((p, q))
     merged = linemerge(segments) if segments else MultiLineString()
     return list(getattr(merged, "geoms", [merged]))
+
+
+def sea(coast, frame):
+    """The sea inside a frame. The coastline runs with the water on its right; frame and lines in m, north up."""
+    lines = [LineString(c) for c in coast]
+    faces = list(polygonize(unary_union([frame.exterior, *(g.intersection(frame) for g in lines)])))
+    wet, tree = [0] * len(faces), STRtree(faces)
+    for c in coast:  # each piece says what's on its right and on its left; on narrow quays some are wrong, so the longer side wins
+        for (x0, y0), (x1, y1) in zip(c, c[1:]):
+            d = math.hypot(x1 - x0, y1 - y0)
+            for side in (.3, -.3) if d else ():
+                p = Point((x0 + x1) / 2 + (y1 - y0) / d * side, (y0 + y1) / 2 - (x1 - x0) / d * side)
+                for i in tree.query(p, predicate="within"):
+                    wet[i] += d if side > 0 else -d
+    return unary_union([f for f, v in zip(faces, wet) if v > 0])
 
 
 def path(geom, close=False):
@@ -208,6 +223,10 @@ def draw(sheet, page=None):
     for colour in sorted(kinds, key=lambda c: (c not in towns, c == "#d8eacb", c)):
         svg.append(f'<path d="{path(clip(unary_union([g for g in kinds[colour] if not g.is_empty])).simplify(.05))}" fill="{colour}"/>')
     water = clip(unary_union([onto(area(e)) for e in load(osm, "water") if e["tags"].get("natural") == "water"]))
+    if data.get("coast"):
+        around = box(cx - 150 / k, cy - 150 / k, cx + 150 / k, cy + 150 / k).intersection(box(*(
+            v for lon, lat in data["coast"] for v in TO_M.transform(lon, lat))))  # not beyond the downloaded box
+        water = unary_union([water, clip(onto(sea([way(e) for e in load(osm, "coast")], around)))])
     svg.append(f'<path id="water" d="{path(water.simplify(.04))}" fill="{WATER}"/>')
     streams = [onto(LineString(way(e))) for e in load(osm, "water")
                if e["tags"].get("waterway") in ("stream", "canal") and not e["tags"].get("tunnel") and len(way(e)) > 1]

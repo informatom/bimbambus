@@ -1,0 +1,2796 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-26T15:01:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1025351899,
+  "lat": 43.4930950,
+  "lon": 10.3490674,
+  "tags": {
+    "alt_name": "Piazza del Santuario",
+    "funicular": "yes",
+    "name": "Montenero Alto",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "funicular"
+  }
+},
+{
+  "type": "node",
+  "id": 1276807832,
+  "lat": 43.4974886,
+  "lon": 10.3448679,
+  "tags": {
+    "alt_name": "Piazza delle Carrozze",
+    "funicular": "yes",
+    "name": "Montenero Basso",
+    "operator": "Autolinee Toscane",
+    "operator:wikidata": "Q108464704",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "funicular"
+  }
+},
+{
+  "type": "node",
+  "id": 4131026718,
+  "lat": 43.5541989,
+  "lon": 10.3361014,
+  "tags": {
+    "departures_board": "realtime",
+    "name": "Livorno Centrale",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "public_transport": "station",
+    "railway": "station",
+    "short_name": "Livorno C.le",
+    "source": "https://github.com/trainline-eu/stations",
+    "station": "train",
+    "train": "yes",
+    "uic_ref": "8306725",
+    "website": "https://www.rfi.it/it/stazioni/livorno-centrale.html",
+    "wheelchair": "yes",
+    "wikidata": "Q3969976",
+    "wikimedia_commons": "Category:Livorno_Centrale_train_station",
+    "wikipedia": "it:Stazione di Livorno Centrale"
+  }
+},
+{
+  "type": "node",
+  "id": 9558246709,
+  "lat": 43.4954322,
+  "lon": 10.3292272,
+  "tags": {
+    "name": "Antignano",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "halt",
+    "source": "https://github.com/trainline-eu/stations",
+    "uic_ref": "8306727",
+    "website": "https://www.rfi.it/it/stazioni/antignano.html",
+    "wikidata": "Q3968879",
+    "wikimedia_commons": "Category:Antignano_train_station",
+    "wikipedia": "it:Stazione di Antignano"
+  }
+},
+{
+  "type": "way",
+  "id": 25997189,
+  "bounds": {
+    "minlat": 43.5717611,
+    "minlon": 10.3289754,
+    "maxlat": 43.5724343,
+    "maxlon": 10.3294574
+  },
+  "nodes": [
+    283619584,
+    10926138668,
+    251351815
+  ],
+  "geometry": [
+    { "lat": 43.5717611, "lon": 10.3294574 },
+    { "lat": 43.5721051, "lon": 10.3292058 },
+    { "lat": 43.5724343, "lon": 10.3289754 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 25997191,
+  "bounds": {
+    "minlat": 43.5679035,
+    "minlon": 10.3294574,
+    "maxlat": 43.5717611,
+    "maxlon": 10.3322042
+  },
+  "nodes": [
+    1487518061,
+    283619584
+  ],
+  "geometry": [
+    { "lat": 43.5679035, "lon": 10.3322042 },
+    { "lat": 43.5717611, "lon": 10.3294574 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 28829504,
+  "bounds": {
+    "minlat": 43.5101549,
+    "minlon": 10.3260903,
+    "maxlat": 43.5130070,
+    "maxlon": 10.3263342
+  },
+  "nodes": [
+    2188660239,
+    811065384,
+    4130903775,
+    300851749
+  ],
+  "geometry": [
+    { "lat": 43.5101549, "lon": 10.3263342 },
+    { "lat": 43.5120596, "lon": 10.3261224 },
+    { "lat": 43.5124248, "lon": 10.3260903 },
+    { "lat": 43.5130070, "lon": 10.3261169 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 28829505,
+  "bounds": {
+    "minlat": 43.5130070,
+    "minlon": 10.3261169,
+    "maxlat": 43.5141485,
+    "maxlon": 10.3264475
+  },
+  "nodes": [
+    300851749,
+    300851750,
+    10941953142,
+    316957455
+  ],
+  "geometry": [
+    { "lat": 43.5130070, "lon": 10.3261169 },
+    { "lat": 43.5135329, "lon": 10.3262385 },
+    { "lat": 43.5138611, "lon": 10.3263417 },
+    { "lat": 43.5141485, "lon": 10.3264475 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 58766398,
+  "bounds": {
+    "minlat": 43.4801459,
+    "minlon": 10.3338780,
+    "maxlat": 43.4804563,
+    "maxlon": 10.3340153
+  },
+  "nodes": [
+    300851718,
+    300851719
+  ],
+  "geometry": [
+    { "lat": 43.4801459, "lon": 10.3338780 },
+    { "lat": 43.4804563, "lon": 10.3340153 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 58766399,
+  "bounds": {
+    "minlat": 43.4765780,
+    "minlon": 10.3316354,
+    "maxlat": 43.4801459,
+    "maxlon": 10.3338780
+  },
+  "nodes": [
+    728330937,
+    13089059071,
+    1367006114,
+    13089059067,
+    1367006151,
+    728330792,
+    13089059066,
+    13089059065,
+    13089059063,
+    728330790,
+    300851718
+  ],
+  "geometry": [
+    { "lat": 43.4765780, "lon": 10.3316354 },
+    { "lat": 43.4769026, "lon": 10.3317341 },
+    { "lat": 43.4772259, "lon": 10.3318697 },
+    { "lat": 43.4773730, "lon": 10.3319403 },
+    { "lat": 43.4774994, "lon": 10.3320116 },
+    { "lat": 43.4776824, "lon": 10.3321252 },
+    { "lat": 43.4779480, "lon": 10.3322997 },
+    { "lat": 43.4783207, "lon": 10.3325788 },
+    { "lat": 43.4788894, "lon": 10.3329945 },
+    { "lat": 43.4797613, "lon": 10.3336527 },
+    { "lat": 43.4801459, "lon": 10.3338780 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 58768777,
+  "bounds": {
+    "minlat": 43.4833318,
+    "minlon": 10.3336180,
+    "maxlat": 43.4836839,
+    "maxlon": 10.3338259
+  },
+  "nodes": [
+    300851722,
+    300851723
+  ],
+  "geometry": [
+    { "lat": 43.4833318, "lon": 10.3338259 },
+    { "lat": 43.4836839, "lon": 10.3336180 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 58768779,
+  "bounds": {
+    "minlat": 43.4804563,
+    "minlon": 10.3338259,
+    "maxlat": 43.4833318,
+    "maxlon": 10.3342727
+  },
+  "nodes": [
+    300851719,
+    10929075658,
+    728311220,
+    10929089273,
+    10929089274,
+    10929075659,
+    300851720,
+    10929089276,
+    10929089278,
+    728330642,
+    10929089280,
+    10929089281,
+    300851721,
+    11937172251,
+    728330640,
+    10929089230,
+    10929089231,
+    300851722
+  ],
+  "geometry": [
+    { "lat": 43.4804563, "lon": 10.3340153 },
+    { "lat": 43.4806374, "lon": 10.3340865 },
+    { "lat": 43.4807970, "lon": 10.3341333 },
+    { "lat": 43.4809486, "lon": 10.3341775 },
+    { "lat": 43.4810544, "lon": 10.3342067 },
+    { "lat": 43.4811586, "lon": 10.3342245 },
+    { "lat": 43.4812400, "lon": 10.3342405 },
+    { "lat": 43.4813961, "lon": 10.3342613 },
+    { "lat": 43.4815591, "lon": 10.3342727 },
+    { "lat": 43.4818465, "lon": 10.3342701 },
+    { "lat": 43.4819544, "lon": 10.3342629 },
+    { "lat": 43.4821396, "lon": 10.3342410 },
+    { "lat": 43.4823165, "lon": 10.3342130 },
+    { "lat": 43.4825212, "lon": 10.3341699 },
+    { "lat": 43.4827302, "lon": 10.3341035 },
+    { "lat": 43.4829726, "lon": 10.3340066 },
+    { "lat": 43.4831446, "lon": 10.3339172 },
+    { "lat": 43.4833318, "lon": 10.3338259 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 119686266,
+  "bounds": {
+    "minlat": 43.5542031,
+    "minlon": 10.3368541,
+    "maxlat": 43.5572733,
+    "maxlon": 10.3373076
+  },
+  "nodes": [
+    13886904514,
+    1343843071,
+    1343842777,
+    4131043789,
+    1343843210,
+    12836284912,
+    4131043792
+  ],
+  "geometry": [
+    { "lat": 43.5542031, "lon": 10.3368541 },
+    { "lat": 43.5560151, "lon": 10.3372238 },
+    { "lat": 43.5563811, "lon": 10.3372580 },
+    { "lat": 43.5566213, "lon": 10.3372742 },
+    { "lat": 43.5568401, "lon": 10.3372890 },
+    { "lat": 43.5570517, "lon": 10.3372966 },
+    { "lat": 43.5572733, "lon": 10.3373076 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 119686269,
+  "bounds": {
+    "minlat": 43.5515030,
+    "minlon": 10.3361034,
+    "maxlat": 43.5529424,
+    "maxlon": 10.3361697
+  },
+  "nodes": [
+    1343843196,
+    1343843045,
+    1343843129,
+    4131026726,
+    1343843191
+  ],
+  "geometry": [
+    { "lat": 43.5529424, "lon": 10.3361616 },
+    { "lat": 43.5527394, "lon": 10.3361697 },
+    { "lat": 43.5523477, "lon": 10.3361520 },
+    { "lat": 43.5518369, "lon": 10.3361405 },
+    { "lat": 43.5515030, "lon": 10.3361034 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 119686331,
+  "bounds": {
+    "minlat": 43.5563491,
+    "minlon": 10.3369212,
+    "maxlat": 43.5578149,
+    "maxlon": 10.3374203
+  },
+  "nodes": [
+    1343842962,
+    1343842853,
+    1343843106,
+    1343843270,
+    1343843032,
+    4131026753
+  ],
+  "geometry": [
+    { "lat": 43.5563491, "lon": 10.3369212 },
+    { "lat": 43.5566163, "lon": 10.3370402 },
+    { "lat": 43.5569196, "lon": 10.3371526 },
+    { "lat": 43.5571815, "lon": 10.3372236 },
+    { "lat": 43.5574712, "lon": 10.3372955 },
+    { "lat": 43.5578149, "lon": 10.3374203 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 119686337,
+  "bounds": {
+    "minlat": 43.5500551,
+    "minlon": 10.3360584,
+    "maxlat": 43.5566213,
+    "maxlon": 10.3372862
+  },
+  "nodes": [
+    1343843132,
+    1343842879,
+    13886904515,
+    1343843052,
+    1343842785,
+    1343842901,
+    4131043789
+  ],
+  "geometry": [
+    { "lat": 43.5500551, "lon": 10.3360584 },
+    { "lat": 43.5502599, "lon": 10.3361031 },
+    { "lat": 43.5541995, "lon": 10.3368978 },
+    { "lat": 43.5557954, "lon": 10.3372197 },
+    { "lat": 43.5559747, "lon": 10.3372532 },
+    { "lat": 43.5562553, "lon": 10.3372862 },
+    { "lat": 43.5566213, "lon": 10.3372742 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 119686340,
+  "bounds": {
+    "minlat": 43.5542063,
+    "minlon": 10.3364658,
+    "maxlat": 43.5563491,
+    "maxlon": 10.3369212
+  },
+  "nodes": [
+    13886904511,
+    1343843018,
+    12836284913,
+    1343842962
+  ],
+  "geometry": [
+    { "lat": 43.5542063, "lon": 10.3364658 },
+    { "lat": 43.5558892, "lon": 10.3368056 },
+    { "lat": 43.5560167, "lon": 10.3368377 },
+    { "lat": 43.5563491, "lon": 10.3369212 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 135434152,
+  "bounds": {
+    "minlat": 43.5677976,
+    "minlon": 10.3322042,
+    "maxlat": 43.5679035,
+    "maxlon": 10.3322829
+  },
+  "nodes": [
+    1487518059,
+    1487518061
+  ],
+  "geometry": [
+    { "lat": 43.5677976, "lon": 10.3322829 },
+    { "lat": 43.5679035, "lon": 10.3322042 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 135434154,
+  "bounds": {
+    "minlat": 43.5587427,
+    "minlon": 10.3322829,
+    "maxlat": 43.5677976,
+    "maxlon": 10.3377789
+  },
+  "nodes": [
+    1343842883,
+    4131064033,
+    1343843148,
+    256434663,
+    1343842788,
+    11925845970,
+    4131064038,
+    11925845986,
+    11925845983,
+    256434662,
+    11925845969,
+    4131064039,
+    11925845985,
+    1343842994,
+    11925845978,
+    4131064042,
+    11925845975,
+    1343842841,
+    11925845979,
+    251351819,
+    11925845988,
+    1804256544,
+    10948891830,
+    10948891826,
+    1487518059
+  ],
+  "geometry": [
+    { "lat": 43.5587427, "lon": 10.3375539 },
+    { "lat": 43.5589907, "lon": 10.3376125 },
+    { "lat": 43.5594738, "lon": 10.3377210 },
+    { "lat": 43.5599542, "lon": 10.3377711 },
+    { "lat": 43.5602753, "lon": 10.3377789 },
+    { "lat": 43.5604406, "lon": 10.3377726 },
+    { "lat": 43.5605863, "lon": 10.3377606 },
+    { "lat": 43.5606557, "lon": 10.3377503 },
+    { "lat": 43.5607330, "lon": 10.3377387 },
+    { "lat": 43.5608779, "lon": 10.3377101 },
+    { "lat": 43.5610252, "lon": 10.3376842 },
+    { "lat": 43.5611662, "lon": 10.3376439 },
+    { "lat": 43.5613055, "lon": 10.3375965 },
+    { "lat": 43.5614342, "lon": 10.3375495 },
+    { "lat": 43.5615724, "lon": 10.3374952 },
+    { "lat": 43.5617142, "lon": 10.3374329 },
+    { "lat": 43.5618659, "lon": 10.3373512 },
+    { "lat": 43.5620092, "lon": 10.3372706 },
+    { "lat": 43.5621437, "lon": 10.3371838 },
+    { "lat": 43.5622870, "lon": 10.3370826 },
+    { "lat": 43.5624355, "lon": 10.3369727 },
+    { "lat": 43.5625730, "lon": 10.3368570 },
+    { "lat": 43.5628190, "lon": 10.3366472 },
+    { "lat": 43.5631130, "lon": 10.3363916 },
+    { "lat": 43.5677976, "lon": 10.3322829 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 150096583,
+  "bounds": {
+    "minlat": 43.5141485,
+    "minlon": 10.3264475,
+    "maxlat": 43.5144627,
+    "maxlon": 10.3265913
+  },
+  "nodes": [
+    316957455,
+    300851751
+  ],
+  "geometry": [
+    { "lat": 43.5141485, "lon": 10.3264475 },
+    { "lat": 43.5144627, "lon": 10.3265913 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 150096588,
+  "bounds": {
+    "minlat": 43.5144627,
+    "minlon": 10.3265913,
+    "maxlat": 43.5146283,
+    "maxlon": 10.3266854
+  },
+  "nodes": [
+    300851751,
+    811065392
+  ],
+  "geometry": [
+    { "lat": 43.5144627, "lon": 10.3265913 },
+    { "lat": 43.5146283, "lon": 10.3266854 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 208584354,
+  "bounds": {
+    "minlat": 43.5099539,
+    "minlon": 10.3263342,
+    "maxlat": 43.5101549,
+    "maxlon": 10.3263575
+  },
+  "nodes": [
+    2188660229,
+    2188660239
+  ],
+  "geometry": [
+    { "lat": 43.5099539, "lon": 10.3263575 },
+    { "lat": 43.5101549, "lon": 10.3263342 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 208584355,
+  "bounds": {
+    "minlat": 43.4836839,
+    "minlon": 10.3263575,
+    "maxlat": 43.5099539,
+    "maxlon": 10.3336180
+  },
+  "nodes": [
+    300851723,
+    300851724,
+    10929089225,
+    300851726,
+    7913945425,
+    7913945415,
+    10959303672,
+    300851727,
+    10959303670,
+    4130866242,
+    13094950406,
+    10959303668,
+    300851728,
+    10959303674,
+    4130866244,
+    10959303676,
+    300851729,
+    10959303665,
+    300851730,
+    4130866246,
+    10959303664,
+    300851731,
+    10959303651,
+    10959303663,
+    811065391,
+    4130866249,
+    300851732,
+    13886824036,
+    10959303653,
+    300851733,
+    10959303655,
+    300851738,
+    10959303660,
+    10959303662,
+    300851740,
+    10959303659,
+    300851741,
+    811065389,
+    811065382,
+    13089071899,
+    300851743,
+    10941953136,
+    300851747,
+    10941953139,
+    10941953134,
+    811065407,
+    10941953132,
+    300851748,
+    10941953130,
+    2188660229
+  ],
+  "geometry": [
+    { "lat": 43.4836839, "lon": 10.3336180 },
+    { "lat": 43.4840548, "lon": 10.3333569 },
+    { "lat": 43.4859098, "lon": 10.3319165 },
+    { "lat": 43.4860973, "lon": 10.3317759 },
+    { "lat": 43.4869037, "lon": 10.3312594 },
+    { "lat": 43.4874029, "lon": 10.3309863 },
+    { "lat": 43.4875831, "lon": 10.3308934 },
+    { "lat": 43.4878824, "lon": 10.3307323 },
+    { "lat": 43.4883685, "lon": 10.3304703 },
+    { "lat": 43.4890282, "lon": 10.3301183 },
+    { "lat": 43.4893257, "lon": 10.3299628 },
+    { "lat": 43.4897477, "lon": 10.3297406 },
+    { "lat": 43.4903654, "lon": 10.3294221 },
+    { "lat": 43.4906865, "lon": 10.3292909 },
+    { "lat": 43.4910128, "lon": 10.3291670 },
+    { "lat": 43.4913436, "lon": 10.3290687 },
+    { "lat": 43.4916744, "lon": 10.3289849 },
+    { "lat": 43.4921225, "lon": 10.3288942 },
+    { "lat": 43.4925255, "lon": 10.3288392 },
+    { "lat": 43.4927053, "lon": 10.3288260 },
+    { "lat": 43.4930194, "lon": 10.3288146 },
+    { "lat": 43.4932452, "lon": 10.3288137 },
+    { "lat": 43.4937725, "lon": 10.3288399 },
+    { "lat": 43.4940629, "lon": 10.3288749 },
+    { "lat": 43.4944864, "lon": 10.3289371 },
+    { "lat": 43.4948471, "lon": 10.3290242 },
+    { "lat": 43.4951479, "lon": 10.3291131 },
+    { "lat": 43.4954335, "lon": 10.3292051 },
+    { "lat": 43.4965718, "lon": 10.3295903 },
+    { "lat": 43.4968401, "lon": 10.3296784 },
+    { "lat": 43.4971980, "lon": 10.3297707 },
+    { "lat": 43.4975479, "lon": 10.3298345 },
+    { "lat": 43.4977817, "lon": 10.3298572 },
+    { "lat": 43.4980778, "lon": 10.3298609 },
+    { "lat": 43.4984270, "lon": 10.3298412 },
+    { "lat": 43.4987479, "lon": 10.3297884 },
+    { "lat": 43.4992804, "lon": 10.3296653 },
+    { "lat": 43.4999031, "lon": 10.3294316 },
+    { "lat": 43.5005820, "lon": 10.3290265 },
+    { "lat": 43.5023542, "lon": 10.3279511 },
+    { "lat": 43.5026671, "lon": 10.3277759 },
+    { "lat": 43.5029439, "lon": 10.3276404 },
+    { "lat": 43.5036090, "lon": 10.3273530 },
+    { "lat": 43.5038603, "lon": 10.3272578 },
+    { "lat": 43.5041311, "lon": 10.3271627 },
+    { "lat": 43.5046572, "lon": 10.3270099 },
+    { "lat": 43.5050357, "lon": 10.3269188 },
+    { "lat": 43.5056940, "lon": 10.3268021 },
+    { "lat": 43.5068687, "lon": 10.3266795 },
+    { "lat": 43.5099539, "lon": 10.3263575 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235323418,
+  "bounds": {
+    "minlat": 43.5144510,
+    "minlon": 10.3266340,
+    "maxlat": 43.5146137,
+    "maxlon": 10.3267244
+  },
+  "nodes": [
+    2434004788,
+    2434008003
+  ],
+  "geometry": [
+    { "lat": 43.5146137, "lon": 10.3267244 },
+    { "lat": 43.5144510, "lon": 10.3266340 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235323840,
+  "bounds": {
+    "minlat": 43.5141405,
+    "minlon": 10.3264875,
+    "maxlat": 43.5144510,
+    "maxlon": 10.3266340
+  },
+  "nodes": [
+    2434008003,
+    2434011500
+  ],
+  "geometry": [
+    { "lat": 43.5144510, "lon": 10.3266340 },
+    { "lat": 43.5141405, "lon": 10.3264875 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235323965,
+  "bounds": {
+    "minlat": 43.5130016,
+    "minlon": 10.3261662,
+    "maxlat": 43.5141405,
+    "maxlon": 10.3264875
+  },
+  "nodes": [
+    2434011500,
+    10963907561,
+    2434011501,
+    2434011502
+  ],
+  "geometry": [
+    { "lat": 43.5141405, "lon": 10.3264875 },
+    { "lat": 43.5138902, "lon": 10.3264008 },
+    { "lat": 43.5135096, "lon": 10.3262779 },
+    { "lat": 43.5130016, "lon": 10.3261662 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235324024,
+  "bounds": {
+    "minlat": 43.5101584,
+    "minlon": 10.3261506,
+    "maxlat": 43.5130016,
+    "maxlon": 10.3263752
+  },
+  "nodes": [
+    2434011502,
+    4130903776,
+    2434013661,
+    10941953141,
+    2434013659
+  ],
+  "geometry": [
+    { "lat": 43.5130016, "lon": 10.3261662 },
+    { "lat": 43.5124277, "lon": 10.3261506 },
+    { "lat": 43.5120617, "lon": 10.3261744 },
+    { "lat": 43.5113080, "lon": 10.3262540 },
+    { "lat": 43.5101584, "lon": 10.3263752 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235324340,
+  "bounds": {
+    "minlat": 43.4836955,
+    "minlon": 10.3263928,
+    "maxlat": 43.5099560,
+    "maxlon": 10.3336553
+  },
+  "nodes": [
+    2434014310,
+    10941953131,
+    2434014303,
+    10941953133,
+    2434014305,
+    10941953135,
+    10941953140,
+    2434014289,
+    10941953138,
+    10941953137,
+    2434014295,
+    13089071900,
+    2434014293,
+    2434014304,
+    2434014296,
+    10959303658,
+    2434014300,
+    10959303661,
+    10959303657,
+    2434014292,
+    10959303656,
+    2434014299,
+    10959303654,
+    13886824037,
+    2434014308,
+    4130866248,
+    2434014309,
+    10959303652,
+    2434014290,
+    10959303667,
+    4130866247,
+    10959303666,
+    2434014298,
+    2434014291,
+    10959303675,
+    4130866245,
+    10959303673,
+    2434014297,
+    10959303669,
+    4130866243,
+    13094950405,
+    10959303671,
+    2434014306,
+    7913945404,
+    2434014301,
+    11937172247,
+    2434014302,
+    2434015708
+  ],
+  "geometry": [
+    { "lat": 43.5099560, "lon": 10.3263928 },
+    { "lat": 43.5068729, "lon": 10.3267240 },
+    { "lat": 43.5056920, "lon": 10.3268534 },
+    { "lat": 43.5050396, "lon": 10.3269615 },
+    { "lat": 43.5046501, "lon": 10.3270568 },
+    { "lat": 43.5041349, "lon": 10.3272032 },
+    { "lat": 43.5038695, "lon": 10.3273006 },
+    { "lat": 43.5036119, "lon": 10.3274020 },
+    { "lat": 43.5033014, "lon": 10.3275314 },
+    { "lat": 43.5029773, "lon": 10.3276782 },
+    { "lat": 43.5026769, "lon": 10.3278091 },
+    { "lat": 43.5023609, "lon": 10.3279950 },
+    { "lat": 43.5005922, "lon": 10.3290590 },
+    { "lat": 43.4999121, "lon": 10.3294648 },
+    { "lat": 43.4993196, "lon": 10.3296988 },
+    { "lat": 43.4987713, "lon": 10.3298277 },
+    { "lat": 43.4984331, "lon": 10.3298888 },
+    { "lat": 43.4981193, "lon": 10.3299061 },
+    { "lat": 43.4977980, "lon": 10.3299051 },
+    { "lat": 43.4975467, "lon": 10.3298853 },
+    { "lat": 43.4972078, "lon": 10.3298241 },
+    { "lat": 43.4968071, "lon": 10.3297182 },
+    { "lat": 43.4965478, "lon": 10.3296304 },
+    { "lat": 43.4954317, "lon": 10.3292466 },
+    { "lat": 43.4953254, "lon": 10.3292101 },
+    { "lat": 43.4948367, "lon": 10.3290776 },
+    { "lat": 43.4944889, "lon": 10.3289848 },
+    { "lat": 43.4938486, "lon": 10.3288952 },
+    { "lat": 43.4932496, "lon": 10.3288534 },
+    { "lat": 43.4930292, "lon": 10.3288544 },
+    { "lat": 43.4927910, "lon": 10.3288695 },
+    { "lat": 43.4925067, "lon": 10.3288887 },
+    { "lat": 43.4921871, "lon": 10.3289262 },
+    { "lat": 43.4916842, "lon": 10.3290247 },
+    { "lat": 43.4913484, "lon": 10.3291134 },
+    { "lat": 43.4910160, "lon": 10.3292141 },
+    { "lat": 43.4906964, "lon": 10.3293320 },
+    { "lat": 43.4903750, "lon": 10.3294666 },
+    { "lat": 43.4898288, "lon": 10.3297422 },
+    { "lat": 43.4892223, "lon": 10.3300694 },
+    { "lat": 43.4889179, "lon": 10.3302274 },
+    { "lat": 43.4883700, "lon": 10.3305174 },
+    { "lat": 43.4878728, "lon": 10.3307822 },
+    { "lat": 43.4868990, "lon": 10.3313137 },
+    { "lat": 43.4861052, "lon": 10.3318171 },
+    { "lat": 43.4853221, "lon": 10.3324300 },
+    { "lat": 43.4840721, "lon": 10.3333957 },
+    { "lat": 43.4836955, "lon": 10.3336553 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235324663,
+  "bounds": {
+    "minlat": 43.4833443,
+    "minlon": 10.3336553,
+    "maxlat": 43.4836955,
+    "maxlon": 10.3338664
+  },
+  "nodes": [
+    2434015708,
+    10929089227,
+    2434015710,
+    2434016466
+  ],
+  "geometry": [
+    { "lat": 43.4836955, "lon": 10.3336553 },
+    { "lat": 43.4835249, "lon": 10.3337662 },
+    { "lat": 43.4834223, "lon": 10.3338273 },
+    { "lat": 43.4833443, "lon": 10.3338664 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235324694,
+  "bounds": {
+    "minlat": 43.4804460,
+    "minlon": 10.3338664,
+    "maxlat": 43.4833443,
+    "maxlon": 10.3343167
+  },
+  "nodes": [
+    2434016466,
+    10929089228,
+    10929089229,
+    11937172250,
+    2434016464,
+    10929089232,
+    2434016462,
+    10929089233,
+    10929089217,
+    2434016461,
+    10929075660,
+    10929089279,
+    10929089277,
+    2434016460,
+    10929089275,
+    10929089272,
+    13094950389,
+    2434016463,
+    13094950388,
+    2434017231
+  ],
+  "geometry": [
+    { "lat": 43.4833443, "lon": 10.3338664 },
+    { "lat": 43.4832304, "lon": 10.3339281 },
+    { "lat": 43.4830056, "lon": 10.3340396 },
+    { "lat": 43.4828548, "lon": 10.3341032 },
+    { "lat": 43.4827377, "lon": 10.3341453 },
+    { "lat": 43.4825467, "lon": 10.3342062 },
+    { "lat": 43.4823265, "lon": 10.3342559 },
+    { "lat": 43.4822160, "lon": 10.3342786 },
+    { "lat": 43.4820937, "lon": 10.3342953 },
+    { "lat": 43.4818491, "lon": 10.3343163 },
+    { "lat": 43.4816971, "lon": 10.3343167 },
+    { "lat": 43.4815577, "lon": 10.3343133 },
+    { "lat": 43.4813879, "lon": 10.3343048 },
+    { "lat": 43.4812365, "lon": 10.3342856 },
+    { "lat": 43.4811028, "lon": 10.3342633 },
+    { "lat": 43.4809447, "lon": 10.3342266 },
+    { "lat": 43.4808577, "lon": 10.3342043 },
+    { "lat": 43.4807662, "lon": 10.3341758 },
+    { "lat": 43.4806061, "lon": 10.3341209 },
+    { "lat": 43.4804460, "lon": 10.3340521 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235324780,
+  "bounds": {
+    "minlat": 43.4801434,
+    "minlon": 10.3339247,
+    "maxlat": 43.4804460,
+    "maxlon": 10.3340521
+  },
+  "nodes": [
+    2434017231,
+    2434017232
+  ],
+  "geometry": [
+    { "lat": 43.4804460, "lon": 10.3340521 },
+    { "lat": 43.4801434, "lon": 10.3339247 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 235324828,
+  "bounds": {
+    "minlat": 43.4765716,
+    "minlon": 10.3317124,
+    "maxlat": 43.4801434,
+    "maxlon": 10.3339247
+  },
+  "nodes": [
+    2434017232,
+    2434017481,
+    13089059064,
+    612027850,
+    13089059068,
+    13089059069,
+    2434017479,
+    2434017480,
+    13089059070,
+    2434017482,
+    2434017483
+  ],
+  "geometry": [
+    { "lat": 43.4801434, "lon": 10.3339247 },
+    { "lat": 43.4797464, "lon": 10.3336959 },
+    { "lat": 43.4788747, "lon": 10.3330410 },
+    { "lat": 43.4786182, "lon": 10.3328560 },
+    { "lat": 43.4782031, "lon": 10.3325573 },
+    { "lat": 43.4778441, "lon": 10.3323091 },
+    { "lat": 43.4776984, "lon": 10.3322181 },
+    { "lat": 43.4774782, "lon": 10.3320951 },
+    { "lat": 43.4773462, "lon": 10.3320206 },
+    { "lat": 43.4772036, "lon": 10.3319460 },
+    { "lat": 43.4765716, "lon": 10.3317124 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 237658047,
+  "bounds": {
+    "minlat": 43.5717683,
+    "minlon": 10.3290084,
+    "maxlat": 43.5724631,
+    "maxlon": 10.3295054
+  },
+  "nodes": [
+    2455298465,
+    10926138667,
+    2379959872
+  ],
+  "geometry": [
+    { "lat": 43.5724631, "lon": 10.3290084 },
+    { "lat": 43.5721120, "lon": 10.3292589 },
+    { "lat": 43.5717683, "lon": 10.3295054 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 237658048,
+  "bounds": {
+    "minlat": 43.5679117,
+    "minlon": 10.3295054,
+    "maxlat": 43.5717683,
+    "maxlon": 10.3322544
+  },
+  "nodes": [
+    2379959872,
+    2379959888
+  ],
+  "geometry": [
+    { "lat": 43.5717683, "lon": 10.3295054 },
+    { "lat": 43.5679117, "lon": 10.3322544 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 283712110,
+  "bounds": {
+    "minlat": 43.5678042,
+    "minlon": 10.3322544,
+    "maxlat": 43.5679117,
+    "maxlon": 10.3323314
+  },
+  "nodes": [
+    2379959888,
+    9563095415,
+    2875435846
+  ],
+  "geometry": [
+    { "lat": 43.5679117, "lon": 10.3322544 },
+    { "lat": 43.5678573, "lon": 10.3322934 },
+    { "lat": 43.5678042, "lon": 10.3323314 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 283712112,
+  "bounds": {
+    "minlat": 43.5099560,
+    "minlon": 10.3263752,
+    "maxlat": 43.5101584,
+    "maxlon": 10.3263928
+  },
+  "nodes": [
+    2434013659,
+    2434014310
+  ],
+  "geometry": [
+    { "lat": 43.5101584, "lon": 10.3263752 },
+    { "lat": 43.5099560, "lon": 10.3263928 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 283712125,
+  "bounds": {
+    "minlat": 43.5146283,
+    "minlon": 10.3266854,
+    "maxlat": 43.5278509,
+    "maxlon": 10.3313413
+  },
+  "nodes": [
+    811065392,
+    10941953147,
+    10941953143,
+    10941953146,
+    300851752,
+    300851753,
+    10931547286,
+    811044179,
+    10941953151,
+    300851754,
+    10931547293,
+    4130903778,
+    10931547292,
+    300851755,
+    10931547273,
+    4130903780,
+    10941953153,
+    841934932,
+    10931547277,
+    10931547268,
+    300851756,
+    10928944683,
+    841934963,
+    10931547269,
+    10931547287,
+    10931547279,
+    841934973,
+    10928944686
+  ],
+  "geometry": [
+    { "lat": 43.5146283, "lon": 10.3266854 },
+    { "lat": 43.5148592, "lon": 10.3268021 },
+    { "lat": 43.5150511, "lon": 10.3269162 },
+    { "lat": 43.5152883, "lon": 10.3270900 },
+    { "lat": 43.5154301, "lon": 10.3272047 },
+    { "lat": 43.5162703, "lon": 10.3280102 },
+    { "lat": 43.5168199, "lon": 10.3285294 },
+    { "lat": 43.5171443, "lon": 10.3288044 },
+    { "lat": 43.5175364, "lon": 10.3290989 },
+    { "lat": 43.5179344, "lon": 10.3293719 },
+    { "lat": 43.5181715, "lon": 10.3295208 },
+    { "lat": 43.5185571, "lon": 10.3297293 },
+    { "lat": 43.5187684, "lon": 10.3298416 },
+    { "lat": 43.5189284, "lon": 10.3299035 },
+    { "lat": 43.5191201, "lon": 10.3299819 },
+    { "lat": 43.5193217, "lon": 10.3300530 },
+    { "lat": 43.5197005, "lon": 10.3301502 },
+    { "lat": 43.5200618, "lon": 10.3302367 },
+    { "lat": 43.5204613, "lon": 10.3302979 },
+    { "lat": 43.5205930, "lon": 10.3303242 },
+    { "lat": 43.5213002, "lon": 10.3304049 },
+    { "lat": 43.5231891, "lon": 10.3306200 },
+    { "lat": 43.5245201, "lon": 10.3307812 },
+    { "lat": 43.5253080, "lon": 10.3308689 },
+    { "lat": 43.5256545, "lon": 10.3309146 },
+    { "lat": 43.5258597, "lon": 10.3309480 },
+    { "lat": 43.5260908, "lon": 10.3309900 },
+    { "lat": 43.5278509, "lon": 10.3313413 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411422528,
+  "bounds": {
+    "minlat": 43.5490451,
+    "minlon": 10.3355443,
+    "maxlat": 43.5493733,
+    "maxlon": 10.3355779
+  },
+  "nodes": [
+    1343843215,
+    1343842747
+  ],
+  "geometry": [
+    { "lat": 43.5490451, "lon": 10.3355443 },
+    { "lat": 43.5493733, "lon": 10.3355779 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 411431910,
+  "bounds": {
+    "minlat": 43.5492958,
+    "minlon": 10.3356989,
+    "maxlat": 43.5495982,
+    "maxlon": 10.3358171
+  },
+  "nodes": [
+    4131026719,
+    1343842915
+  ],
+  "geometry": [
+    { "lat": 43.5492958, "lon": 10.3356989 },
+    { "lat": 43.5495982, "lon": 10.3358171 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411431911,
+  "bounds": {
+    "minlat": 43.5493733,
+    "minlon": 10.3355779,
+    "maxlat": 43.5523477,
+    "maxlon": 10.3361520
+  },
+  "nodes": [
+    1343842747,
+    1343843396,
+    1343842829,
+    1343843332,
+    1343843129
+  ],
+  "geometry": [
+    { "lat": 43.5493733, "lon": 10.3355779 },
+    { "lat": 43.5496306, "lon": 10.3356152 },
+    { "lat": 43.5497759, "lon": 10.3356454 },
+    { "lat": 43.5514677, "lon": 10.3360030 },
+    { "lat": 43.5523477, "lon": 10.3361520 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 411431912,
+  "bounds": {
+    "minlat": 43.5146137,
+    "minlon": 10.3267244,
+    "maxlat": 43.5278426,
+    "maxlon": 10.3313907
+  },
+  "nodes": [
+    10928944687,
+    2434004793,
+    10931547296,
+    10931547289,
+    10931547285,
+    2434004796,
+    2434004798,
+    10931547290,
+    10931547288,
+    2434004792,
+    10941953154,
+    4130903779,
+    10931547278,
+    2434004785,
+    10931547298,
+    4130903777,
+    10941953152,
+    2434004797,
+    10931547301,
+    10931563105,
+    2434004795,
+    10931547294,
+    10931547291,
+    10931547281,
+    10931547297,
+    2434004784,
+    10941953150,
+    10931563112,
+    2434004786,
+    10941953145,
+    10941953144,
+    10941953148,
+    10941953149,
+    2434004788
+  ],
+  "geometry": [
+    { "lat": 43.5278426, "lon": 10.3313907 },
+    { "lat": 43.5260865, "lon": 10.3310363 },
+    { "lat": 43.5258597, "lon": 10.3309936 },
+    { "lat": 43.5256499, "lon": 10.3309581 },
+    { "lat": 43.5253075, "lon": 10.3309128 },
+    { "lat": 43.5245171, "lon": 10.3308262 },
+    { "lat": 43.5213031, "lon": 10.3304600 },
+    { "lat": 43.5210046, "lon": 10.3304285 },
+    { "lat": 43.5205901, "lon": 10.3303773 },
+    { "lat": 43.5200571, "lon": 10.3302915 },
+    { "lat": 43.5196806, "lon": 10.3301962 },
+    { "lat": 43.5192943, "lon": 10.3300795 },
+    { "lat": 43.5190788, "lon": 10.3300003 },
+    { "lat": 43.5189183, "lon": 10.3299335 },
+    { "lat": 43.5187021, "lon": 10.3298425 },
+    { "lat": 43.5185230, "lon": 10.3297563 },
+    { "lat": 43.5181665, "lon": 10.3295721 },
+    { "lat": 43.5179208, "lon": 10.3294228 },
+    { "lat": 43.5177064, "lon": 10.3292837 },
+    { "lat": 43.5174170, "lon": 10.3290768 },
+    { "lat": 43.5171218, "lon": 10.3288442 },
+    { "lat": 43.5168926, "lon": 10.3286551 },
+    { "lat": 43.5166847, "lon": 10.3284624 },
+    { "lat": 43.5164731, "lon": 10.3282582 },
+    { "lat": 43.5163632, "lon": 10.3281608 },
+    { "lat": 43.5162569, "lon": 10.3280531 },
+    { "lat": 43.5159296, "lon": 10.3277282 },
+    { "lat": 43.5155847, "lon": 10.3274141 },
+    { "lat": 43.5154029, "lon": 10.3272479 },
+    { "lat": 43.5152238, "lon": 10.3270979 },
+    { "lat": 43.5150292, "lon": 10.3269613 },
+    { "lat": 43.5148691, "lon": 10.3268616 },
+    { "lat": 43.5147453, "lon": 10.3267943 },
+    { "lat": 43.5146137, "lon": 10.3267244 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411431913,
+  "bounds": {
+    "minlat": 43.5455105,
+    "minlon": 10.3350020,
+    "maxlat": 43.5479348,
+    "maxlon": 10.3354928
+  },
+  "nodes": [
+    4130950348,
+    4130950350
+  ],
+  "geometry": [
+    { "lat": 43.5455105, "lon": 10.3350020 },
+    { "lat": 43.5479348, "lon": 10.3354928 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411431918,
+  "bounds": {
+    "minlat": 43.5510200,
+    "minlon": 10.3364190,
+    "maxlat": 43.5562553,
+    "maxlon": 10.3373030
+  },
+  "nodes": [
+    1343842901,
+    4131026743,
+    4131026737,
+    13886904516,
+    4131026723,
+    1343843104
+  ],
+  "geometry": [
+    { "lat": 43.5562553, "lon": 10.3372862 },
+    { "lat": 43.5557773, "lon": 10.3373030 },
+    { "lat": 43.5552078, "lon": 10.3372668 },
+    { "lat": 43.5541837, "lon": 10.3370635 },
+    { "lat": 43.5515640, "lon": 10.3365433 },
+    { "lat": 43.5510200, "lon": 10.3364190 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411431921,
+  "bounds": {
+    "minlat": 43.5493134,
+    "minlon": 10.3357744,
+    "maxlat": 43.5510200,
+    "maxlon": 10.3364190
+  },
+  "nodes": [
+    1343843104,
+    1343843389,
+    10992318015,
+    1343843132,
+    1343842976,
+    1343843082,
+    1343842821
+  ],
+  "geometry": [
+    { "lat": 43.5510200, "lon": 10.3364190 },
+    { "lat": 43.5507180, "lon": 10.3363065 },
+    { "lat": 43.5504785, "lon": 10.3362189 },
+    { "lat": 43.5500551, "lon": 10.3360584 },
+    { "lat": 43.5497868, "lon": 10.3359474 },
+    { "lat": 43.5496087, "lon": 10.3358927 },
+    { "lat": 43.5493134, "lon": 10.3357744 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411433848,
+  "bounds": {
+    "minlat": 43.5584160,
+    "minlon": 10.3323314,
+    "maxlat": 43.5678042,
+    "maxlon": 10.3378318
+  },
+  "nodes": [
+    2875435846,
+    10948891827,
+    10948891829,
+    4131106250,
+    2379959877,
+    2379959881,
+    2379959869,
+    2379959886,
+    4131064040,
+    2379959876,
+    2379959891,
+    2379959885,
+    2379959878,
+    4131026755,
+    4131026754
+  ],
+  "geometry": [
+    { "lat": 43.5678042, "lon": 10.3323314 },
+    { "lat": 43.5631255, "lon": 10.3364300 },
+    { "lat": 43.5628314, "lon": 10.3366895 },
+    { "lat": 43.5625989, "lon": 10.3368913 },
+    { "lat": 43.5622995, "lon": 10.3371274 },
+    { "lat": 43.5620195, "lon": 10.3373165 },
+    { "lat": 43.5617283, "lon": 10.3374842 },
+    { "lat": 43.5614446, "lon": 10.3376034 },
+    { "lat": 43.5611716, "lon": 10.3376978 },
+    { "lat": 43.5608845, "lon": 10.3377638 },
+    { "lat": 43.5605909, "lon": 10.3378099 },
+    { "lat": 43.5602736, "lon": 10.3378318 },
+    { "lat": 43.5599525, "lon": 10.3378299 },
+    { "lat": 43.5594666, "lon": 10.3377563 },
+    { "lat": 43.5584160, "lon": 10.3375370 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 411436478,
+  "bounds": {
+    "minlat": 43.5492958,
+    "minlon": 10.3356989,
+    "maxlat": 43.5572733,
+    "maxlon": 10.3373076
+  },
+  "nodes": [
+    4131043792,
+    4131026752,
+    4131026751,
+    13886904513,
+    12836284893,
+    4131026721,
+    4131026720,
+    4131026719
+  ],
+  "geometry": [
+    { "lat": 43.5572733, "lon": 10.3373076 },
+    { "lat": 43.5565359, "lon": 10.3371602 },
+    { "lat": 43.5560471, "lon": 10.3370502 },
+    { "lat": 43.5542050, "lon": 10.3366827 },
+    { "lat": 43.5507140, "lon": 10.3359863 },
+    { "lat": 43.5505011, "lon": 10.3359438 },
+    { "lat": 43.5504056, "lon": 10.3359255 },
+    { "lat": 43.5492958, "lon": 10.3356989 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 422457381,
+  "bounds": {
+    "minlat": 43.5455683,
+    "minlon": 10.3348499,
+    "maxlat": 43.5490451,
+    "maxlon": 10.3355443
+  },
+  "nodes": [
+    1343843215,
+    1343842796,
+    1343843259,
+    1343842772
+  ],
+  "geometry": [
+    { "lat": 43.5490451, "lon": 10.3355443 },
+    { "lat": 43.5488753, "lon": 10.3355237 },
+    { "lat": 43.5473486, "lon": 10.3352050 },
+    { "lat": 43.5455683, "lon": 10.3348499 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 422457384,
+  "bounds": {
+    "minlat": 43.5522354,
+    "minlon": 10.3360356,
+    "maxlat": 43.5529424,
+    "maxlon": 10.3361616
+  },
+  "nodes": [
+    1343843017,
+    1343843196
+  ],
+  "geometry": [
+    { "lat": 43.5522354, "lon": 10.3360356 },
+    { "lat": 43.5529424, "lon": 10.3361616 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 422458154,
+  "bounds": {
+    "minlat": 43.5479348,
+    "minlon": 10.3354928,
+    "maxlat": 43.5493134,
+    "maxlon": 10.3357744
+  },
+  "nodes": [
+    4130950350,
+    1343842821
+  ],
+  "geometry": [
+    { "lat": 43.5479348, "lon": 10.3354928 },
+    { "lat": 43.5493134, "lon": 10.3357744 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117308996,
+  "bounds": {
+    "minlat": 43.5392081,
+    "minlon": 10.3336236,
+    "maxlat": 43.5476960,
+    "maxlon": 10.3353382
+  },
+  "nodes": [
+    13208235435,
+    10956810732,
+    13094950410,
+    13094950411,
+    10992318019,
+    4130950349
+  ],
+  "geometry": [
+    { "lat": 43.5392081, "lon": 10.3336236 },
+    { "lat": 43.5393690, "lon": 10.3336584 },
+    { "lat": 43.5421901, "lon": 10.3342300 },
+    { "lat": 43.5429423, "lon": 10.3343698 },
+    { "lat": 43.5445119, "lon": 10.3346898 },
+    { "lat": 43.5476960, "lon": 10.3353382 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117308997,
+  "bounds": {
+    "minlat": 43.5352636,
+    "minlon": 10.3328393,
+    "maxlat": 43.5354040,
+    "maxlon": 10.3328671
+  },
+  "nodes": [
+    10219159605,
+    10219159602
+  ],
+  "geometry": [
+    { "lat": 43.5352636, "lon": 10.3328393 },
+    { "lat": 43.5354040, "lon": 10.3328671 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117308998,
+  "bounds": {
+    "minlat": 43.5352381,
+    "minlon": 10.3328835,
+    "maxlat": 43.5353833,
+    "maxlon": 10.3329124
+  },
+  "nodes": [
+    10219159603,
+    10219159604
+  ],
+  "geometry": [
+    { "lat": 43.5353833, "lon": 10.3329124 },
+    { "lat": 43.5352381, "lon": 10.3328835 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1117308999,
+  "bounds": {
+    "minlat": 43.5392030,
+    "minlon": 10.3336701,
+    "maxlat": 43.5492958,
+    "maxlon": 10.3356989
+  },
+  "nodes": [
+    4131026719,
+    9329869842,
+    9329869841,
+    4222104897,
+    10992318018,
+    10956810731,
+    13208235434
+  ],
+  "geometry": [
+    { "lat": 43.5492958, "lon": 10.3356989 },
+    { "lat": 43.5489253, "lon": 10.3356456 },
+    { "lat": 43.5483262, "lon": 10.3354993 },
+    { "lat": 43.5476043, "lon": 10.3353744 },
+    { "lat": 43.5471667, "lon": 10.3352817 },
+    { "lat": 43.5393375, "lon": 10.3336972 },
+    { "lat": 43.5392030, "lon": 10.3336701 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1176259495,
+  "bounds": {
+    "minlat": 43.5279418,
+    "minlon": 10.3313591,
+    "maxlat": 43.5352636,
+    "maxlon": 10.3328393
+  },
+  "nodes": [
+    10928944685,
+    10219159605
+  ],
+  "geometry": [
+    { "lat": 43.5279418, "lon": 10.3313591 },
+    { "lat": 43.5352636, "lon": 10.3328393 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1176259496,
+  "bounds": {
+    "minlat": 43.5278509,
+    "minlon": 10.3313413,
+    "maxlat": 43.5279418,
+    "maxlon": 10.3313591
+  },
+  "nodes": [
+    10928944686,
+    10928944685
+  ],
+  "geometry": [
+    { "lat": 43.5278509, "lon": 10.3313413 },
+    { "lat": 43.5279418, "lon": 10.3313591 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1176259497,
+  "bounds": {
+    "minlat": 43.5279371,
+    "minlon": 10.3314086,
+    "maxlat": 43.5352381,
+    "maxlon": 10.3328835
+  },
+  "nodes": [
+    10219159604,
+    10928944688
+  ],
+  "geometry": [
+    { "lat": 43.5352381, "lon": 10.3328835 },
+    { "lat": 43.5279371, "lon": 10.3314086 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1176259498,
+  "bounds": {
+    "minlat": 43.5278426,
+    "minlon": 10.3313907,
+    "maxlat": 43.5279371,
+    "maxlon": 10.3314086
+  },
+  "nodes": [
+    10928944688,
+    10928944687
+  ],
+  "geometry": [
+    { "lat": 43.5279371, "lon": 10.3314086 },
+    { "lat": 43.5278426, "lon": 10.3313907 }
+  ],
+  "tags": {
+    "covered": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1179675990,
+  "bounds": {
+    "minlat": 43.5354040,
+    "minlon": 10.3328671,
+    "maxlat": 43.5391034,
+    "maxlon": 10.3336012
+  },
+  "nodes": [
+    10219159602,
+    10960128655,
+    10956810733
+  ],
+  "geometry": [
+    { "lat": 43.5354040, "lon": 10.3328671 },
+    { "lat": 43.5362311, "lon": 10.3330262 },
+    { "lat": 43.5391034, "lon": 10.3336012 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1437070648,
+  "bounds": {
+    "minlat": 43.5391034,
+    "minlon": 10.3336012,
+    "maxlat": 43.5392081,
+    "maxlon": 10.3336236
+  },
+  "nodes": [
+    10956810733,
+    13208235435
+  ],
+  "geometry": [
+    { "lat": 43.5391034, "lon": 10.3336012 },
+    { "lat": 43.5392081, "lon": 10.3336236 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1437070649,
+  "bounds": {
+    "minlat": 43.5353833,
+    "minlon": 10.3329124,
+    "maxlat": 43.5390982,
+    "maxlon": 10.3336490
+  },
+  "nodes": [
+    13208235433,
+    10960128654,
+    10960128653,
+    10219159603
+  ],
+  "geometry": [
+    { "lat": 43.5390982, "lon": 10.3336490 },
+    { "lat": 43.5370632, "lon": 10.3332395 },
+    { "lat": 43.5363597, "lon": 10.3330991 },
+    { "lat": 43.5353833, "lon": 10.3329124 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1437070650,
+  "bounds": {
+    "minlat": 43.5390982,
+    "minlon": 10.3336490,
+    "maxlat": 43.5392030,
+    "maxlon": 10.3336701
+  },
+  "nodes": [
+    13208235434,
+    13208235433
+  ],
+  "geometry": [
+    { "lat": 43.5392030, "lon": 10.3336701 },
+    { "lat": 43.5390982, "lon": 10.3336490 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "150",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1571272369,
+  "bounds": {
+    "minlat": 43.5529424,
+    "minlon": 10.3361616,
+    "maxlat": 43.5563491,
+    "maxlon": 10.3369212
+  },
+  "nodes": [
+    1343843196,
+    13886904510,
+    1343842811,
+    1343843375,
+    1343842962
+  ],
+  "geometry": [
+    { "lat": 43.5529424, "lon": 10.3361616 },
+    { "lat": 43.5542112, "lon": 10.3364133 },
+    { "lat": 43.5556499, "lon": 10.3366987 },
+    { "lat": 43.5558994, "lon": 10.3367609 },
+    { "lat": 43.5563491, "lon": 10.3369212 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1571272370,
+  "bounds": {
+    "minlat": 43.5572733,
+    "minlon": 10.3373076,
+    "maxlat": 43.5578149,
+    "maxlon": 10.3374203
+  },
+  "nodes": [
+    4131026753,
+    4131043792
+  ],
+  "geometry": [
+    { "lat": 43.5578149, "lon": 10.3374203 },
+    { "lat": 43.5572733, "lon": 10.3373076 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1571272371,
+  "bounds": {
+    "minlat": 43.5527394,
+    "minlon": 10.3361697,
+    "maxlat": 43.5542063,
+    "maxlon": 10.3364658
+  },
+  "nodes": [
+    1343843045,
+    13886904511
+  ],
+  "geometry": [
+    { "lat": 43.5527394, "lon": 10.3361697 },
+    { "lat": 43.5542063, "lon": 10.3364658 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1571272408,
+  "bounds": {
+    "minlat": 43.5476960,
+    "minlon": 10.3353382,
+    "maxlat": 43.5587427,
+    "maxlon": 10.3375539
+  },
+  "nodes": [
+    4130950349,
+    9329869840,
+    12836284894,
+    1343843191,
+    13886904512,
+    4131026746,
+    10992318014,
+    1343843032,
+    12836284872,
+    1343842883
+  ],
+  "geometry": [
+    { "lat": 43.5476960, "lon": 10.3353382 },
+    { "lat": 43.5479430, "lon": 10.3353878 },
+    { "lat": 43.5511116, "lon": 10.3360247 },
+    { "lat": 43.5515030, "lon": 10.3361034 },
+    { "lat": 43.5542067, "lon": 10.3366416 },
+    { "lat": 43.5559461, "lon": 10.3369879 },
+    { "lat": 43.5568670, "lon": 10.3371774 },
+    { "lat": 43.5574712, "lon": 10.3372955 },
+    { "lat": 43.5579238, "lon": 10.3374004 },
+    { "lat": 43.5587427, "lon": 10.3375539 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1571272409,
+  "bounds": {
+    "minlat": 43.5578149,
+    "minlon": 10.3374203,
+    "maxlat": 43.5584160,
+    "maxlon": 10.3375370
+  },
+  "nodes": [
+    4131026754,
+    12836284833,
+    4131026753
+  ],
+  "geometry": [
+    { "lat": 43.5584160, "lon": 10.3375370 },
+    { "lat": 43.5580242, "lon": 10.3374695 },
+    { "lat": 43.5578149, "lon": 10.3374203 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "maxspeed": "110",
+    "maxspeed:tilting": "125",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "usage": "main",
+    "voltage": "3000"
+  }
+},
+{
+  "type": "way",
+  "id": 1571272410,
+  "bounds": {
+    "minlat": 43.5493134,
+    "minlon": 10.3357744,
+    "maxlat": 43.5542031,
+    "maxlon": 10.3368541
+  },
+  "nodes": [
+    1343842821,
+    1343842915,
+    1343843334,
+    1343843039,
+    13886904514
+  ],
+  "geometry": [
+    { "lat": 43.5493134, "lon": 10.3357744 },
+    { "lat": 43.5495982, "lon": 10.3358171 },
+    { "lat": 43.5496759, "lon": 10.3358390 },
+    { "lat": 43.5502636, "lon": 10.3360505 },
+    { "lat": 43.5542031, "lon": 10.3368541 }
+  ],
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "operator": "Rete Ferroviaria Italiana",
+    "operator:short": "RFI",
+    "operator:wikidata": "Q1060049",
+    "railway": "rail",
+    "railway:scmt": "yes",
+    "tracks": "1",
+    "voltage": "3000"
+  }
+}
+
+  ]
+}

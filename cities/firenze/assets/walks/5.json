@@ -1,0 +1,36 @@
+{
+ "title": "Florenz 5: Livorno, am Meer",
+ "osm": "assets/osm/firenze-5-2026-12-26",
+ "dem": "assets/dem/tinitaly-5.tif",
+ "dates": "Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 26. 12. 2026",
+ "scale": 17500,
+ "pages": [
+  {"file": "nord", "words": "Vorderseite: Norden", "centre": [10.3185, 43.5418], "legend": "se"},
+  {"file": "sued", "words": "Rückseite: Süden", "centre": [10.3310, 43.5085], "legend": "ne"}
+ ],
+ "coast": [[10.271, 43.479], [10.374, 43.571]],
+ "trams": [],
+ "trains": true,
+ "buses": ["1+", "2+"],
+ "ride_words": "Standseilbahn nach Montenero",
+ "points": [
+  {"name": "Livorno Centrale", "lat": 43.5543, "lon": 10.3354},
+  {"name": "Fortezza Nuova", "lat": 43.5538, "lon": 10.3119},
+  {"name": "Venezia Nuova", "lat": 43.5545, "lon": 10.3076},
+  {"name": "Fortezza Vecchia", "lat": 43.5521, "lon": 10.3040},
+  {"name": "Quattro Mori", "lat": 43.54952, "lon": 10.30476},
+  {"name": "Terrazza Mascagni", "lat": 43.53457, "lon": 10.2997, "view": true, "rest": true},
+  {"name": "Rotonda d'Ardenza", "lat": 43.51355, "lon": 10.31733},
+  {"name": "Antignano", "lat": 43.4945, "lon": 10.3235},
+  {"name": "Funicolare", "lat": 43.4975, "lon": 10.3449},
+  {"lat": 43.4931, "lon": 10.3491, "ride": true},
+  {"name": "Santuario di Montenero", "lat": 43.49271, "lon": 10.34843, "view": true}
+ ],
+ "names": [
+  ["Mercato Centrale", 43.54997, 10.3126, "sight"],
+  ["Mar Ligure", 43.5285, 10.3009, "water"],
+  ["Mar Ligure", 43.5040, 10.3135, "water"],
+  ["Ardenza", 43.5176, 10.3210, "area"]
+ ],
+ "private_views": []
+}

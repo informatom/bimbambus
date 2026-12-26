@@ -4,7 +4,7 @@ This folder is **Florence's own copy** of the code: started on 2026-12-26 as a c
 
 **Inherited:** how lines, stations, labels and the page are drawn is described in [../gmunden/CLAUDE.md](../gmunden/CLAUDE.md) and the files it names. What's written here wins for this folder. Still here but unused: the code for the U-Bahn, the S-Bahn, trolleybuses, own tracks and ships.
 
-**Status (2026-12-26):** **sheets 1 to 4 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
+**Status (2026-12-26):** **sheets 1 to 5 are done and approved by the user** (PDF and GPX). Not tried yet: the GPX on the watch, the sheets on paper.
 
 ## The idea (user, 2026-12-26)
 
@@ -20,7 +20,7 @@ Not the usual tourist map of the city, which is in the travel guide anyway, but 
 
 ## Sheets
 
-Suggested by Claude, liked by the user; sheets 1 to 4 are decided in detail.
+Suggested by Claude, liked by the user; sheets 1 to 5 are decided in detail.
 
 | Sheet | Walk |
 |---|---|
@@ -53,6 +53,11 @@ Suggested by Claude, liked by the user; sheets 1 to 4 are decided in detail.
 - **The evening before** (user: "it's italy"): check for strikes and for closed lines; Pistoia – Montecatini was closed on two weekends in April 2026 ([RFI](https://www.rfi.it/it/news-e-media/comunicati-stampa-e-news/2026/3/31/rfi---linea-firenze-pistoia-viareggio--lavori-per-il-completamen.html)), and the buses instead didn't stop in Serravalle.
 - **The funicular in the scripts:** a point with `ride` is reached on the funicular's line; the kilometres and climb in the legend leave it out, the profile's axis and the GPX have it.
 
+**Sheet 5** (walk and two sides confirmed by the user), A4 portrait on both sides at 1:17,500, north on the front, south on the back: Livorno Centrale (train, direct, about 1 h 20) – Fortezza Nuova – Venezia Nuova – Fortezza Vecchia – Quattro Mori – Terrazza Mascagni – Rotonda d'Ardenza – Antignano – **the funicular** up to the Santuario di Montenero. **13.4 km on foot**, about 100 m of climbing. Back: funicular and bus 2+, which runs from the lower station to Livorno Centrale. Left aside: Viareggio, the dunes of the Lecciona and Lago di Massaciuccoli (Puccini).
+- **Lines:** buses 1+ (Antignano) and 2+. 2+ has several ends; only the ones to Montenero go to the funicular.
+- **The sea** isn't an area in OSM: `sea()` in `build_sheet.py` makes it from the coastline (layer `coast`, water on its right). `coast` in the JSON is the box it may use, a little inside the downloaded one.
+- **The funicular of Montenero** runs all year, run by Autolinee Toscane: 7:15 to 20:00, four times an hour ([intoscana](https://www.intoscana.it/it/storia-funicolare-montenero/)); at Easter 2026 only 8:30–13:30 and 16:00–19:30 ([Livorno Today](https://www.livornotoday.it/cronaca/modifiche-orari-bus-livorno-pasqua-2026.html)).
+
 ## How a sheet is made
 
 ```sh
@@ -83,8 +88,8 @@ Lines and background from OSM. **The user downloads:** `python3 -I scripts/fetch
 curl -L -o assets/dem/tinitaly-2.tif 'https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=TINItaly_1_1__tinitaly_dem&format=image/tiff&subset=E(678400,683700)&subset=N(4844600,4851300)'
 ```
 
-Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`; sheet 4's, `tinitaly-4.tif`, with `subset=E(640700,649600)&subset=N(4857900,4864800)`.
+Sheet 3's, `tinitaly-3.tif`, the same way with `subset=E(682500,688800)&subset=N(4847400,4854700)`; sheet 1's, `tinitaly-1.tif` (6 MB), with `subset=E(675200,687300)&subset=N(4846000,4852700)`; sheet 4's, `tinitaly-4.tif`, with `subset=E(640700,649600)&subset=N(4857900,4864800)`; sheet 5's, `tinitaly-5.tif`, with `subset=E(602400,611400)&subset=N(4814500,4825400)`.
 
 ## Tests
 
-`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, eight now, run alone). No fingerprints yet.
+`python3 -I -m unittest discover -s tests -t .`: all 84 passed on 2026-12-26; since then one more for the sheets (`tests/test_walk.py`, ten now, run alone). No fingerprints yet.
