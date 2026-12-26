@@ -16,7 +16,7 @@ Not the usual tourist map of the city, which is in the travel guide anyway, but 
 - **Day trips** are fine if public transport goes there.
 - **A GPS track per walk** for the user's watch, a **COROS Pace 2**, so that they needn't check the map at every corner.
 - **A short text or two** per walk, such as Leonardo on Monte Ceceri, maybe with a drawing of one of his machines: **on the web page, not on the map** (user). Check each story against a source.
-- **An Italian mascot and a song**, at the end. The mascot is **Dindon**, the old tram to Fiesole (user's find), on the site since 2026-12-26.
+- **An Italian mascot and a song**, at the end. The mascot is **Dindon**, the old tram to Fiesole (user's find), on the site since 2026-12-26; his song, "Din Don, si va!", is only on the Florence page (user).
 
 ## Sheets
 
