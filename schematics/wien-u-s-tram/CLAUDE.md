@@ -28,10 +28,15 @@ for t in svg pdf; do inkscape work/u-s-tram-wien-schema-a1.svg --export-type=$t 
 - **Names side by side are at least 1.1 mm apart**, and a name isn't too near its own numbers (both in the check). Long names break inside a word ("Hüttel-|dorfer Str.", user), never leaving "Str." or "G." alone.
 - **"Zentralfriedhof Tor 1", then only "Tor 2", "Tor 3", "Tor 4"** (user).
 
+## The Ring's size (user, 2026-12-27)
+
+- **The Ring is 134 mm wide**; it was 172, a leftover of the first tram diagram (user: the first district is surprisingly big, "the stretch Karlsplatz - Schlachthausgasse feels pretty loose"). First a draft beside the map, then taken. As high as before: the user didn't feel the height as much. Everything south-east of the Ring moved 38 mm to the left; the north, Floridsdorf and Kagran didn't, so the 2, the 31 and the D have a bend more, and the U1 a long stretch from Praterstern to Vorgartenstraße. The room went to the row from Simmering to Kaiserebersdorf. The narrow place is Salztorbrücke, between Schottenring and Schwedenplatz.
+- **The U-Bahn bends as little as possible; a tram bends instead** (user, on Rathaus: "a tram is easier to bend than a subway ;-)", the U2's 90° there "feels wrong", "45 degrees would be ok"). The U2 has one bend of 45° between Schottentor and Museumsquartier, at Rathaus; the 2 goes up to it. The user on the picture: "exactly like this!"
+
 ## Decisions so far (Claude's unless marked)
 
 - **Shared boxes:** every S-Bahn station with the name of a tram or U-Bahn stop, as the colour poster writes each of them once. New ones: Traisengasse, Brünner Straße, Hernals, Breitensee, Oberdöbling, Nußdorf, Hetzendorf, Geiselbergstraße, Erzherzog-Karl-Straße. The poster writes St. Marx twice; here it's one box (user: "it's only one stop").
 - **S60 and S80 pass Matzleinsdorfer Platz** outside its box, as they don't stop there.
 - **The Stammstrecke's closed section is left out**, as in `../wien/` (user), with the same note in the legend.
 - **The Badner Bahn** runs with the 1 and the 62 as far as Meidling, in its blue, as thick as a tram. Its stops have names here, unlike on the A3 map.
-- The U4 between Schönbrunn and Margaretengürtel, the Gürtel trams, the row of the 6 and 11 in Favoriten, the 71's end and the S-Bahn stations' neighbours moved to make room; the trams' shape is otherwise that of `../wien-tram/`.
+- The U4 between Schönbrunn and Margaretengürtel, the Gürtel trams, the row of the 6 and 11 in Favoriten, the 71's end and the S-Bahn stations' neighbours moved to make room; the trams' shape west of the Ring is otherwise that of `../wien-tram/`.
