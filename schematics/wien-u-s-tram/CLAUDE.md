@@ -23,6 +23,7 @@ for t in svg pdf; do inkscape work/u-s-tram-wien-schema-a1.svg --export-type=$t 
 
 - **No buses** ("we won't tackle the busses"). Asked about the 52's tight row and the U1's long stretch, the user said both are easy to read. Change the map only where something bothers a reader.
 - **Horizontal names stretch the map sideways** (user): stops on a vertical line are 4.6 mm apart at the least, on a horizontal one 9 mm, with the names above and below in turn. Vienna itself is 29 by 23 km. So height is cheaper than width here. It's on the site's "Der Endgegner" as "Warum der Plan so breit ist".
+- **The boundary conditions come first** (user: "lines have to meet where they meet and all the stops have to find some space"): so hardly anything can be moved on its own. On the same page as "Was man sich nicht aussuchen kann".
 
 ## Names and line ends (user, 2026-12-27)
 
