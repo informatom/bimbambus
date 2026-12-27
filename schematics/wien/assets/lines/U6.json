@@ -1,0 +1,158 @@
+{
+ "line": "U6",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Siebenhirten"
+    },
+    {
+     "name": "Perfektastraße"
+    },
+    {
+     "name": "Erlaaer Straße"
+    },
+    {
+     "name": "Alterlaa"
+    },
+    {
+     "name": "Am Schöpfwerk"
+    },
+    {
+     "name": "Tscherttegasse"
+    },
+    {
+     "name": "Bahnhof Meidling"
+    },
+    {
+     "name": "Niederhofstraße"
+    },
+    {
+     "name": "Längenfeldgasse"
+    },
+    {
+     "name": "Gumpendorfer Straße"
+    },
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Burggasse-Stadthalle"
+    },
+    {
+     "name": "Thaliastraße"
+    },
+    {
+     "name": "Josefstädter Straße"
+    },
+    {
+     "name": "Alser Straße"
+    },
+    {
+     "name": "Michelbeuern-AKH"
+    },
+    {
+     "name": "Währinger Straße-Volksoper"
+    },
+    {
+     "name": "Nußdorfer Straße"
+    },
+    {
+     "name": "Spittelau"
+    },
+    {
+     "name": "Jägerstraße"
+    },
+    {
+     "name": "Dresdner Straße"
+    },
+    {
+     "name": "Handelskai"
+    },
+    {
+     "name": "Neue Donau"
+    },
+    {
+     "name": "Floridsdorf"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Floridsdorf"
+    },
+    {
+     "name": "Neue Donau"
+    },
+    {
+     "name": "Handelskai"
+    },
+    {
+     "name": "Dresdner Straße"
+    },
+    {
+     "name": "Jägerstraße"
+    },
+    {
+     "name": "Spittelau"
+    },
+    {
+     "name": "Nußdorfer Straße"
+    },
+    {
+     "name": "Währinger Straße-Volksoper"
+    },
+    {
+     "name": "Michelbeuern-AKH"
+    },
+    {
+     "name": "Alser Straße"
+    },
+    {
+     "name": "Josefstädter Straße"
+    },
+    {
+     "name": "Thaliastraße"
+    },
+    {
+     "name": "Burggasse-Stadthalle"
+    },
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Gumpendorfer Straße"
+    },
+    {
+     "name": "Längenfeldgasse"
+    },
+    {
+     "name": "Niederhofstraße"
+    },
+    {
+     "name": "Bahnhof Meidling"
+    },
+    {
+     "name": "Tscherttegasse"
+    },
+    {
+     "name": "Am Schöpfwerk"
+    },
+    {
+     "name": "Alterlaa"
+    },
+    {
+     "name": "Erlaaer Straße"
+    },
+    {
+     "name": "Perfektastraße"
+    },
+    {
+     "name": "Siebenhirten"
+    }
+   ]
+  }
+ }
+}

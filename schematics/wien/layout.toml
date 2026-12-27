@@ -1,0 +1,647 @@
+# The layout of Vienna's U-Bahn and S-Bahn diagram: where everything goes, in mm on the page (x to the
+# right, y down). Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps,
+# crossings outside hubs and differences from the stops in OSM. Nothing here is computed from the
+# city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all.
+#   exit     where the lines in "to" leave the city, the others end at their last stop: "at" on the middle, the "side" of the words, "to" = where each line goes,
+#            "nudge" = moves the words, in mm.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far right of the hub's middle (or below it) a line changes its lane, in mm (negative: left, above),
+#            if not there; found with scripts/untangle.py.
+#   start    how far after the hub's middle a line that begins there begins ("line corridor"), if not there.
+#   radius   of the innermost line of its bends, if not the style's.
+#   beside   its lines' numbers beside its name, not below.
+#   bend     radius of single lines' bends in it, so that they cross others squarely.
+#   title    how its name is written, "|" = a new line, if not as in OSM.
+# [[crossings]]  where lines may cross outside a hub: "over" is drawn on top, with a white edge.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub; "second" is its other
+#                part, beyond the closed Stammstrecke. "words" = its ends in the legend.
+# [alias]        OSM's S-Bahn names for stations that the U-Bahn calls something else.
+# [[osm_shorter]]  lines that end too early in OSM.
+# [[rivers]]     drawn for orientation.
+# [names]        how a stop's name is written, "|" = a new line, if not as in OSM.
+
+[page]
+size = [594, 420]        # A2 landscape
+title = "Wien"
+title_size = 24
+subtitle = "U-Bahn und S-Bahn: Linienschema"
+title_at = [16, 32]
+legend_at = [506, 262]
+legend = [["U-Bahn", ["U1", "U2", "U3", "U4", "U6"]], ["S-Bahn", ["S1", "S2", "S3", "S4", "S7", "S40", "S45", "S50", "S60", "S80"]]]
+stops_at = [16, 345]
+examples = ["U4", "S40"]
+note = ["Zwischen Praterstern und Hauptbahnhof (S1 bis S4)", "und zwischen Praterstern und St. Marx (S7) fährt", "wegen Bauarbeiten keine S-Bahn."]
+data = "OpenStreetMap vom 2. 12. 2026"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 5               # the innermost line of each bend; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[[rivers]]
+name = "Donau"
+width = 6
+points = [[290, -5], [290, 67.5], [330, 107.5], [372, 107.5], [505, 240.5], [600, 240.5]]
+label_at = [560, 240.5]
+label_turn = 0
+
+[[rivers]]               # the Neue Donau, with the Donauinsel between the two
+width = 3
+points = [[297.5, -5], [297.5, 64.4], [333.1, 100], [375.1, 100], [508.1, 233], [600, 233]]
+
+[alias]
+"Hauptbahnhof" = "Südtiroler Platz – Hauptbahnhof"
+"Meidling" = "Bahnhof Meidling"
+
+[[osm_shorter]]          # from the user (2026-12-27): lines that run on past the stop where they end in OSM
+line = "S1"
+end = "Bahnhof Meidling"
+on = ["Hetzendorf", "Atzgersdorf", "Liesing"]
+
+[[osm_shorter]]
+line = "S80"
+end = "Südtiroler Platz – Hauptbahnhof"
+on = ["Bahnhof Meidling"]
+
+[names]
+"Franz-Josefs-Bahnhof" = "Franz-Josefs-|Bahnhof"
+"Burggasse-Stadthalle" = "Burggasse-|Stadthalle"
+"Michelbeuern-AKH" = "Michelbeuern-|AKH"
+"Währinger Straße-Volksoper" = "Währinger Straße-|Volksoper"
+"Josefstädter Straße" = "Josefstädter|Straße"
+"Meidling Hauptstraße" = "Meidling|Hauptstraße"
+"Erzherzog-Karl-Straße" = "Erzherzog-Karl-|Straße"
+"Hütteldorfer Straße" = "Hütteldorfer|Straße"
+"Donaustadtbrücke" = "Donaustadt-|brücke"
+"Lina-Loos-Platz" = "Lina-Loos-|Platz"
+"Hausfeldstraße" = "Hausfeld-|straße"
+"Kettenbrückengasse" = "Kettenbrücken-|gasse"
+"Margaretengürtel" = "Margareten-|gürtel"
+"Kardinal-Nagl-Platz" = "Kardinal-Nagl-|Platz"
+"Schlachthausgasse" = "Schlachthaus-|gasse"
+"Matzleinsdorfer Platz" = "Matzleinsdorfer|Platz"
+"Traisengasse" = "Traisen-|gasse"
+
+[lines]                  # U-Bahn: the official colours; S-Bahn: our own blues, S45 green
+U1 = { colour = "#e3000f", words = "Leopoldau – Oberlaa", route = ["@Leopoldau", "-kagran", "@Praterstern", "-nestroyplatz", "@Schwedenplatz", "-rotenturm", "@Stephansplatz", "-kaerntner", "@Karlsplatz", "wieden", "@Südtiroler Platz – Hauptbahnhof", "favoriten"] }
+U2 = { colour = "#a862a4", words = "Karlsplatz – Seestadt", route = ["@Karlsplatz", "museum", "@Volkstheater", "rathaus", "@Schottenring", "taborstrasse", "@Praterstern", "stadion", "@Stadlau", "aspern", "@Aspern Nord", "seestadt"] }
+U3 = { colour = "#ef7c00", words = "Ottakring – Simmering", route = ["@Ottakring", "johnstrasse", "@Westbahnhof", "mariahilf", "@Volkstheater", "herrengasse", "@Stephansplatz", "stubentor", "@Landstraße", "erdberg", "@Simmering"] }
+U4 = { colour = "#319f49", words = "Hütteldorf – Heiligenstadt", route = ["@Hütteldorf", "hietzing", "@Längenfeldgasse", "wienzeile", "@Karlsplatz", "stadtpark", "@Landstraße", "franz_josefs_kai", "@Schwedenplatz", "schottenring", "@Schottenring", "rossau", "friedensbruecke", "@Spittelau", "heiligenstadt", "@Heiligenstadt"] }
+U6 = { colour = "#9d6830", words = "Siebenhirten – Floridsdorf", route = ["-alterlaa", "@Bahnhof Meidling", "niederhof", "@Längenfeldgasse", "gumpendorf", "@Westbahnhof", "guertel", "@Spittelau", "brigittenau", "@Handelskai", "neue_donau", "@Floridsdorf"] }
+S1 = { colour = "#1277bd", words = "Marchegg – Liesing", route = ["-suessenbrunn", "@Leopoldau", "-siemensstrasse", "@Floridsdorf", "-neue_donau", "@Handelskai", "-traisengasse", "@Praterstern"], second = ["@Südtiroler Platz – Hauptbahnhof", "matzleinsdorf", "@Bahnhof Meidling", "liesing"] }
+S2 = { colour = "#0b3c7d", words = "Laa an der Thaya – Mödling", route = ["-gerasdorf", "@Leopoldau", "-siemensstrasse", "@Floridsdorf", "-neue_donau", "@Handelskai", "-traisengasse", "@Praterstern"], second = ["@Südtiroler Platz – Hauptbahnhof", "matzleinsdorf", "@Bahnhof Meidling", "liesing"] }
+S3 = { colour = "#00828a", words = "Hollabrunn – Wiener Neustadt", route = ["-strebersdorf", "@Floridsdorf", "-neue_donau", "@Handelskai", "-traisengasse", "@Praterstern"], second = ["@Südtiroler Platz – Hauptbahnhof", "matzleinsdorf", "@Bahnhof Meidling", "liesing"] }
+S4 = { colour = "#7ba7dc", words = "Absdorf-Hippersdorf – Wiener Neustadt", route = ["-strebersdorf", "@Floridsdorf", "-neue_donau", "@Handelskai", "-traisengasse", "@Praterstern"], second = ["@Südtiroler Platz – Hauptbahnhof", "matzleinsdorf", "@Bahnhof Meidling", "liesing"] }
+S7 = { colour = "#5bc2e7", words = "Mistelbach – Flughafen Wien – Wolfsthal", route = ["-gerasdorf", "@Leopoldau", "-siemensstrasse", "@Floridsdorf", "-neue_donau", "@Handelskai", "-traisengasse", "@Praterstern"], second = ["zentralfriedhof"] }
+S40 = { colour = "#159dd9", words = "Franz-Josefs-Bahnhof – St. Pölten", route = ["friedensbruecke", "@Spittelau", "heiligenstadt", "@Heiligenstadt", "nussdorf"] }
+S45 = { colour = "#a5c22e", words = "Hütteldorf – Handelskai", route = ["@Hütteldorf", "-penzing", "-breitensee", "@Ottakring", "vorortelinie", "@Heiligenstadt", "donaukanal", "@Handelskai"] }
+S50 = { colour = "#159dd9", words = "Westbahnhof – Eichgraben-Altlengbach", route = ["@Westbahnhof", "westbahn", "penzing", "@Hütteldorf", "weidlingau"] }
+S60 = { colour = "#5a68bd", words = "Wiener Neustadt – Bruck an der Leitha", route = ["-blumental", "@Bahnhof Meidling", "-matzleinsdorf", "@Südtiroler Platz – Hauptbahnhof", "ostbahn", "kledering"] }
+S80 = { colour = "#159dd9", words = "Meidling – Aspern Nord", route = ["@Bahnhof Meidling", "-matzleinsdorf", "@Südtiroler Platz – Hauptbahnhof", "ostbahn", "simmering_west", "@Simmering", "praterkai", "@Stadlau", "hirschstetten", "@Aspern Nord"] }
+
+# --- Hubs ------------------------------------------------------------------------------------------
+
+[[hubs]]
+name = "Leopoldau"
+at = [474, 33]
+size = [18, 18]
+label = [485, 23.5, "start"]
+start = { "U1 kagran" = 8 }
+
+[[hubs]]
+name = "Floridsdorf"
+at = [350, 75]
+size = [20, 12]
+label = [337.5, 74, "end"]
+
+[[hubs]]
+name = "Handelskai"
+at = [347, 118]
+size = [26, 12]
+label = [331.5, 115, "end"]
+start = { "S45 donaukanal" = 7 }
+
+[[hubs]]
+name = "Praterstern"
+at = [350, 156]
+size = [24, 24]
+label = [364.5, 170, "start"]
+start = { "S3 traisengasse" = -1, "S4 traisengasse" = 1.7, "S2 traisengasse" = 4.3, "S7 traisengasse" = 6.9, "S1 traisengasse" = 9.5 }
+
+[[hubs]]
+name = "Heiligenstadt"
+at = [260.7, 118]
+size = [13, 13]
+label = [269.5, 110.5, "start"]
+start = { "U4 heiligenstadt" = 4 }
+
+[[hubs]]
+name = "Spittelau"
+at = [260.7, 150]
+size = [13, 12]
+label = [269.5, 147, "start"]
+
+[[hubs]]
+name = "Schottenring"
+at = [275, 205]
+size = [12, 12]
+label = [282.5, 214.8, "start"]
+
+[[hubs]]
+name = "Schwedenplatz"
+at = [310, 205]
+size = [12, 12]
+label = [318, 203, "start"]
+
+[[hubs]]
+name = "Stephansplatz"
+at = [310, 245]
+size = [12, 12]
+label = [304, 236, "end"]
+
+[[hubs]]
+name = "Volkstheater"
+at = [275, 245]
+size = [12, 12]
+label = [267.5, 254, "end"]
+
+[[hubs]]
+name = "Landstraße"
+at = [336, 245]
+size = [12, 12]
+label = [344, 241, "start"]
+
+[[hubs]]
+name = "Karlsplatz"
+at = [310, 279]
+size = [14, 14]
+label = [319, 286, "start"]
+
+[[hubs]]
+name = "Westbahnhof"
+at = [225, 245]
+size = [12, 12]
+label = [217.5, 238, "end"]
+start = { "S50 westbahn" = 5 }
+
+[[hubs]]
+name = "Längenfeldgasse"
+at = [225, 279]
+size = [12, 12]
+label = [232.5, 289, "start"]
+
+[[hubs]]
+name = "Südtiroler Platz – Hauptbahnhof"
+title = "Südtiroler Platz –|Hauptbahnhof"
+at = [310, 316.7]
+size = [26, 20]
+label = [325.5, 305.5, "start"]
+start = { "S1 matzleinsdorf" = 4, "S2 matzleinsdorf" = 4, "S3 matzleinsdorf" = 4, "S4 matzleinsdorf" = 4 }
+
+[[hubs]]
+name = "Bahnhof Meidling"
+at = [231, 316.7]
+size = [28, 20]
+label = [247.5, 334, "start"]
+
+[[hubs]]
+name = "Ottakring"
+at = [160, 215]
+size = [12, 12]
+label = [151.5, 216.3, "end"]
+start = { "U3 johnstrasse" = 4 }
+
+[[hubs]]
+name = "Hütteldorf"
+at = [112, 272]
+size = [12, 24]
+label = [112, 254, "middle"]
+
+[[hubs]]
+name = "Simmering"
+at = [458, 298]
+size = [13, 13]
+label = [467, 303, "start"]
+start = { "U3 erdberg" = 4 }
+
+[[hubs]]
+name = "Stadlau"
+at = [478, 162]
+size = [12, 12]
+label = [469.5, 154, "end"]
+
+[[hubs]]
+name = "Aspern Nord"
+at = [558, 162]
+size = [12, 12]
+label = [566, 160, "start"]
+start = { "S80 hirschstetten" = 4 }
+
+[[crossings]]            # S7 and S80 between St. Marx and Geiselbergstraße
+at = [401.1, 320.6]
+radius = 3
+over = ["S80"]
+under = ["S7"]
+
+# --- U1 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "kagran"
+points = [[351, 156], [474, 33]]
+lanes = ["U1"]
+stops = [
+  { from = [370, 137], to = [370, 137], names = [["Vorgartenstraße", "r"]] },
+  { from = [388.9, 118.1], to = [388.9, 118.1], names = [["Donauinsel", "r"]] },
+  { from = [402, 105], to = [462, 45], names = [["Kaisermühlen-VIC", "r"], ["Alte Donau", "r"], ["Kagran", "r"], ["Kagraner Platz", "r"], ["Rennbahnweg", "r"], ["Aderklaaer Straße", "r"], ["Großfeldsiedlung", "r"]] },
+]
+numbers = [[379.5, 127.5], [437, 70]]
+
+[[corridors]]
+name = "nestroyplatz"
+points = [[310, 205], [310, 197], [351, 156]]
+lanes = ["U1"]
+stops = [{ from = [327, 180], to = [327, 180], names = [["Nestroyplatz", "r"]] }]
+numbers = [[318.5, 188.5]]
+
+[[corridors]]
+name = "rotenturm"
+points = [[310, 245], [310, 205]]
+lanes = ["U1"]
+numbers = [[310, 225]]
+
+[[corridors]]
+name = "kaerntner"
+points = [[310, 279], [310, 245]]
+lanes = ["U1"]
+numbers = [[310, 262]]
+
+[[corridors]]
+name = "wieden"
+points = [[310, 279], [310, 318]]
+lanes = ["U1"]
+stops = [{ from = [310, 298], to = [310, 298], names = [["Taubstummengasse", "l"]] }]
+
+[[corridors]]
+name = "favoriten"
+points = [[310, 318], [310, 395]]
+lanes = ["U1"]
+stops = [{ from = [310, 338], to = [310, 392], names = [["Keplerplatz", "r"], ["Reumannplatz", "r"], ["Troststraße", "r"], ["Altes Landgut", "r"], ["Alaudagasse", "r"], ["Neulaa", "r"], ["Oberlaa", "r"]] }]
+numbers = [[310, 360.5]]
+
+# --- U2 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "museum"
+points = [[309, 279], [275, 245]]
+lanes = ["U2"]
+stops = [{ from = [291, 261], to = [291, 261], names = [["Museumsquartier", "l"]] }]
+
+[[corridors]]
+name = "rathaus"
+points = [[275, 245], [275, 205]]
+lanes = ["U2"]
+stops = [{ from = [275, 231], to = [275, 219], names = [["Rathaus", "l"], ["Schottentor", "l"]] }]
+numbers = [[275, 225]]
+
+[[corridors]]
+name = "taborstrasse"
+points = [[275, 205], [275, 197], [310, 162], [350, 162]]
+lanes = ["U2"]
+stops = [{ from = [322, 162], to = [322, 162], names = [["Taborstraße", "a"]] }]
+numbers = [[292.5, 179.5]]
+
+[[corridors]]
+name = "stadion"
+points = [[350, 162], [478, 162]]
+lanes = ["U2"]
+stops = [
+  { from = [374, 162], to = [416, 162], names = [["Messe-Prater", "a"], ["Krieau", "b"], ["Stadion", "a"], ["Donaumarina", "b"]] },
+  { from = [450, 162], to = [450, 162], names = [["Donaustadtbrücke", "b"]] },
+]
+numbers = [[409, 162], [461, 162]]
+
+[[corridors]]
+name = "aspern"
+points = [[478, 162], [558, 162]]
+lanes = ["U2"]
+stops = [{ from = [493, 162], to = [546, 162], names = [["Hardeggasse", "b"], ["Donauspital", "a"], ["Aspernstraße", "b"], ["Lina-Loos-Platz", "a"], ["Hausfeldstraße", "b"]] }]
+numbers = [[512.875, 162]]
+
+[[corridors]]
+name = "seestadt"
+points = [[558, 162], [558, 190]]
+lanes = ["U2"]
+stops = [{ from = [558, 186], to = [558, 186], names = [["Seestadt", "r"]] }]
+numbers = [[558, 177]]
+
+# --- U3 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "johnstrasse"
+points = [[160, 215], [190, 245], [225, 245]]
+lanes = ["U3"]
+stops = [
+  { from = [168.5, 223.5], to = [178, 233], names = [["Kendlerstraße", "r"], ["Hütteldorfer Straße", "r"]] },
+  { from = [198.5, 245], to = [209, 245], names = [["Johnstraße", "a"], ["Schweglerstraße", "b"]] },
+]
+numbers = [[203.75, 245]]
+
+[[corridors]]
+name = "mariahilf"
+points = [[225, 245], [275, 245]]
+lanes = ["U3"]
+stops = [{ from = [241, 245], to = [259, 245], names = [["Zieglergasse", "a"], ["Neubaugasse", "a"]] }]
+numbers = [[250, 245]]
+
+[[corridors]]
+name = "herrengasse"
+points = [[275, 245], [310, 245]]
+lanes = ["U3"]
+stops = [{ from = [292.5, 245], to = [292.5, 245], names = [["Herrengasse", "b"]] }]
+
+[[corridors]]
+name = "stubentor"
+points = [[310, 245], [336, 245]]
+lanes = ["U3"]
+stops = [{ from = [323, 245], to = [323, 245], names = [["Stubentor", "b"]] }]
+
+[[corridors]]
+name = "erdberg"
+points = [[336, 245], [405, 245], [458, 298]]
+lanes = ["U3"]
+stops = [
+  { from = [355, 245], to = [397, 245], names = [["Rochusgasse", "b"], ["Kardinal-Nagl-Platz", "a"], ["Schlachthausgasse", "b"]] },
+  { from = [414, 254], to = [444, 284], names = [["Erdberg", "r"], ["Gasometer", "r"], ["Zippererstraße", "r"], ["Enkplatz", "r"]] },
+]
+numbers = [[365.5, 245], [429, 269]]
+
+# --- U4 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "hietzing"
+points = [[112, 279], [225, 279]]
+lanes = ["U4"]
+stops = [{ from = [130, 279], to = [208, 279], names = [["Ober St. Veit", "b"], ["Unter St. Veit", "a"], ["Braunschweiggasse", "b"], ["Hietzing", "a"], ["Schönbrunn", "b"], ["Meidling Hauptstraße", "a"]] }]
+numbers = [[169, 279]]
+
+[[corridors]]
+name = "wienzeile"
+points = [[225, 279], [310, 279]]
+lanes = ["U4"]
+stops = [{ from = [245, 279], to = [290, 279], names = [["Margaretengürtel", "a"], ["Pilgramgasse", "b"], ["Kettenbrückengasse", "b"]] }]
+numbers = [[256.25, 279]]
+
+[[corridors]]
+name = "stadtpark"
+points = [[310, 279], [336, 253], [336, 245]]
+lanes = ["U4"]
+stops = [{ from = [325, 264], to = [325, 264], names = [["Stadtpark", "r"]] }]
+
+[[corridors]]
+name = "franz_josefs_kai"
+points = [[336, 245], [336, 231], [310, 205]]
+lanes = ["U4"]
+numbers = [[325, 220]]
+
+[[corridors]]
+name = "schottenring"
+points = [[310, 205], [275, 205]]
+lanes = ["U4"]
+numbers = [[292.5, 205]]
+
+[[corridors]]
+name = "rossau"
+points = [[275, 205], [262, 205], [262, 186]]
+lanes = ["U4"]
+stops = [{ from = [262, 187.5], to = [262, 187.5], names = [["Roßauer Lände", "r"]] }]
+
+[[corridors]]
+name = "friedensbruecke"
+points = [[260.7, 186], [260.7, 150]]
+lanes = ["S40", "U4"]
+stops = [
+  { from = [260.7, 175], to = [260.7, 175], names = [["Friedensbrücke", "r"]], only = ["U4"] },
+  { from = [260.7, 173], to = [260.7, 173], names = [["Franz-Josefs-Bahnhof", "l"]], only = ["S40"] },
+]
+numbers = [[260.7, 164]]
+
+[[corridors]]
+name = "heiligenstadt"
+points = [[260.7, 150], [260.7, 118]]
+lanes = ["S40", "U4"]
+numbers = [[260.7, 134]]
+
+# --- U6 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "alterlaa"
+points = [[225, 318], [225, 396]]
+lanes = ["U6"]
+stops = [{ from = [225, 338], to = [225, 393], names = [["Tscherttegasse", "l"], ["Am Schöpfwerk", "l"], ["Alterlaa", "l"], ["Erlaaer Straße", "l"], ["Perfektastraße", "l"], ["Siebenhirten", "l"]] }]
+numbers = [[225, 365.5]]
+
+[[corridors]]
+name = "niederhof"
+points = [[225, 318], [225, 279]]
+lanes = ["U6"]
+stops = [{ from = [225, 298], to = [225, 298], names = [["Niederhofstraße", "l"]] }]
+
+[[corridors]]
+name = "gumpendorf"
+points = [[225, 279], [225, 245]]
+lanes = ["U6"]
+stops = [{ from = [225, 262], to = [225, 262], names = [["Gumpendorfer Straße", "r"]] }]
+
+[[corridors]]
+name = "guertel"
+points = [[225, 245], [225, 160], [235, 150], [260.7, 150]]
+lanes = ["U6"]
+stops = [{ from = [225, 231], to = [225, 168], names = [["Burggasse-Stadthalle", "r"], ["Thaliastraße", "r"], ["Josefstädter Straße", "r"], ["Alser Straße", "r"], ["Michelbeuern-AKH", "r"], ["Währinger Straße-Volksoper", "l"], ["Nußdorfer Straße", "l"]] }]
+numbers = [[225, 194.25]]
+
+[[corridors]]
+name = "brigittenau"
+points = [[260.7, 150], [320, 150], [343.5, 126.5], [343.5, 118]]
+lanes = ["U6"]
+stops = [{ from = [289, 150], to = [309, 150], names = [["Jägerstraße", "b"], ["Dresdner Straße", "a"]] }]
+numbers = [[331.75, 138.25]]
+
+[[corridors]]
+name = "neue_donau"
+points = [[350, 118], [350, 75]]
+lanes = ["U6", "S3", "S4", "S2", "S7", "S1"]
+stops = [{ from = [350, 94], to = [350, 94], names = [["Neue Donau", "l"]], only = ["U6"] }]
+numbers = [[350, 87]]
+
+# --- S-Bahn, north ---------------------------------------------------------------------------------
+
+[[corridors]]
+name = "traisengasse"
+points = [[350, 156], [350, 118]]
+lanes = ["", "S3", "S4", "S2", "S7", "S1"]
+stops = [{ from = [350, 133], to = [350, 133], names = [["Traisengasse", "r"]] }]
+numbers = [[350, 138.5]]
+
+[[corridors]]
+name = "strebersdorf"
+points = [[347.4, 75], [347.4, 68], [305.4, 26]]
+lanes = ["S3", "S4"]
+stops = [{ from = [337.4, 58], to = [317.4, 38], names = [["Brünner Straße", "r"], ["Jedlersdorf", "r"], ["Strebersdorf", "r"]] }]
+numbers = [[332.4, 53]]
+exit = { at = [307.4, 28], side = "r", nudge = [1, -4], to = { S3 = "Hollabrunn", S4 = "Absdorf-Hippersdorf" } }
+
+[[corridors]]
+name = "siemensstrasse"
+points = [[353.9, 75], [353.9, 68], [388.9, 33], [474, 33]]
+lanes = ["S2", "S7", "S1"]
+stops = [{ from = [425, 33], to = [425, 33], names = [["Siemensstraße", "b"]] }]
+numbers = [[405, 33]]
+
+[[corridors]]
+name = "gerasdorf"
+points = [[474, 33], [474, 10]]
+lanes = ["S2", "S7"]
+exit = { at = [474, 13], side = "r", to = { S2 = "Laa an der Thaya", S7 = "Mistelbach" } }
+
+[[corridors]]
+name = "suessenbrunn"
+points = [[474, 35.6], [530, 35.6]]
+lanes = ["S1"]
+stops = [{ from = [503, 35.6], to = [503, 35.6], names = [["Süßenbrunn", "a"]] }]
+numbers = [[516, 35.6]]
+exit = { at = [526, 35.6], side = "r", to = { S1 = "Marchegg" } }
+
+[[corridors]]
+name = "nussdorf"
+points = [[259.4, 118], [259.4, 84]]
+lanes = ["S40"]
+stops = [{ from = [259.4, 100], to = [259.4, 100], names = [["Nußdorf", "l"]] }]
+exit = { at = [259.4, 87], side = "a", to = { S40 = "St. Pölten" } }
+
+[[corridors]]
+name = "donaukanal"
+points = [[260.7, 118], [347, 118]]
+lanes = ["S45"]
+numbers = [[300, 118]]
+
+# --- S-Bahn, west ----------------------------------------------------------------------------------
+
+[[corridors]]
+name = "vorortelinie"
+points = [[160, 215], [160, 163], [205, 118], [260.7, 118]]
+lanes = ["S45"]
+stops = [
+  { from = [160, 190], to = [160, 190], names = [["Hernals", "l"]] },
+  { from = [174, 149], to = [174, 149], names = [["Gersthof", "l"]] },
+  { from = [212, 118], to = [234, 118], names = [["Krottenbachstraße", "a"], ["Oberdöbling", "b"]] },
+]
+numbers = [[189.5, 133.5]]
+
+[[corridors]]
+name = "breitensee"
+points = [[160, 215], [160, 263.7], [152, 263.7]]
+lanes = ["S45"]
+stops = [{ from = [160, 239], to = [160, 239], names = [["Breitensee", "l"]] }]
+
+[[corridors]]
+name = "westbahn"
+points = [[225, 245], [203.7, 266.3], [152, 266.3]]
+lanes = ["S50"]
+numbers = [[183, 266.3]]
+
+[[corridors]]
+name = "penzing"
+points = [[152, 265], [112, 265]]
+lanes = ["S50", "S45"]
+stops = [{ from = [141, 265], to = [141, 265], names = [["Penzing", "a"]] }]
+numbers = [[128, 265]]
+
+[[corridors]]
+name = "weidlingau"
+points = [[112, 266.3], [44, 266.3]]
+lanes = ["S50"]
+stops = [{ from = [94, 266.3], to = [58, 266.3], names = [["Wolf in der Au", "a"], ["Hadersdorf", "b"], ["Weidlingau", "a"]] }]
+numbers = [[85, 266.3]]
+exit = { at = [48, 266.3], side = "l", to = { S50 = "Eichgraben-|Altlengbach" } }
+
+# --- S-Bahn, south ---------------------------------------------------------------------------------
+
+[[corridors]]
+name = "matzleinsdorf"
+points = [[310, 316.7], [231, 316.7]]
+lanes = ["S60", "S80", "S1", "S2", "S4", "S3"]
+stops = [{ from = [266, 316.7], to = [266, 316.7], names = [["Matzleinsdorfer Platz", "a"]], only = ["S1", "S2", "S4", "S3"] }]
+numbers = [[284, 316.7]]
+
+[[corridors]]
+name = "liesing"
+points = [[231, 314.1], [208, 314.1], [156, 366.1]]
+lanes = ["S1", "S2", "S4", "S3"]
+stops = [{ from = [191, 331.1], to = [167, 355.1], names = [["Hetzendorf", "l"], ["Atzgersdorf", "l"], ["Liesing", "l"]] }]
+numbers = [[185, 337.1]]
+exit = { at = [158, 364.1], side = "b", to = { S2 = "Mödling", S3 = "Wiener Neustadt", S4 = "Wiener Neustadt" } }
+
+[[corridors]]
+name = "blumental"
+points = [[240, 323.2], [240, 366]]
+lanes = ["S60"]
+stops = [{ from = [240, 347], to = [240, 347], names = [["Blumental", "r"]] }]
+exit = { at = [240, 362], side = "r", to = { S60 = "Wiener Neustadt" } }
+
+[[corridors]]
+name = "ostbahn"
+points = [[310, 321.9], [376, 321.9]]
+lanes = ["S80", "S60"]
+stops = [{ from = [360, 321.9], to = [360, 321.9], names = [["Grillgasse", "b"]], only = ["S60"] }]
+numbers = [[343, 321.9]]
+
+[[corridors]]
+name = "kledering"
+points = [[376, 323.2], [382, 323.2], [424, 365.2]]
+lanes = ["S60"]
+numbers = [[400, 341.2]]
+exit = { at = [416, 357.2], side = "b", to = { S60 = "Bruck an der Leitha" } }
+
+[[corridors]]
+name = "simmering_west"
+points = [[376, 320.6], [435.4, 320.6], [458, 298]]
+lanes = ["S80"]
+numbers = [[424, 320.6]]
+
+[[corridors]]
+name = "zentralfriedhof"
+points = [[376, 295.5], [468, 387.5]]
+lanes = ["S7"]
+stops = [
+  { from = [381, 300.5], to = [381, 300.5], names = [["St. Marx", "r"]] },
+  { from = [418, 337.5], to = [448, 367.5], names = [["Geiselbergstraße", "r"], ["Zentralfriedhof", "r"], ["Kaiserebersdorf", "r"]] },
+]
+numbers = [[389, 308.5], [440.5, 360]]
+exit = { at = [459, 378.5], side = "r", to = { S7 = "Flughafen Wien, Wolfsthal" } }
+
+# --- S80, east -------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "praterkai"
+points = [[458, 298], [478, 278], [478, 162]]
+lanes = ["S80"]
+stops = [{ from = [478, 262], to = [478, 228], names = [["Haidestraße", "l"], ["Praterkai", "l"]] }]
+numbers = [[478, 187]]
+
+[[corridors]]
+name = "hirschstetten"
+points = [[478, 162], [478, 146], [489, 135], [531, 135], [558, 162]]
+lanes = ["S80"]
+stops = [{ from = [502, 135], to = [522, 135], names = [["Erzherzog-Karl-Straße", "a"], ["Hirschstetten", "b"]] }]
+numbers = [[512, 135]]

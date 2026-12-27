@@ -1,0 +1,38 @@
+{
+ "line": "S40",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Nußdorf"
+    },
+    {
+     "name": "Heiligenstadt"
+    },
+    {
+     "name": "Spittelau"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Spittelau"
+    },
+    {
+     "name": "Heiligenstadt"
+    },
+    {
+     "name": "Nußdorf"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "line": "S50",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Weidlingau"
+    },
+    {
+     "name": "Hadersdorf"
+    },
+    {
+     "name": "Wolf in der Au"
+    },
+    {
+     "name": "Hütteldorf"
+    },
+    {
+     "name": "Penzing"
+    },
+    {
+     "name": "Westbahnhof"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Penzing"
+    },
+    {
+     "name": "Hütteldorf"
+    },
+    {
+     "name": "Wolf in der Au"
+    },
+    {
+     "name": "Hadersdorf"
+    },
+    {
+     "name": "Weidlingau"
+    }
+   ]
+  }
+ }
+}

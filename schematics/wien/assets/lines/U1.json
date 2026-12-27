@@ -1,0 +1,158 @@
+{
+ "line": "U1",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Leopoldau"
+    },
+    {
+     "name": "Großfeldsiedlung"
+    },
+    {
+     "name": "Aderklaaer Straße"
+    },
+    {
+     "name": "Rennbahnweg"
+    },
+    {
+     "name": "Kagraner Platz"
+    },
+    {
+     "name": "Kagran"
+    },
+    {
+     "name": "Alte Donau"
+    },
+    {
+     "name": "Kaisermühlen-VIC"
+    },
+    {
+     "name": "Donauinsel"
+    },
+    {
+     "name": "Vorgartenstraße"
+    },
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Nestroyplatz"
+    },
+    {
+     "name": "Schwedenplatz"
+    },
+    {
+     "name": "Stephansplatz"
+    },
+    {
+     "name": "Karlsplatz"
+    },
+    {
+     "name": "Taubstummengasse"
+    },
+    {
+     "name": "Südtiroler Platz – Hauptbahnhof"
+    },
+    {
+     "name": "Keplerplatz"
+    },
+    {
+     "name": "Reumannplatz"
+    },
+    {
+     "name": "Troststraße"
+    },
+    {
+     "name": "Altes Landgut"
+    },
+    {
+     "name": "Alaudagasse"
+    },
+    {
+     "name": "Neulaa"
+    },
+    {
+     "name": "Oberlaa"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Oberlaa"
+    },
+    {
+     "name": "Neulaa"
+    },
+    {
+     "name": "Alaudagasse"
+    },
+    {
+     "name": "Altes Landgut"
+    },
+    {
+     "name": "Troststraße"
+    },
+    {
+     "name": "Reumannplatz"
+    },
+    {
+     "name": "Keplerplatz"
+    },
+    {
+     "name": "Südtiroler Platz – Hauptbahnhof"
+    },
+    {
+     "name": "Taubstummengasse"
+    },
+    {
+     "name": "Karlsplatz"
+    },
+    {
+     "name": "Stephansplatz"
+    },
+    {
+     "name": "Schwedenplatz"
+    },
+    {
+     "name": "Nestroyplatz"
+    },
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Vorgartenstraße"
+    },
+    {
+     "name": "Donauinsel"
+    },
+    {
+     "name": "Kaisermühlen-VIC"
+    },
+    {
+     "name": "Alte Donau"
+    },
+    {
+     "name": "Kagran"
+    },
+    {
+     "name": "Kagraner Platz"
+    },
+    {
+     "name": "Rennbahnweg"
+    },
+    {
+     "name": "Aderklaaer Straße"
+    },
+    {
+     "name": "Großfeldsiedlung"
+    },
+    {
+     "name": "Leopoldau"
+    }
+   ]
+  }
+ }
+}

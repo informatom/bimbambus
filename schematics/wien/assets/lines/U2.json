@@ -1,0 +1,140 @@
+{
+ "line": "U2",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Karlsplatz"
+    },
+    {
+     "name": "Museumsquartier"
+    },
+    {
+     "name": "Volkstheater"
+    },
+    {
+     "name": "Rathaus"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Schottenring"
+    },
+    {
+     "name": "Taborstraße"
+    },
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Messe-Prater"
+    },
+    {
+     "name": "Krieau"
+    },
+    {
+     "name": "Stadion"
+    },
+    {
+     "name": "Donaumarina"
+    },
+    {
+     "name": "Donaustadtbrücke"
+    },
+    {
+     "name": "Stadlau"
+    },
+    {
+     "name": "Hardeggasse"
+    },
+    {
+     "name": "Donauspital"
+    },
+    {
+     "name": "Aspernstraße"
+    },
+    {
+     "name": "Lina-Loos-Platz"
+    },
+    {
+     "name": "Hausfeldstraße"
+    },
+    {
+     "name": "Aspern Nord"
+    },
+    {
+     "name": "Seestadt"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Seestadt"
+    },
+    {
+     "name": "Aspern Nord"
+    },
+    {
+     "name": "Hausfeldstraße"
+    },
+    {
+     "name": "Lina-Loos-Platz"
+    },
+    {
+     "name": "Aspernstraße"
+    },
+    {
+     "name": "Donauspital"
+    },
+    {
+     "name": "Hardeggasse"
+    },
+    {
+     "name": "Stadlau"
+    },
+    {
+     "name": "Donaustadtbrücke"
+    },
+    {
+     "name": "Donaumarina"
+    },
+    {
+     "name": "Stadion"
+    },
+    {
+     "name": "Krieau"
+    },
+    {
+     "name": "Messe-Prater"
+    },
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Taborstraße"
+    },
+    {
+     "name": "Schottenring"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Rathaus"
+    },
+    {
+     "name": "Volkstheater"
+    },
+    {
+     "name": "Museumsquartier"
+    },
+    {
+     "name": "Karlsplatz"
+    }
+   ]
+  }
+ }
+}
