@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="'Ubuntu Sans', Ubuntu, sans-serif">
+<rect width="297" height="210" fill="#ffffff"/>
+<path d="M302,150 L188.00,150.00 Q179,150 172.64,143.64 L125.36,96.36 Q119,90 110.00,90.00 L-5,90" fill="none" stroke="#cfe3ee" stroke-width="5.5"/>
+<text x="40.00" y="90.00" font-size="3" text-anchor="middle" font-weight="400" fill="#5b8aa3" font-style="italic" transform="rotate(0 40 90)" dy="1">Arno</text>
+<g fill="none">
+<path d="M33.000,178.300 L90.536,120.764 A5.000,5.000 0 0 1 94.071,119.300 L205.700,119.300 A7.600,7.600 0 0 0 213.300,111.700 L213.300,14.500 M213.300,14.500 L213.300,26.000 A5.000,5.000 0 0 1 208.300,31.000 L203.000,31.000 A5.000,5.000 0 0 0 198.000,36.000 L198.000,48.000 A5.000,5.000 0 0 0 203.000,53.000 L208.300,53.000 A5.000,5.000 0 0 1 213.300,58.000 L213.300,111.700 A7.600,7.600 0 0 1 205.700,119.300 L94.071,119.300 A5.000,5.000 0 0 0 90.536,120.764 L33.000,178.300" stroke="#1f78c1" stroke-width="1.5"/>
+<path d="M54.000,46.000 L113.229,46.000 A5.000,5.000 0 0 1 116.764,47.464 L184.536,115.236 A5.000,5.000 0 0 0 188.071,116.700 L205.700,116.700 A5.000,5.000 0 0 0 210.700,111.700 L210.700,99.000 A5.000,5.000 0 0 1 215.700,94.000 L251.000,94.000 A5.000,5.000 0 0 1 256.000,99.000 L256.000,127.000 A5.000,5.000 0 0 0 261.000,132.000 L265.000,132.000 M265.000,132.000 L269.000,132.000 A5.000,5.000 0 0 0 274.000,127.000 L274.000,99.000 A5.000,5.000 0 0 0 269.000,94.000 L215.700,94.000 A5.000,5.000 0 0 0 210.700,99.000 L210.700,111.700 A5.000,5.000 0 0 1 205.700,116.700 L188.071,116.700 A5.000,5.000 0 0 1 184.536,115.236 L116.764,47.464 A5.000,5.000 0 0 0 113.229,46.000 L54.000,46.000" stroke="#7b3f98" stroke-width="1.5"/>
+</g>
+<g transform="translate(201.50,116.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<g transform="translate(201.50,119.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<path d="M193.00,116.70 L193.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M193.00,116.70 L193.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="193.00" y="123.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Alamanni –</text>
+<text x="193.00" y="125.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Stazione Santa</text>
+<text x="193.00" y="128.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Maria Novella</text>
+<path d="M210.70,106.00 L213.301,106.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M210.70,106.00 L213.301,106.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="104.17" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Valfonda –</text>
+<text x="215.20" y="106.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Stazione Santa</text>
+<text x="215.20" y="109.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Maria Novella</text>
+<g transform="translate(62.75,148.55) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<g transform="translate(142.00,119.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<path d="M33.00,178.30 L33.001,178.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M33.00,178.30 L33.001,178.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="34.90" y="179.80" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Villa Costanza</text>
+<g transform="translate(53.80,178.93) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<path d="M41.50,169.80 L41.501,169.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M41.50,169.80 L41.501,169.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="43.40" y="171.30" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">De André</text>
+<path d="M50.00,161.30 L50.001,161.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M50.00,161.30 L50.001,161.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="51.90" y="162.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Resistenza</text>
+<path d="M58.50,152.80 L58.501,152.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M58.50,152.80 L58.501,152.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="60.40" y="154.30" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Aldo Moro</text>
+<path d="M67.00,144.30 L67.001,144.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M67.00,144.30 L67.001,144.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="68.90" y="145.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Nenni –</text>
+<text x="68.90" y="148.50" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Torregalli</text>
+<path d="M75.50,135.80 L75.501,135.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M75.50,135.80 L75.501,135.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="77.40" y="137.30" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Arcipressi</text>
+<path d="M84.00,127.30 L84.001,127.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M84.00,127.30 L84.001,127.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="85.90" y="128.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Federiga</text>
+<path d="M100.00,119.30 L100.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M100.00,119.30 L100.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="100.00" y="117.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Talenti</text>
+<path d="M112.00,119.30 L112.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M112.00,119.30 L112.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="112.00" y="123.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Batoni</text>
+<path d="M124.00,119.30 L124.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M124.00,119.30 L124.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="124.00" y="117.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Sansovino</text>
+<path d="M136.00,119.30 L136.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M136.00,119.30 L136.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="136.00" y="123.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Paolo Uccello</text>
+<path d="M160.00,119.30 L160.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M160.00,119.30 L160.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="160.00" y="117.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Cascine</text>
+<path d="M173.00,119.30 L173.001,119.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M173.00,119.30 L173.001,119.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="173.00" y="123.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Porta al Prato –</text>
+<text x="173.00" y="125.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Leopolda</text>
+<g transform="translate(213.30,71.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<path d="M213.30,82.00 L213.301,82.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,82.00 L213.301,82.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="81.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Strozzi –</text>
+<text x="215.20" y="84.23" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Fallaci</text>
+<path d="M213.30,74.67 L213.301,74.67" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,74.67 L213.301,74.67" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="75.54" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Statuto</text>
+<path d="M213.30,67.33 L213.301,67.33" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,67.33 L213.301,67.33" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="66.86" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Muratori –</text>
+<text x="215.20" y="69.56" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Stazione Statuto</text>
+<path d="M213.30,60.00 L213.301,60.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,60.00 L213.301,60.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="60.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Leopoldo</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(213.30,41.50) rotate(-90)"/>
+<path d="M213.30,46.00 L213.301,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,46.00 L213.301,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="46.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Poggetto</text>
+<path d="M213.30,37.00 L213.301,37.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,37.00 L213.301,37.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="36.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Vittorio</text>
+<text x="215.20" y="39.23" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Emanuele II</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(198.00,42.00) rotate(90)"/>
+<path d="M198.00,38.00 L198.001,38.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M198.00,38.00 L198.001,38.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="196.10" y="38.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Dalmazia</text>
+<path d="M198.00,46.00 L198.001,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M198.00,46.00 L198.001,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="196.10" y="46.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Pisacane</text>
+<g transform="translate(213.30,19.25) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<path d="M213.30,24.00 L213.301,24.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,24.00 L213.301,24.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="23.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Morgagni –</text>
+<text x="215.20" y="26.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Università</text>
+<path d="M213.30,14.50 L213.301,14.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.30,14.50 L213.301,14.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="215.20" y="14.03" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Careggi –</text>
+<text x="215.20" y="16.73" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Ospedale</text>
+<g transform="translate(228.55,14.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<g transform="translate(81.00,46.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<g transform="translate(144.50,75.20) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<path d="M54.00,46.00 L54.001,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M54.00,46.00 L54.001,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="54.00" y="49.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Peretola Aeroporto</text>
+<g transform="translate(54.00,52.15) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<path d="M72.00,46.00 L72.001,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M72.00,46.00 L72.001,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="72.00" y="44.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Guidoni</text>
+<path d="M90.00,46.00 L90.001,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M90.00,46.00 L90.001,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="90.00" y="49.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Novoli –</text>
+<text x="90.00" y="52.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Palazzi Rossi</text>
+<path d="M108.00,46.00 L108.001,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M108.00,46.00 L108.001,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="108.00" y="41.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Novoli –</text>
+<text x="108.00" y="44.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Torre degli Agli</text>
+<path d="M122.00,52.70 L122.001,52.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M122.00,52.70 L122.001,52.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="123.90" y="49.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Novoli –</text>
+<text x="123.90" y="52.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Regione Toscana</text>
+<path d="M131.00,61.70 L131.001,61.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M131.00,61.70 L131.001,61.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="132.90" y="58.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">San Donato –</text>
+<text x="132.90" y="61.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Università</text>
+<path d="M140.00,70.70 L140.001,70.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M140.00,70.70 L140.001,70.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="141.90" y="67.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Buonsignori –</text>
+<text x="141.90" y="70.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Liceo Da Vinci</text>
+<path d="M149.00,79.70 L149.001,79.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M149.00,79.70 L149.001,79.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="150.90" y="79.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Ponte all&#x27;Asse</text>
+<path d="M158.00,88.70 L158.001,88.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M158.00,88.70 L158.001,88.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="159.90" y="88.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Redi</text>
+<path d="M167.00,97.70 L167.001,97.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M167.00,97.70 L167.001,97.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="168.90" y="97.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Belfiore</text>
+<path d="M176.00,106.70 L176.001,106.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M176.00,106.70 L176.001,106.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="177.90" y="106.58" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rosselli</text>
+<g transform="translate(230.50,94.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<path d="M224.00,94.00 L224.001,94.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M224.00,94.00 L224.001,94.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="224.00" y="89.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lavagnini</text>
+<text x="224.00" y="92.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Fortezza</text>
+<path d="M237.00,94.00 L237.001,94.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M237.00,94.00 L237.001,94.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="237.00" y="89.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lavagnini</text>
+<text x="237.00" y="92.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Poliziano</text>
+<path d="M250.00,94.00 L250.001,94.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M250.00,94.00 L250.001,94.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="250.00" y="89.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Libertà</text>
+<text x="250.00" y="92.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Parterre</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(256.00,119.00) rotate(90)"/>
+<path d="M256.00,112.00 L256.001,112.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M256.00,112.00 L256.001,112.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="254.10" y="112.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Cavour</text>
+<path d="M265.00,132.00 L265.001,132.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M265.00,132.00 L265.001,132.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="265.00" y="135.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">San Marco</text>
+<text x="265.00" y="138.45" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Università</text>
+<g transform="translate(265.00,140.85) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(274.00,105.00) rotate(-90)"/>
+<path d="M274.00,112.00 L274.001,112.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M274.00,112.00 L274.001,112.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="275.90" y="111.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">La Marmora</text>
+<text x="275.90" y="114.23" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Orto Botanico</text>
+<rect x="206.0" y="88.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="204.00" y="95.30" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Fortezza</text>
+<text x="14.00" y="23.00" font-size="17" text-anchor="start" font-weight="700" fill="#1d1d1f">Florenz</text>
+<text x="14.60" y="30.00" font-size="5" text-anchor="start" font-weight="400" fill="#6b6b70">Straßenbahn: Linienschema</text>
+<text x="118.00" y="165.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Linien</text>
+<path d="M118,171.50 h11" stroke="#1f78c1" stroke-width="1.5"/>
+<g transform="translate(123.50,171.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#1f78c1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T1</text></g>
+<text x="132.00" y="172.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Villa Costanza – Careggi</text>
+<path d="M118,176.50 h11" stroke="#7b3f98" stroke-width="1.5"/>
+<g transform="translate(123.50,176.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#7b3f98"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">T2</text></g>
+<text x="132.00" y="177.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Peretola Aeroporto – San Marco Università</text>
+<text x="205.00" y="165.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Haltestellen</text>
+<path d="M205,170.20 h11" stroke="#7b3f98" stroke-width="1.5"/>
+<path d="M205,172.80 h11" stroke="#1f78c1" stroke-width="1.5"/>
+<path d="M210.50,170.20 L210.501,172.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M210.50,170.20 L210.501,172.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="219.00" y="172.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Linien halten gemeinsam</text>
+<path d="M205,177.20 h11" stroke="#7b3f98" stroke-width="1.5"/>
+<path d="M205,179.80 h11" stroke="#1f78c1" stroke-width="1.5"/>
+<rect x="207.5" y="175.5" width="6" height="6" rx=".9" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".5"/>
+<text x="219.00" y="179.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Knoten: Linien trennen sich</text>
+<path d="M205,185.50 h11" stroke="#7b3f98" stroke-width="1.5"/>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(210.50,185.50) rotate(0)"/>
+<text x="219.00" y="186.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Linie fährt hier nur in dieser Richtung</text>
+<text x="14.00" y="204.00" font-size="2.2" text-anchor="start" font-weight="400" fill="#6b6b70">Datenstand: OpenStreetMap vom 26. 12. 2026 · Karte vom 27. 12. 2026 · Nicht maßstäblich · © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright</text>
+</svg>

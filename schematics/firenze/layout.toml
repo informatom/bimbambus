@@ -1,0 +1,165 @@
+# The layout of Florence's tram diagram: where everything goes, in mm on the page (x to the right, y down).
+# Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps, crossings outside hubs
+# and differences from the stops in OSM. Nothing here is computed from the city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   arrows   where the lines that run one way only show it. "inside" = no arrow needed: the
+#            stretch lies in a hub, or the other direction is a stretch of its own at the same place.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all;
+#            "towards" = lines that stop there on the way to that end only.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far right of the hub's middle (or below it) a line changes its lane, in mm (negative: left, above),
+#            if not there; found with scripts/untangle.py.
+#   start    how far after the hub's middle a line that begins there begins ("line corridor"), if not there.
+#   radius   of the innermost line of its bends, if not the style's.
+#   beside   its lines' numbers beside its name, not below.
+#   bend     radius of single lines' bends in it, so that they cross others squarely.
+#   title    how its name is written, "|" = a new line, if not as in OSM.
+# [[crossings]]  where lines may cross outside a hub: "over" is drawn on top, with a white edge.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub; "back" if its way
+#                back is another one; "second" and "second_back" if it has a second route.
+# [names]        how a stop's name is written, "|" = a new line, if not as in OSM. " - " is a new line too.
+
+[page]
+size = [297, 210]        # A4 landscape, like the walking sheets
+title = "Florenz"
+title_size = 17
+subtitle = "Straßenbahn: Linienschema"
+title_at = [14, 23]
+legend_at = [118, 165]
+legend = [["Linien", ["T1", "T2"]]]
+stops_at = [205, 165]
+examples = ["T2", "T1"]
+data = "OpenStreetMap vom 26. 12. 2026"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 5               # the innermost line of each bend; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[river]
+name = "Arno"
+points = [[302, 150], [179, 150], [119, 90], [-5, 90]]
+label_at = [40, 90]
+label_turn = 0
+
+[names]
+"La Marmora Orto Botanico" = "La Marmora|Orto Botanico"
+"Libertà Parterre" = "Libertà|Parterre"
+"Lavagnini Poliziano" = "Lavagnini|Poliziano"
+"Lavagnini Fortezza" = "Lavagnini|Fortezza"
+"Vittorio Emanuele II" = "Vittorio|Emanuele II"
+"Alamanni - Stazione Santa Maria Novella" = "Alamanni –|Stazione Santa|Maria Novella"
+"Valfonda - Stazione Santa Maria Novella" = "Valfonda –|Stazione Santa|Maria Novella"
+"San Marco Università" = "San Marco|Università"
+
+[lines]
+T1 = { colour = "#1f78c1", route = ["scandicci", "centro", "@Fortezza", "statuto", "poggetto", "careggi"], back = ["-careggi", "dalmazia", "-statuto", "@Fortezza", "-centro", "-scandicci"] }
+T2 = { colour = "#7b3f98", route = ["novoli", "centro", "@Fortezza", "lavagnini", "cavour", "san_marco"], back = ["san_marco", "marmora", "-lavagnini", "@Fortezza", "-centro", "-novoli"] }
+
+# --- The shared stretch, past the main station -----------------------------------------------------
+
+[[hubs]]
+name = "Fortezza"
+at = [212, 94]
+size = [12, 12]
+label = [204, 95.3, "end"]
+
+[[corridors]]
+name = "centro"
+points = [[186, 118], [212, 118], [212, 94]]
+lanes = ["T2", "T1"]
+stops = [
+  { from = [193, 118], to = [193, 118], names = [["Alamanni - Stazione Santa Maria Novella", "b"]] },
+  { from = [212, 106], to = [212, 106], names = [["Valfonda - Stazione Santa Maria Novella", "r"]] },
+]
+numbers = [[201.5, 118]]
+
+# --- T1 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "scandicci"
+points = [[28, 183.3], [92, 119.3], [186, 119.3]]
+lanes = ["T1"]
+stops = [
+  { from = [33, 178.3], to = [84, 127.3], names = [["Villa Costanza", "r"], ["De André", "r"], ["Resistenza", "r"], ["Aldo Moro", "r"], ["Nenni - Torregalli", "r"], ["Arcipressi", "r"], ["Federiga", "r"]] },
+  { from = [100, 119.3], to = [136, 119.3], names = [["Talenti", "a"], ["Batoni", "b"], ["Sansovino", "a"], ["Paolo Uccello", "b"]] },
+  { from = [160, 119.3], to = [173, 119.3], names = [["Cascine", "a"], ["Porta al Prato - Leopolda", "b"]] },
+]
+numbers = [[62.75, 148.55], [142, 119.3]]
+
+[[corridors]]
+name = "statuto"
+points = [[213.3, 94], [213.3, 53]]
+lanes = ["T1"]
+stops = [{ from = [213.3, 82], to = [213.3, 60], names = [["Strozzi - Fallaci", "r"], ["Statuto", "r"], ["Muratori - Stazione Statuto", "r"], ["Leopoldo", "r"]] }]
+numbers = [[213.3, 71]]
+
+[[corridors]]
+name = "poggetto"
+points = [[213.3, 53], [213.3, 31]]
+lanes = ["T1"]
+stops = [{ from = [213.3, 46], to = [213.3, 37], names = [["Poggetto", "r"], ["Vittorio Emanuele II", "r"]] }]
+arrows = [[213.3, 41.5]]
+
+[[corridors]]
+name = "dalmazia"
+points = [[213.3, 31], [198, 31], [198, 53], [213.3, 53]]
+lanes = ["T1"]
+stops = [{ from = [198, 38], to = [198, 46], names = [["Dalmazia", "l"], ["Pisacane", "l"]] }]
+arrows = [[198, 42]]
+
+[[corridors]]
+name = "careggi"
+points = [[213.3, 31], [213.3, 12]]
+lanes = ["T1"]
+stops = [{ from = [213.3, 24], to = [213.3, 14.5], names = [["Morgagni - Università", "r"], ["Careggi - Ospedale", "r"]] }]
+numbers = [[213.3, 19.25]]
+
+# --- T2 --------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "novoli"
+points = [[50, 46], [115.3, 46], [186, 116.7]]
+lanes = ["T2"]
+stops = [
+  { from = [54, 46], to = [108, 46], names = [["Peretola Aeroporto", "b"], ["Guidoni", "a"], ["Novoli - Palazzi Rossi", "b"], ["Novoli - Torre degli Agli", "a"]] },
+  { from = [122, 52.7], to = [176, 106.7], names = [["Novoli - Regione Toscana", "r"], ["San Donato - Università", "r"], ["Buonsignori - Liceo Da Vinci", "r"], ["Ponte all'Asse", "r"], ["Redi", "r"], ["Belfiore", "r"], ["Rosselli", "r"]] },
+]
+numbers = [[81, 46], [144.5, 75.2]]
+
+[[corridors]]
+name = "lavagnini"
+points = [[212, 94], [256, 94]]
+lanes = ["T2"]
+stops = [{ from = [224, 94], to = [250, 94], names = [["Lavagnini Fortezza", "a"], ["Lavagnini Poliziano", "a"], ["Libertà Parterre", "a"]] }]
+numbers = [[230.5, 94]]
+
+[[corridors]]
+name = "cavour"
+points = [[256, 94], [256, 132], [261, 132]]
+lanes = ["T2"]
+stops = [{ from = [256, 112], to = [256, 112], names = [["Cavour", "l"]] }]
+arrows = [[256, 119]]
+
+[[corridors]]
+name = "san_marco"
+points = [[261, 132], [269, 132]]
+lanes = ["T2"]
+stops = [{ from = [265, 132], to = [265, 132], names = [["San Marco Università", "b"]] }]
+inside = true
+
+[[corridors]]
+name = "marmora"
+points = [[269, 132], [274, 132], [274, 94], [256, 94]]
+lanes = ["T2"]
+stops = [{ from = [274, 112], to = [274, 112], names = [["La Marmora Orto Botanico", "r"]] }]
+arrows = [[274, 105]]
