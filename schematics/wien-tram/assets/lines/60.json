@@ -1,0 +1,164 @@
+{
+ "line": "60",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Staglgasse"
+    },
+    {
+     "name": "Geibelgasse"
+    },
+    {
+     "name": "Rustengasse"
+    },
+    {
+     "name": "Rudolfsheim, Anschützgasse"
+    },
+    {
+     "name": "Winckelmannstraße"
+    },
+    {
+     "name": "Penzinger Straße"
+    },
+    {
+     "name": "Schloss Schönbrunn"
+    },
+    {
+     "name": "Hietzing"
+    },
+    {
+     "name": "Dommayergasse"
+    },
+    {
+     "name": "Gloriettegasse"
+    },
+    {
+     "name": "Stadlergasse"
+    },
+    {
+     "name": "Jagdschloßgasse"
+    },
+    {
+     "name": "Preyergasse"
+    },
+    {
+     "name": "Hofwiesengasse"
+    },
+    {
+     "name": "Speising, Hermesstraße"
+    },
+    {
+     "name": "Riedelgasse"
+    },
+    {
+     "name": "Sillerplatz"
+    },
+    {
+     "name": "Franz-Asenbauer-Gasse"
+    },
+    {
+     "name": "Maurer Hauptplatz"
+    },
+    {
+     "name": "Maurer Lange Gasse"
+    },
+    {
+     "name": "Anton-Krieger-Gasse"
+    },
+    {
+     "name": "Rodaunbrücke"
+    },
+    {
+     "name": "Kaiser-Franz-Josef-Straße"
+    },
+    {
+     "name": "Rodaun"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Rodaun"
+    },
+    {
+     "name": "Kaiser-Franz-Josef-Straße"
+    },
+    {
+     "name": "Rodaunbrücke"
+    },
+    {
+     "name": "Anton-Krieger-Gasse"
+    },
+    {
+     "name": "Maurer Lange Gasse"
+    },
+    {
+     "name": "Maurer Hauptplatz"
+    },
+    {
+     "name": "Franz-Asenbauer-Gasse"
+    },
+    {
+     "name": "Sillerplatz"
+    },
+    {
+     "name": "Riedelgasse"
+    },
+    {
+     "name": "Speising, Hermesstraße"
+    },
+    {
+     "name": "Hofwiesengasse"
+    },
+    {
+     "name": "Preyergasse"
+    },
+    {
+     "name": "Jagdschloßgasse"
+    },
+    {
+     "name": "Stadlergasse"
+    },
+    {
+     "name": "Gloriettegasse"
+    },
+    {
+     "name": "Dommayergasse"
+    },
+    {
+     "name": "Hietzing"
+    },
+    {
+     "name": "Schloss Schönbrunn"
+    },
+    {
+     "name": "Penzinger Straße"
+    },
+    {
+     "name": "Winckelmannstraße"
+    },
+    {
+     "name": "Rudolfsheim, Anschützgasse"
+    },
+    {
+     "name": "Rustengasse"
+    },
+    {
+     "name": "Geibelgasse"
+    },
+    {
+     "name": "Staglgasse"
+    },
+    {
+     "name": "Westbahnhof"
+    }
+   ]
+  }
+ }
+}

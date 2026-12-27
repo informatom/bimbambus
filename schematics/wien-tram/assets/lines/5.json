@@ -1,0 +1,161 @@
+{
+ "line": "5",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Mühlfeldgasse"
+    },
+    {
+     "name": "Nordbahnstraße"
+    },
+    {
+     "name": "Am Tabor"
+    },
+    {
+     "name": "Nordwestbahnstraße"
+    },
+    {
+     "name": "Rauscherstraße"
+    },
+    {
+     "name": "Wallensteinplatz"
+    },
+    {
+     "name": "Klosterneuburger Straße/Wallensteinstraße"
+    },
+    {
+     "name": "Friedensbrücke"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Lazarettgasse"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Laudongasse"
+    },
+    {
+     "name": "Florianigasse"
+    },
+    {
+     "name": "Albertgasse"
+    },
+    {
+     "name": "Blindengasse"
+    },
+    {
+     "name": "Lerchenfelder Straße"
+    },
+    {
+     "name": "Kaiserstraße/Neustiftgasse"
+    },
+    {
+     "name": "Kaiserstraße/Burggasse"
+    },
+    {
+     "name": "Kaiserstraße"
+    },
+    {
+     "name": "Stollgasse"
+    },
+    {
+     "name": "Westbahnhof"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Mariahilfer Straße/Kaiserstraße"
+    },
+    {
+     "name": "Stollgasse"
+    },
+    {
+     "name": "Kaiserstraße"
+    },
+    {
+     "name": "Kaiserstraße/Burggasse"
+    },
+    {
+     "name": "Kaiserstraße/Neustiftgasse"
+    },
+    {
+     "name": "Lerchenfelder Straße"
+    },
+    {
+     "name": "Blindengasse"
+    },
+    {
+     "name": "Albertgasse"
+    },
+    {
+     "name": "Florianigasse"
+    },
+    {
+     "name": "Laudongasse"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Lazarettgasse"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Friedensbrücke"
+    },
+    {
+     "name": "Klosterneuburger Straße/Wallensteinstraße"
+    },
+    {
+     "name": "Wallensteinplatz"
+    },
+    {
+     "name": "Rauscherstraße"
+    },
+    {
+     "name": "Nordwestbahnstraße"
+    },
+    {
+     "name": "Am Tabor"
+    },
+    {
+     "name": "Nordbahnstraße"
+    },
+    {
+     "name": "Mühlfeldgasse"
+    },
+    {
+     "name": "Praterstern"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "line": "6",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Burggasse-Stadthalle"
+    },
+    {
+     "name": "Urban-Loritz-Platz"
+    },
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Mariahilfer Gürtel"
+    },
+    {
+     "name": "Gumpendorfer Straße"
+    },
+    {
+     "name": "Margaretengürtel"
+    },
+    {
+     "name": "Arbeitergasse/Gürtel"
+    },
+    {
+     "name": "Eichenstraße"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Knöllgasse"
+    },
+    {
+     "name": "Bernhardtstalgasse"
+    },
+    {
+     "name": "Neilreichgasse"
+    },
+    {
+     "name": "Quellenplatz"
+    },
+    {
+     "name": "Reumannplatz"
+    },
+    {
+     "name": "Gellertplatz"
+    },
+    {
+     "name": "Schrankenberggasse"
+    },
+    {
+     "name": "Absberggasse"
+    },
+    {
+     "name": "Geiereckstraße"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Geiereckstraße"
+    },
+    {
+     "name": "Absberggasse"
+    },
+    {
+     "name": "Schrankenberggasse"
+    },
+    {
+     "name": "Gellertplatz"
+    },
+    {
+     "name": "Reumannplatz"
+    },
+    {
+     "name": "Quellenplatz"
+    },
+    {
+     "name": "Neilreichgasse"
+    },
+    {
+     "name": "Bernhardtstalgasse"
+    },
+    {
+     "name": "Knöllgasse"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Eichenstraße"
+    },
+    {
+     "name": "Arbeitergasse/Gürtel"
+    },
+    {
+     "name": "Margaretengürtel"
+    },
+    {
+     "name": "Gumpendorfer Straße"
+    },
+    {
+     "name": "Mariahilfer Gürtel"
+    },
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Urban-Loritz-Platz"
+    },
+    {
+     "name": "Burggasse-Stadthalle"
+    }
+   ]
+  }
+ }
+}

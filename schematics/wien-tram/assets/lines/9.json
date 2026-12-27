@@ -1,0 +1,122 @@
+{
+ "line": "9",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Gersthof, Wallrißstraße"
+    },
+    {
+     "name": "Gersthof"
+    },
+    {
+     "name": "Simonygasse"
+    },
+    {
+     "name": "Sommarugagasse"
+    },
+    {
+     "name": "Vinzenzgasse"
+    },
+    {
+     "name": "Blumengasse"
+    },
+    {
+     "name": "Elterleinplatz"
+    },
+    {
+     "name": "Rosensteingasse"
+    },
+    {
+     "name": "Mayssengasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Berger-Platz"
+    },
+    {
+     "name": "Feßtgasse"
+    },
+    {
+     "name": "Panikengasse"
+    },
+    {
+     "name": "Camillo-Sitte-Gasse"
+    },
+    {
+     "name": "Guntherstraße"
+    },
+    {
+     "name": "Schweglerstraße"
+    },
+    {
+     "name": "Beingasse"
+    },
+    {
+     "name": "Urban-Loritz-Platz"
+    },
+    {
+     "name": "Westbahnhof"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Urban-Loritz-Platz"
+    },
+    {
+     "name": "Beingasse"
+    },
+    {
+     "name": "Schweglerstraße"
+    },
+    {
+     "name": "Guntherstraße"
+    },
+    {
+     "name": "Camillo-Sitte-Gasse"
+    },
+    {
+     "name": "Panikengasse"
+    },
+    {
+     "name": "Feßtgasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Berger-Platz"
+    },
+    {
+     "name": "Mayssengasse"
+    },
+    {
+     "name": "Rosensteingasse"
+    },
+    {
+     "name": "Elterleinplatz"
+    },
+    {
+     "name": "Blumengasse"
+    },
+    {
+     "name": "Vinzenzgasse"
+    },
+    {
+     "name": "Sommarugagasse"
+    },
+    {
+     "name": "Simonygasse"
+    },
+    {
+     "name": "Gersthof"
+    },
+    {
+     "name": "Gersthof, Wallrißstraße"
+    }
+   ]
+  }
+ }
+}

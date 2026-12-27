@@ -1,0 +1,1031 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="841mm" height="594mm" viewBox="0 0 841 594" font-family="'Ubuntu Sans', Ubuntu, sans-serif">
+<rect width="841" height="594" fill="#ffffff"/>
+<path d="M566,-5 L566.00,79.00 Q566,88 572.36,94.36 L699.64,221.64 Q706,228 706.00,237.00 L706.00,391.00 Q706,400 712.36,406.36 L900,594" fill="none" stroke="#cfe3ee" stroke-width="6"/>
+<text x="706.00" y="300.00" font-size="3" text-anchor="middle" font-weight="400" fill="#5b8aa3" font-style="italic" transform="rotate(90 706 300)" dy="1">Donau</text>
+<path d="M587,-5 L587.00,70.30 Q587,79.3 593.36,85.66 L720.64,212.94 Q727,219.3 727.00,228.30 L727.00,382.30 Q727,391.3 733.36,397.66 L900,564.3" fill="none" stroke="#cfe3ee" stroke-width="3"/>
+<text x="731.50" y="300.00" font-size="3" text-anchor="middle" font-weight="400" fill="#5b8aa3" font-style="italic" transform="rotate(90 731.5 300)" dy="1">Neue Donau</text>
+<g fill="none">
+<path d="M395.000,570.000 L395.000,487.400 A5.000,5.000 0 0 1 400.000,482.400 L425.000,482.400 A5.000,5.000 0 0 0 430.000,477.400 L430.000,378.900 A5.000,5.000 0 0 0 425.000,373.900 L413.687,373.900 A12.800,12.800 0 0 1 404.636,370.151 L375.388,340.903 A10.200,10.200 0 0 1 372.400,333.690 L372.400,268.148 A10.200,10.200 0 0 1 375.388,260.936 L405.397,230.926 A7.600,7.600 0 0 1 410.771,228.700 L498.791,228.700 A5.000,5.000 0 0 1 502.326,230.164 L541.236,269.074 A5.000,5.000 0 0 1 542.700,272.610 L542.700,275.000 A5.000,5.000 0 0 0 547.700,280.000 L657.000,280.000" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M88.000,266.700 L101.836,280.536 A5.000,5.000 0 0 0 105.371,282.000 L192.400,282.000 A5.000,5.000 0 0 1 197.400,287.000 L197.400,310.329 A5.000,5.000 0 0 0 198.864,313.864 L218.536,333.536 A5.000,5.000 0 0 0 222.071,335.000 L378.444,335.000 A5.000,5.000 0 0 1 381.980,336.464 L410.151,364.636 A5.000,5.000 0 0 0 413.687,366.100 L502.929,366.100 A5.000,5.000 0 0 0 506.464,364.636 L542.536,328.564 A5.000,5.000 0 0 0 544.000,325.029 L544.000,281.569 A2.219,2.219 0 0 1 544.650,280.000 L544.650,280.000 A2.219,2.219 0 0 0 545.300,278.431 L545.300,272.610 A7.600,7.600 0 0 0 543.074,267.236 L517.464,241.626 A5.000,5.000 0 0 1 516.000,238.090 L516.000,96.300 A5.000,5.000 0 0 1 521.000,91.300 L550.000,91.300" stroke="#edc948" stroke-width="1.5"/>
+<path d="M448.000,231.300 L414.448,231.300 A5.000,5.000 0 0 0 410.912,232.764 L379.064,264.612 A5.000,5.000 0 0 0 377.600,268.148 L377.600,333.690 A5.000,5.000 0 0 0 379.064,337.226 L408.312,366.474 A7.600,7.600 0 0 0 413.687,368.700 L501.929,368.700 A5.000,5.000 0 0 1 505.464,370.164 L686.836,551.536 A5.000,5.000 0 0 0 690.371,553.000 L821.000,553.000" stroke="#59a14f" stroke-width="1.5"/>
+<path d="M410.000,17.000 L410.000,227.929 A5.000,5.000 0 0 1 408.536,231.464 L377.226,262.774 A7.600,7.600 0 0 0 375.000,268.148 L375.000,333.690 A7.600,7.600 0 0 0 377.226,339.064 L406.474,368.312 A10.200,10.200 0 0 0 413.687,371.300 L482.000,371.300 A5.000,5.000 0 0 1 487.000,376.300 L487.000,482.929 A5.000,5.000 0 0 0 488.464,486.464 L522.000,520.000" stroke="#ff9da7" stroke-width="1.5"/>
+<path d="M448.000,226.500 L448.000,103.071 A5.000,5.000 0 0 1 449.464,99.536 L458.836,90.164 A5.000,5.000 0 0 1 462.371,88.700 L613.929,88.700 A5.000,5.000 0 0 0 617.464,87.236 L688.000,16.700" stroke="#9c755f" stroke-width="1.5"/>
+<path d="M370.263,258.909 L330.364,219.011 A5.000,5.000 0 0 1 328.900,215.475 L328.900,18.000" stroke="#e15759" stroke-width="1.5"/>
+<path d="M368.424,260.747 L328.526,220.849 A7.600,7.600 0 0 1 326.300,215.475 L326.300,116.071 A5.000,5.000 0 0 0 324.836,112.536 L306.064,93.764 A5.000,5.000 0 0 1 304.600,90.229 L304.600,18.000" stroke="#76b7b2" stroke-width="1.5"/>
+<path d="M364.747,264.424 L323.549,223.226 A7.600,7.600 0 0 0 318.175,221.000 L272.610,221.000 A7.600,7.600 0 0 1 267.236,218.774 L181.545,133.083 A5.000,5.000 0 0 0 178.010,131.619 L114.000,131.619" stroke="#b07aa1" stroke-width="1.5"/>
+<path d="M366.586,262.586 L325.388,221.388 A10.200,10.200 0 0 0 318.175,218.400 L272.610,218.400 A5.000,5.000 0 0 1 269.074,216.936 L201.464,149.326 A5.000,5.000 0 0 1 200.000,145.790 L200.000,80.000" stroke="#d9a521" stroke-width="1.5"/>
+<path d="M362.909,266.263 L321.711,225.064 A5.000,5.000 0 0 0 318.175,223.600 L288.071,223.600 A5.000,5.000 0 0 0 284.536,225.064 L276.464,233.136 A5.000,5.000 0 0 1 272.929,234.600 L182.000,234.600" stroke="#8d99a6" stroke-width="1.5"/>
+<path d="M359.000,266.700 L90.071,266.700 A5.000,5.000 0 0 1 86.536,265.236 L76.464,255.164 A5.000,5.000 0 0 1 75.000,251.629 L75.000,220.000" stroke="#f28e2b" stroke-width="1.5"/>
+<path d="M359.000,269.300 L284.071,269.300 A5.000,5.000 0 0 0 280.536,270.764 L237.764,313.536 A5.000,5.000 0 0 1 234.229,315.000 L130.071,315.000 A5.000,5.000 0 0 0 126.536,316.464 L119.464,323.536 A5.000,5.000 0 0 0 118.000,327.071 L118.000,351.700 M118.000,351.700 L152.000,351.700 A5.000,5.000 0 0 0 157.000,346.700 L157.000,320.000 A5.000,5.000 0 0 1 162.000,315.000 L234.229,315.000 A5.000,5.000 0 0 0 237.764,313.536 L280.536,270.764 A5.000,5.000 0 0 1 284.071,269.300 L359.000,269.300" stroke="#8c2d5a" stroke-width="1.5"/>
+<path d="M367.172,335.828 L350.164,352.836 A5.000,5.000 0 0 1 346.629,354.300 L82.000,354.300" stroke="#e15759" stroke-width="1.5"/>
+<path d="M371.000,339.000 L371.000,382.929 A5.000,5.000 0 0 1 369.536,386.464 L360.464,395.536 A5.000,5.000 0 0 1 356.929,397.000 L47.071,397.000 A5.000,5.000 0 0 1 43.536,395.536 L33.464,385.464 A5.000,5.000 0 0 1 32.000,381.929 L32.000,338.000" stroke="#9c755f" stroke-width="1.5"/>
+<path d="M573.400,232.000 L573.400,176.300 A5.000,5.000 0 0 0 568.400,171.300 L328.700,171.300 A5.000,5.000 0 0 0 323.700,176.300 L323.700,330.000 A7.600,7.600 0 0 1 316.100,337.600 L301.000,337.600 A5.000,5.000 0 0 0 296.000,342.600 L296.000,427.000 A5.000,5.000 0 0 1 291.000,432.000 L268.000,432.000" stroke="#2f3e8f" stroke-width="1.5"/>
+<path d="M637.000,195.000 L589.464,147.464 A5.000,5.000 0 0 0 585.929,146.000 L523.600,146.000 A5.000,5.000 0 0 1 518.600,141.000 L518.600,96.300 A5.000,5.000 0 0 0 513.600,91.300 L477.000,91.300 A5.000,5.000 0 0 0 472.000,96.300 L472.000,163.700 A5.000,5.000 0 0 1 467.000,168.700 L328.700,168.700 A7.600,7.600 0 0 0 321.100,176.300 L321.100,327.400 A5.000,5.000 0 0 1 316.100,332.400 L284.000,332.400" stroke="#9acb3a" stroke-width="1.5"/>
+<path d="M262.000,377.000 L262.000,448.852 A7.600,7.600 0 0 0 264.226,454.226 L295.374,485.374 A7.600,7.600 0 0 0 300.748,487.600 L392.600,487.600 A5.000,5.000 0 0 1 397.600,492.600 L397.600,515.000 A5.000,5.000 0 0 0 402.600,520.000 L546.000,520.000" stroke="#b07aa1" stroke-width="1.5"/>
+<path d="M176.000,153.000 L195.000,153.000 A5.000,5.000 0 0 1 200.000,158.000 L200.000,227.000 A5.000,5.000 0 0 0 205.000,232.000 L221.000,232.000 A5.000,5.000 0 0 1 226.000,237.000 L226.000,264.300 A5.000,5.000 0 0 1 221.000,269.300 L205.000,269.300 A5.000,5.000 0 0 0 200.000,274.300 L200.000,394.600 A5.000,5.000 0 0 0 205.000,399.600 L254.400,399.600 A5.000,5.000 0 0 1 259.400,404.600 L259.400,429.000" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M264.600,377.000 L264.600,448.852 A5.000,5.000 0 0 0 266.064,452.388 L297.212,483.536 A5.000,5.000 0 0 0 300.748,485.000 L659.929,485.000 A5.000,5.000 0 0 0 663.464,483.536 L684.536,462.464 A5.000,5.000 0 0 0 686.000,458.929 L686.000,329.000" stroke="#e15759" stroke-width="1.5"/>
+<path d="M257.000,430.700 L63.071,430.700 A5.000,5.000 0 0 1 59.536,429.236 L47.764,417.464 A5.000,5.000 0 0 1 46.300,413.929 L46.300,397.000" stroke="#edc948" stroke-width="1.5"/>
+<path d="M257.000,433.300 L170.000,433.300 A5.000,5.000 0 0 0 165.000,438.300 L165.000,512.600 A5.000,5.000 0 0 1 160.000,517.600 L135.071,517.600 A5.000,5.000 0 0 0 131.536,519.064 L99.064,551.536 A5.000,5.000 0 0 1 95.529,553.000 L28.000,553.000" stroke="#59a14f" stroke-width="1.5"/>
+<path d="M487.000,487.600 L399.138,487.600 A4.438,4.438 0 0 0 396.000,488.900 L396.000,488.900 A4.438,4.438 0 0 1 392.862,490.200 L358.071,490.200 A5.000,5.000 0 0 0 354.536,491.664 L332.664,513.536 A5.000,5.000 0 0 1 329.129,515.000 L135.071,515.000 A5.000,5.000 0 0 1 131.536,513.536 L119.464,501.464 A5.000,5.000 0 0 0 115.929,500.000 L66.000,500.000" stroke="#76b7b2" stroke-width="1.5"/>
+<path d="M452.000,570.000 L452.000,487.400 A5.000,5.000 0 0 1 457.000,482.400 L571.000,482.400 A5.000,5.000 0 0 0 576.000,477.400 L576.000,146.000" stroke="#f28e2b" stroke-width="1.5"/>
+</g>
+<g transform="translate(430.00,231.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(430.00,228.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(395.84,247.84) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(394.00,246.00) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(392.16,244.16) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(377.60,312.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(375.00,312.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(372.40,312.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M377.60,298.00 L372.401,298.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M377.60,298.00 L372.401,298.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="379.50" y="297.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rathauspl./</text>
+<text x="379.50" y="300.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgtheater</text>
+<g transform="translate(416.00,366.10) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(416.00,368.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(416.00,371.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(416.00,373.90) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M401.76,356.24 L396.243,361.76" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M401.76,356.24 L396.243,361.76" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="403.66" y="356.12" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgring</text>
+<g transform="translate(460.00,366.10) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(460.00,368.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(460.00,371.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(544.00,297.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M526.00,345.10 L526.001,345.10" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M526.00,345.10 L526.001,345.10" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="524.10" y="344.98" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Weihburgg.</text>
+<path d="M544.00,312.00 L544.001,312.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M544.00,312.00 L544.001,312.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="542.10" y="312.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Stubentor</text>
+<g transform="translate(529.08,256.92) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(530.92,255.08) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(468.00,228.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M482.00,228.70 L482.001,228.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M482.00,228.70 L482.001,228.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="482.00" y="232.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Salztorbrücke</text>
+<g transform="translate(448.00,207.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<path d="M448.00,214.00 L448.001,214.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M448.00,214.00 L448.001,214.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="449.90" y="214.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Obere Donaustr.</text>
+<path d="M448.00,200.00 L448.001,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M448.00,200.00 L448.001,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="449.90" y="200.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Obere Augartenstr.</text>
+<path d="M448.00,186.00 L448.001,186.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M448.00,186.00 L448.001,186.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="449.90" y="186.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gaußpl.</text>
+<g transform="translate(448.00,132.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<path d="M448.00,153.00 L448.001,153.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M448.00,153.00 L448.001,153.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="446.10" y="153.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gerhardusg.</text>
+<path d="M448.00,112.00 L448.001,112.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M448.00,112.00 L448.001,112.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="446.10" y="112.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Wexstr.</text>
+<g transform="translate(499.00,88.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(499.00,91.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M488.00,88.70 L488.001,91.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M488.00,88.70 L488.001,91.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="488.00" y="95.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Jägerstr.</text>
+<g transform="translate(472.00,112.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M472.00,130.00 L472.001,130.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M472.00,130.00 L472.001,130.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="473.90" y="130.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Brigittapl.</text>
+<path d="M410.00,216.00 L410.001,216.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,216.00 L410.001,216.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="216.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Schlickg.</text>
+<path d="M410.00,204.00 L410.001,204.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,204.00 L410.001,204.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="204.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Bauernfeldpl.</text>
+<path d="M410.00,192.00 L410.001,192.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,192.00 L410.001,192.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="192.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Seeg.</text>
+<g transform="translate(410.00,97.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<path d="M410.00,153.00 L410.001,153.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,153.00 L410.001,153.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="153.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Althanstr.</text>
+<path d="M410.00,140.64 L410.001,140.64" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,140.64 L410.001,140.64" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="141.51" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Aug.</text>
+<path d="M410.00,128.27 L410.001,128.27" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,128.27 L410.001,128.27" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="129.15" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Liechtenwerder Pl.</text>
+<path d="M410.00,115.91 L410.001,115.91" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,115.91 L410.001,115.91" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="116.78" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Spittelau</text>
+<path d="M410.00,103.55 L410.001,103.55" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,103.55 L410.001,103.55" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="104.42" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rampeng.</text>
+<path d="M410.00,91.18 L410.001,91.18" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,91.18 L410.001,91.18" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="92.06" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gunoldstr.</text>
+<path d="M410.00,78.82 L410.001,78.82" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,78.82 L410.001,78.82" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="79.69" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Heiligenstadt</text>
+<path d="M410.00,66.45 L410.001,66.45" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,66.45 L410.001,66.45" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="67.33" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Halteraug.</text>
+<path d="M410.00,54.09 L410.001,54.09" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,54.09 L410.001,54.09" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="54.97" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Grinzinger Str.</text>
+<path d="M410.00,41.73 L410.001,41.73" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,41.73 L410.001,41.73" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="42.60" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Sickenbergg.</text>
+<path d="M410.00,29.36 L410.001,29.36" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,29.36 L410.001,29.36" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="30.24" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Nußdorf</text>
+<path d="M410.00,17.00 L410.001,17.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,17.00 L410.001,17.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="16.52" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Nußdorf,</text>
+<text x="411.90" y="19.22" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Beethovengang</text>
+<g transform="translate(432.72,17.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(516.00,199.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M516.00,224.00 L516.001,224.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,224.00 L516.001,224.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="224.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Marienbrücke</text>
+<path d="M516.00,214.00 L516.001,214.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,214.00 L516.001,214.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="214.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gredlerstr.</text>
+<path d="M516.00,204.00 L516.001,204.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,204.00 L516.001,204.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="204.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Karmeliterpl.</text>
+<path d="M516.00,194.00 L516.001,194.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,194.00 L516.001,194.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="194.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Taborstr.</text>
+<path d="M516.00,184.00 L516.001,184.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,184.00 L516.001,184.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="184.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Heinestr.</text>
+<g transform="translate(516.00,120.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(518.60,120.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M516.00,137.00 L518.601,137.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,137.00 L518.601,137.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="137.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Rebhanng.</text>
+<path d="M516.00,125.67 L518.601,125.67" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,125.67 L518.601,125.67" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="126.54" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Innstr.</text>
+<path d="M516.00,114.33 L518.601,114.33" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,114.33 L518.601,114.33" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="115.21" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Traiseng.</text>
+<path d="M516.00,103.00 L518.601,103.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M516.00,103.00 L518.601,103.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="514.10" y="103.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Dresdner Str.</text>
+<g transform="translate(536.00,146.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<g transform="translate(616.00,174.00) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M595.00,153.00 L595.001,153.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M595.00,153.00 L595.001,153.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="596.90" y="152.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Haussteinstr.</text>
+<path d="M609.00,167.00 L609.001,167.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M609.00,167.00 L609.001,167.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="610.90" y="166.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Vorgartenstr.</text>
+<path d="M623.00,181.00 L623.001,181.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M623.00,181.00 L623.001,181.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="624.90" y="180.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Jungstr.</text>
+<path d="M637.00,195.00 L637.001,195.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M637.00,195.00 L637.001,195.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="638.90" y="194.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Hillerstr.</text>
+<g transform="translate(651.48,194.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<g transform="translate(533.00,88.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(533.00,91.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(561.50,88.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(655.00,49.70) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<path d="M579.00,88.70 L579.001,88.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M579.00,88.70 L579.001,88.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="579.00" y="92.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Floridsdorfer</text>
+<text x="579.00" y="95.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Brücke</text>
+<path d="M602.00,88.70 L602.001,88.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M602.00,88.70 L602.001,88.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="602.00" y="86.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hubertusdamm</text>
+<path d="M613.00,88.70 L613.001,88.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M613.00,88.70 L613.001,88.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="613.00" y="92.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Matthäus-</text>
+<text x="613.00" y="95.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Jiszda-Str.</text>
+<path d="M622.00,82.70 L622.001,82.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M622.00,82.70 L622.001,82.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="623.90" y="84.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Floridsdorf</text>
+<path d="M628.00,76.70 L628.001,76.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M628.00,76.70 L628.001,76.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="629.90" y="78.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Floridsdorfer Markt</text>
+<path d="M634.00,70.70 L634.001,70.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M634.00,70.70 L634.001,70.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="635.90" y="72.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Bahnstegg.</text>
+<path d="M640.00,64.70 L640.001,64.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M640.00,64.70 L640.001,64.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="641.90" y="66.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Brünner Str.</text>
+<path d="M646.00,58.70 L646.001,58.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M646.00,58.70 L646.001,58.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="647.90" y="60.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Shuttleworthstr.</text>
+<path d="M652.00,52.70 L652.001,52.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M652.00,52.70 L652.001,52.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="653.90" y="54.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Großjedlersdorf</text>
+<path d="M658.00,46.70 L658.001,46.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M658.00,46.70 L658.001,46.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="659.90" y="48.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Carabellig.</text>
+<path d="M664.00,40.70 L664.001,40.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M664.00,40.70 L664.001,40.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="665.90" y="42.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hanreiterg.</text>
+<path d="M670.00,34.70 L670.001,34.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M670.00,34.70 L670.001,34.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="671.90" y="36.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Empergerg.</text>
+<path d="M676.00,28.70 L676.001,28.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M676.00,28.70 L676.001,28.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="677.90" y="30.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Anton-Schall-G.</text>
+<path d="M682.00,22.70 L682.001,22.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M682.00,22.70 L682.001,22.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="683.90" y="24.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Van-Swieten-Kaserne</text>
+<path d="M688.00,16.70 L688.001,16.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M688.00,16.70 L688.001,16.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="689.90" y="18.20" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Stammersdorf</text>
+<g transform="translate(709.05,17.33) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(491.50,171.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<path d="M498.00,171.30 L498.001,171.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M498.00,171.30 L498.001,171.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="498.00" y="169.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Nordwestbahnstr.</text>
+<path d="M485.00,171.30 L485.001,171.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M485.00,171.30 L485.001,171.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="485.00" y="175.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rauscherstr.</text>
+<path d="M465.50,171.30 L465.501,168.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M465.50,171.30 L465.501,168.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="465.50" y="175.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wallensteinpl.</text>
+<g transform="translate(421.50,171.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(421.50,168.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M431.00,171.30 L431.001,168.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M431.00,171.30 L431.001,168.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="431.00" y="175.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Friedensbrücke</text>
+<g transform="translate(368.00,171.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(368.00,168.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<g transform="translate(341.32,244.68) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(343.16,242.84) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(345.00,241.00) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(346.84,239.16) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(348.68,237.32) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<path d="M346.32,249.68 L353.678,242.32" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M346.32,249.68 L353.678,242.32" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="355.58" y="242.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Schwarzspanierstr.</text>
+<path d="M336.32,239.68 L343.678,232.32" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M336.32,239.68 L343.678,232.32" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.58" y="232.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Senseng.</text>
+<g transform="translate(328.90,196.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<g transform="translate(326.30,196.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(323.70,196.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(321.10,196.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<g transform="translate(326.30,146.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(328.90,146.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<path d="M326.30,154.00 L328.901,154.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M326.30,154.00 L328.901,154.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="154.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Canisiusg.</text>
+<path d="M326.30,138.00 L328.901,138.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M326.30,138.00 L328.901,138.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="138.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Nußdorfer Str.</text>
+<g transform="translate(328.90,68.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<path d="M328.90,106.00 L328.901,106.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,106.00 L328.901,106.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="106.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Guneschg.</text>
+<path d="M328.90,91.00 L328.901,91.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,91.00 L328.901,91.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="90.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Döblinger Hauptstr./</text>
+<text x="330.80" y="93.23" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gatterburgg.</text>
+<path d="M328.90,76.00 L328.901,76.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,76.00 L328.901,76.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="76.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Pokornyg.</text>
+<path d="M328.90,61.00 L328.901,61.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,61.00 L328.901,61.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="61.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Barawitzkag.</text>
+<path d="M328.90,46.00 L328.901,46.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,46.00 L328.901,46.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="46.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Pernterg.</text>
+<path d="M328.90,32.00 L328.901,32.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,32.00 L328.901,32.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="32.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Döblinger Bad</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(328.90,34.60) rotate(90)"/>
+<path d="M328.90,18.00 L328.901,18.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M328.90,18.00 L328.901,18.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.80" y="18.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Hohe Warte</text>
+<g transform="translate(347.10,18.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<g transform="translate(304.60,50.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<path d="M319.30,107.00 L319.301,107.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M319.30,107.00 L319.301,107.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="317.40" y="108.50" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Hardtg.</text>
+<path d="M310.30,98.00 L310.301,98.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.30,98.00 L310.301,98.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.40" y="99.50" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gatterburgg.</text>
+<path d="M304.60,83.00 L304.601,83.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M304.60,83.00 L304.601,83.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="302.70" y="83.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Silberg.</text>
+<path d="M304.60,70.00 L304.601,70.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M304.60,70.00 L304.601,70.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="302.70" y="70.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Oberdöbling</text>
+<path d="M304.60,57.00 L304.601,57.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M304.60,57.00 L304.601,57.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="302.70" y="57.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Sieveringer Str.</text>
+<path d="M304.60,44.00 L304.601,44.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M304.60,44.00 L304.601,44.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="302.70" y="44.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Paradisg.</text>
+<path d="M304.60,31.00 L304.601,31.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M304.60,31.00 L304.601,31.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="302.70" y="31.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">An den langen Lüssen</text>
+<path d="M304.60,18.00 L304.601,18.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M304.60,18.00 L304.601,18.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="302.70" y="18.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Grinzing</text>
+<g transform="translate(290.75,18.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(309.50,223.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(309.50,221.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(309.50,218.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(237.08,188.62) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(238.92,186.78) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<path d="M258.08,209.62 L259.920,207.78" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M258.08,209.62 L259.920,207.78" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="261.82" y="207.66" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kutschkerg.</text>
+<path d="M244.08,195.62 L245.920,193.78" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M244.08,195.62 L245.920,193.78" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="247.82" y="193.66" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Martinstr.</text>
+<path d="M230.08,181.62 L231.920,179.78" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M230.08,181.62 L231.920,179.78" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="233.82" y="179.66" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Aumannpl.</text>
+<path d="M216.08,167.62 L217.920,165.78" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M216.08,167.62 L217.920,165.78" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="219.82" y="165.66" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Weinhauser G.</text>
+<g transform="translate(200.00,107.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<path d="M200.00,134.00 L200.001,134.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,134.00 L200.001,134.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="134.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Türkenschanzpl.</text>
+<path d="M200.00,116.00 L200.001,116.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,116.00 L200.001,116.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="116.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Erndtg.</text>
+<path d="M200.00,98.00 L200.001,98.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,98.00 L200.001,98.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="98.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Scheibenbergstr.</text>
+<path d="M200.00,80.00 L200.001,80.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,80.00 L200.001,80.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="80.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Pötzleinsdorf</text>
+<g transform="translate(220.10,80.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(143.00,131.62) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<path d="M168.00,131.62 L168.001,131.62" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M168.00,131.62 L168.001,131.62" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="168.00" y="129.72" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schöffelg.</text>
+<path d="M152.00,131.62 L152.001,131.62" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M152.00,131.62 L152.001,131.62" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="152.00" y="135.37" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Alsegger Str.</text>
+<path d="M134.00,131.62 L134.001,131.62" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M134.00,131.62 L134.001,131.62" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="134.00" y="129.72" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Eckperg.</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(136.60,131.62) rotate(-0)"/>
+<path d="M114.00,131.62 L114.001,131.62" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M114.00,131.62 L114.001,131.62" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="114.00" y="135.37" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Gersthof,</text>
+<text x="114.00" y="138.07" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Herbeckstr.</text>
+<g transform="translate(114.00,140.47) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<path d="M176.00,153.00 L176.001,153.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M176.00,153.00 L176.001,153.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="176.00" y="156.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Gersthof,</text>
+<text x="176.00" y="159.45" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Wallrißstr.</text>
+<g transform="translate(176.00,161.85) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<g transform="translate(200.00,180.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<path d="M200.00,205.00 L200.001,205.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,205.00 L200.001,205.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="198.10" y="205.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Simonyg.</text>
+<g transform="translate(254.00,234.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<path d="M280.50,229.10 L280.501,229.10" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M280.50,229.10 L280.501,229.10" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="278.60" y="228.97" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Michelbeuern-AKH</text>
+<path d="M262.00,234.60 L262.001,234.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M262.00,234.60 L262.001,234.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="262.00" y="238.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Eduardg.</text>
+<path d="M246.00,234.60 L246.001,234.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M246.00,234.60 L246.001,234.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="246.00" y="230.00" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Johann-Nepomuk-</text>
+<text x="246.00" y="232.70" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Vogl-Pl.</text>
+<path d="M210.00,234.60 L210.001,232.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M210.00,234.60 L210.001,232.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.00" y="238.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Sommarugag.</text>
+<path d="M182.00,234.60 L182.001,234.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M182.00,234.60 L182.001,234.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.00" y="238.35" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Antonig.</text>
+<g transform="translate(182.00,240.75) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(226.00,257.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<path d="M226.00,252.00 L226.001,252.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M226.00,252.00 L226.001,252.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="224.10" y="252.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Blumeng.</text>
+<g transform="translate(334.00,269.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<g transform="translate(334.00,266.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M342.00,269.30 L342.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M342.00,269.30 L342.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="342.00" y="273.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Landesgerichtsstr.</text>
+<path d="M305.00,269.30 L305.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M305.00,269.30 L305.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="305.00" y="273.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Skodag.</text>
+<g transform="translate(260.00,266.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M270.00,266.70 L270.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M270.00,266.70 L270.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="270.00" y="264.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Alser Str.</text>
+<path d="M250.00,266.70 L250.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M250.00,266.70 L250.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="250.00" y="264.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Palffyg.</text>
+<path d="M210.00,269.30 L210.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M210.00,269.30 L210.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.00" y="264.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rosensteing.</text>
+<g transform="translate(120.00,266.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M176.00,266.70 L176.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M176.00,266.70 L176.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="176.00" y="264.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hernals, Wattg.</text>
+<path d="M148.00,266.70 L148.001,266.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M148.00,266.70 L148.001,266.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="148.00" y="270.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hernals</text>
+<g transform="translate(75.00,239.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M75.00,246.00 L75.001,246.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M75.00,246.00 L75.001,246.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="76.90" y="246.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Dornbacher Str.</text>
+<path d="M75.00,233.00 L75.001,233.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M75.00,233.00 L75.001,233.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="76.90" y="233.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Himmelmutterweg</text>
+<path d="M75.00,220.00 L75.001,220.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M75.00,220.00 L75.001,220.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="76.90" y="220.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Neuwaldegg</text>
+<g transform="translate(93.85,220.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<g transform="translate(252.50,298.80) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<path d="M272.00,279.30 L272.001,279.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M272.00,279.30 L272.001,279.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="273.90" y="280.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hernalser Gürtel</text>
+<path d="M259.00,292.30 L259.001,292.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M259.00,292.30 L259.001,292.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="260.90" y="293.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Yppeng.</text>
+<path d="M246.00,305.30 L246.001,305.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M246.00,305.30 L246.001,305.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="247.90" y="306.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Fraueng.</text>
+<g transform="translate(175.50,315.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<path d="M184.50,315.00 L184.501,315.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.50,315.00 L184.501,315.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="184.50" y="313.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Familienpl.</text>
+<path d="M168.50,315.00 L168.501,315.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M168.50,315.00 L168.501,315.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="168.50" y="318.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Redtenbacherg.</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(142.50,315.00) rotate(180)"/>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(118.00,336.00) rotate(90)"/>
+<path d="M148.00,315.00 L148.001,315.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M148.00,315.00 L148.001,315.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="148.00" y="313.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Weinheimerg.</text>
+<path d="M137.50,315.00 L137.501,315.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M137.50,315.00 L137.501,315.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="137.50" y="318.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Johannes-</text>
+<text x="137.50" y="321.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Krawarik-</text>
+<text x="137.50" y="324.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">G.</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(157.00,334.00) rotate(-90)"/>
+<path d="M200.00,296.00 L197.401,296.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,296.00 L197.401,296.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="195.50" y="296.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Maysseng.</text>
+<g transform="translate(150.00,282.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M180.00,282.00 L180.001,282.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M180.00,282.00 L180.001,282.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="180.00" y="285.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wilhelminenstr.</text>
+<path d="M160.00,282.00 L160.001,282.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M160.00,282.00 L160.001,282.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="160.00" y="280.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Römerg.</text>
+<path d="M140.00,282.00 L140.001,282.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M140.00,282.00 L140.001,282.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="140.00" y="285.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Sandleiteng.</text>
+<path d="M120.00,282.00 L120.001,282.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M120.00,282.00 L120.001,282.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="120.00" y="280.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Liebknechtg.</text>
+<g transform="translate(346.50,335.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M354.00,335.00 L354.001,335.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M354.00,335.00 L354.001,335.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="354.00" y="333.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rathaus</text>
+<path d="M339.00,335.00 L339.001,335.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M339.00,335.00 L339.001,335.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="339.00" y="333.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Ledererg.</text>
+<path d="M307.00,337.60 L307.001,332.40" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M307.00,337.60 L307.001,332.40" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="307.00" y="330.50" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Blindeng.</text>
+<path d="M284.00,335.00 L284.001,332.40" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M284.00,335.00 L284.001,332.40" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="284.00" y="338.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Josefstädter Str.</text>
+<g transform="translate(284.00,341.15) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<g transform="translate(249.00,335.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M262.00,335.00 L262.001,335.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M262.00,335.00 L262.001,335.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="262.00" y="333.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Brunnenmarkt</text>
+<path d="M236.00,335.00 L236.001,335.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M236.00,335.00 L236.001,335.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="236.00" y="333.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Haberlg.</text>
+<g transform="translate(334.00,354.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<path d="M341.00,354.30 L341.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M341.00,354.30 L341.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="341.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Auerspergstr.</text>
+<path d="M327.00,354.30 L327.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M327.00,354.30 L327.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="327.00" y="352.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Strozzig.</text>
+<path d="M313.00,354.30 L313.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M313.00,354.30 L313.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="313.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schottenfeldg.</text>
+<g transform="translate(266.00,354.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<path d="M280.00,354.30 L280.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M280.00,354.30 L280.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="280.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Thaliastr.</text>
+<path d="M252.00,354.30 L252.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M252.00,354.30 L252.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="252.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Brunneng.</text>
+<path d="M224.00,354.30 L224.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M224.00,354.30 L224.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="224.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Thaliastr./</text>
+<text x="224.00" y="360.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Haberlg.</text>
+<g transform="translate(189.00,354.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<path d="M181.00,354.30 L181.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M181.00,354.30 L181.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="181.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schuhmeierpl.</text>
+<g transform="translate(145.00,354.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<g transform="translate(145.00,351.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(131.00,351.70) rotate(-0)"/>
+<path d="M102.00,354.30 L102.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M102.00,354.30 L102.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="102.00" y="352.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rankg.</text>
+<path d="M82.00,354.30 L82.001,354.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M82.00,354.30 L82.001,354.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="82.00" y="358.05" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Joachimsthalerpl.</text>
+<g transform="translate(82.00,360.45) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<g transform="translate(371.00,378.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<path d="M371.00,366.00 L371.001,366.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M371.00,366.00 L371.001,366.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="372.90" y="366.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Volkstheater</text>
+<path d="M353.00,397.00 L353.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M353.00,397.00 L353.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="353.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Stiftg.</text>
+<path d="M340.00,397.00 L340.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M340.00,397.00 L340.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="340.00" y="400.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Kircheng.</text>
+<path d="M327.00,397.00 L327.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M327.00,397.00 L327.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="327.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Siebensterng.</text>
+<path d="M314.00,397.00 L314.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M314.00,397.00 L314.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="314.00" y="400.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Westbahnstr./</text>
+<text x="314.00" y="403.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zieglerg.</text>
+<g transform="translate(279.00,397.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<g transform="translate(242.00,399.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<g transform="translate(242.00,397.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<path d="M228.00,399.60 L228.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M228.00,399.60 L228.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="228.00" y="403.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Being.</text>
+<g transform="translate(131.50,397.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<path d="M184.00,397.00 L184.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,397.00 L184.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="184.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Huglg.</text>
+<path d="M169.00,397.00 L169.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M169.00,397.00 L169.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="169.00" y="400.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Johnstr.</text>
+<path d="M154.00,397.00 L154.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M154.00,397.00 L154.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="154.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hütteldorfer Str.</text>
+<path d="M139.00,397.00 L139.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M139.00,397.00 L139.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="139.00" y="400.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Breitensee</text>
+<path d="M124.00,397.00 L124.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M124.00,397.00 L124.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="124.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Leyserstr.</text>
+<path d="M109.00,397.00 L109.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M109.00,397.00 L109.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="109.00" y="400.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lützowg.</text>
+<path d="M94.00,397.00 L94.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M94.00,397.00 L94.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="94.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Seckendorfstr.</text>
+<path d="M79.00,397.00 L79.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M79.00,397.00 L79.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="79.00" y="400.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Waidhausenstr.</text>
+<path d="M64.00,397.00 L64.001,397.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M64.00,397.00 L64.001,397.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="64.00" y="395.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hochsatzeng.</text>
+<g transform="translate(32.00,357.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<path d="M32.00,377.00 L32.001,377.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M32.00,377.00 L32.001,377.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="33.90" y="377.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Deutschordenstr.</text>
+<path d="M32.00,364.00 L32.001,364.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M32.00,364.00 L32.001,364.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="33.90" y="364.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rettichg.</text>
+<path d="M32.00,351.00 L32.001,351.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M32.00,351.00 L32.001,351.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="33.90" y="351.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Satzbergg.</text>
+<path d="M32.00,338.00 L32.001,338.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M32.00,338.00 L32.001,338.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="33.90" y="337.52" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Hütteldorf,</text>
+<text x="33.90" y="340.22" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Bujattig.</text>
+<g transform="translate(49.40,338.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<g transform="translate(323.70,235.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(321.10,235.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M323.70,247.00 L321.101,247.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M323.70,247.00 L321.101,247.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="319.20" y="247.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Lazarettg.</text>
+<g transform="translate(323.70,302.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(321.10,302.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<path d="M323.70,290.00 L321.101,290.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M323.70,290.00 L321.101,290.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="319.20" y="290.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Laudong.</text>
+<path d="M323.70,314.00 L321.101,314.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M323.70,314.00 L321.101,314.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="319.20" y="314.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Florianig.</text>
+<g transform="translate(296.00,371.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<path d="M296.00,365.00 L296.001,365.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M296.00,365.00 L296.001,365.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="297.90" y="364.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kaiserstr./</text>
+<text x="297.90" y="367.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Neustiftg.</text>
+<path d="M296.00,378.00 L296.001,378.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M296.00,378.00 L296.001,378.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="297.90" y="377.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kaiserstr./</text>
+<text x="297.90" y="380.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgg.</text>
+<g transform="translate(284.00,432.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<path d="M296.00,408.50 L296.001,408.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M296.00,408.50 L296.001,408.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="297.90" y="409.38" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Stollg.</text>
+<path d="M296.00,420.00 L296.001,420.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M296.00,420.00 L296.001,420.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="297.90" y="419.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Mariahilfer Str./</text>
+<text x="297.90" y="422.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kaiserstr.</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(296.00,417.40) rotate(-90)"/>
+<g transform="translate(200.00,370.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<path d="M200.00,366.00 L200.001,366.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,366.00 L200.001,366.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="366.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Panikeng.</text>
+<path d="M200.00,375.00 L200.001,375.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,375.00 L200.001,375.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="375.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Camillo-Sitte-G.</text>
+<path d="M200.00,384.00 L200.001,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,384.00 L200.001,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="201.90" y="384.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Guntherstr.</text>
+<g transform="translate(200.00,335.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<g transform="translate(264.60,385.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(262.00,385.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<path d="M264.60,377.00 L262.001,377.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M264.60,377.00 L262.001,377.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="260.10" y="377.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Burgg.-Stadthalle</text>
+<g transform="translate(237.10,377.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<g transform="translate(234.00,377.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(264.60,415.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(262.00,415.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<g transform="translate(259.40,415.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<g transform="translate(312.00,485.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(312.00,487.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<path d="M264.60,446.00 L262.001,446.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M264.60,446.00 L262.001,446.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="260.10" y="446.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Mariahilfer Gürtel</text>
+<path d="M274.84,461.16 L273.001,463.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M274.84,461.16 L273.001,463.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="271.10" y="464.50" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gumpendorfer Str.</text>
+<path d="M288.84,475.16 L287.001,477.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M288.84,475.16 L287.001,477.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="285.10" y="478.50" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Margaretengürtel</text>
+<path d="M330.00,485.00 L330.001,487.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M330.00,485.00 L330.001,487.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="330.00" y="480.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Arbeiterg./</text>
+<text x="330.00" y="483.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Gürtel</text>
+<g transform="translate(380.00,485.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(380.00,487.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<g transform="translate(380.00,490.20) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<path d="M368.00,485.00 L368.001,490.20" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M368.00,485.00 L368.001,490.20" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="368.00" y="483.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Eichenstr.</text>
+<path d="M438.00,485.00 L438.001,487.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M438.00,485.00 L438.001,487.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="438.00" y="491.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Blechturmg.</text>
+<g transform="translate(469.50,482.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<g transform="translate(469.50,485.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(469.50,487.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<g transform="translate(530.00,482.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<g transform="translate(530.00,485.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<path d="M562.00,482.40 L562.001,485.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M562.00,482.40 L562.001,485.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="562.00" y="488.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Fasang.</text>
+<path d="M590.00,485.00 L590.001,485.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M590.00,485.00 L590.001,485.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="590.00" y="480.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Heinrich-</text>
+<text x="590.00" y="483.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Drimmel-Pl.</text>
+<path d="M605.00,485.00 L605.001,485.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M605.00,485.00 L605.001,485.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="605.00" y="488.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wildganspl.</text>
+<g transform="translate(686.00,389.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<path d="M638.00,485.00 L638.001,485.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M638.00,485.00 L638.001,485.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="638.00" y="483.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Viehmarktg.</text>
+<path d="M654.00,485.00 L654.001,485.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M654.00,485.00 L654.001,485.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="654.00" y="488.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Baumg.</text>
+<path d="M686.00,449.00 L686.001,449.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M686.00,449.00 L686.001,449.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="684.10" y="449.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Schlachthausg.</text>
+<path d="M686.00,425.00 L686.001,425.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M686.00,425.00 L686.001,425.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="684.10" y="424.52" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Ludwig-</text>
+<text x="684.10" y="427.22" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Koeßler-Pl.</text>
+<path d="M686.00,401.00 L686.001,401.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M686.00,401.00 L686.001,401.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="684.10" y="401.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Wasserwiese</text>
+<path d="M686.00,377.00 L686.001,377.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M686.00,377.00 L686.001,377.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="684.10" y="377.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Stadionbad</text>
+<path d="M686.00,353.00 L686.001,353.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M686.00,353.00 L686.001,353.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="684.10" y="353.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Ernst-Happel-Stadion</text>
+<path d="M686.00,329.00 L686.001,329.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M686.00,329.00 L686.001,329.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="684.10" y="329.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Stadion</text>
+<g transform="translate(672.85,329.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<path d="M576.00,466.00 L576.001,466.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,466.00 L576.001,466.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="574.10" y="466.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Kölblg.</text>
+<g transform="translate(576.00,361.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<path d="M576.00,415.00 L576.001,415.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,415.00 L576.001,415.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="414.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Ungarg./</text>
+<text x="577.90" y="417.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Neulingg.</text>
+<path d="M576.00,379.00 L576.001,379.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,379.00 L576.001,379.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="379.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Sechskrügelg.</text>
+<path d="M576.00,343.00 L576.001,343.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,343.00 L576.001,343.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="343.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Landstr.</text>
+<path d="M576.00,307.00 L576.001,307.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,307.00 L576.001,307.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="307.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Marxerg.</text>
+<g transform="translate(576.00,268.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<path d="M576.00,258.00 L576.001,258.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,258.00 L576.001,258.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="258.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Franzensbrücke</text>
+<g transform="translate(573.40,200.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(576.00,200.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<path d="M573.40,232.00 L576.001,232.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M573.40,232.00 L576.001,232.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="232.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Praterstern</text>
+<g transform="translate(593.80,232.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<path d="M573.40,210.00 L576.001,210.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M573.40,210.00 L576.001,210.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="210.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Mühlfeldg.</text>
+<path d="M573.40,188.00 L576.001,188.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M573.40,188.00 L576.001,188.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="188.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Nordbahnstr.</text>
+<g transform="translate(545.00,171.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<path d="M576.00,164.00 L576.001,164.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M576.00,164.00 L576.001,164.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="577.90" y="164.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Krakauer Str.</text>
+<g transform="translate(430.00,437.75) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M430.00,389.00 L430.001,389.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M430.00,389.00 L430.001,389.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="428.10" y="389.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Resselg.</text>
+<path d="M430.00,408.50 L430.001,408.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M430.00,408.50 L430.001,408.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="428.10" y="409.38" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Paulanerg.</text>
+<path d="M430.00,428.00 L430.001,428.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M430.00,428.00 L430.001,428.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="428.10" y="428.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Mayerhofg.</text>
+<path d="M430.00,447.50 L430.001,447.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M430.00,447.50 L430.001,447.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="428.10" y="448.38" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Johann-Strauß-G.</text>
+<path d="M430.00,467.00 L430.001,467.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M430.00,467.00 L430.001,467.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="428.10" y="467.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Laurenzg.</text>
+<g transform="translate(409.00,482.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(409.00,485.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<g transform="translate(409.00,487.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<path d="M417.00,482.40 L417.001,487.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M417.00,482.40 L417.001,487.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="417.00" y="491.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Klieberg.</text>
+<path d="M397.60,505.00 L395.001,505.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M397.60,505.00 L395.001,505.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="393.10" y="505.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Knöllg.</text>
+<g transform="translate(395.00,535.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M395.00,528.00 L395.001,528.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M395.00,528.00 L395.001,528.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="393.10" y="528.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Davidg.</text>
+<path d="M395.00,542.00 L395.001,542.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M395.00,542.00 L395.001,542.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="393.10" y="541.52" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Knöllg./</text>
+<text x="393.10" y="544.23" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Troststr.</text>
+<path d="M395.00,556.00 L395.001,556.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M395.00,556.00 L395.001,556.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="393.10" y="556.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Windtenstr.</text>
+<path d="M395.00,570.00 L395.001,570.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M395.00,570.00 L395.001,570.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="393.10" y="570.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Stefan-Fadinger-Pl.</text>
+<g transform="translate(368.08,570.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(423.50,520.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<path d="M414.00,520.00 L414.001,520.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M414.00,520.00 L414.001,520.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="414.00" y="523.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Bernhardtstalg.</text>
+<path d="M433.00,520.00 L433.001,520.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M433.00,520.00 L433.001,520.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="433.00" y="518.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Neilreichg.</text>
+<g transform="translate(477.50,520.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<path d="M469.00,520.00 L469.001,520.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M469.00,520.00 L469.001,520.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="469.00" y="518.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Reumannpl.</text>
+<path d="M486.50,520.00 L486.501,520.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M486.50,520.00 L486.501,520.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="486.50" y="518.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Gellertpl.</text>
+<path d="M504.00,520.00 L504.001,520.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M504.00,520.00 L504.001,520.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="504.00" y="523.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schrankenbergg.</text>
+<path d="M546.00,520.00 L546.001,520.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M546.00,520.00 L546.001,520.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="546.00" y="523.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Geiereckstr.</text>
+<g transform="translate(546.00,526.15) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<g transform="translate(452.00,564.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<path d="M452.00,570.00 L452.001,570.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,570.00 L452.001,570.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="450.10" y="570.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Raxstr.</text>
+<g transform="translate(439.65,570.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<path d="M452.00,558.67 L452.001,558.67" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,558.67 L452.001,558.67" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="450.10" y="558.19" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Troststr./</text>
+<text x="450.10" y="560.89" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Neilreichg.</text>
+<path d="M452.00,547.33 L452.001,547.33" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,547.33 L452.001,547.33" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="450.10" y="546.86" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Laxenburger Str./</text>
+<text x="450.10" y="549.56" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Troststr.</text>
+<path d="M452.00,536.00 L452.001,536.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,536.00 L452.001,536.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="450.10" y="536.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Arthaberpl.</text>
+<path d="M452.00,509.00 L452.001,509.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,509.00 L452.001,509.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="453.90" y="508.52" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Laxenburger Str./</text>
+<text x="453.90" y="511.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gudrunstr.</text>
+<path d="M452.00,498.00 L452.001,498.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,498.00 L452.001,498.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="453.90" y="498.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Columbuspl.</text>
+<g transform="translate(487.00,410.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<path d="M487.00,392.00 L487.001,392.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M487.00,392.00 L487.001,392.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="485.10" y="392.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gußhausstr.</text>
+<path d="M487.00,427.00 L487.001,427.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M487.00,427.00 L487.001,427.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="485.10" y="427.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Plößlg.</text>
+<path d="M487.00,462.00 L487.001,462.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M487.00,462.00 L487.001,462.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="485.10" y="462.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Schloss Belvedere</text>
+<g transform="translate(501.25,499.25) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<path d="M498.00,496.00 L498.001,496.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M498.00,496.00 L498.001,496.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="499.90" y="495.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hauptbahnhof Ost</text>
+<path d="M504.50,502.50 L504.501,502.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M504.50,502.50 L504.501,502.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="506.40" y="502.38" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Alfred-Adler-Str.</text>
+<path d="M511.00,509.00 L511.001,509.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M511.00,509.00 L511.001,509.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="512.90" y="508.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hlawkag.</text>
+<path d="M560.00,280.00 L560.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M560.00,280.00 L560.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="560.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hintere</text>
+<text x="560.00" y="286.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zollamtsstr.</text>
+<g transform="translate(607.00,280.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M597.00,280.00 L597.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M597.00,280.00 L597.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="597.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hetzg.</text>
+<path d="M617.00,280.00 L617.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M617.00,280.00 L617.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="617.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Löweng.</text>
+<path d="M637.00,280.00 L637.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M637.00,280.00 L637.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="637.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wittelsbachstr.</text>
+<path d="M657.00,280.00 L657.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M657.00,280.00 L657.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="657.00" y="275.40" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Prater,</text>
+<text x="657.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Hauptallee</text>
+<g transform="translate(657.00,271.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(538.00,402.70) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<path d="M526.00,390.70 L526.001,390.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M526.00,390.70 L526.001,390.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="527.90" y="390.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Am Heumarkt</text>
+<path d="M550.00,414.70 L550.001,414.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M550.00,414.70 L550.001,414.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="551.90" y="414.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Unteres Belvedere</text>
+<g transform="translate(598.00,462.70) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<path d="M591.00,455.70 L591.001,455.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M591.00,455.70 L591.001,455.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="592.90" y="455.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kleistg.</text>
+<path d="M605.00,469.70 L605.001,469.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M605.00,469.70 L605.001,469.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="606.90" y="469.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Oberzellerg.</text>
+<g transform="translate(658.00,522.70) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(761.50,553.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<path d="M631.00,495.70 L631.001,495.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M631.00,495.70 L631.001,495.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="629.10" y="497.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Litfaßstr.</text>
+<path d="M637.00,501.70 L637.001,501.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M637.00,501.70 L637.001,501.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="635.10" y="503.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Molitorg.</text>
+<path d="M643.00,507.70 L643.001,507.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M643.00,507.70 L643.001,507.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="641.10" y="509.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Zippererstr.</text>
+<path d="M649.00,513.70 L649.001,513.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M649.00,513.70 L649.001,513.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="647.10" y="515.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Hauffg.</text>
+<path d="M655.00,519.70 L655.001,519.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M655.00,519.70 L655.001,519.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="653.10" y="521.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Enkpl.</text>
+<path d="M661.00,525.70 L661.001,525.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M661.00,525.70 L661.001,525.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="659.10" y="527.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Braunhuberg.</text>
+<path d="M667.00,531.70 L667.001,531.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M667.00,531.70 L667.001,531.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="665.10" y="533.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Simmering</text>
+<path d="M673.00,537.70 L673.001,537.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M673.00,537.70 L673.001,537.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="671.10" y="539.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Fickeysstr.</text>
+<path d="M679.00,543.70 L679.001,543.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M679.00,543.70 L679.001,543.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="677.10" y="545.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Weißenböckstr.</text>
+<path d="M685.00,549.70 L685.001,549.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M685.00,549.70 L685.001,549.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="683.10" y="551.20" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="683.10" y="553.90" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">1. Tor</text>
+<path d="M702.00,553.00 L702.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M702.00,553.00 L702.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="702.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="702.00" y="559.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">2. Tor</text>
+<path d="M719.00,553.00 L719.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M719.00,553.00 L719.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="719.00" y="548.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="719.00" y="551.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">3. Tor</text>
+<path d="M736.00,553.00 L736.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M736.00,553.00 L736.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="736.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="736.00" y="559.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">4. Tor</text>
+<path d="M753.00,553.00 L753.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M753.00,553.00 L753.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="753.00" y="551.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Widholzg.</text>
+<path d="M770.00,553.00 L770.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M770.00,553.00 L770.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="770.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Leberberg</text>
+<path d="M787.00,553.00 L787.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M787.00,553.00 L787.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="787.00" y="551.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Svetelskystr.</text>
+<path d="M804.00,553.00 L804.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M804.00,553.00 L804.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="804.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Valierg.</text>
+<path d="M821.00,553.00 L821.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M821.00,553.00 L821.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="821.00" y="548.40" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Kaiserebersdorf,</text>
+<text x="821.00" y="551.10" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Zinnerg.</text>
+<g transform="translate(821.00,544.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(235.50,433.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">60</text></g>
+<g transform="translate(235.50,430.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">52</text></g>
+<path d="M242.00,433.30 L242.001,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M242.00,433.30 L242.001,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="242.00" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Staglg.</text>
+<path d="M229.20,433.30 L229.201,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M229.20,433.30 L229.201,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="229.20" y="437.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Geibelg.</text>
+<path d="M216.40,433.30 L216.401,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M216.40,433.30 L216.401,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="216.40" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rusteng.</text>
+<path d="M203.60,433.30 L203.601,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M203.60,433.30 L203.601,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="203.60" y="437.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rudolfsheim,</text>
+<text x="203.60" y="439.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Anschützg.</text>
+<path d="M190.80,433.30 L190.801,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M190.80,433.30 L190.801,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="190.80" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Winckelmannstr.</text>
+<path d="M178.00,433.30 L178.001,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M178.00,433.30 L178.001,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="178.00" y="437.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Penzinger Str.</text>
+<g transform="translate(114.60,430.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">52</text></g>
+<path d="M154.00,430.70 L154.001,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M154.00,430.70 L154.001,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="154.00" y="434.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Linzer Str.</text>
+<path d="M142.75,430.70 L142.751,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M142.75,430.70 L142.751,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="142.75" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Reinlg.</text>
+<path d="M131.50,430.70 L131.501,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M131.50,430.70 L131.501,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="131.50" y="434.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Diesterwegg.</text>
+<path d="M120.25,430.70 L120.251,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M120.25,430.70 L120.251,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="120.25" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Ameisg.</text>
+<path d="M109.00,430.70 L109.001,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M109.00,430.70 L109.001,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="109.00" y="434.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Linzer Str.,</text>
+<text x="109.00" y="437.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lützowg.</text>
+<path d="M97.75,430.70 L97.751,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M97.75,430.70 L97.751,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="97.75" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Gusenleithnerg.</text>
+<path d="M86.50,430.70 L86.501,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M86.50,430.70 L86.501,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="86.50" y="434.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zehetnerg.</text>
+<path d="M75.25,430.70 L75.251,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M75.25,430.70 L75.251,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="75.25" y="428.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Gruschapl.</text>
+<path d="M64.00,430.70 L64.001,430.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M64.00,430.70 L64.001,430.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="64.00" y="434.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Linzer Str.,</text>
+<text x="64.00" y="437.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hochsatzeng.</text>
+<g transform="translate(165.00,442.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">60</text></g>
+<path d="M165.00,448.00 L165.001,448.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,448.00 L165.001,448.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="448.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Schloss Schönbrunn</text>
+<path d="M165.00,457.00 L165.001,457.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,457.00 L165.001,457.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="457.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hietzing</text>
+<path d="M165.00,466.00 L165.001,466.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,466.00 L165.001,466.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="466.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Dommayerg.</text>
+<path d="M165.00,475.00 L165.001,475.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,475.00 L165.001,475.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="475.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Glorietteg.</text>
+<path d="M165.00,484.00 L165.001,484.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,484.00 L165.001,484.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="484.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Stadlerg.</text>
+<path d="M165.00,493.00 L165.001,493.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,493.00 L165.001,493.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="493.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Jagdschloßg.</text>
+<path d="M165.00,502.00 L165.001,502.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,502.00 L165.001,502.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.90" y="502.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Preyerg.</text>
+<g transform="translate(253.00,515.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<path d="M345.00,501.20 L345.001,501.20" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M345.00,501.20 L345.001,501.20" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="346.90" y="502.70" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Marx-Meidlinger-Str.</text>
+<path d="M322.00,515.00 L322.001,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M322.00,515.00 L322.001,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="322.00" y="518.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Flurschützstr.</text>
+<path d="M309.45,515.00 L309.456,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M309.45,515.00 L309.456,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="309.45" y="513.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Aßmayerg.</text>
+<path d="M296.91,515.00 L296.910,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M296.91,515.00 L296.910,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="296.91" y="518.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Dörfelstr.</text>
+<path d="M284.36,515.00 L284.365,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M284.36,515.00 L284.365,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="284.36" y="513.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Bahnhof Meidling</text>
+<path d="M271.82,515.00 L271.819,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M271.82,515.00 L271.819,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="271.82" y="518.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wienerbergbrücke</text>
+<path d="M259.27,515.00 L259.274,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M259.27,515.00 L259.274,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="259.27" y="513.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Sonnerg.</text>
+<path d="M246.73,515.00 L246.728,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M246.73,515.00 L246.728,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="246.73" y="518.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Altmannsdorfer Str.</text>
+<path d="M234.18,515.00 L234.183,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M234.18,515.00 L234.183,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="234.18" y="513.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hetzendorf</text>
+<path d="M221.64,515.00 L221.637,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M221.64,515.00 L221.637,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="221.64" y="518.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schloss</text>
+<text x="221.64" y="521.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hetzendorf</text>
+<path d="M209.09,515.00 L209.092,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M209.09,515.00 L209.092,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="209.09" y="513.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rosenhügelstr.</text>
+<path d="M196.55,515.00 L196.546,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M196.55,515.00 L196.546,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="196.55" y="518.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Atzgersdorfer Str.</text>
+<path d="M184.00,515.00 L184.001,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,515.00 L184.001,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="184.00" y="513.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wattmanng.</text>
+<path d="M148.00,517.60 L148.001,515.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M148.00,517.60 L148.001,515.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="148.00" y="521.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Speising,</text>
+<text x="148.00" y="524.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hermesstr.</text>
+<g transform="translate(100.00,500.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<path d="M112.00,500.00 L112.001,500.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M112.00,500.00 L112.001,500.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="112.00" y="498.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Klinik Hietzing</text>
+<path d="M89.00,500.00 L89.001,500.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M89.00,500.00 L89.001,500.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="89.00" y="498.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Versorgungsheimpl.</text>
+<path d="M66.00,500.00 L66.001,500.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M66.00,500.00 L66.001,500.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="66.00" y="495.40" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Lainz,</text>
+<text x="66.00" y="498.10" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Wolkersbergenstr.</text>
+<g transform="translate(66.00,491.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<g transform="translate(84.00,553.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">60</text></g>
+<path d="M126.00,524.60 L126.001,524.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M126.00,524.60 L126.001,524.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="124.10" y="524.48" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Riedelg.</text>
+<path d="M119.00,531.60 L119.001,531.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M119.00,531.60 L119.001,531.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="117.10" y="531.48" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Sillerpl.</text>
+<path d="M112.00,538.60 L112.001,538.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M112.00,538.60 L112.001,538.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="110.10" y="538.48" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Franz-Asenbauer-G.</text>
+<path d="M105.00,545.60 L105.001,545.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M105.00,545.60 L105.001,545.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="103.10" y="545.48" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Maurer Hauptpl.</text>
+<path d="M92.00,553.00 L92.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M92.00,553.00 L92.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="92.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Maurer Lange G.</text>
+<path d="M76.00,553.00 L76.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M76.00,553.00 L76.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="76.00" y="551.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Anton-Krieger-G.</text>
+<path d="M60.00,553.00 L60.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M60.00,553.00 L60.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="60.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rodaunbrücke</text>
+<path d="M44.00,553.00 L44.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M44.00,553.00 L44.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="44.00" y="548.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Kaiser-Franz-</text>
+<text x="44.00" y="551.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Josef-Str.</text>
+<path d="M28.00,553.00 L28.001,553.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M28.00,553.00 L28.001,553.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="28.00" y="556.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Rodaun</text>
+<g transform="translate(28.00,559.15) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">60</text></g>
+<rect x="442.0" y="224.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="456.00" y="224.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Schottenring</text>
+<g transform="translate(478.47,222.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(481.57,222.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<rect x="403.0" y="223.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="412.00" y="242.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Börse</text>
+<rect x="354.0" y="253.0" width="30" height="20" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="387.00" y="267.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Schottentor</text>
+<g transform="translate(388.55,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<g transform="translate(391.65,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(394.75,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(397.85,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(400.95,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(404.05,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<g transform="translate(407.15,270.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<rect x="363.0" y="328.0" width="18" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="384.00" y="331.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Ring/Volkstheater</text>
+<g transform="translate(385.55,334.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<g transform="translate(388.65,334.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<rect x="423.0" y="363.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="430.00" y="355.00" font-size="3.2" text-anchor="middle" font-weight="700" fill="#1d1d1f">Oper/</text>
+<text x="430.00" y="358.52" font-size="3.2" text-anchor="middle" font-weight="700" fill="#1d1d1f">Karlspl.</text>
+<rect x="483.0" y="363.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="490.00" y="360.00" font-size="3.2" text-anchor="middle" font-weight="700" fill="#1d1d1f">Schwarzenbergpl.</text>
+<rect x="538.0" y="274.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="536.50" y="285.00" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Julius-Raab-Pl.</text>
+<rect x="508.0" y="234.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="523.00" y="239.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Schwedenpl.</text>
+<rect x="510.0" y="84.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="508.00" y="82.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Höchstädtpl.</text>
+<rect x="544.0" y="84.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="559.00" y="77.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Friedrich-Engels-Pl.</text>
+<g transform="translate(557.45,80.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<rect x="510.0" y="164.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="524.00" y="166.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Am Tabor</text>
+<rect x="442.0" y="164.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="441.00" y="180.00" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Klosterneuburger</text>
+<text x="441.00" y="183.52" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Str./</text>
+<text x="441.00" y="187.04" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Wallensteinstr.</text>
+<rect x="404.0" y="164.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="402.00" y="179.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Franz-Josefs-</text>
+<text x="402.00" y="183.02" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Bahnhof</text>
+<rect x="317.0" y="164.0" width="16" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="315.00" y="171.00" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Alserbachstr.</text>
+<rect x="316.0" y="213.0" width="18" height="19" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="336.00" y="217.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Spitalg.</text>
+<rect x="322.6" y="115.0" width="10" height="10" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="320.00" y="124.00" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Glatzg.</text>
+<rect x="291.0" y="215.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="287.00" y="234.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Währinger Str.-</text>
+<text x="287.00" y="238.02" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Volksoper</text>
+<rect x="194.0" y="143.7" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="208.00" y="147.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Gersthof</text>
+<rect x="220.0" y="228.6" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="234.00" y="244.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Vinzenzg.</text>
+<rect x="220.0" y="262.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="234.00" y="277.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Elterleinpl.</text>
+<rect x="316.4" y="262.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="314.50" y="279.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Lange G.</text>
+<rect x="282.0" y="262.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="288.00" y="258.00" font-size="3.2" text-anchor="middle" font-weight="700" fill="#1d1d1f">Brünnlbadg.</text>
+<rect x="193.0" y="309.0" width="14" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="208.00" y="304.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Johann-Nepomuk-</text>
+<text x="208.00" y="307.52" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Berger-Pl.</text>
+<rect x="82.0" y="260.7" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="96.00" y="257.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Dornbach</text>
+<g transform="translate(97.55,260.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<rect x="315.4" y="328.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="331.00" y="345.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Albertg.</text>
+<rect x="291.0" y="349.3" width="10" height="10" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="289.00" y="349.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Lerchenfelder Str.</text>
+<rect x="291.0" y="392.0" width="10" height="10" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="303.00" y="388.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Kaiserstr.</text>
+<rect x="195.0" y="349.3" width="10" height="10" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="207.00" y="350.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Feßtg.</text>
+<rect x="151.0" y="347.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="164.50" y="348.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Ottakring</text>
+<rect x="112.0" y="347.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="111.00" y="342.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Maroltingerg.</text>
+<g transform="translate(109.45,345.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<rect x="194.0" y="392.3" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="193.00" y="407.00" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Schweglerstr.</text>
+<rect x="254.0" y="392.3" width="16" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="252.50" y="410.00" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Urban-Loritz-Pl.</text>
+<rect x="252.0" y="425.0" width="20" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="274.00" y="442.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Westbahnhof</text>
+<g transform="translate(297.11,440.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<g transform="translate(300.21,440.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<g transform="translate(303.31,440.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">52</text></g>
+<g transform="translate(306.41,440.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">60</text></g>
+<rect x="39.0" y="391.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="54.00" y="389.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Baumgarten</text>
+<g transform="translate(75.44,388.20) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">52</text></g>
+<rect x="159.0" y="509.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="173.00" y="526.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Hofwieseng.</text>
+<rect x="389.0" y="480.6" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="396.00" y="478.00" font-size="3.2" text-anchor="middle" font-weight="700" fill="#1d1d1f">Matzleinsdorfer Pl.</text>
+<rect x="446.0" y="514.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="460.00" y="531.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Quellenpl.</text>
+<rect x="445.0" y="478.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="452.00" y="475.00" font-size="3.2" text-anchor="middle" font-weight="700" fill="#1d1d1f">Hauptbahnhof</text>
+<rect x="480.0" y="478.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="497.00" y="475.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Quartier Belvedere</text>
+<g transform="translate(528.97,473.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<rect x="516.0" y="514.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="530.00" y="514.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Absbergg.</text>
+<g transform="translate(548.18,512.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<rect x="570.0" y="434.7" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="584.00" y="437.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Rennweg</text>
+<rect x="614.3" y="479.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="628.00" y="477.50" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">St. Marx</text>
+<rect x="570.0" y="274.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="584.00" y="274.00" font-size="3.2" text-anchor="start" font-weight="700" fill="#1d1d1f">Radetzkypl.</text>
+<rect x="570.0" y="140.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="568.00" y="138.50" font-size="3.2" text-anchor="end" font-weight="700" fill="#1d1d1f">Bruno-Marek-Allee</text>
+<g transform="translate(566.45,141.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<text x="16.00" y="40.00" font-size="32" text-anchor="start" font-weight="700" fill="#1d1d1f">Wien</text>
+<text x="16.60" y="47.00" font-size="5" text-anchor="start" font-weight="400" fill="#6b6b70">Straßenbahnen am Ring und bis Gürtel und Donau: Linienschema</text>
+<text x="752.00" y="130.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Über den Ring</text>
+<path d="M752,136.50 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<g transform="translate(757.50,136.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<text x="766.00" y="137.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Stefan-Fadinger-Pl. – Prater, Hauptallee</text>
+<path d="M752,141.50 h11" stroke="#edc948" stroke-width="1.5"/>
+<g transform="translate(757.50,141.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<text x="766.00" y="142.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Dornbach – Friedrich-Engels-Pl.</text>
+<path d="M752,146.50 h11" stroke="#59a14f" stroke-width="1.5"/>
+<g transform="translate(757.50,146.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<text x="766.00" y="147.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottenring – Kaiserebersdorf, Zinnerg.</text>
+<path d="M752,151.50 h11" stroke="#ff9da7" stroke-width="1.5"/>
+<g transform="translate(757.50,151.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<text x="766.00" y="152.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Nußdorf, Beethovengang – Absbergg.</text>
+<text x="752.00" y="162.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Bis zum Ring</text>
+<path d="M752,168.50 h11" stroke="#9c755f" stroke-width="1.5"/>
+<g transform="translate(757.50,168.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<text x="766.00" y="169.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottenring – Stammersdorf</text>
+<path d="M752,173.50 h11" stroke="#e15759" stroke-width="1.5"/>
+<g transform="translate(757.50,173.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<text x="766.00" y="174.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Hohe Warte</text>
+<path d="M752,178.50 h11" stroke="#76b7b2" stroke-width="1.5"/>
+<g transform="translate(757.50,178.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<text x="766.00" y="179.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Grinzing</text>
+<path d="M752,183.50 h11" stroke="#b07aa1" stroke-width="1.5"/>
+<g transform="translate(757.50,183.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<text x="766.00" y="184.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Gersthof, Herbeckstr.</text>
+<path d="M752,188.50 h11" stroke="#d9a521" stroke-width="1.5"/>
+<g transform="translate(757.50,188.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<text x="766.00" y="189.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Pötzleinsdorf</text>
+<path d="M752,193.50 h11" stroke="#8d99a6" stroke-width="1.5"/>
+<g transform="translate(757.50,193.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<text x="766.00" y="194.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Antonig.</text>
+<path d="M752,198.50 h11" stroke="#f28e2b" stroke-width="1.5"/>
+<g transform="translate(757.50,198.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<text x="766.00" y="199.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Neuwaldegg</text>
+<path d="M752,203.50 h11" stroke="#8c2d5a" stroke-width="1.5"/>
+<g transform="translate(757.50,203.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<text x="766.00" y="204.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Maroltingerg.</text>
+<path d="M752,208.50 h11" stroke="#e15759" stroke-width="1.5"/>
+<g transform="translate(757.50,208.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<text x="766.00" y="209.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Ring/Volkstheater – Joachimsthalerpl.</text>
+<path d="M752,213.50 h11" stroke="#9c755f" stroke-width="1.5"/>
+<g transform="translate(757.50,213.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<text x="766.00" y="214.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Ring/Volkstheater – Hütteldorf, Bujattig.</text>
+<text x="752.00" y="224.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Zum Gürtel und zur Donau</text>
+<path d="M752,230.50 h11" stroke="#2f3e8f" stroke-width="1.5"/>
+<g transform="translate(757.50,230.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#2f3e8f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">5</text></g>
+<text x="766.00" y="231.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Praterstern – Westbahnhof</text>
+<path d="M752,235.50 h11" stroke="#b07aa1" stroke-width="1.5"/>
+<g transform="translate(757.50,235.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">6</text></g>
+<text x="766.00" y="236.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgg.-Stadthalle – Geiereckstr.</text>
+<path d="M752,240.50 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<g transform="translate(757.50,240.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">9</text></g>
+<text x="766.00" y="241.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Gersthof, Wallrißstr. – Westbahnhof</text>
+<path d="M752,245.50 h11" stroke="#9acb3a" stroke-width="1.5"/>
+<g transform="translate(757.50,245.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9acb3a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">12</text></g>
+<text x="766.00" y="246.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Hillerstr. – Josefstädter Str.</text>
+<path d="M752,250.50 h11" stroke="#e15759" stroke-width="1.5"/>
+<g transform="translate(757.50,250.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">18</text></g>
+<text x="766.00" y="251.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgg.-Stadthalle – Stadion</text>
+<path d="M752,255.50 h11" stroke="#edc948" stroke-width="1.5"/>
+<g transform="translate(757.50,255.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">52</text></g>
+<text x="766.00" y="256.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Westbahnhof – Baumgarten</text>
+<path d="M752,260.50 h11" stroke="#59a14f" stroke-width="1.5"/>
+<g transform="translate(757.50,260.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">60</text></g>
+<text x="766.00" y="261.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Westbahnhof – Rodaun</text>
+<path d="M752,265.50 h11" stroke="#76b7b2" stroke-width="1.5"/>
+<g transform="translate(757.50,265.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">62</text></g>
+<text x="766.00" y="266.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Quartier Belvedere – Lainz, Wolkersbergenstr.</text>
+<path d="M752,270.50 h11" stroke="#f28e2b" stroke-width="1.5"/>
+<g transform="translate(757.50,270.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">O</text></g>
+<text x="766.00" y="271.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Raxstr. – Bruno-Marek-Allee</text>
+<text x="752.00" y="281.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Haltestellen</text>
+<path d="M752,286.20 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M752,288.80 h11" stroke="#ff9da7" stroke-width="1.5"/>
+<path d="M757.50,286.20 L757.501,288.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M757.50,286.20 L757.501,288.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="766.00" y="288.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Linien halten gemeinsam</text>
+<path d="M752,293.20 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M752,295.80 h11" stroke="#ff9da7" stroke-width="1.5"/>
+<rect x="754.5" y="291.5" width="6" height="6" rx=".9" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".5"/>
+<text x="766.00" y="295.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Knoten: Linien wechseln darin die Seite</text>
+<path d="M752,301.50 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M756.00,301.50 L756.001,301.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M756.00,301.50 L756.001,301.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(758.60,301.50) rotate(0)"/>
+<text x="766.00" y="302.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Halt oder Strecke nur in Pfeilrichtung</text>
+<text x="16.00" y="588.00" font-size="2.2" text-anchor="start" font-weight="400" fill="#6b6b70">Datenstand: Fahrplan der Wiener Linien vom 14. 12. 2026 · Karte vom 27. 12. 2026 · Nicht maßstäblich · Datenquelle: Stadt Wien – data.wien.gv.at (CC BY 4.0), bearbeitet</text>
+</svg>

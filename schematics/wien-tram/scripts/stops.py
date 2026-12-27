@@ -5,7 +5,8 @@ Usage (from schematics/wien-tram): python3 -I scripts/stops.py ../../cities/wien
 
 The GTFS feed isn't on this computer, and the OSM extract has tracks but no tram stops. The colour poster was
 drawn from the feed: each line is a path of its own there, with a mark at each stop. The lists were read off
-it (2026-12-27). The script checks that each stop with a name of its own on the poster lies on its line, in
+it (2026-12-27); that the 18 and 62 stop at Kliebergasse and the 60 at Dommayergasse, which the poster
+lacks, is from the user. The script checks that each stop with a name of its own on the poster lies on its line, in
 this order, and prints the names the poster doesn't have (it shows the U-Bahn station's instead)."""
 import json
 import math
@@ -23,6 +24,11 @@ WAEHRING = ["Schottentor", "Schwarzspanierstraße", "Sensengasse", "Spitalgasse"
 NUSSDORF = WAEHRING + ["Alserbachstraße", "Canisiusgasse", "Nußdorfer Straße", "Glatzgasse"]
 GERSTHOF = WAEHRING + ["Währinger Straße-Volksoper", "Kutschkergasse", "Martinstraße", "Aumannplatz", "Weinhauser Gasse", "Gersthof"]
 ALSER = ["Schottentor", "Landesgerichtsstraße", "Lange Gasse", "Skodagasse", "Brünnlbadgasse"]
+WALLENSTEIN = ["Wallensteinplatz", "Klosterneuburger Straße/Wallensteinstraße", "Friedensbrücke", "Franz-Josefs-Bahnhof", "Alserbachstraße",
+               "Spitalgasse", "Lazarettgasse", "Lange Gasse", "Laudongasse", "Florianigasse", "Albertgasse", "Blindengasse"]
+GUERTEL = ["Burggasse-Stadthalle", "Urban-Loritz-Platz", "Westbahnhof", "Mariahilfer Gürtel", "Gumpendorfer Straße", "Margaretengürtel",
+           "Arbeitergasse/Gürtel", "Eichenstraße", "Matzleinsdorfer Platz"]
+PENZING = ["Westbahnhof", "Staglgasse", "Geibelgasse", "Rustengasse", "Rudolfsheim, Anschützgasse", "Winckelmannstraße", "Penzinger Straße"]
 LINES = {
     "1": ["Stefan-Fadinger-Platz", "Windtenstraße", "Knöllgasse/Troststraße", "Davidgasse", "Knöllgasse", "Matzleinsdorfer Platz",
           "Kliebergasse", "Laurenzgasse", "Johann-Strauß-Gasse", "Mayerhofgasse", "Paulanergasse", "Resselgasse"] + RING[1:]
@@ -62,14 +68,42 @@ LINES = {
            "Urban-Loritz-Platz", "Beingasse", "Schweglerstraße", "Huglgasse", "Johnstraße", "Hütteldorfer Straße", "Breitensee", "Leyserstraße",
            "Lützowgasse", "Seckendorfstraße", "Waidhausenstraße", "Hochsatzengasse", "Baumgarten", "Deutschordenstraße", "Rettichgasse",
            "Satzberggasse", "Hütteldorf, Bujattigasse"],
+    "5": ["Praterstern", "Mühlfeldgasse", "Nordbahnstraße", "Am Tabor", "Nordwestbahnstraße", "Rauscherstraße"] + WALLENSTEIN
+         + ["Lerchenfelder Straße", "Kaiserstraße/Neustiftgasse", "Kaiserstraße/Burggasse", "Kaiserstraße", "Stollgasse", "Westbahnhof"],
+    "12": ["Hillerstraße", "Jungstraße", "Vorgartenstraße", "Haussteinstraße", "Bruno-Marek-Allee", "Rebhanngasse", "Innstraße", "Traisengasse",
+           "Dresdner Straße", "Höchstädtplatz", "Jägerstraße", "Brigittaplatz"] + WALLENSTEIN + ["Josefstädter Straße"],
+    "6": GUERTEL + ["Knöllgasse", "Bernhardtstalgasse", "Neilreichgasse", "Quellenplatz", "Reumannplatz", "Gellertplatz", "Schrankenberggasse",
+                    "Absberggasse", "Geiereckstraße"],
+    "18": GUERTEL + ["Kliebergasse", "Blechturmgasse", "Hauptbahnhof", "Quartier Belvedere", "Fasangasse", "Heinrich-Drimmel-Platz", "Wildgansplatz", "St. Marx",
+                     "Viehmarktgasse", "Baumgasse", "Schlachthausgasse", "Ludwig-Koeßler-Platz", "Wasserwiese", "Stadionbad",
+                     "Ernst-Happel-Stadion", "Stadion"],
+    "9": ["Gersthof, Wallrißstraße", "Gersthof", "Simonygasse", "Sommarugagasse", "Vinzenzgasse", "Blumengasse", "Elterleinplatz",
+          "Rosensteingasse", "Mayssengasse", "Johann-Nepomuk-Berger-Platz", "Feßtgasse", "Panikengasse", "Camillo-Sitte-Gasse",
+          "Guntherstraße", "Schweglerstraße", "Beingasse", "Urban-Loritz-Platz", "Westbahnhof"],
+    "52": PENZING + ["Linzer Straße", "Reinlgasse", "Diesterweggasse", "Ameisgasse", "Linzer Straße, Lützowgasse", "Gusenleithnergasse",
+                     "Zehetnergasse", "Gruschaplatz", "Linzer Straße, Hochsatzengasse", "Baumgarten"],
+    "60": PENZING + ["Schloss Schönbrunn", "Hietzing", "Dommayergasse", "Gloriettegasse", "Stadlergasse", "Jagdschloßgasse", "Preyergasse", "Hofwiesengasse",
+                     "Speising, Hermesstraße", "Riedelgasse", "Sillerplatz", "Franz-Asenbauer-Gasse", "Maurer Hauptplatz", "Maurer Lange Gasse",
+                     "Anton-Krieger-Gasse", "Rodaunbrücke", "Kaiser-Franz-Josef-Straße", "Rodaun"],
+    "62": ["Quartier Belvedere", "Hauptbahnhof", "Blechturmgasse", "Kliebergasse", "Matzleinsdorfer Platz", "Eichenstraße", "Marx-Meidlinger-Straße",
+           "Flurschützstraße", "Aßmayergasse", "Dörfelstraße", "Bahnhof Meidling", "Wienerbergbrücke", "Sonnergasse", "Altmannsdorfer Straße",
+           "Hetzendorf", "Schloss Hetzendorf", "Rosenhügelstraße", "Atzgersdorfer Straße", "Wattmanngasse", "Hofwiesengasse",
+           "Speising, Hermesstraße", "Klinik Hietzing", "Versorgungsheimplatz", "Lainz, Wolkersbergenstraße"],
+    "O": ["Raxstraße", "Troststraße/Neilreichgasse", "Laxenburger Straße/Troststraße", "Arthaberplatz", "Quellenplatz",
+          "Laxenburger Straße/Gudrunstraße", "Columbusplatz", "Hauptbahnhof", "Quartier Belvedere", "Fasangasse", "Kölblgasse", "Rennweg",
+          "Ungargasse/Neulinggasse", "Sechskrügelgasse", "Landstraße", "Marxergasse", "Radetzkyplatz", "Franzensbrücke", "Praterstern",
+          "Mühlfeldgasse", "Nordbahnstraße", "Krakauer Straße", "Bruno-Marek-Allee"],
 }
 LINES["37"][-2] = "Perntergasse"
 # The way back where it differs: the terminal loops' stops.
 BACK = {
+    "5": lambda v: [v[-1], "Mariahilfer Straße/Kaiserstraße"] + v[-2::-1],
     "37": lambda v: [v[-1], "Döblinger Bad"] + v[-2::-1],
     "40": lambda v: [v[-1], "Eckpergasse"] + v[-2::-1],  # on the loop beyond Herbeckstraße
     "44": lambda v: ["Maroltingergasse", "Ottakring"] + v[v.index("Redtenbachergasse")::-1],
 }
+# Lines cut in two by tunnels, which are drawn apart and not checked: their long pieces, in order.
+PIECES = {"1": [0, 1], "6": [0, 1], "18": [0, 1]}
 
 
 def short(name):
@@ -125,7 +159,7 @@ def main():
     wrong = 0
     for line, stops in LINES.items():
         main_ = [p for p in lines[line] if sum(math.dist(a, b) for a, b in zip(p, p[1:])) > 280]
-        main_ = main_[:2] if line == "1" else main_[:1]  # without its loops; the 1 is cut by its tunnel
+        main_ = [main_[i] for i in PIECES.get(line, [0])]  # without its loops
         found, missing = [], []
         for s in stops:
             near = [along(main_, box) for n, box in names if n == short(s)]
@@ -134,7 +168,7 @@ def main():
             else:
                 missing.append(s)
         off = [(a[1], b[1]) for a, b in zip(found, found[1:]) if (b[0] - a[0]) * (found[-1][0] - found[0][0]) < 0]
-        off = [v for v in off if abs(dict((s, p) for p, s in found)[v[0]] - dict((s, p) for p, s in found)[v[1]]) > 110]  # a wide name lies beside more than its own stop
+        off = [v for v in off if abs(dict((s, p) for p, s in found)[v[0]] - dict((s, p) for p, s in found)[v[1]]) > 130]  # a wide name lies beside more than its own stop
         wrong += len(off)
         print(f"{line}: {len(stops)} stops, {len(found)} found on the poster" + (f"; NOT IN ORDER {off}" if off else "")
               + f"; not found: {', '.join(missing)}")

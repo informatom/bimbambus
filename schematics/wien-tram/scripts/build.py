@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the diagram of Vienna's trams on the Ring from layout.toml, then check it.
+"""Draw the diagram of Vienna's trams from layout.toml, then check it.
 
 Usage (from schematics/wien-tram): python3 -I scripts/build.py [layout.toml] [output.svg]
 
@@ -43,6 +43,13 @@ def ink_on(colour):
     return INK if .299 * r + .587 * g + .114 * b > .55 else "#ffffff"
 
 
+def shorten(name):
+    """Straße, Gasse and Platz as str., g. and pl."""
+    for word, short in (("straße", "str."), ("gasse", "g."), ("platz", "pl.")):
+        name = name.replace(word, short).replace(word.capitalize(), short.capitalize())
+    return name
+
+
 def split(name):
     """A long name on two lines: where the layout says ("|"), after " - " or "/", else at the space nearest the
     middle, else at the hyphen nearest it."""
@@ -54,7 +61,7 @@ def split(name):
     if "/" in name:
         i = name.index("/") + 1
         return [name[:i].strip(), name[i:].strip()] if len(name) > 14 else [name]
-    if len(name) > 19:
+    if len(name) > 20:
         i = min((k for k, c in enumerate(name) if c == " "), key=lambda k: abs(k - len(name) / 2), default=None)
         if i:
             return [name[:i], name[i + 1:]]
@@ -183,15 +190,15 @@ def legend(page, layout):
         page.add(f'<path d="M{x},{yy + dy:.2f} h11" stroke="{colour}" stroke-width="{st["width"]}"/>')
 
     top = y
-    for (title, lines), dx in zip(p["legend"], p["legend_columns"]):  # the groups side by side
-        x, y = p["legend_at"][0] + dx, top
+    for (title, lines), (dx, dy) in zip(p["legend"], p["legend_groups"]):
+        x, y = p["legend_at"][0] + dx, top + dy
         page.text(x, y, title, 4, weight=700)
         y += 6.5
         for k in lines:
             colour = layout["lines"][k]["colour"]
             line(y, colour)
             page.number(x + 5.5, y, k, colour, st["pitch"])
-            page.text(x + 14, y + .9, layout["lines"][k]["words"], 2.6)
+            page.text(x + 14, y + .9, shorten(layout["lines"][k]["words"]), 2.6)
             y += 5
     x, y = p["stops_at"]
     page.text(x, y, "Haltestellen", 4, weight=700)
@@ -261,7 +268,7 @@ def draw(layout):
         if "exit" in c:
             leaving(page, c, layout, boxes)
         for name, side, at, on, towards in schema.stops(c):
-            shown = layout.get("names", {}).get(name, name)
+            shown = shorten(layout.get("names", {}).get(name, name))
             d, pts = schema.place(c, at, pitch, on)
             pts = list(pts.values())
             page.pill(pts[0], pts[-1])
@@ -279,7 +286,7 @@ def draw(layout):
         (x, y), (a, b) = hub["at"], hub["size"]
         page.add(f'<rect x="{x - a / 2}" y="{y - b / 2}" width="{a}" height="{b}" rx="2.2" fill="#fff" fill-opacity=".8" stroke="{INK}" stroke-width=".55"/>')
         lx, ly, anchor = hub["label"]
-        rows, lead = hub.get("title", hub["name"]).split("|"), st["hub_name"] * 1.1
+        rows, lead = shorten(hub.get("title", hub["name"])).split("|"), st["hub_name"] * 1.1
         for i, r in enumerate(rows):
             page.text(lx, ly + i * lead, r, st["hub_name"], anchor, 700)
         wide = max(text_width(r, st["hub_name"], True) for r in rows)
@@ -339,7 +346,7 @@ def check(layout, paths, boxes, stops_drawn):
 
 def main():
     layout = schema.load(sys.argv[1] if len(sys.argv) > 1 else ROOT / "layout.toml")
-    target = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "output/tram-ring-wien-schema-a2.svg"
+    target = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "output/tram-wien-schema-a1.svg"
     page, paths, boxes, stops_drawn = draw(layout)
     page.save(target)
     found = check(layout, paths, boxes, stops_drawn)

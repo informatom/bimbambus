@@ -117,6 +117,21 @@ class Ways(unittest.TestCase):
                           "71": ["Schottenring", "Kaiserebersdorf, Zinnergasse"], "D": ["Nußdorf, Beethovengang", "Absberggasse"]})
 
 
+    def test_the_lines_to_the_guertel_have_the_right_ends(self):
+        self.assertEqual({k: schema.terminals(self.layout, k) for k in ("5", "6", "9", "12", "18", "52", "60", "62", "O")},
+                         {"5": ["Praterstern", "Westbahnhof"], "6": ["Burggasse-Stadthalle", "Geiereckstraße"],
+                          "9": ["Gersthof, Wallrißstraße", "Westbahnhof"], "12": ["Hillerstraße", "Josefstädter Straße"],
+                          "18": ["Burggasse-Stadthalle", "Stadion"], "52": ["Westbahnhof", "Baumgarten"], "60": ["Westbahnhof", "Rodaun"],
+                          "62": ["Quartier Belvedere", "Lainz, Wolkersbergenstraße"], "O": ["Raxstraße", "Bruno-Marek-Allee"]})
+
+
+class Names(unittest.TestCase):
+    def test_street_words_are_short(self):
+        for name, short in (("Lange Gasse", "Lange G."), ("Laudongasse", "Laudong."), ("Friedrich-Engels-|Platz", "Friedrich-Engels-|Pl."),
+                            ("Kaiserstraße/Burggasse", "Kaiserstr./Burgg."), ("Alser Straße", "Alser Str."), ("Gersthof", "Gersthof")):
+            self.assertEqual(build.shorten(name), short)
+
+
 class StopsFromThePoster(unittest.TestCase):
     def test_names_as_the_poster_writes_them(self):
         self.assertEqual(stops.short("Johann-Strauß-Gasse"), "johannstraußg.")
@@ -126,6 +141,9 @@ class StopsFromThePoster(unittest.TestCase):
         back = stops.BACK["37"](stops.LINES["37"])
         self.assertEqual(back[:3], ["Hohe Warte", "Döblinger Bad", "Perntergasse"])
         self.assertNotIn("Döblinger Bad", stops.LINES["37"])
+
+    def test_the_5_comes_back_by_mariahilfer_strasse(self):
+        self.assertEqual(stops.BACK["5"](stops.LINES["5"])[:3], ["Westbahnhof", "Mariahilfer Straße/Kaiserstraße", "Stollgasse"])
 
     def test_the_44_comes_back_by_ottakring(self):
         self.assertEqual(stops.BACK["44"](stops.LINES["44"])[:3], ["Maroltingergasse", "Ottakring", "Redtenbachergasse"])
