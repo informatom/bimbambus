@@ -1,0 +1,471 @@
+# The layout of Gmunden's tram, bus and ship diagram: where everything goes, in mm on the page (x to the
+# right, y down). Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps,
+# crossings outside hubs and differences from the stops in OSM. Nothing here is computed from the
+# city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   arrows   where the lines that run one way only show it. "inside" = no arrow needed: the
+#            stretch lies in a hub, or the other direction is a stretch of its own at the same place.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all;
+#            "towards" = lines that stop there on the way to that end only.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far right of the hub's middle (or below it) a line changes its lane, in mm (negative: left, above),
+#            if not there; found with scripts/untangle.py.
+#   start    how far after the hub's middle a line that begins there begins ("line corridor"), if not there.
+#   radius   of the innermost line of its bends, if not the style's.
+#   beside   its lines' numbers beside its name, not below.
+#   bend     radius of single lines' bends in it, so that they cross others squarely.
+#   title    how its name is written, "|" = a new line, if not as in OSM.
+# [[crossings]]  where lines may cross outside a hub: "over" is drawn on top, with a white edge.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub; "back" if its way
+#                back is another one; "second" and "second_back" if it has a second route.
+# [alias]        OSM's other names for a stop.
+# [lake]         an area, with rounded corners.
+# [ships]        landing stages and which of them a ship runs between, straight and dashed.
+# [names]        how a stop's name is written, "|" = a new line, if not as in OSM.
+
+[page]
+size = [420, 297]        # A3 landscape
+title = "Gmunden"
+title_size = 17
+subtitle = "Straßenbahn, Bus und Schiff: Linienschema"
+title_at = [14, 25]
+legend_at = [322, 186]
+legend = [["Linien", ["161", "511", "512", "513"]]]
+stops_at = [322, 232]
+examples = ["512", "511", "513"]   # the lines in the legend's examples: two side by side, one with stops one way only
+data = "OpenStreetMap vom 25. 12. 2026"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 5               # the innermost line of each bend; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[river]
+name = "Traun"
+points = [[246, -5], [246, 40], [226, 60], [226, 170]]
+label_at = [226, 90]
+label_turn = 90
+
+[lake]
+name = "Traunsee"
+points = [[240, 163], [254, 177], [254, 228], [240, 242], [164, 242], [150, 228], [150, 177], [164, 163]]   # begins and ends on a long side
+label_at = [186, 212]
+
+[ships]                  # the landing stages lie on the shore
+colour = "#1b3f6b"
+words = "Schiff, nur im Sommer"
+stops = [
+  { name = "Gmunden", shown = "Rathausplatz", at = [211, 163], side = "a" },
+  { name = "Grünbergseilbahn", shown = "Grünberg-|seilbahn", at = [254, 206], side = "r" },
+]
+links = [["Gmunden", "Grünbergseilbahn"]]
+
+[alias]
+"Gmundner Keramik" = "Keramik"
+"Keramik/Kraftwerkgasse" = "Keramik"
+"Kleinreith Gewerbepark" = "Salzkammergut Einkaufspark"
+
+[names]
+"Salzkammergut Einkaufspark" = "Salzkammergut|Einkaufspark"
+"Franz-Josef-Platz" = "Franz-Josef-|Platz"
+"Bezirkshauptmannschaft" = "Bezirkshaupt-|mannschaft"
+"Hermann Springer-Straße" = "Hermann Springer-|Straße"
+"Karl Plentzner-Straße" = "Karl Plentzner-|Straße"
+"Franz-Reisenbichler-Straße" = "Franz-Reisen-|bichler-Straße"
+"Gymnasium Ort" = "Gymnasium|Ort"
+"Technologiezentrum" = "Technologie-|zentrum"
+"Plassauerhof" = "Plassauer-|hof"
+"Abzw Bahnhof" = "Abzweigung|Bahnhof"
+"Kirchham bei Vorchdorf Sportplatz" = "Kirchham bei|Vorchdorf Sportplatz"
+"Kirchham b.Vorchdorf Ort" = "Kirchham bei|Vorchdorf Ort"
+"Kirchham b.Vorchdorf" = "Kirchham bei|Vorchdorf"
+"Baumgarten-Waldbach" = "Baumgarten-|Waldbach"
+"Werkplatzstraße" = "Werkplatz-|straße"
+
+[lines]                  # our own colours: OSM has none
+161 = { colour = "#c00808", route = ["hbf", "@Keramik", "rosenkranz", "tennisplatz", "-promenade", "-zentrum", "@Klosterplatz", "seebahnhof", "vorchdorf"] }
+511 = { colour = "#1f78c1", route = ["sonnenpark", "sonnenpark_zu", "-gruenberg", "-seebahnhof", "@Klosterplatz", "zentrum", "busbahnhof", "@Busbahnhof", "herakh", "traunleiten", "theresienthal", "altmuehl"], back = ["-altmuehl", "feldstrasse", "einnehmer", "molkerei", "-einkaufspark", "-druckerei", "-abzweigung", "-kleinreith", "-molkerei", "einnehmer_ost", "-traunleiten", "werkplatz", "-springer", "@Busbahnhof", "-busbahnhof", "-zentrum", "@Klosterplatz", "seebahnhof", "gruenberg", "sonnenpark_hin", "sonnenpark"] }
+512 = { colour = "#f2a900", route = ["@Cumberlandpark", "-au", "-plassauer", "@Klosterplatz", "zentrum", "busbahnhof", "@Busbahnhof", "springer", "rennweg", "@Keramik", "keramik", "druckerei", "einkaufspark", "kleinreith", "abzweigung", "-keramik", "@Keramik", "rosenkranz", "berufsschulen", "@Krankenhaus"], back = ["@Krankenhaus", "-berufsschulen", "-rosenkranz", "@Keramik", "keramik", "-abzweigung", "-kleinreith", "-einkaufspark", "-druckerei", "-keramik", "-rennweg", "-springer", "@Busbahnhof", "-busbahnhof", "-zentrum", "@Klosterplatz", "plassauer", "au", "@Cumberlandpark"] }
+513 = { colour = "#7b3f98", route = ["@Cumberlandpark", "-cumberland", "fichtenweg", "weinberg", "@Weinberghof", "-georg", "-plassauer", "@Klosterplatz", "zentrum", "busbahnhof", "@Busbahnhof", "quer", "josefsplatz", "promenade", "yachtclub", "@Krankenhaus"], back = ["@Krankenhaus", "-yachtclub", "-promenade", "-josefsplatz", "-quer", "@Busbahnhof", "-busbahnhof", "-zentrum", "@Klosterplatz", "plassauer", "georg", "@Weinberghof", "fichtenweg", "@Weinberghof", "cumberland", "@Cumberlandpark"] }
+
+# --- Hubs ------------------------------------------------------------------------------------------
+
+[[hubs]]
+name = "Keramik"
+at = [122, 92]
+size = [14, 12]
+label = [114, 89, "end"]
+
+[[hubs]]
+name = "Busbahnhof"
+at = [191.5, 121.5]
+size = [29, 15]
+label = [207.5, 117, "start"]
+
+[[hubs]]
+name = "Klosterplatz"
+at = [246, 150]
+size = [17, 16]
+label = [256, 146, "start"]
+
+[[hubs]]
+name = "Krankenhaus"
+at = [62, 118]
+size = [11, 11]
+label = [54.5, 118, "end"]
+
+[[hubs]]
+name = "Cumberlandpark"
+at = [285, 82]
+size = [11, 11]
+label = [292.5, 82, "start"]
+
+[[hubs]]
+name = "Weinberghof"
+at = [285, 112]
+size = [12, 24]
+label = [277.5, 107, "end"]
+
+[[crossings]]            # 511 from Druckereistraße to Abzweigung Bahnhof
+at = [123.3, 79.3]
+radius = 3
+over = ["511"]
+under = ["512"]
+
+[[crossings]]            # west of Bezirkshauptmannschaft: 513 down to the shore
+at = [137, 153.9]
+radius = 3
+over = ["161"]
+under = ["513"]
+
+# --- The centre, along the shore -------------------------------------------------------------------
+
+[[corridors]]
+name = "zentrum"
+points = [[246, 150], [197.4, 150]]
+lanes = ["161", "513", "512", "511"]
+stops = [{ from = [211, 150], to = [211, 150], names = [["Rathausplatz", "a"]] }]
+numbers = [[219, 150]]
+
+[[corridors]]
+name = "busbahnhof"
+points = [[197.4, 150], [197.4, 121.5]]
+lanes = ["513", "512", "511"]
+numbers = [[197.4, 136]]
+
+[[corridors]]
+name = "quer"
+points = [[194.8, 118.1], [182, 118.1]]
+lanes = ["513"]
+inside = true
+
+[[corridors]]
+name = "josefsplatz"
+points = [[182, 118.1], [182, 146.1]]
+lanes = ["513"]
+numbers = [[182, 134]]
+
+[[corridors]]
+name = "promenade"
+points = [[182, 150], [143, 150]]
+lanes = ["161", "", "", "513"]
+stops = [
+  { from = [168, 150], to = [168, 150], names = [["Franz-Josef-Platz", "a"]] },
+  { from = [150, 150], to = [150, 150], names = [["Bezirkshauptmannschaft", "a"]], towards = { 513 = "Krankenhaus" } },
+]
+numbers = [[159, 150]]
+
+[[corridors]]
+name = "tennisplatz"
+points = [[123.3, 112], [123.3, 153.9], [143, 153.9]]
+lanes = ["161"]
+stops = [
+  { from = [123.3, 130], to = [123.3, 130], names = [["Tennisplatz", "r"]] },
+  { from = [123.3, 142], to = [123.3, 142], names = [["Kuferzeile", "r"]] },
+]
+numbers = [[123.3, 136]]
+
+[[corridors]]
+name = "rosenkranz"
+points = [[122, 92], [122, 112]]
+lanes = ["161", "512"]
+stops = [{ from = [122, 106], to = [122, 106], names = [["Rosenkranz", "r"]] }]
+
+[[corridors]]
+name = "hbf"
+points = [[88, 92], [122, 92]]
+lanes = ["161"]
+stops = [{ from = [90, 92], to = [90, 92], names = [["Hauptbahnhof", "l"]] }]
+numbers = [[103, 92]]
+
+# --- West: 512 and 513 to Krankenhaus --------------------------------------------------------------
+
+[[corridors]]
+name = "berufsschulen"
+points = [[120.7, 112], [120.7, 118], [62, 118]]
+lanes = ["512"]
+stops = [{ from = [92, 118], to = [92, 118], names = [["Berufsschulen", "a"]] }]
+numbers = [[77, 118]]
+
+[[corridors]]
+name = "yachtclub"
+points = [[143, 146.1], [137, 146.1], [137, 176], [62, 176], [62, 118]]
+lanes = ["513"]
+stops = [
+  { from = [118, 176], to = [118, 176], names = [["Yachtclub", "b"]] },
+  { from = [98, 176], to = [98, 176], names = [["Franz-Reisenbichler-Straße", "a"]] },
+  { from = [78, 176], to = [78, 176], names = [["Gymnasium Ort", "b"]] },
+  { from = [62, 163], to = [62, 163], names = [["Sportzentrum", "l"]] },
+  { from = [62, 150], to = [62, 150], names = [["Pensionatstraße", "l"]] },
+  { from = [62, 137], to = [62, 137], names = [["Gesundheitskasse", "l"]] },
+]
+numbers = [[62, 143.5]]
+
+# --- North-west: Kleinreith ------------------------------------------------------------------------
+
+[[corridors]]
+name = "keramik"
+points = [[123.3, 92], [123.3, 78]]
+lanes = ["512"]
+
+[[corridors]]
+name = "druckerei"
+points = [[122, 75.4], [150, 75.4]]
+lanes = ["512", "", "", "511"]
+stops = [{ from = [139, 75.4], to = [139, 75.4], names = [["Druckereistraße/Bahnhofstraße", "b"]], towards = { 512 = "Cumberlandpark" } }]
+arrows = [[131, 75.4]]
+
+[[corridors]]
+name = "einkaufspark"
+points = [[150, 78], [150, 42]]
+lanes = ["512", "511"]
+stops = [
+  { from = [150, 65], to = [150, 65], names = [["Salzkammergut Einkaufspark", "r"]] },
+  { from = [150, 54], to = [150, 54], names = [["Liesengutstraße", "r"]] },
+]
+numbers = [[150, 59.5]]
+arrows = [[150, 49.5]]
+
+[[corridors]]
+name = "kleinreith"
+points = [[150, 42], [122, 42]]
+lanes = ["512", "511"]
+numbers = [[136, 42]]
+arrows = [[130, 42]]
+
+[[corridors]]
+name = "abzweigung"
+points = [[122, 42], [122, 78]]
+lanes = ["512", "511"]
+stops = [{ from = [122, 58], to = [122, 58], names = [["Abzw Bahnhof", "l"]] }]
+numbers = [[122, 66]]
+arrows = [[122, 70]]
+
+[[corridors]]
+name = "molkerei"
+points = [[177, 40.7], [150, 40.7]]
+lanes = ["511"]
+stops = [{ from = [168, 40.7], to = [168, 40.7], names = [["Molkerei", "a"]] }]
+numbers = [[160, 40.7]]
+
+[[corridors]]
+name = "einnehmer"
+points = [[200, 40.7], [177, 40.7]]
+lanes = ["511"]
+stops = [{ from = [187, 40.7], to = [187, 40.7], names = [["Einnehmerstraße", "b"]] }]
+arrows = [[183.5, 40.7]]
+
+[[corridors]]
+name = "einnehmer_ost"
+points = [[177, 40.7], [200, 40.7]]
+lanes = ["511"]
+inside = true
+
+[[corridors]]
+name = "altmuehl"
+points = [[200, 18], [163, 18]]
+lanes = ["511"]
+stops = [
+  { from = [185, 18], to = [185, 18], names = [["Feldstraße", "b"]] },
+  { from = [165, 18], to = [165, 18], names = [["Altmühl", "l"]] },
+]
+numbers = [[175, 18]]
+
+[[corridors]]
+name = "feldstrasse"
+points = [[200, 18], [200, 40.7]]
+lanes = ["511"]
+arrows = [[200, 30]]
+
+[[corridors]]
+name = "theresienthal"
+points = [[200, 40.7], [219, 40.7], [219, 18], [200, 18]]
+lanes = ["511"]
+stops = [{ from = [219, 28], to = [219, 28], names = [["Theresienthal", "r"]] }]
+arrows = [[219, 33]]
+
+[[corridors]]
+name = "traunleiten"
+points = [[200, 93], [200, 40.7]]
+lanes = ["511"]
+stops = [
+  { from = [200, 84], to = [200, 84], names = [["Spitalstraße", "r"]] },
+  { from = [200, 70], to = [200, 70], names = [["Molkereistraße", "r"]] },
+  { from = [200, 56], to = [200, 56], names = [["Traunleitenstraße", "r"]], towards = { 511 = "Sonnenpark" } },
+]
+numbers = [[200, 77]]
+
+[[corridors]]
+name = "herakh"
+points = [[200, 121.5], [200, 93]]
+lanes = ["511"]
+stops = [{ from = [200, 103], to = [200, 103], names = [["Herakhstraße", "r"]] }]
+arrows = [[200, 99]]
+
+[[corridors]]
+name = "werkplatz"
+points = [[200, 93], [156.3, 93]]
+lanes = ["511"]
+stops = [
+  { from = [188, 93], to = [188, 93], names = [["Werkplatzstraße", "a"]] },
+  { from = [171, 93], to = [171, 93], names = [["Friedhof", "a"]] },
+]
+numbers = [[179.5, 93]]
+arrows = [[175, 93]]
+
+[[corridors]]
+name = "springer"
+points = [[191.5, 122], [155, 122], [155, 92]]
+lanes = ["512", "511"]
+stops = [
+  { from = [167, 122], to = [167, 122], names = [["Satoristraße", "b"]], only = ["512"], towards = { 512 = "Krankenhaus" } },
+  { from = [155, 111], to = [155, 111], names = [["Hermann Springer-Straße", "r"]] },
+  { from = [155, 101.5], to = [155, 101.5], names = [["Karl Plentzner-Straße", "r"]], only = ["511"] },
+]
+numbers = [[155, 115.3]]
+arrows = [[155, 106]]
+
+[[corridors]]
+name = "rennweg"
+points = [[153.7, 92], [122, 92]]
+lanes = ["512"]
+stops = [{ from = [142, 92], to = [142, 92], names = [["Rennweg", "b"]] }]
+numbers = [[133.5, 92]]
+
+# --- East bank: 512 and 513 to Cumberlandpark ------------------------------------------------------
+
+[[corridors]]
+name = "plassauer"
+points = [[246, 150], [246, 126]]
+lanes = ["512", "513"]
+stops = [{ from = [246, 134], to = [246, 134], names = [["Plassauerhof", "l"]], only = ["512"] }]
+numbers = [[246, 138.8]]
+
+[[corridors]]
+name = "au"
+points = [[244.7, 126], [244.7, 82], [285, 82]]
+lanes = ["512"]
+stops = [
+  { from = [244.7, 113.5], to = [244.7, 113.5], names = [["Mühlwangstraße", "r"]] },
+  { from = [244.7, 98], to = [244.7, 98], names = [["In der Au", "r"]] },
+  { from = [264, 82], to = [264, 82], names = [["Welfenstraße", "a"]] },
+]
+numbers = [[244.7, 105.5]]
+
+[[corridors]]
+name = "georg"
+points = [[247.3, 126], [247.3, 120], [285, 120]]
+lanes = ["513"]
+stops = [{ from = [266, 120], to = [266, 120], names = [["Georgstraße", "b"]] }]
+
+[[corridors]]
+name = "weinberg"
+points = [[285, 104], [285, 120]]
+lanes = ["513"]
+inside = true
+
+[[corridors]]
+name = "cumberland"
+points = [[285, 120], [285, 82]]
+lanes = ["513"]
+numbers = [[285, 94]]
+
+[[corridors]]
+name = "fichtenweg"
+points = [[285, 120], [340, 120], [340, 104], [285, 104]]
+lanes = ["513"]
+stops = [
+  { from = [308, 120], to = [308, 120], names = [["Fichtenweg", "b"]] },
+  { from = [340, 112], to = [340, 112], names = [["Technologiezentrum", "r"]] },
+  { from = [308, 104], to = [308, 104], names = [["Hofgarten", "a"]] },
+]
+numbers = [[325, 120]]
+arrows = [[318, 120], [318, 104]]
+
+# --- East: 161 to Vorchdorf, 511 to Sonnenpark -----------------------------------------------------
+
+[[corridors]]
+name = "seebahnhof"
+points = [[246, 152.6], [278, 152.6]]
+lanes = ["161", "511"]
+stops = [{ from = [267, 152.6], to = [267, 152.6], names = [["Seebahnhof", "b"]] }]
+
+[[corridors]]
+name = "vorchdorf"
+points = [[278, 151.3], [375, 151.3], [375, 18]]
+lanes = ["161"]
+stops = [
+  { from = [296, 151.3], to = [296, 151.3], names = [["Schloss Weyer", "a"]] },
+  { from = [316, 151.3], to = [316, 151.3], names = [["Lembergweg", "b"]] },
+  { from = [336, 151.3], to = [336, 151.3], names = [["Engelhof", "a"]] },
+  { from = [356, 151.3], to = [356, 151.3], names = [["Baumgarten-Waldbach", "b"]] },
+  { from = [375, 138], to = [375, 138], names = [["Unterm Wald", "r"]] },
+  { from = [375, 128.4], to = [375, 128.4], names = [["Gschwandt-Rabesberg", "r"]] },
+  { from = [375, 118.8], to = [375, 118.8], names = [["Gschwandt Schule", "r"]] },
+  { from = [375, 109.2], to = [375, 109.2], names = [["Neuhub", "r"]] },
+  { from = [375, 99.6], to = [375, 99.6], names = [["Karl z'Neuhub", "r"]] },
+  { from = [375, 90], to = [375, 90], names = [["Eisengattern", "r"]] },
+  { from = [375, 80.4], to = [375, 80.4], names = [["Laizing", "r"]] },
+  { from = [375, 70.8], to = [375, 70.8], names = [["Kirchham bei Vorchdorf Sportplatz", "r"]] },
+  { from = [375, 61.2], to = [375, 61.2], names = [["Kirchham b.Vorchdorf Ort", "r"]] },
+  { from = [375, 51.6], to = [375, 51.6], names = [["Kirchham b.Vorchdorf", "r"]] },
+  { from = [375, 42], to = [375, 42], names = [["Falkenohren", "r"]] },
+  { from = [375, 32.4], to = [375, 32.4], names = [["Vorchdorf Schloss Eggenberg", "r"]] },
+  { from = [375, 22.8], to = [375, 22.8], names = [["Vorchdorf-Eggenberg", "r"]] },
+]
+numbers = [[286.5, 151.3], [375, 133.2]]
+
+[[corridors]]
+name = "gruenberg"
+points = [[281, 153.9], [281, 214]]
+lanes = ["511"]
+stops = [{ from = [281, 206], to = [281, 206], names = [["Grünberg-Seilbahn", "r"]] }]
+numbers = [[281, 180]]
+
+[[corridors]]
+name = "sonnenpark_hin"
+points = [[281, 214], [281, 234], [303, 234], [303, 228]]
+lanes = ["511"]
+arrows = [[281, 225]]
+
+[[corridors]]
+name = "sonnenpark"
+points = [[303, 228], [303, 220]]
+lanes = ["511"]
+stops = [{ from = [303, 225], to = [303, 225], names = [["Sonnenpark", "l"]] }]
+arrows = [[303, 221.5]]
+
+[[corridors]]
+name = "sonnenpark_zu"
+points = [[303, 220], [303, 214], [281, 214]]
+lanes = ["511"]
+arrows = [[292, 214]]

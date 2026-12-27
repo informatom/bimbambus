@@ -58,6 +58,7 @@ The first drafts of both were written in this folder and moved to the sites on 2
 - **The tram and O-Bus diagram of Linz** (2026-12-27, from `schematics/linz/`), on the site's Linz page: `linz-schema-gesamt.png` (the whole A3 sheet).
 - **The O-Bus diagram of Salzburg** (2026-12-27, from `schematics/salzburg/`), on the site's Salzburg page: `salzburg-schema-gesamt.png` (the whole A2 sheet).
 - **The LUP diagram of St. Pölten** (2026-12-27, from `schematics/st-poelten/`), on the site's St. Pölten page: `st-poelten-schema-gesamt.png` (the whole A2 sheet).
+- **The tram, bus and ship diagram of Gmunden** (2026-12-27, from `schematics/gmunden/`), on the site's Gmunden page: `gmunden-schema-gesamt.png` (the whole A3 sheet).
 - **Favicon**: `favicon.ico` (16 to 256 px; the site's tab icon) and `favicon.png` (512 px, the source): Bimbam's face, cut from `mascot2.png`, with rounded corners.
 
 ## `todo/`
