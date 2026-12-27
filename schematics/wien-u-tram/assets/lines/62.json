@@ -1,0 +1,158 @@
+{
+ "line": "62",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Quartier Belvedere"
+    },
+    {
+     "name": "Hauptbahnhof"
+    },
+    {
+     "name": "Blechturmgasse"
+    },
+    {
+     "name": "Kliebergasse"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Eichenstraße"
+    },
+    {
+     "name": "Marx-Meidlinger-Straße"
+    },
+    {
+     "name": "Flurschützstraße"
+    },
+    {
+     "name": "Aßmayergasse"
+    },
+    {
+     "name": "Dörfelstraße"
+    },
+    {
+     "name": "Bahnhof Meidling"
+    },
+    {
+     "name": "Wienerbergbrücke"
+    },
+    {
+     "name": "Sonnergasse"
+    },
+    {
+     "name": "Altmannsdorfer Straße"
+    },
+    {
+     "name": "Hetzendorf"
+    },
+    {
+     "name": "Schloss Hetzendorf"
+    },
+    {
+     "name": "Rosenhügelstraße"
+    },
+    {
+     "name": "Atzgersdorfer Straße"
+    },
+    {
+     "name": "Wattmanngasse"
+    },
+    {
+     "name": "Hofwiesengasse"
+    },
+    {
+     "name": "Speising, Hermesstraße"
+    },
+    {
+     "name": "Klinik Hietzing"
+    },
+    {
+     "name": "Versorgungsheimplatz"
+    },
+    {
+     "name": "Lainz, Wolkersbergenstraße"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Lainz, Wolkersbergenstraße"
+    },
+    {
+     "name": "Versorgungsheimplatz"
+    },
+    {
+     "name": "Klinik Hietzing"
+    },
+    {
+     "name": "Speising, Hermesstraße"
+    },
+    {
+     "name": "Hofwiesengasse"
+    },
+    {
+     "name": "Wattmanngasse"
+    },
+    {
+     "name": "Atzgersdorfer Straße"
+    },
+    {
+     "name": "Rosenhügelstraße"
+    },
+    {
+     "name": "Schloss Hetzendorf"
+    },
+    {
+     "name": "Hetzendorf"
+    },
+    {
+     "name": "Altmannsdorfer Straße"
+    },
+    {
+     "name": "Sonnergasse"
+    },
+    {
+     "name": "Wienerbergbrücke"
+    },
+    {
+     "name": "Bahnhof Meidling"
+    },
+    {
+     "name": "Dörfelstraße"
+    },
+    {
+     "name": "Aßmayergasse"
+    },
+    {
+     "name": "Flurschützstraße"
+    },
+    {
+     "name": "Marx-Meidlinger-Straße"
+    },
+    {
+     "name": "Eichenstraße"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Kliebergasse"
+    },
+    {
+     "name": "Blechturmgasse"
+    },
+    {
+     "name": "Hauptbahnhof"
+    },
+    {
+     "name": "Quartier Belvedere"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "line": "2",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Dornbach"
+    },
+    {
+     "name": "Liebknechtgasse"
+    },
+    {
+     "name": "Sandleitengasse"
+    },
+    {
+     "name": "Römergasse"
+    },
+    {
+     "name": "Wilhelminenstraße"
+    },
+    {
+     "name": "Mayssengasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Berger-Platz"
+    },
+    {
+     "name": "Haberlgasse"
+    },
+    {
+     "name": "Brunnenmarkt"
+    },
+    {
+     "name": "Josefstädter Straße"
+    },
+    {
+     "name": "Blindengasse"
+    },
+    {
+     "name": "Albertgasse"
+    },
+    {
+     "name": "Lederergasse"
+    },
+    {
+     "name": "Rathaus"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Schwarzenbergplatz"
+    },
+    {
+     "name": "Weihburggasse"
+    },
+    {
+     "name": "Stubentor"
+    },
+    {
+     "name": "Julius-Raab-Platz"
+    },
+    {
+     "name": "Schwedenplatz"
+    },
+    {
+     "name": "Marienbrücke"
+    },
+    {
+     "name": "Gredlerstraße"
+    },
+    {
+     "name": "Karmeliterplatz"
+    },
+    {
+     "name": "Taborstraße"
+    },
+    {
+     "name": "Heinestraße"
+    },
+    {
+     "name": "Am Tabor"
+    },
+    {
+     "name": "Rebhanngasse"
+    },
+    {
+     "name": "Innstraße"
+    },
+    {
+     "name": "Traisengasse"
+    },
+    {
+     "name": "Dresdner Straße"
+    },
+    {
+     "name": "Höchstädtplatz"
+    },
+    {
+     "name": "Friedrich-Engels-Platz"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Friedrich-Engels-Platz"
+    },
+    {
+     "name": "Höchstädtplatz"
+    },
+    {
+     "name": "Dresdner Straße"
+    },
+    {
+     "name": "Traisengasse"
+    },
+    {
+     "name": "Innstraße"
+    },
+    {
+     "name": "Rebhanngasse"
+    },
+    {
+     "name": "Am Tabor"
+    },
+    {
+     "name": "Heinestraße"
+    },
+    {
+     "name": "Taborstraße"
+    },
+    {
+     "name": "Karmeliterplatz"
+    },
+    {
+     "name": "Gredlerstraße"
+    },
+    {
+     "name": "Marienbrücke"
+    },
+    {
+     "name": "Schwedenplatz"
+    },
+    {
+     "name": "Julius-Raab-Platz"
+    },
+    {
+     "name": "Stubentor"
+    },
+    {
+     "name": "Weihburggasse"
+    },
+    {
+     "name": "Schwarzenbergplatz"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Rathaus"
+    },
+    {
+     "name": "Lederergasse"
+    },
+    {
+     "name": "Albertgasse"
+    },
+    {
+     "name": "Blindengasse"
+    },
+    {
+     "name": "Josefstädter Straße"
+    },
+    {
+     "name": "Brunnenmarkt"
+    },
+    {
+     "name": "Haberlgasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Berger-Platz"
+    },
+    {
+     "name": "Mayssengasse"
+    },
+    {
+     "name": "Wilhelminenstraße"
+    },
+    {
+     "name": "Römergasse"
+    },
+    {
+     "name": "Sandleitengasse"
+    },
+    {
+     "name": "Liebknechtgasse"
+    },
+    {
+     "name": "Dornbach"
+    }
+   ]
+  }
+ }
+}

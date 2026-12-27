@@ -1,0 +1,98 @@
+{
+ "line": "46",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Auerspergstraße"
+    },
+    {
+     "name": "Strozzigasse"
+    },
+    {
+     "name": "Schottenfeldgasse"
+    },
+    {
+     "name": "Lerchenfelder Straße"
+    },
+    {
+     "name": "Thaliastraße"
+    },
+    {
+     "name": "Brunnengasse"
+    },
+    {
+     "name": "Thaliastraße/Haberlgasse"
+    },
+    {
+     "name": "Feßtgasse"
+    },
+    {
+     "name": "Schuhmeierplatz"
+    },
+    {
+     "name": "Ottakring"
+    },
+    {
+     "name": "Maroltingergasse"
+    },
+    {
+     "name": "Rankgasse"
+    },
+    {
+     "name": "Joachimsthalerplatz"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Joachimsthalerplatz"
+    },
+    {
+     "name": "Rankgasse"
+    },
+    {
+     "name": "Maroltingergasse"
+    },
+    {
+     "name": "Ottakring"
+    },
+    {
+     "name": "Schuhmeierplatz"
+    },
+    {
+     "name": "Feßtgasse"
+    },
+    {
+     "name": "Thaliastraße/Haberlgasse"
+    },
+    {
+     "name": "Brunnengasse"
+    },
+    {
+     "name": "Thaliastraße"
+    },
+    {
+     "name": "Lerchenfelder Straße"
+    },
+    {
+     "name": "Schottenfeldgasse"
+    },
+    {
+     "name": "Strozzigasse"
+    },
+    {
+     "name": "Auerspergstraße"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    }
+   ]
+  }
+ }
+}

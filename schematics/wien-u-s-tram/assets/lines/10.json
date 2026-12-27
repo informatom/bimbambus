@@ -1,0 +1,140 @@
+{
+ "line": "10",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Dornbach"
+    },
+    {
+     "name": "Liebknechtgasse"
+    },
+    {
+     "name": "Sandleitengasse"
+    },
+    {
+     "name": "Maroltingergasse"
+    },
+    {
+     "name": "Rankgasse"
+    },
+    {
+     "name": "Joachimsthalerplatz"
+    },
+    {
+     "name": "Gutraterplatz"
+    },
+    {
+     "name": "Kendlerstraße"
+    },
+    {
+     "name": "Laurentiusplatz"
+    },
+    {
+     "name": "Hütteldorfer Straße"
+    },
+    {
+     "name": "Reinlgasse/Märzstraße"
+    },
+    {
+     "name": "Reinlgasse"
+    },
+    {
+     "name": "Linzer Straße"
+    },
+    {
+     "name": "Penzinger Straße"
+    },
+    {
+     "name": "Schloss Schönbrunn"
+    },
+    {
+     "name": "Hietzing"
+    },
+    {
+     "name": "Dommayergasse"
+    },
+    {
+     "name": "Wenzgasse"
+    },
+    {
+     "name": "Fichtnergasse"
+    },
+    {
+     "name": "Unter St. Veit, Verbindungsbahn"
+    },
+    {
+     "name": "Unter St. Veit, Hummelgasse"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Unter St. Veit, Hummelgasse"
+    },
+    {
+     "name": "Unter St. Veit, Verbindungsbahn"
+    },
+    {
+     "name": "Fichtnergasse"
+    },
+    {
+     "name": "Wenzgasse"
+    },
+    {
+     "name": "Dommayergasse"
+    },
+    {
+     "name": "Hietzing"
+    },
+    {
+     "name": "Schloss Schönbrunn"
+    },
+    {
+     "name": "Penzinger Straße"
+    },
+    {
+     "name": "Linzer Straße"
+    },
+    {
+     "name": "Reinlgasse"
+    },
+    {
+     "name": "Reinlgasse/Märzstraße"
+    },
+    {
+     "name": "Hütteldorfer Straße"
+    },
+    {
+     "name": "Laurentiusplatz"
+    },
+    {
+     "name": "Kendlerstraße"
+    },
+    {
+     "name": "Gutraterplatz"
+    },
+    {
+     "name": "Joachimsthalerplatz"
+    },
+    {
+     "name": "Rankgasse"
+    },
+    {
+     "name": "Maroltingergasse"
+    },
+    {
+     "name": "Sandleitengasse"
+    },
+    {
+     "name": "Liebknechtgasse"
+    },
+    {
+     "name": "Dornbach"
+    }
+   ]
+  }
+ }
+}

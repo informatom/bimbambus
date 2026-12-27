@@ -1,0 +1,134 @@
+{
+ "line": "25",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Floridsdorf"
+    },
+    {
+     "name": "Hoßplatz"
+    },
+    {
+     "name": "Fultonstraße"
+    },
+    {
+     "name": "Carminweg"
+    },
+    {
+     "name": "Josef-Baumann-Gasse"
+    },
+    {
+     "name": "Prandaugasse"
+    },
+    {
+     "name": "Kagran"
+    },
+    {
+     "name": "Siebeckstraße"
+    },
+    {
+     "name": "Kagraner Brücke"
+    },
+    {
+     "name": "Arminenstraße"
+    },
+    {
+     "name": "Donaustadtstraße"
+    },
+    {
+     "name": "Polgarstraße"
+    },
+    {
+     "name": "Erzherzog-Karl-Straße"
+    },
+    {
+     "name": "Konstanziagasse"
+    },
+    {
+     "name": "Langobardenstraße"
+    },
+    {
+     "name": "Hardeggasse"
+    },
+    {
+     "name": "Donauspital"
+    },
+    {
+     "name": "Kapellenweg"
+    },
+    {
+     "name": "Trondheimgasse"
+    },
+    {
+     "name": "Aspern, Oberdorfstraße"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Aspern, Oberdorfstraße"
+    },
+    {
+     "name": "Trondheimgasse"
+    },
+    {
+     "name": "Kapellenweg"
+    },
+    {
+     "name": "Donauspital"
+    },
+    {
+     "name": "Hardeggasse"
+    },
+    {
+     "name": "Langobardenstraße"
+    },
+    {
+     "name": "Konstanziagasse"
+    },
+    {
+     "name": "Erzherzog-Karl-Straße"
+    },
+    {
+     "name": "Polgarstraße"
+    },
+    {
+     "name": "Donaustadtstraße"
+    },
+    {
+     "name": "Arminenstraße"
+    },
+    {
+     "name": "Kagraner Brücke"
+    },
+    {
+     "name": "Siebeckstraße"
+    },
+    {
+     "name": "Kagran"
+    },
+    {
+     "name": "Prandaugasse"
+    },
+    {
+     "name": "Josef-Baumann-Gasse"
+    },
+    {
+     "name": "Carminweg"
+    },
+    {
+     "name": "Fultonstraße"
+    },
+    {
+     "name": "Hoßplatz"
+    },
+    {
+     "name": "Floridsdorf"
+    }
+   ]
+  }
+ }
+}

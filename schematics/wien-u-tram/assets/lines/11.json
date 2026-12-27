@@ -1,0 +1,206 @@
+{
+ "line": "11",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Otto-Probst-Platz"
+    },
+    {
+     "name": "Tesarekplatz"
+    },
+    {
+     "name": "Otto-Probst-Straße"
+    },
+    {
+     "name": "Frödenplatz"
+    },
+    {
+     "name": "Wienerfeldgasse"
+    },
+    {
+     "name": "Sahulkastraße"
+    },
+    {
+     "name": "Raxstraße"
+    },
+    {
+     "name": "Troststraße/Neilreichgasse"
+    },
+    {
+     "name": "Laxenburger Straße/Troststraße"
+    },
+    {
+     "name": "Arthaberplatz"
+    },
+    {
+     "name": "Quellenplatz"
+    },
+    {
+     "name": "Reumannplatz"
+    },
+    {
+     "name": "Gellertplatz"
+    },
+    {
+     "name": "Schrankenberggasse"
+    },
+    {
+     "name": "Absberggasse"
+    },
+    {
+     "name": "Geiereckstraße"
+    },
+    {
+     "name": "Geiselbergstraße"
+    },
+    {
+     "name": "Polkorabplatz"
+    },
+    {
+     "name": "Enkplatz"
+    },
+    {
+     "name": "Braunhubergasse"
+    },
+    {
+     "name": "Simmering"
+    },
+    {
+     "name": "Fickeysstraße"
+    },
+    {
+     "name": "Weißenböckstraße"
+    },
+    {
+     "name": "Zentralfriedhof 1. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 2. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 3. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 4. Tor"
+    },
+    {
+     "name": "Widholzgasse"
+    },
+    {
+     "name": "Leberberg"
+    },
+    {
+     "name": "Svetelskystraße"
+    },
+    {
+     "name": "Valiergasse"
+    },
+    {
+     "name": "Kaiserebersdorf, Zinnergasse"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Kaiserebersdorf, Zinnergasse"
+    },
+    {
+     "name": "Valiergasse"
+    },
+    {
+     "name": "Svetelskystraße"
+    },
+    {
+     "name": "Leberberg"
+    },
+    {
+     "name": "Widholzgasse"
+    },
+    {
+     "name": "Zentralfriedhof 4. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 3. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 2. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 1. Tor"
+    },
+    {
+     "name": "Weißenböckstraße"
+    },
+    {
+     "name": "Fickeysstraße"
+    },
+    {
+     "name": "Simmering"
+    },
+    {
+     "name": "Braunhubergasse"
+    },
+    {
+     "name": "Enkplatz"
+    },
+    {
+     "name": "Polkorabplatz"
+    },
+    {
+     "name": "Geiselbergstraße"
+    },
+    {
+     "name": "Geiereckstraße"
+    },
+    {
+     "name": "Absberggasse"
+    },
+    {
+     "name": "Schrankenberggasse"
+    },
+    {
+     "name": "Gellertplatz"
+    },
+    {
+     "name": "Reumannplatz"
+    },
+    {
+     "name": "Quellenplatz"
+    },
+    {
+     "name": "Arthaberplatz"
+    },
+    {
+     "name": "Laxenburger Straße/Troststraße"
+    },
+    {
+     "name": "Troststraße/Neilreichgasse"
+    },
+    {
+     "name": "Raxstraße"
+    },
+    {
+     "name": "Sahulkastraße"
+    },
+    {
+     "name": "Wienerfeldgasse"
+    },
+    {
+     "name": "Frödenplatz"
+    },
+    {
+     "name": "Otto-Probst-Straße"
+    },
+    {
+     "name": "Tesarekplatz"
+    },
+    {
+     "name": "Otto-Probst-Platz"
+    }
+   ]
+  }
+ }
+}

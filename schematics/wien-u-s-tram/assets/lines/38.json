@@ -1,0 +1,110 @@
+{
+ "line": "38",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Canisiusgasse"
+    },
+    {
+     "name": "Nußdorfer Straße"
+    },
+    {
+     "name": "Glatzgasse"
+    },
+    {
+     "name": "Hardtgasse"
+    },
+    {
+     "name": "Gatterburggasse"
+    },
+    {
+     "name": "Silbergasse"
+    },
+    {
+     "name": "Oberdöbling"
+    },
+    {
+     "name": "Sieveringer Straße"
+    },
+    {
+     "name": "Paradisgasse"
+    },
+    {
+     "name": "An den langen Lüssen"
+    },
+    {
+     "name": "Grinzing"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Grinzing"
+    },
+    {
+     "name": "An den langen Lüssen"
+    },
+    {
+     "name": "Paradisgasse"
+    },
+    {
+     "name": "Sieveringer Straße"
+    },
+    {
+     "name": "Oberdöbling"
+    },
+    {
+     "name": "Silbergasse"
+    },
+    {
+     "name": "Gatterburggasse"
+    },
+    {
+     "name": "Hardtgasse"
+    },
+    {
+     "name": "Glatzgasse"
+    },
+    {
+     "name": "Nußdorfer Straße"
+    },
+    {
+     "name": "Canisiusgasse"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Schottentor"
+    }
+   ]
+  }
+ }
+}

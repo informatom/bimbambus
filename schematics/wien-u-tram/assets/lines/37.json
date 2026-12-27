@@ -1,0 +1,101 @@
+{
+ "line": "37",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Canisiusgasse"
+    },
+    {
+     "name": "Nußdorfer Straße"
+    },
+    {
+     "name": "Glatzgasse"
+    },
+    {
+     "name": "Guneschgasse"
+    },
+    {
+     "name": "Döblinger Hauptstraße/Gatterburggasse"
+    },
+    {
+     "name": "Pokornygasse"
+    },
+    {
+     "name": "Barawitzkagasse"
+    },
+    {
+     "name": "Perntergasse"
+    },
+    {
+     "name": "Hohe Warte"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Hohe Warte"
+    },
+    {
+     "name": "Döblinger Bad"
+    },
+    {
+     "name": "Perntergasse"
+    },
+    {
+     "name": "Barawitzkagasse"
+    },
+    {
+     "name": "Pokornygasse"
+    },
+    {
+     "name": "Döblinger Hauptstraße/Gatterburggasse"
+    },
+    {
+     "name": "Guneschgasse"
+    },
+    {
+     "name": "Glatzgasse"
+    },
+    {
+     "name": "Nußdorfer Straße"
+    },
+    {
+     "name": "Canisiusgasse"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Schottentor"
+    }
+   ]
+  }
+ }
+}

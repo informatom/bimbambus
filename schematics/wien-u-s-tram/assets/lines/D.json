@@ -1,0 +1,200 @@
+{
+ "line": "D",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Absberggasse"
+    },
+    {
+     "name": "Hlawkagasse"
+    },
+    {
+     "name": "Alfred-Adler-Straße"
+    },
+    {
+     "name": "Hauptbahnhof Ost"
+    },
+    {
+     "name": "Quartier Belvedere"
+    },
+    {
+     "name": "Schloss Belvedere"
+    },
+    {
+     "name": "Plößlgasse"
+    },
+    {
+     "name": "Gußhausstraße"
+    },
+    {
+     "name": "Schwarzenbergplatz"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Rathausplatz/Burgtheater"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Börse"
+    },
+    {
+     "name": "Schlickgasse"
+    },
+    {
+     "name": "Bauernfeldplatz"
+    },
+    {
+     "name": "Seegasse"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Althanstraße"
+    },
+    {
+     "name": "Augasse"
+    },
+    {
+     "name": "Liechtenwerder Platz"
+    },
+    {
+     "name": "Spittelau"
+    },
+    {
+     "name": "Rampengasse"
+    },
+    {
+     "name": "Gunoldstraße"
+    },
+    {
+     "name": "Heiligenstadt"
+    },
+    {
+     "name": "Halteraugasse"
+    },
+    {
+     "name": "Grinzinger Straße"
+    },
+    {
+     "name": "Sickenberggasse"
+    },
+    {
+     "name": "Nußdorf"
+    },
+    {
+     "name": "Nußdorf, Beethovengang"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Nußdorf, Beethovengang"
+    },
+    {
+     "name": "Nußdorf"
+    },
+    {
+     "name": "Sickenberggasse"
+    },
+    {
+     "name": "Grinzinger Straße"
+    },
+    {
+     "name": "Halteraugasse"
+    },
+    {
+     "name": "Heiligenstadt"
+    },
+    {
+     "name": "Gunoldstraße"
+    },
+    {
+     "name": "Rampengasse"
+    },
+    {
+     "name": "Spittelau"
+    },
+    {
+     "name": "Liechtenwerder Platz"
+    },
+    {
+     "name": "Augasse"
+    },
+    {
+     "name": "Althanstraße"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Seegasse"
+    },
+    {
+     "name": "Bauernfeldplatz"
+    },
+    {
+     "name": "Schlickgasse"
+    },
+    {
+     "name": "Börse"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Rathausplatz/Burgtheater"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Schwarzenbergplatz"
+    },
+    {
+     "name": "Gußhausstraße"
+    },
+    {
+     "name": "Plößlgasse"
+    },
+    {
+     "name": "Schloss Belvedere"
+    },
+    {
+     "name": "Quartier Belvedere"
+    },
+    {
+     "name": "Hauptbahnhof Ost"
+    },
+    {
+     "name": "Alfred-Adler-Straße"
+    },
+    {
+     "name": "Hlawkagasse"
+    },
+    {
+     "name": "Absberggasse"
+    }
+   ]
+  }
+ }
+}

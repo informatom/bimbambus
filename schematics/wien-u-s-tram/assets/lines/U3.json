@@ -1,0 +1,140 @@
+{
+ "line": "U3",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Ottakring"
+    },
+    {
+     "name": "Kendlerstraße"
+    },
+    {
+     "name": "Hütteldorfer Straße"
+    },
+    {
+     "name": "Johnstraße"
+    },
+    {
+     "name": "Schweglerstraße"
+    },
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Zieglergasse"
+    },
+    {
+     "name": "Neubaugasse"
+    },
+    {
+     "name": "Volkstheater"
+    },
+    {
+     "name": "Herrengasse"
+    },
+    {
+     "name": "Stephansplatz"
+    },
+    {
+     "name": "Stubentor"
+    },
+    {
+     "name": "Landstraße"
+    },
+    {
+     "name": "Rochusgasse"
+    },
+    {
+     "name": "Kardinal-Nagl-Platz"
+    },
+    {
+     "name": "Schlachthausgasse"
+    },
+    {
+     "name": "Erdberg"
+    },
+    {
+     "name": "Gasometer"
+    },
+    {
+     "name": "Zippererstraße"
+    },
+    {
+     "name": "Enkplatz"
+    },
+    {
+     "name": "Simmering"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Simmering"
+    },
+    {
+     "name": "Enkplatz"
+    },
+    {
+     "name": "Zippererstraße"
+    },
+    {
+     "name": "Gasometer"
+    },
+    {
+     "name": "Erdberg"
+    },
+    {
+     "name": "Schlachthausgasse"
+    },
+    {
+     "name": "Kardinal-Nagl-Platz"
+    },
+    {
+     "name": "Rochusgasse"
+    },
+    {
+     "name": "Landstraße"
+    },
+    {
+     "name": "Stubentor"
+    },
+    {
+     "name": "Stephansplatz"
+    },
+    {
+     "name": "Herrengasse"
+    },
+    {
+     "name": "Volkstheater"
+    },
+    {
+     "name": "Neubaugasse"
+    },
+    {
+     "name": "Zieglergasse"
+    },
+    {
+     "name": "Westbahnhof"
+    },
+    {
+     "name": "Schweglerstraße"
+    },
+    {
+     "name": "Johnstraße"
+    },
+    {
+     "name": "Hütteldorfer Straße"
+    },
+    {
+     "name": "Kendlerstraße"
+    },
+    {
+     "name": "Ottakring"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "line": "O",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Raxstraße"
+    },
+    {
+     "name": "Troststraße/Neilreichgasse"
+    },
+    {
+     "name": "Laxenburger Straße/Troststraße"
+    },
+    {
+     "name": "Arthaberplatz"
+    },
+    {
+     "name": "Quellenplatz"
+    },
+    {
+     "name": "Laxenburger Straße/Gudrunstraße"
+    },
+    {
+     "name": "Columbusplatz"
+    },
+    {
+     "name": "Hauptbahnhof"
+    },
+    {
+     "name": "Quartier Belvedere"
+    },
+    {
+     "name": "Fasangasse"
+    },
+    {
+     "name": "Kölblgasse"
+    },
+    {
+     "name": "Rennweg"
+    },
+    {
+     "name": "Ungargasse/Neulinggasse"
+    },
+    {
+     "name": "Sechskrügelgasse"
+    },
+    {
+     "name": "Landstraße"
+    },
+    {
+     "name": "Marxergasse"
+    },
+    {
+     "name": "Radetzkyplatz"
+    },
+    {
+     "name": "Franzensbrücke"
+    },
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Mühlfeldgasse"
+    },
+    {
+     "name": "Nordbahnstraße"
+    },
+    {
+     "name": "Krakauer Straße"
+    },
+    {
+     "name": "Bruno-Marek-Allee"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Bruno-Marek-Allee"
+    },
+    {
+     "name": "Krakauer Straße"
+    },
+    {
+     "name": "Nordbahnstraße"
+    },
+    {
+     "name": "Mühlfeldgasse"
+    },
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Franzensbrücke"
+    },
+    {
+     "name": "Radetzkyplatz"
+    },
+    {
+     "name": "Marxergasse"
+    },
+    {
+     "name": "Landstraße"
+    },
+    {
+     "name": "Sechskrügelgasse"
+    },
+    {
+     "name": "Ungargasse/Neulinggasse"
+    },
+    {
+     "name": "Rennweg"
+    },
+    {
+     "name": "Kölblgasse"
+    },
+    {
+     "name": "Fasangasse"
+    },
+    {
+     "name": "Quartier Belvedere"
+    },
+    {
+     "name": "Hauptbahnhof"
+    },
+    {
+     "name": "Columbusplatz"
+    },
+    {
+     "name": "Laxenburger Straße/Gudrunstraße"
+    },
+    {
+     "name": "Quellenplatz"
+    },
+    {
+     "name": "Arthaberplatz"
+    },
+    {
+     "name": "Laxenburger Straße/Troststraße"
+    },
+    {
+     "name": "Troststraße/Neilreichgasse"
+    },
+    {
+     "name": "Raxstraße"
+    }
+   ]
+  }
+ }
+}

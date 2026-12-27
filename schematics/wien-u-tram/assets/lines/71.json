@@ -1,0 +1,206 @@
+{
+ "line": "71",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottenring"
+    },
+    {
+     "name": "Börse"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Rathausplatz/Burgtheater"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Schwarzenbergplatz"
+    },
+    {
+     "name": "Am Heumarkt"
+    },
+    {
+     "name": "Unteres Belvedere"
+    },
+    {
+     "name": "Rennweg"
+    },
+    {
+     "name": "Kleistgasse"
+    },
+    {
+     "name": "Oberzellergasse"
+    },
+    {
+     "name": "St. Marx"
+    },
+    {
+     "name": "Litfaßstraße"
+    },
+    {
+     "name": "Molitorgasse"
+    },
+    {
+     "name": "Zippererstraße"
+    },
+    {
+     "name": "Hauffgasse"
+    },
+    {
+     "name": "Enkplatz"
+    },
+    {
+     "name": "Braunhubergasse"
+    },
+    {
+     "name": "Simmering"
+    },
+    {
+     "name": "Fickeysstraße"
+    },
+    {
+     "name": "Weißenböckstraße"
+    },
+    {
+     "name": "Zentralfriedhof 1. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 2. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 3. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 4. Tor"
+    },
+    {
+     "name": "Widholzgasse"
+    },
+    {
+     "name": "Leberberg"
+    },
+    {
+     "name": "Svetelskystraße"
+    },
+    {
+     "name": "Valiergasse"
+    },
+    {
+     "name": "Kaiserebersdorf, Zinnergasse"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Kaiserebersdorf, Zinnergasse"
+    },
+    {
+     "name": "Valiergasse"
+    },
+    {
+     "name": "Svetelskystraße"
+    },
+    {
+     "name": "Leberberg"
+    },
+    {
+     "name": "Widholzgasse"
+    },
+    {
+     "name": "Zentralfriedhof 4. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 3. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 2. Tor"
+    },
+    {
+     "name": "Zentralfriedhof 1. Tor"
+    },
+    {
+     "name": "Weißenböckstraße"
+    },
+    {
+     "name": "Fickeysstraße"
+    },
+    {
+     "name": "Simmering"
+    },
+    {
+     "name": "Braunhubergasse"
+    },
+    {
+     "name": "Enkplatz"
+    },
+    {
+     "name": "Hauffgasse"
+    },
+    {
+     "name": "Zippererstraße"
+    },
+    {
+     "name": "Molitorgasse"
+    },
+    {
+     "name": "Litfaßstraße"
+    },
+    {
+     "name": "St. Marx"
+    },
+    {
+     "name": "Oberzellergasse"
+    },
+    {
+     "name": "Kleistgasse"
+    },
+    {
+     "name": "Rennweg"
+    },
+    {
+     "name": "Unteres Belvedere"
+    },
+    {
+     "name": "Am Heumarkt"
+    },
+    {
+     "name": "Schwarzenbergplatz"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Rathausplatz/Burgtheater"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Börse"
+    },
+    {
+     "name": "Schottenring"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "line": "12",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Hillerstraße"
+    },
+    {
+     "name": "Jungstraße"
+    },
+    {
+     "name": "Vorgartenstraße"
+    },
+    {
+     "name": "Haussteinstraße"
+    },
+    {
+     "name": "Bruno-Marek-Allee"
+    },
+    {
+     "name": "Rebhanngasse"
+    },
+    {
+     "name": "Innstraße"
+    },
+    {
+     "name": "Traisengasse"
+    },
+    {
+     "name": "Dresdner Straße"
+    },
+    {
+     "name": "Höchstädtplatz"
+    },
+    {
+     "name": "Jägerstraße"
+    },
+    {
+     "name": "Brigittaplatz"
+    },
+    {
+     "name": "Wallensteinplatz"
+    },
+    {
+     "name": "Klosterneuburger Straße/Wallensteinstraße"
+    },
+    {
+     "name": "Friedensbrücke"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Lazarettgasse"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Laudongasse"
+    },
+    {
+     "name": "Florianigasse"
+    },
+    {
+     "name": "Albertgasse"
+    },
+    {
+     "name": "Blindengasse"
+    },
+    {
+     "name": "Josefstädter Straße"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Josefstädter Straße"
+    },
+    {
+     "name": "Blindengasse"
+    },
+    {
+     "name": "Albertgasse"
+    },
+    {
+     "name": "Florianigasse"
+    },
+    {
+     "name": "Laudongasse"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Lazarettgasse"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Alserbachstraße"
+    },
+    {
+     "name": "Franz-Josefs-Bahnhof"
+    },
+    {
+     "name": "Friedensbrücke"
+    },
+    {
+     "name": "Klosterneuburger Straße/Wallensteinstraße"
+    },
+    {
+     "name": "Wallensteinplatz"
+    },
+    {
+     "name": "Brigittaplatz"
+    },
+    {
+     "name": "Jägerstraße"
+    },
+    {
+     "name": "Höchstädtplatz"
+    },
+    {
+     "name": "Dresdner Straße"
+    },
+    {
+     "name": "Traisengasse"
+    },
+    {
+     "name": "Innstraße"
+    },
+    {
+     "name": "Rebhanngasse"
+    },
+    {
+     "name": "Bruno-Marek-Allee"
+    },
+    {
+     "name": "Haussteinstraße"
+    },
+    {
+     "name": "Vorgartenstraße"
+    },
+    {
+     "name": "Jungstraße"
+    },
+    {
+     "name": "Hillerstraße"
+    }
+   ]
+  }
+ }
+}

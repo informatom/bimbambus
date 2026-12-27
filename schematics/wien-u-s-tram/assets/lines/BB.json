@@ -1,0 +1,134 @@
+{
+ "line": "BB",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Resselgasse"
+    },
+    {
+     "name": "Paulanergasse"
+    },
+    {
+     "name": "Mayerhofgasse"
+    },
+    {
+     "name": "Johann-Strauß-Gasse"
+    },
+    {
+     "name": "Laurenzgasse"
+    },
+    {
+     "name": "Kliebergasse"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Eichenstraße"
+    },
+    {
+     "name": "Marx-Meidlinger-Straße"
+    },
+    {
+     "name": "Flurschützstraße"
+    },
+    {
+     "name": "Aßmayergasse"
+    },
+    {
+     "name": "Dörfelstraße"
+    },
+    {
+     "name": "Bahnhof Meidling"
+    },
+    {
+     "name": "Schedifkaplatz"
+    },
+    {
+     "name": "Schöpfwerk"
+    },
+    {
+     "name": "Gutheil-Schoder-Gasse"
+    },
+    {
+     "name": "Inzersdorf Lokalbahn"
+    },
+    {
+     "name": "Neu Erlaa"
+    },
+    {
+     "name": "Schönbrunner Allee"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Schönbrunner Allee"
+    },
+    {
+     "name": "Neu Erlaa"
+    },
+    {
+     "name": "Inzersdorf Lokalbahn"
+    },
+    {
+     "name": "Gutheil-Schoder-Gasse"
+    },
+    {
+     "name": "Schöpfwerk"
+    },
+    {
+     "name": "Schedifkaplatz"
+    },
+    {
+     "name": "Bahnhof Meidling"
+    },
+    {
+     "name": "Dörfelstraße"
+    },
+    {
+     "name": "Aßmayergasse"
+    },
+    {
+     "name": "Flurschützstraße"
+    },
+    {
+     "name": "Marx-Meidlinger-Straße"
+    },
+    {
+     "name": "Eichenstraße"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Kliebergasse"
+    },
+    {
+     "name": "Laurenzgasse"
+    },
+    {
+     "name": "Johann-Strauß-Gasse"
+    },
+    {
+     "name": "Mayerhofgasse"
+    },
+    {
+     "name": "Paulanergasse"
+    },
+    {
+     "name": "Resselgasse"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    }
+   ]
+  }
+ }
+}

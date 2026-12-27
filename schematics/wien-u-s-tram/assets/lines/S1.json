@@ -1,0 +1,82 @@
+{
+ "line": "S1",
+ "source": "OpenStreetMap, 2026-12-01",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Süßenbrunn"
+    },
+    {
+     "name": "Leopoldau"
+    },
+    {
+     "name": "Siemensstraße"
+    },
+    {
+     "name": "Floridsdorf"
+    },
+    {
+     "name": "Handelskai"
+    },
+    {
+     "name": "Traisengasse"
+    },
+    {
+     "name": "Praterstern"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Hauptbahnhof"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Meidling"
+    }
+   ]
+  },
+  "2": {
+   "stops": [
+    {
+     "name": "Meidling"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Hauptbahnhof"
+    }
+   ]
+  },
+  "3": {
+   "stops": [
+    {
+     "name": "Praterstern"
+    },
+    {
+     "name": "Traisengasse"
+    },
+    {
+     "name": "Handelskai"
+    },
+    {
+     "name": "Floridsdorf"
+    },
+    {
+     "name": "Siemensstraße"
+    },
+    {
+     "name": "Leopoldau"
+    },
+    {
+     "name": "Süßenbrunn"
+    }
+   ]
+  }
+ }
+}

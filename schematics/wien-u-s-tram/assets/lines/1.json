@@ -1,0 +1,182 @@
+{
+ "line": "1",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Stefan-Fadinger-Platz"
+    },
+    {
+     "name": "Windtenstraße"
+    },
+    {
+     "name": "Knöllgasse/Troststraße"
+    },
+    {
+     "name": "Davidgasse"
+    },
+    {
+     "name": "Knöllgasse"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Kliebergasse"
+    },
+    {
+     "name": "Laurenzgasse"
+    },
+    {
+     "name": "Johann-Strauß-Gasse"
+    },
+    {
+     "name": "Mayerhofgasse"
+    },
+    {
+     "name": "Paulanergasse"
+    },
+    {
+     "name": "Resselgasse"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Rathausplatz/Burgtheater"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Börse"
+    },
+    {
+     "name": "Schottenring"
+    },
+    {
+     "name": "Salztorbrücke"
+    },
+    {
+     "name": "Schwedenplatz"
+    },
+    {
+     "name": "Julius-Raab-Platz"
+    },
+    {
+     "name": "Hintere Zollamtsstraße"
+    },
+    {
+     "name": "Radetzkyplatz"
+    },
+    {
+     "name": "Hetzgasse"
+    },
+    {
+     "name": "Löwengasse"
+    },
+    {
+     "name": "Wittelsbachstraße"
+    },
+    {
+     "name": "Prater, Hauptallee"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Prater, Hauptallee"
+    },
+    {
+     "name": "Wittelsbachstraße"
+    },
+    {
+     "name": "Löwengasse"
+    },
+    {
+     "name": "Hetzgasse"
+    },
+    {
+     "name": "Radetzkyplatz"
+    },
+    {
+     "name": "Hintere Zollamtsstraße"
+    },
+    {
+     "name": "Julius-Raab-Platz"
+    },
+    {
+     "name": "Schwedenplatz"
+    },
+    {
+     "name": "Salztorbrücke"
+    },
+    {
+     "name": "Schottenring"
+    },
+    {
+     "name": "Börse"
+    },
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Rathausplatz/Burgtheater"
+    },
+    {
+     "name": "Ring/Volkstheater"
+    },
+    {
+     "name": "Burgring"
+    },
+    {
+     "name": "Oper/Karlsplatz"
+    },
+    {
+     "name": "Resselgasse"
+    },
+    {
+     "name": "Paulanergasse"
+    },
+    {
+     "name": "Mayerhofgasse"
+    },
+    {
+     "name": "Johann-Strauß-Gasse"
+    },
+    {
+     "name": "Laurenzgasse"
+    },
+    {
+     "name": "Kliebergasse"
+    },
+    {
+     "name": "Matzleinsdorfer Platz"
+    },
+    {
+     "name": "Knöllgasse"
+    },
+    {
+     "name": "Davidgasse"
+    },
+    {
+     "name": "Knöllgasse/Troststraße"
+    },
+    {
+     "name": "Windtenstraße"
+    },
+    {
+     "name": "Stefan-Fadinger-Platz"
+    }
+   ]
+  }
+ }
+}

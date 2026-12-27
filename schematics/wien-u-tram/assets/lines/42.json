@@ -1,0 +1,80 @@
+{
+ "line": "42",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Währinger Straße-Volksoper"
+    },
+    {
+     "name": "Michelbeuern-AKH"
+    },
+    {
+     "name": "Eduardgasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Vogl-Platz"
+    },
+    {
+     "name": "Vinzenzgasse"
+    },
+    {
+     "name": "Sommarugagasse"
+    },
+    {
+     "name": "Antonigasse"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Antonigasse"
+    },
+    {
+     "name": "Sommarugagasse"
+    },
+    {
+     "name": "Vinzenzgasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Vogl-Platz"
+    },
+    {
+     "name": "Eduardgasse"
+    },
+    {
+     "name": "Michelbeuern-AKH"
+    },
+    {
+     "name": "Währinger Straße-Volksoper"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Schottentor"
+    }
+   ]
+  }
+ }
+}

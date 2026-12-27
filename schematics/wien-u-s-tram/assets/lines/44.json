@@ -1,0 +1,95 @@
+{
+ "line": "44",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Landesgerichtsstraße"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Skodagasse"
+    },
+    {
+     "name": "Brünnlbadgasse"
+    },
+    {
+     "name": "Hernalser Gürtel"
+    },
+    {
+     "name": "Yppengasse"
+    },
+    {
+     "name": "Frauengasse"
+    },
+    {
+     "name": "Johann-Nepomuk-Berger-Platz"
+    },
+    {
+     "name": "Familienplatz"
+    },
+    {
+     "name": "Redtenbachergasse"
+    },
+    {
+     "name": "Weinheimergasse"
+    },
+    {
+     "name": "Johannes-Krawarik-Gasse"
+    },
+    {
+     "name": "Maroltingergasse"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Maroltingergasse"
+    },
+    {
+     "name": "Ottakring"
+    },
+    {
+     "name": "Redtenbachergasse"
+    },
+    {
+     "name": "Familienplatz"
+    },
+    {
+     "name": "Johann-Nepomuk-Berger-Platz"
+    },
+    {
+     "name": "Frauengasse"
+    },
+    {
+     "name": "Yppengasse"
+    },
+    {
+     "name": "Hernalser Gürtel"
+    },
+    {
+     "name": "Brünnlbadgasse"
+    },
+    {
+     "name": "Skodagasse"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Landesgerichtsstraße"
+    },
+    {
+     "name": "Schottentor"
+    }
+   ]
+  }
+ }
+}
