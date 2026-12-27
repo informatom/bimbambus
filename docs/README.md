@@ -61,6 +61,7 @@ The first drafts of both were written in this folder and moved to the sites on 2
 - **The tram, bus and ship diagram of Gmunden** (2026-12-27, from `schematics/gmunden/`), on the site's Gmunden page: `gmunden-schema-gesamt.png` (the whole A3 sheet).
 - **The tram diagram of Florence** (2026-12-27, from `schematics/firenze/`), on the site's Florence page in all three languages: `florenz-schema-gesamt.png` (the whole A4 sheet).
 - **The U-Bahn and S-Bahn diagram of Vienna** (2026-12-27, from `schematics/wien/`), on the site's Vienna page: `wien-schema-gesamt.png` (the whole A2 sheet).
+- **The diagram of Vienna's trams on the Ring** (2026-12-27, from `schematics/wien-tram/`), on the site's "Der Endgegner": `wien-tram-schema-gesamt.png` (the whole A2 sheet), `wien-tram-ring.png` (the Ring, beside `farben-zentrum.png`), `wien-tram-schema-donau.png` (line 31 across Donau and Neue Donau).
 - **Favicon**: `favicon.ico` (16 to 256 px; the site's tab icon) and `favicon.png` (512 px, the source): Bimbam's face, cut from `mascot2.png`, with rounded corners.
 
 ## `todo/`

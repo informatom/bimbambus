@@ -2,7 +2,7 @@
 
 Started on 2026-12-27 (user: "start with the vienna u-bahn plus s-bahn, but only stops within vienna like on the existing poster"), as a copy of `../firenze/` at `af96225`. Read [../graz/CLAUDE.md](../graz/CLAUDE.md) for the idea, how it works and what the Deutschlandkarte 2027 taught, and the `CLAUDE.md` of the other diagrams for what each added; here is only what's different. No code is shared.
 
-**Status:** a first version on A2 landscape, `output/u-s-wien-schema-a2.svg` and `.pdf`: U1 to U4, U6 and ten S-Bahn lines, 130 stops. Approved by the user (2026-12-27). On the site since then, on the Vienna page (`wien.md`, with `docs/media/wien-schema-gesamt.png`): when the diagram changes, import the PDF and the picture there again. The trams would be a diagram of their own (Claude's suggestion, not decided).
+**Status:** a first version on A2 landscape, `output/u-s-wien-schema-a2.svg` and `.pdf`: U1 to U4, U6 and ten S-Bahn lines, 130 stops. Approved by the user (2026-12-27). On the site since then, on the Vienna page (`wien.md`, with `docs/media/wien-schema-gesamt.png`): when the diagram changes, import the PDF and the picture there again. The trams on the Ring are a diagram of their own, `../wien-tram/`.
 
 ## Files
 

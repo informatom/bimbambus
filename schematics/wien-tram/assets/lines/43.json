@@ -1,0 +1,104 @@
+{
+ "line": "43",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Landesgerichtsstraße"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Skodagasse"
+    },
+    {
+     "name": "Brünnlbadgasse"
+    },
+    {
+     "name": "Alser Straße"
+    },
+    {
+     "name": "Palffygasse"
+    },
+    {
+     "name": "Elterleinplatz"
+    },
+    {
+     "name": "Rosensteingasse"
+    },
+    {
+     "name": "Hernals, Wattgasse"
+    },
+    {
+     "name": "Hernals"
+    },
+    {
+     "name": "Dornbach"
+    },
+    {
+     "name": "Dornbacher Straße"
+    },
+    {
+     "name": "Himmelmutterweg"
+    },
+    {
+     "name": "Neuwaldegg"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Neuwaldegg"
+    },
+    {
+     "name": "Himmelmutterweg"
+    },
+    {
+     "name": "Dornbacher Straße"
+    },
+    {
+     "name": "Dornbach"
+    },
+    {
+     "name": "Hernals"
+    },
+    {
+     "name": "Hernals, Wattgasse"
+    },
+    {
+     "name": "Rosensteingasse"
+    },
+    {
+     "name": "Elterleinplatz"
+    },
+    {
+     "name": "Palffygasse"
+    },
+    {
+     "name": "Alser Straße"
+    },
+    {
+     "name": "Brünnlbadgasse"
+    },
+    {
+     "name": "Skodagasse"
+    },
+    {
+     "name": "Lange Gasse"
+    },
+    {
+     "name": "Landesgerichtsstraße"
+    },
+    {
+     "name": "Schottentor"
+    }
+   ]
+  }
+ }
+}

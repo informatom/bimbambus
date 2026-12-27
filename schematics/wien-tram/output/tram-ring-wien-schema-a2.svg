@@ -1,0 +1,682 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594mm" height="420mm" viewBox="0 0 594 420" font-family="'Ubuntu Sans', Ubuntu, sans-serif">
+<rect width="594" height="420" fill="#ffffff"/>
+<path d="M410,-5 L410.00,91.00 Q410,100 416.36,106.36 L508.64,198.64 Q515,205 515.00,214.00 L515.00,279.00 Q515,288 521.36,294.36 L600,373" fill="none" stroke="#cfe3ee" stroke-width="6"/>
+<text x="515.00" y="245.00" font-size="3" text-anchor="middle" font-weight="400" fill="#5b8aa3" font-style="italic" transform="rotate(90 515 245)" dy="1">Donau</text>
+<path d="M431,-5 L431.00,82.30 Q431,91.3 437.36,97.66 L529.64,189.94 Q536,196.3 536.00,205.30 L536.00,270.30 Q536,279.3 542.36,285.66 L600,343.3" fill="none" stroke="#cfe3ee" stroke-width="3"/>
+<text x="540.50" y="245.00" font-size="3" text-anchor="middle" font-weight="400" fill="#5b8aa3" font-style="italic" transform="rotate(90 540.5 245)" dy="1">Neue Donau</text>
+<g fill="none">
+<path d="M310.000,398.000 L310.000,283.900 A5.000,5.000 0 0 0 305.000,278.900 L288.687,278.900 A12.800,12.800 0 0 1 279.636,275.151 L250.388,245.903 A10.200,10.200 0 0 1 247.400,238.690 L247.400,188.148 A10.200,10.200 0 0 1 250.388,180.936 L280.397,150.926 A7.600,7.600 0 0 1 285.771,148.700 L354.791,148.700 A5.000,5.000 0 0 1 358.326,150.164 L397.236,189.074 A5.000,5.000 0 0 1 398.700,192.610 L398.700,195.000 A5.000,5.000 0 0 0 403.700,200.000 L492.000,200.000" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M43.000,186.700 L56.836,200.536 A5.000,5.000 0 0 0 60.371,202.000 L125.929,202.000 A5.000,5.000 0 0 1 129.464,203.464 L136.536,210.536 A5.000,5.000 0 0 1 138.000,214.071 L138.000,219.929 A5.000,5.000 0 0 0 139.464,223.464 L154.536,238.536 A5.000,5.000 0 0 0 158.071,240.000 L253.444,240.000 A5.000,5.000 0 0 1 256.980,241.464 L285.151,269.636 A5.000,5.000 0 0 0 288.687,271.100 L362.929,271.100 A5.000,5.000 0 0 0 366.464,269.636 L398.536,237.564 A5.000,5.000 0 0 0 400.000,234.029 L400.000,201.569 A2.219,2.219 0 0 1 400.650,200.000 L400.650,200.000 A2.219,2.219 0 0 0 401.300,198.431 L401.300,192.610 A7.600,7.600 0 0 0 399.074,187.236 L373.464,161.626 A5.000,5.000 0 0 1 372.000,158.090 L372.000,86.300 A5.000,5.000 0 0 1 377.000,81.300 L397.000,81.300" stroke="#edc948" stroke-width="1.5"/>
+<path d="M320.000,151.300 L289.448,151.300 A5.000,5.000 0 0 0 285.912,152.764 L254.064,184.612 A5.000,5.000 0 0 0 252.600,188.148 L252.600,238.690 A5.000,5.000 0 0 0 254.064,242.226 L283.312,271.474 A7.600,7.600 0 0 0 288.687,273.700 L361.929,273.700 A5.000,5.000 0 0 1 365.464,275.164 L472.836,382.536 A5.000,5.000 0 0 0 476.371,384.000 L572.000,384.000" stroke="#59a14f" stroke-width="1.5"/>
+<path d="M285.000,17.000 L285.000,147.929 A5.000,5.000 0 0 1 283.536,151.464 L252.226,182.774 A7.600,7.600 0 0 0 250.000,188.148 L250.000,238.690 A7.600,7.600 0 0 0 252.226,244.064 L281.474,273.312 A10.200,10.200 0 0 0 288.687,276.300 L342.000,276.300 A5.000,5.000 0 0 1 347.000,281.300 L347.000,390.000" stroke="#ff9da7" stroke-width="1.5"/>
+<path d="M320.000,146.500 L320.000,94.771 A5.000,5.000 0 0 1 321.464,91.236 L332.536,80.164 A5.000,5.000 0 0 1 336.071,78.700 L453.929,78.700 A5.000,5.000 0 0 0 457.464,77.236 L520.300,14.400" stroke="#9c755f" stroke-width="1.5"/>
+<path d="M245.263,178.909 L209.764,143.411 A5.000,5.000 0 0 1 208.300,139.875 L208.300,17.000" stroke="#e15759" stroke-width="1.5"/>
+<path d="M243.424,180.747 L207.926,145.249 A7.600,7.600 0 0 1 205.700,139.875 L205.700,94.071 A5.000,5.000 0 0 0 204.236,90.536 L185.464,71.764 A5.000,5.000 0 0 1 184.000,68.229 L184.000,17.000" stroke="#76b7b2" stroke-width="1.5"/>
+<path d="M239.747,184.424 L202.549,147.226 A7.600,7.600 0 0 0 197.175,145.000 L162.610,145.000 A7.600,7.600 0 0 1 157.236,142.774 L120.926,106.464 A5.000,5.000 0 0 0 117.390,105.000 L58.000,105.000" stroke="#b07aa1" stroke-width="1.5"/>
+<path d="M241.586,182.586 L204.388,145.388 A10.200,10.200 0 0 0 197.175,142.400 L162.610,142.400 A5.000,5.000 0 0 1 159.074,140.936 L122.764,104.626 A5.000,5.000 0 0 1 121.300,101.090 L121.300,42.000" stroke="#d9a521" stroke-width="1.5"/>
+<path d="M237.909,186.263 L200.711,149.064 A5.000,5.000 0 0 0 197.175,147.600 L162.071,147.600 A5.000,5.000 0 0 0 158.536,149.064 L147.464,160.136 A5.000,5.000 0 0 1 143.929,161.600 L78.000,161.600" stroke="#8d99a6" stroke-width="1.5"/>
+<path d="M234.000,186.700 L45.071,186.700 A5.000,5.000 0 0 1 41.536,185.236 L31.464,175.164 A5.000,5.000 0 0 1 30.000,171.629 L30.000,144.000" stroke="#f28e2b" stroke-width="1.5"/>
+<path d="M234.000,189.300 L180.071,189.300 A5.000,5.000 0 0 0 176.536,190.764 L146.764,220.536 A5.000,5.000 0 0 1 143.229,222.000 L68.071,222.000 A5.000,5.000 0 0 0 64.536,223.464 L57.464,230.536 A5.000,5.000 0 0 0 56.000,234.071 L56.000,256.700 M56.000,256.700 L90.000,256.700 A5.000,5.000 0 0 0 95.000,251.700 L95.000,227.000 A5.000,5.000 0 0 1 100.000,222.000 L143.229,222.000 A5.000,5.000 0 0 0 146.764,220.536 L176.536,190.764 A5.000,5.000 0 0 1 180.071,189.300 L234.000,189.300" stroke="#8c2d5a" stroke-width="1.5"/>
+<path d="M242.172,240.828 L225.164,257.836 A5.000,5.000 0 0 1 221.629,259.300 L26.000,259.300" stroke="#e15759" stroke-width="1.5"/>
+<path d="M246.000,244.000 L246.000,265.929 A5.000,5.000 0 0 1 244.536,269.464 L235.464,278.536 A5.000,5.000 0 0 1 231.929,280.000 L50.071,280.000 A5.000,5.000 0 0 0 46.536,281.464 L37.464,290.536 A5.000,5.000 0 0 0 36.000,294.071 L36.000,361.000" stroke="#9c755f" stroke-width="1.5"/>
+</g>
+<g transform="translate(303.00,151.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(303.00,148.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(270.84,167.84) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(269.00,166.00) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(267.16,164.16) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(252.60,224.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(250.00,224.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(247.40,224.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M252.60,214.00 L247.401,214.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M252.60,214.00 L247.401,214.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="254.50" y="213.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rathausplatz/</text>
+<text x="254.50" y="216.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgtheater</text>
+<g transform="translate(293.00,271.10) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(293.00,273.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(293.00,276.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(293.00,278.90) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M276.76,261.24 L271.243,266.76" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M276.76,261.24 L271.243,266.76" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="278.66" y="261.12" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Burgring</text>
+<g transform="translate(330.00,271.10) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(330.00,273.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(330.00,276.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(400.00,214.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M383.00,253.10 L383.001,253.10" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M383.00,253.10 L383.001,253.10" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="381.10" y="252.97" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Weihburggasse</text>
+<path d="M400.00,225.00 L400.001,225.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M400.00,225.00 L400.001,225.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="398.10" y="225.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Stubentor</text>
+<g transform="translate(385.08,176.92) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(386.92,175.08) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(333.00,148.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M344.00,148.70 L344.001,148.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M344.00,148.70 L344.001,148.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="344.00" y="152.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Salztorbrücke</text>
+<g transform="translate(320.00,121.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(340.00,78.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<path d="M320.00,136.00 L320.001,136.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M320.00,136.00 L320.001,136.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="321.90" y="136.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Obere Donaustraße</text>
+<path d="M320.00,126.00 L320.001,126.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M320.00,126.00 L320.001,126.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="321.90" y="125.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Obere</text>
+<text x="321.90" y="128.22" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Augartenstraße</text>
+<path d="M320.00,116.00 L320.001,116.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M320.00,116.00 L320.001,116.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="321.90" y="116.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gaußplatz</text>
+<path d="M320.00,106.00 L320.001,106.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M320.00,106.00 L320.001,106.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="321.90" y="105.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Klosterneuburger Straße/</text>
+<text x="321.90" y="108.23" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Wallensteinstraße</text>
+<path d="M320.00,96.00 L320.001,96.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M320.00,96.00 L320.001,96.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="321.90" y="96.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gerhardusgasse</text>
+<path d="M327.00,85.70 L327.001,85.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M327.00,85.70 L327.001,85.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="328.90" y="87.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Wexstraße</text>
+<path d="M348.00,78.70 L348.001,78.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M348.00,78.70 L348.001,78.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="348.00" y="82.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Jägerstraße</text>
+<g transform="translate(372.00,120.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M372.00,149.00 L372.001,149.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,149.00 L372.001,149.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="149.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Marienbrücke</text>
+<path d="M372.00,142.56 L372.001,142.56" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,142.56 L372.001,142.56" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="143.43" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gredlerstraße</text>
+<path d="M372.00,136.11 L372.001,136.11" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,136.11 L372.001,136.11" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="136.99" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Karmeliterplatz</text>
+<path d="M372.00,129.67 L372.001,129.67" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,129.67 L372.001,129.67" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="130.54" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Taborstraße</text>
+<path d="M372.00,123.22 L372.001,123.22" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,123.22 L372.001,123.22" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="124.10" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Heinestraße</text>
+<path d="M372.00,116.78 L372.001,116.78" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,116.78 L372.001,116.78" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="117.65" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Am Tabor</text>
+<path d="M372.00,110.33 L372.001,110.33" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,110.33 L372.001,110.33" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="111.21" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rebhanngasse</text>
+<path d="M372.00,103.89 L372.001,103.89" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,103.89 L372.001,103.89" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="104.76" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Innstraße</text>
+<path d="M372.00,97.44 L372.001,97.44" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,97.44 L372.001,97.44" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="98.32" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Traisengasse</text>
+<path d="M372.00,91.00 L372.001,91.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,91.00 L372.001,91.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="91.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Dresdner Straße</text>
+<g transform="translate(384.50,78.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(384.50,81.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<g transform="translate(405.00,78.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(491.15,43.55) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<path d="M421.00,78.70 L421.001,78.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M421.00,78.70 L421.001,78.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="421.00" y="82.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Floridsdorfer</text>
+<text x="421.00" y="85.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Brücke</text>
+<path d="M442.00,78.70 L442.001,78.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M442.00,78.70 L442.001,78.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="442.00" y="76.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hubertusdamm</text>
+<path d="M452.00,78.70 L452.001,78.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M452.00,78.70 L452.001,78.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="452.00" y="82.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Matthäus-</text>
+<text x="452.00" y="85.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Jiszda-Straße</text>
+<path d="M462.00,72.70 L462.001,72.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M462.00,72.70 L462.001,72.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="463.90" y="74.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Floridsdorf</text>
+<path d="M467.30,67.40 L467.301,67.40" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M467.30,67.40 L467.301,67.40" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="469.20" y="68.90" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Floridsdorfer Markt</text>
+<path d="M472.60,62.10 L472.601,62.10" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M472.60,62.10 L472.601,62.10" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="474.50" y="63.60" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Bahnsteggasse</text>
+<path d="M477.90,56.80 L477.901,56.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M477.90,56.80 L477.901,56.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="479.80" y="58.30" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Brünner Straße</text>
+<path d="M483.20,51.50 L483.201,51.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M483.20,51.50 L483.201,51.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="485.10" y="53.00" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Shuttleworthstraße</text>
+<path d="M488.50,46.20 L488.501,46.20" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M488.50,46.20 L488.501,46.20" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="490.40" y="47.70" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Großjedlersdorf</text>
+<path d="M493.80,40.90 L493.801,40.90" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M493.80,40.90 L493.801,40.90" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="495.70" y="42.40" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Carabelligasse</text>
+<path d="M499.10,35.60 L499.101,35.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M499.10,35.60 L499.101,35.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="501.00" y="37.10" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hanreitergasse</text>
+<path d="M504.40,30.30 L504.401,30.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M504.40,30.30 L504.401,30.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="506.30" y="31.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Empergergasse</text>
+<path d="M509.70,25.00 L509.701,25.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M509.70,25.00 L509.701,25.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="511.60" y="26.50" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Anton-Schall-Gasse</text>
+<path d="M515.00,19.70 L515.001,19.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M515.00,19.70 L515.001,19.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="516.90" y="21.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Van-Swieten-Kaserne</text>
+<path d="M520.30,14.40 L520.301,14.40" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M520.30,14.40 L520.301,14.40" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="522.20" y="15.90" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Stammersdorf</text>
+<g transform="translate(541.35,15.02) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<g transform="translate(285.00,84.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<path d="M285.00,136.00 L285.001,136.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,136.00 L285.001,136.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="136.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Schlickgasse</text>
+<path d="M285.00,128.07 L285.001,128.07" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,128.07 L285.001,128.07" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="128.94" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Bauernfeldplatz</text>
+<path d="M285.00,120.13 L285.001,120.13" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,120.13 L285.001,120.13" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="121.01" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Seegasse</text>
+<path d="M285.00,112.20 L285.001,112.20" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,112.20 L285.001,112.20" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="111.73" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Franz-Josefs-</text>
+<text x="286.90" y="114.43" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Bahnhof</text>
+<path d="M285.00,104.27 L285.001,104.27" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,104.27 L285.001,104.27" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="105.14" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Althanstraße</text>
+<path d="M285.00,96.33 L285.001,96.33" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,96.33 L285.001,96.33" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="97.21" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Augasse</text>
+<path d="M285.00,88.40 L285.001,88.40" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,88.40 L285.001,88.40" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="87.93" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Liechtenwerder</text>
+<text x="286.90" y="90.63" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Platz</text>
+<path d="M285.00,80.47 L285.001,80.47" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,80.47 L285.001,80.47" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="81.34" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Spittelau</text>
+<path d="M285.00,72.53 L285.001,72.53" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,72.53 L285.001,72.53" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="73.41" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rampengasse</text>
+<path d="M285.00,64.60 L285.001,64.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,64.60 L285.001,64.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="65.48" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gunoldstraße</text>
+<path d="M285.00,56.67 L285.001,56.67" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,56.67 L285.001,56.67" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="57.54" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Heiligenstadt</text>
+<path d="M285.00,48.73 L285.001,48.73" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,48.73 L285.001,48.73" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="49.61" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Halteraugasse</text>
+<path d="M285.00,40.80 L285.001,40.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,40.80 L285.001,40.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="41.67" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Grinzinger Straße</text>
+<path d="M285.00,32.87 L285.001,32.87" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,32.87 L285.001,32.87" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="33.74" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Sickenberggasse</text>
+<path d="M285.00,24.93 L285.001,24.93" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,24.93 L285.001,24.93" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="25.81" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Nußdorf</text>
+<path d="M285.00,17.00 L285.001,17.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M285.00,17.00 L285.001,17.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="286.90" y="16.52" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Nußdorf,</text>
+<text x="286.90" y="19.22" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Beethovengang</text>
+<g transform="translate(307.72,17.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(218.07,166.43) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(219.91,164.59) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(221.75,162.75) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(223.59,160.91) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(225.43,159.07) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<path d="M222.32,170.68 L229.678,163.32" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M222.32,170.68 L229.678,163.32" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="231.58" y="160.50" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Schwarzspanier-</text>
+<text x="231.58" y="163.20" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">straße</text>
+<path d="M213.82,162.18 L221.178,154.82" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.82,162.18 L221.178,154.82" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="223.08" y="154.70" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Sensengasse</text>
+<g transform="translate(205.70,126.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(208.30,126.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<path d="M205.70,131.00 L208.301,131.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M205.70,131.00 L208.301,131.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="131.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Alserbachstraße</text>
+<path d="M205.70,121.00 L208.301,121.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M205.70,121.00 L208.301,121.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="121.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Canisiusgasse</text>
+<path d="M205.70,111.00 L208.301,111.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M205.70,111.00 L208.301,111.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="111.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Nußdorfer Straße</text>
+<g transform="translate(208.30,56.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<path d="M208.30,86.00 L208.301,86.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,86.00 L208.301,86.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="86.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Guneschgasse</text>
+<path d="M208.30,74.00 L208.301,74.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,74.00 L208.301,74.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="73.53" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Döblinger Hauptstraße/</text>
+<text x="210.20" y="76.23" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Gatterburggasse</text>
+<path d="M208.30,62.00 L208.301,62.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,62.00 L208.301,62.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="62.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Pokornygasse</text>
+<path d="M208.30,50.00 L208.301,50.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,50.00 L208.301,50.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="50.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Barawitzkagasse</text>
+<path d="M208.30,38.00 L208.301,38.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,38.00 L208.301,38.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="38.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Perntergasse</text>
+<path d="M208.30,28.00 L208.301,28.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,28.00 L208.301,28.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="28.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Döblinger Bad</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(208.30,30.60) rotate(90)"/>
+<path d="M208.30,17.00 L208.301,17.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.30,17.00 L208.301,17.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="210.20" y="17.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Hohe Warte</text>
+<g transform="translate(226.50,17.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<g transform="translate(184.00,40.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<path d="M198.70,85.00 L198.701,85.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M198.70,85.00 L198.701,85.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="196.80" y="86.50" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Hardtgasse</text>
+<path d="M189.70,76.00 L189.701,76.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M189.70,76.00 L189.701,76.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="187.80" y="77.50" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gatterburggasse</text>
+<path d="M184.00,63.00 L184.001,63.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,63.00 L184.001,63.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.10" y="63.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Silbergasse</text>
+<path d="M184.00,53.80 L184.001,53.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,53.80 L184.001,53.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.10" y="54.67" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Oberdöbling</text>
+<path d="M184.00,44.60 L184.001,44.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,44.60 L184.001,44.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.10" y="45.47" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Sieveringer Straße</text>
+<path d="M184.00,35.40 L184.001,35.40" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,35.40 L184.001,35.40" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.10" y="36.28" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Paradisgasse</text>
+<path d="M184.00,26.20 L184.001,26.20" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,26.20 L184.001,26.20" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.10" y="25.72" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">An den langen</text>
+<text x="182.10" y="28.42" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Lüssen</text>
+<path d="M184.00,17.00 L184.001,17.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M184.00,17.00 L184.001,17.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="182.10" y="17.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Grinzing</text>
+<g transform="translate(170.15,17.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(187.00,147.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(187.00,145.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(187.00,142.40) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(140.38,125.92) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(142.22,124.08) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<path d="M151.38,136.92 L153.220,135.08" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M151.38,136.92 L153.220,135.08" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="155.12" y="134.96" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kutschkergasse</text>
+<path d="M144.05,129.59 L145.887,127.75" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M144.05,129.59 L145.887,127.75" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="147.79" y="127.62" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Martinstraße</text>
+<path d="M136.71,122.25 L138.554,120.41" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M136.71,122.25 L138.554,120.41" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="140.45" y="120.29" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Aumannplatz</text>
+<path d="M129.38,114.92 L131.220,113.08" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M129.38,114.92 L131.220,113.08" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="133.12" y="112.96" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Weinhauser Gasse</text>
+<g transform="translate(121.30,66.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<path d="M121.30,90.00 L121.301,90.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M121.30,90.00 L121.301,90.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="123.20" y="90.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Türkenschanzplatz</text>
+<path d="M121.30,74.00 L121.301,74.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M121.30,74.00 L121.301,74.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="123.20" y="74.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Erndtgasse</text>
+<path d="M121.30,58.00 L121.301,58.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M121.30,58.00 L121.301,58.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="123.20" y="58.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Scheibenbergstraße</text>
+<path d="M121.30,42.00 L121.301,42.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M121.30,42.00 L121.301,42.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="123.20" y="42.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Pötzleinsdorf</text>
+<g transform="translate(141.40,42.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(84.00,105.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<path d="M106.00,105.00 L106.001,105.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M106.00,105.00 L106.001,105.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="106.00" y="103.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schöffelgasse</text>
+<path d="M92.00,105.00 L92.001,105.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M92.00,105.00 L92.001,105.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="92.00" y="108.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Alsegger Straße</text>
+<path d="M76.00,105.00 L76.001,105.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M76.00,105.00 L76.001,105.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="76.00" y="103.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Eckpergasse</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(78.60,105.00) rotate(-0)"/>
+<path d="M58.00,105.00 L58.001,105.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M58.00,105.00 L58.001,105.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="58.00" y="108.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Gersthof,</text>
+<text x="58.00" y="111.45" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Herbeckstraße</text>
+<g transform="translate(58.00,113.85) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(100.50,161.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<path d="M153.00,154.60 L153.001,154.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M153.00,154.60 L153.001,154.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="151.10" y="151.78" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Michelbeuern-</text>
+<text x="151.10" y="154.47" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">AKH</text>
+<path d="M138.00,161.60 L138.001,161.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M138.00,161.60 L138.001,161.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="138.00" y="165.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Eduardgasse</text>
+<path d="M123.00,161.60 L123.001,161.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M123.00,161.60 L123.001,161.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="123.00" y="157.00" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Johann-Nepomuk-</text>
+<text x="123.00" y="159.70" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Vogl-Platz</text>
+<path d="M108.00,161.60 L108.001,161.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M108.00,161.60 L108.001,161.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="108.00" y="165.35" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Vinzenzgasse</text>
+<path d="M93.00,161.60 L93.001,161.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M93.00,161.60 L93.001,161.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="93.00" y="157.00" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Sommaruga-</text>
+<text x="93.00" y="159.70" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M78.00,161.60 L78.001,161.60" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M78.00,161.60 L78.001,161.60" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="78.00" y="165.35" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Antonigasse</text>
+<g transform="translate(78.00,167.75) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(213.50,189.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<g transform="translate(213.50,186.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M219.00,189.30 L219.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M219.00,189.30 L219.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="219.00" y="182.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Landesgerichts-</text>
+<text x="219.00" y="184.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">straße</text>
+<path d="M208.00,189.30 L208.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M208.00,189.30 L208.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="208.00" y="193.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lange Gasse</text>
+<path d="M197.00,189.30 L197.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M197.00,189.30 L197.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="197.00" y="184.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Skodagasse</text>
+<g transform="translate(121.00,186.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M166.00,186.70 L166.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M166.00,186.70 L166.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.00" y="184.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Alser Straße</text>
+<path d="M148.00,186.70 L148.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M148.00,186.70 L148.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="148.00" y="190.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Palffygasse</text>
+<path d="M130.00,186.70 L130.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M130.00,186.70 L130.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="130.00" y="184.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Elterleinplatz</text>
+<path d="M112.00,186.70 L112.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M112.00,186.70 L112.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="112.00" y="190.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rosenstein-</text>
+<text x="112.00" y="193.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M94.00,186.70 L94.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M94.00,186.70 L94.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="94.00" y="182.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hernals,</text>
+<text x="94.00" y="184.80" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wattgasse</text>
+<path d="M76.00,186.70 L76.001,186.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M76.00,186.70 L76.001,186.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="76.00" y="190.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hernals</text>
+<g transform="translate(30.00,162.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<path d="M30.00,168.00 L30.001,168.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M30.00,168.00 L30.001,168.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="31.90" y="168.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Dornbacher Straße</text>
+<path d="M30.00,156.00 L30.001,156.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M30.00,156.00 L30.001,156.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="31.90" y="156.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Himmelmutterweg</text>
+<path d="M30.00,144.00 L30.001,144.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M30.00,144.00 L30.001,144.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="31.90" y="144.88" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Neuwaldegg</text>
+<g transform="translate(48.85,144.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<g transform="translate(157.50,209.80) rotate(-45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<path d="M171.00,196.30 L171.001,196.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M171.00,196.30 L171.001,196.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="172.90" y="197.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hernalser Gürtel</text>
+<path d="M162.00,205.30 L162.001,205.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M162.00,205.30 L162.001,205.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="163.90" y="206.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Yppengasse</text>
+<path d="M153.00,214.30 L153.001,214.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M153.00,214.30 L153.001,214.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="154.90" y="215.80" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Frauengasse</text>
+<g transform="translate(115.00,222.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<path d="M124.00,222.00 L124.001,222.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M124.00,222.00 L124.001,222.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="124.00" y="225.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Familienplatz</text>
+<path d="M106.00,222.00 L106.001,222.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M106.00,222.00 L106.001,222.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="106.00" y="225.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Redtenbacher-</text>
+<text x="106.00" y="228.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(80.50,222.00) rotate(180)"/>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(56.00,242.00) rotate(90)"/>
+<path d="M86.00,222.00 L86.001,222.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M86.00,222.00 L86.001,222.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="86.00" y="217.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Weinheimer-</text>
+<text x="86.00" y="220.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M75.50,222.00 L75.501,222.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M75.50,222.00 L75.501,222.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="75.50" y="225.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Johannes-</text>
+<text x="75.50" y="228.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Krawarik-</text>
+<text x="75.50" y="231.15" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Gasse</text>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(95.00,240.00) rotate(-90)"/>
+<g transform="translate(101.00,202.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M122.00,202.00 L122.001,202.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M122.00,202.00 L122.001,202.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="122.00" y="200.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Mayssengasse</text>
+<path d="M108.00,202.00 L108.001,202.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M108.00,202.00 L108.001,202.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="108.00" y="205.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wilhelminen-</text>
+<text x="108.00" y="208.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">straße</text>
+<path d="M94.00,202.00 L94.001,202.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M94.00,202.00 L94.001,202.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="94.00" y="200.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Römergasse</text>
+<path d="M80.00,202.00 L80.001,202.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M80.00,202.00 L80.001,202.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="80.00" y="205.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Sandleiten-</text>
+<text x="80.00" y="208.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M66.00,202.00 L66.001,202.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M66.00,202.00 L66.001,202.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="66.00" y="197.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Liebknecht-</text>
+<text x="66.00" y="200.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<g transform="translate(203.50,240.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<path d="M231.00,240.00 L231.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M231.00,240.00 L231.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="231.00" y="238.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rathaus</text>
+<path d="M220.00,240.00 L220.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M220.00,240.00 L220.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="220.00" y="243.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lederergasse</text>
+<path d="M209.00,240.00 L209.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M209.00,240.00 L209.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="209.00" y="238.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Albertgasse</text>
+<path d="M198.00,240.00 L198.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M198.00,240.00 L198.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="198.00" y="243.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Blindengasse</text>
+<path d="M187.00,240.00 L187.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M187.00,240.00 L187.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="187.00" y="235.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Josefstädter</text>
+<text x="187.00" y="238.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Straße</text>
+<path d="M176.00,240.00 L176.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M176.00,240.00 L176.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="176.00" y="243.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Brunnenmarkt</text>
+<path d="M165.00,240.00 L165.001,240.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M165.00,240.00 L165.001,240.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="165.00" y="238.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Haberlgasse</text>
+<g transform="translate(172.38,259.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<path d="M217.00,259.30 L217.001,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M217.00,259.30 L217.001,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="217.00" y="263.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Auersperg-</text>
+<text x="217.00" y="265.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">straße</text>
+<path d="M204.25,259.30 L204.251,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M204.25,259.30 L204.251,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="204.25" y="257.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Strozzigasse</text>
+<path d="M191.50,259.30 L191.501,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M191.50,259.30 L191.501,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="191.50" y="263.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schottenfeld-</text>
+<text x="191.50" y="265.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M178.75,259.30 L178.751,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M178.75,259.30 L178.751,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="178.75" y="254.70" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lerchenfelder</text>
+<text x="178.75" y="257.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Straße</text>
+<path d="M166.00,259.30 L166.001,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M166.00,259.30 L166.001,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="166.00" y="263.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Thaliastraße</text>
+<path d="M153.25,259.30 L153.251,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M153.25,259.30 L153.251,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="153.25" y="257.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Brunnengasse</text>
+<path d="M140.50,259.30 L140.501,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M140.50,259.30 L140.501,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="140.50" y="263.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Thaliastraße/</text>
+<text x="140.50" y="265.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Haberlgasse</text>
+<path d="M127.75,259.30 L127.751,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M127.75,259.30 L127.751,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="127.75" y="257.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Feßtgasse</text>
+<path d="M115.00,259.30 L115.001,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M115.00,259.30 L115.001,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="115.00" y="263.05" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schuhmeier-</text>
+<text x="115.00" y="265.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">platz</text>
+<g transform="translate(83.00,259.30) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<g transform="translate(83.00,256.70) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(69.00,256.70) rotate(-0)"/>
+<path d="M42.00,259.30 L42.001,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M42.00,259.30 L42.001,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="42.00" y="257.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Rankgasse</text>
+<path d="M26.00,259.30 L26.001,259.30" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M26.00,259.30 L26.001,259.30" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="26.00" y="263.05" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Joachimsthaler-</text>
+<text x="26.00" y="265.75" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">platz</text>
+<g transform="translate(26.00,268.15) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<g transform="translate(141.50,280.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<g transform="translate(36.00,329.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<path d="M246.00,263.00 L246.001,263.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M246.00,263.00 L246.001,263.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="244.10" y="263.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Volkstheater</text>
+<path d="M226.00,280.00 L226.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M226.00,280.00 L226.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="226.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Stiftgasse</text>
+<path d="M213.00,280.00 L213.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M213.00,280.00 L213.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="213.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Kirchengasse</text>
+<path d="M200.00,280.00 L200.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M200.00,280.00 L200.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="200.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Siebenstern-</text>
+<text x="200.00" y="286.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">gasse</text>
+<path d="M187.00,280.00 L187.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M187.00,280.00 L187.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="187.00" y="275.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Westbahnstraße/</text>
+<text x="187.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zieglergasse</text>
+<path d="M174.00,280.00 L174.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M174.00,280.00 L174.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="174.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Kaiserstraße</text>
+<path d="M161.00,280.00 L161.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M161.00,280.00 L161.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="161.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Urban-Loritz-Platz</text>
+<path d="M148.00,280.00 L148.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M148.00,280.00 L148.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="148.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Beingasse</text>
+<path d="M135.00,280.00 L135.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M135.00,280.00 L135.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="135.00" y="275.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Schwegler-</text>
+<text x="135.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">straße</text>
+<path d="M122.00,280.00 L122.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M122.00,280.00 L122.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="122.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Huglgasse</text>
+<path d="M109.00,280.00 L109.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M109.00,280.00 L109.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="109.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Johnstraße</text>
+<path d="M96.00,280.00 L96.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M96.00,280.00 L96.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="96.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hütteldorfer</text>
+<text x="96.00" y="286.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Straße</text>
+<path d="M83.00,280.00 L83.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M83.00,280.00 L83.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="83.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Breitensee</text>
+<path d="M70.00,280.00 L70.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M70.00,280.00 L70.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="70.00" y="283.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Leyserstraße</text>
+<path d="M57.00,280.00 L57.001,280.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M57.00,280.00 L57.001,280.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="57.00" y="278.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Lützowgasse</text>
+<path d="M36.00,298.00 L36.001,298.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,298.00 L36.001,298.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="298.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Seckendorfstraße</text>
+<path d="M36.00,307.00 L36.001,307.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,307.00 L36.001,307.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="307.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Waidhausenstraße</text>
+<path d="M36.00,316.00 L36.001,316.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,316.00 L36.001,316.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="316.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hochsatzengasse</text>
+<path d="M36.00,325.00 L36.001,325.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,325.00 L36.001,325.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="325.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Baumgarten</text>
+<path d="M36.00,334.00 L36.001,334.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,334.00 L36.001,334.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="334.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Deutschordenstraße</text>
+<path d="M36.00,343.00 L36.001,343.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,343.00 L36.001,343.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="343.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rettichgasse</text>
+<path d="M36.00,352.00 L36.001,352.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,352.00 L36.001,352.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="352.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Satzberggasse</text>
+<path d="M36.00,361.00 L36.001,361.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M36.00,361.00 L36.001,361.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="37.90" y="360.52" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Hütteldorf,</text>
+<text x="37.90" y="363.22" font-size="2.5" text-anchor="start" font-weight="700" fill="#1d1d1f">Bujattigasse</text>
+<g transform="translate(54.80,361.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<g transform="translate(310.00,344.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M310.00,290.00 L310.001,290.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,290.00 L310.001,290.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="290.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Resselgasse</text>
+<path d="M310.00,299.82 L310.001,299.82" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,299.82 L310.001,299.82" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="300.69" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Paulanergasse</text>
+<path d="M310.00,309.64 L310.001,309.64" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,309.64 L310.001,309.64" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="310.51" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Mayerhofgasse</text>
+<path d="M310.00,319.45 L310.001,319.45" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,319.45 L310.001,319.45" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="320.33" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Johann-Strauß-Gasse</text>
+<path d="M310.00,329.27 L310.001,329.27" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,329.27 L310.001,329.27" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="330.15" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Laurenzgasse</text>
+<path d="M310.00,339.09 L310.001,339.09" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,339.09 L310.001,339.09" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="339.97" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Kliebergasse</text>
+<path d="M310.00,348.91 L310.001,348.91" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,348.91 L310.001,348.91" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="348.43" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Matzleinsdorfer</text>
+<text x="308.10" y="351.13" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Platz</text>
+<path d="M310.00,358.73 L310.001,358.73" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,358.73 L310.001,358.73" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="359.60" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Knöllgasse</text>
+<path d="M310.00,368.55 L310.001,368.55" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,368.55 L310.001,368.55" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="369.42" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Davidgasse</text>
+<path d="M310.00,378.36 L310.001,378.36" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,378.36 L310.001,378.36" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="377.89" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Knöllgasse/</text>
+<text x="308.10" y="380.59" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Troststraße</text>
+<path d="M310.00,388.18 L310.001,388.18" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,388.18 L310.001,388.18" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="389.06" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Windtenstraße</text>
+<path d="M310.00,398.00 L310.001,398.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M310.00,398.00 L310.001,398.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="308.10" y="397.52" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Stefan-Fadinger-</text>
+<text x="308.10" y="400.22" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Platz</text>
+<g transform="translate(286.03,398.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<g transform="translate(347.00,341.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<path d="M347.00,292.00 L347.001,292.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,292.00 L347.001,292.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="292.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Gußhausstraße</text>
+<path d="M347.00,306.00 L347.001,306.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,306.00 L347.001,306.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="306.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Plößlgasse</text>
+<path d="M347.00,320.00 L347.001,320.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,320.00 L347.001,320.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="320.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Schloss Belvedere</text>
+<path d="M347.00,334.00 L347.001,334.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,334.00 L347.001,334.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="334.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Quartier Belvedere</text>
+<path d="M347.00,348.00 L347.001,348.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,348.00 L347.001,348.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="348.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Hauptbahnhof Ost</text>
+<path d="M347.00,362.00 L347.001,362.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,362.00 L347.001,362.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="362.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Alfred-Adler-Straße</text>
+<path d="M347.00,376.00 L347.001,376.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,376.00 L347.001,376.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="376.88" font-size="2.5" text-anchor="end" font-weight="400" fill="#1d1d1f">Hlawkagasse</text>
+<path d="M347.00,390.00 L347.001,390.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M347.00,390.00 L347.001,390.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="345.10" y="390.88" font-size="2.5" text-anchor="end" font-weight="700" fill="#1d1d1f">Absberggasse</text>
+<g transform="translate(326.38,390.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<g transform="translate(419.50,329.20) rotate(45)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(528.50,384.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<path d="M372.00,281.70 L372.001,281.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M372.00,281.70 L372.001,281.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="373.90" y="281.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Am Heumarkt</text>
+<path d="M378.33,288.03 L378.334,288.03" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M378.33,288.03 L378.334,288.03" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="380.23" y="287.91" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Unteres Belvedere</text>
+<path d="M384.67,294.37 L384.668,294.37" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M384.67,294.37 L384.668,294.37" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="386.57" y="294.24" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Rennweg</text>
+<path d="M391.00,300.70 L391.001,300.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M391.00,300.70 L391.001,300.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="392.90" y="300.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Kleistgasse</text>
+<path d="M397.33,307.03 L397.334,307.03" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M397.33,307.03 L397.334,307.03" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="399.23" y="306.91" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Oberzellergasse</text>
+<path d="M403.67,313.37 L403.668,313.37" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M403.67,313.37 L403.668,313.37" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="405.57" y="313.24" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">St. Marx</text>
+<path d="M410.00,319.70 L410.001,319.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M410.00,319.70 L410.001,319.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="411.90" y="319.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Litfaßstraße</text>
+<path d="M416.33,326.03 L416.334,326.03" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M416.33,326.03 L416.334,326.03" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="418.23" y="325.91" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Molitorgasse</text>
+<path d="M422.67,332.37 L422.668,332.37" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M422.67,332.37 L422.668,332.37" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="424.57" y="332.24" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Zippererstraße</text>
+<path d="M429.00,338.70 L429.001,338.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M429.00,338.70 L429.001,338.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="430.90" y="338.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Hauffgasse</text>
+<path d="M435.33,345.03 L435.334,345.03" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M435.33,345.03 L435.334,345.03" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="437.23" y="344.91" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Enkplatz</text>
+<path d="M441.67,351.37 L441.668,351.37" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M441.67,351.37 L441.668,351.37" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="443.57" y="351.24" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Braunhubergasse</text>
+<path d="M448.00,357.70 L448.001,357.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M448.00,357.70 L448.001,357.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="449.90" y="357.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Simmering</text>
+<path d="M454.33,364.03 L454.334,364.03" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M454.33,364.03 L454.334,364.03" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="456.23" y="363.91" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Fickeysstraße</text>
+<path d="M460.67,370.37 L460.668,370.37" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M460.67,370.37 L460.668,370.37" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="462.57" y="370.24" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Weißenböckstraße</text>
+<path d="M467.00,376.70 L467.001,376.70" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M467.00,376.70 L467.001,376.70" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="468.90" y="373.88" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="468.90" y="376.57" font-size="2.5" text-anchor="start" font-weight="400" fill="#1d1d1f">1. Tor</text>
+<path d="M485.00,384.00 L485.001,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M485.00,384.00 L485.001,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="485.00" y="387.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="485.00" y="390.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">2. Tor</text>
+<path d="M497.43,384.00 L497.430,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M497.43,384.00 L497.430,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="497.43" y="379.40" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="497.43" y="382.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">3. Tor</text>
+<path d="M509.86,384.00 L509.858,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M509.86,384.00 L509.858,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="509.86" y="387.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zentralfriedhof</text>
+<text x="509.86" y="390.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">4. Tor</text>
+<path d="M522.29,384.00 L522.287,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M522.29,384.00 L522.287,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="522.29" y="382.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Widholzgasse</text>
+<path d="M534.71,384.00 L534.715,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M534.71,384.00 L534.715,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="534.71" y="387.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Leberberg</text>
+<path d="M547.14,384.00 L547.144,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M547.14,384.00 L547.144,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="547.14" y="382.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Svetelskystraße</text>
+<path d="M559.57,384.00 L559.572,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M559.57,384.00 L559.572,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="559.57" y="387.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Valiergasse</text>
+<path d="M572.00,384.00 L572.001,384.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M572.00,384.00 L572.001,384.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="572.00" y="379.40" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Kaiserebersdorf,</text>
+<text x="572.00" y="382.10" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Zinnergasse</text>
+<g transform="translate(572.00,375.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(425.40,200.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<path d="M418.00,200.00 L418.001,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M418.00,200.00 L418.001,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="418.00" y="203.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hintere</text>
+<text x="418.00" y="206.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Zollamtsstraße</text>
+<path d="M432.80,200.00 L432.801,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M432.80,200.00 L432.801,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="432.80" y="198.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Radetzkyplatz</text>
+<path d="M447.60,200.00 L447.601,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M447.60,200.00 L447.601,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="447.60" y="203.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Hetzgasse</text>
+<path d="M462.40,200.00 L462.401,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M462.40,200.00 L462.401,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="462.40" y="198.10" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Löwengasse</text>
+<path d="M477.20,200.00 L477.201,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M477.20,200.00 L477.201,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="477.20" y="203.75" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">Wittelsbach-</text>
+<text x="477.20" y="206.45" font-size="2.5" text-anchor="middle" font-weight="400" fill="#1d1d1f">straße</text>
+<path d="M492.00,200.00 L492.001,200.00" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M492.00,200.00 L492.001,200.00" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="492.00" y="195.40" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Prater,</text>
+<text x="492.00" y="198.10" font-size="2.5" text-anchor="middle" font-weight="700" fill="#1d1d1f">Hauptallee</text>
+<g transform="translate(492.00,191.60) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<rect x="314.0" y="144.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="328.00" y="143.50" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Schottenring</text>
+<g transform="translate(353.53,142.20) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<g transform="translate(356.63,142.20) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<rect x="278.0" y="143.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="287.00" y="162.50" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Börse</text>
+<rect x="229.0" y="173.0" width="30" height="20" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="262.00" y="187.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Schottentor</text>
+<g transform="translate(263.55,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<g transform="translate(266.65,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<g transform="translate(269.75,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<g transform="translate(272.85,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<g transform="translate(275.95,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<g transform="translate(279.05,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<g transform="translate(282.15,190.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<rect x="238.0" y="233.0" width="18" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="259.00" y="236.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Ring/Volkstheater</text>
+<g transform="translate(260.55,239.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<g transform="translate(263.65,239.00) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<rect x="303.0" y="268.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="310.00" y="260.00" font-size="3.7" text-anchor="middle" font-weight="700" fill="#1d1d1f">Oper/</text>
+<text x="310.00" y="264.07" font-size="3.7" text-anchor="middle" font-weight="700" fill="#1d1d1f">Karlsplatz</text>
+<rect x="343.0" y="268.0" width="14" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="345.00" y="260.00" font-size="3.7" text-anchor="middle" font-weight="700" fill="#1d1d1f">Schwarzenberg-</text>
+<text x="345.00" y="264.07" font-size="3.7" text-anchor="middle" font-weight="700" fill="#1d1d1f">platz</text>
+<rect x="394.0" y="194.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="408.50" y="194.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Julius-Raab-Platz</text>
+<rect x="364.0" y="154.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="379.00" y="159.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Schwedenplatz</text>
+<rect x="366.0" y="74.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="377.00" y="71.00" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Höchstädtplatz</text>
+<rect x="391.0" y="74.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="405.00" y="62.00" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Friedrich-Engels-</text>
+<text x="405.00" y="66.07" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Platz</text>
+<g transform="translate(403.45,69.07) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<rect x="196.0" y="138.0" width="16" height="14" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="215.00" y="141.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Spitalgasse</text>
+<rect x="202.0" y="93.0" width="10" height="10" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="199.50" y="102.00" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Glatzgasse</text>
+<rect x="166.0" y="139.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="165.00" y="157.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Währinger Straße-</text>
+<text x="165.00" y="161.07" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Volksoper</text>
+<rect x="115.3" y="99.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="114.00" y="114.50" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Gersthof</text>
+<rect x="178.0" y="182.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="184.00" y="178.00" font-size="3.7" text-anchor="middle" font-weight="700" fill="#1d1d1f">Brünnlbadgasse</text>
+<rect x="132.0" y="216.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="130.00" y="213.50" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Johann-Nepomuk-</text>
+<text x="130.00" y="217.57" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Berger-Platz</text>
+<rect x="37.0" y="180.7" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="51.00" y="177.50" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Dornbach</text>
+<g transform="translate(52.55,180.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<rect x="89.0" y="252.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="102.50" y="253.00" font-size="3.7" text-anchor="start" font-weight="700" fill="#1d1d1f">Ottakring</text>
+<rect x="50.0" y="252.0" width="12" height="12" rx="2.2" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".55"/>
+<text x="50.00" y="249.50" font-size="3.7" text-anchor="end" font-weight="700" fill="#1d1d1f">Maroltingergasse</text>
+<g transform="translate(48.45,252.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<text x="16.00" y="32.00" font-size="24" text-anchor="start" font-weight="700" fill="#1d1d1f">Wien</text>
+<text x="16.60" y="39.00" font-size="5" text-anchor="start" font-weight="400" fill="#6b6b70">Straßenbahnen am Ring: Linienschema</text>
+<text x="104.00" y="312.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Über den Ring</text>
+<path d="M104,318.50 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<g transform="translate(109.50,318.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#4e79a7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">1</text></g>
+<text x="118.00" y="319.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Stefan-Fadinger-Platz – Prater, Hauptallee</text>
+<path d="M104,323.50 h11" stroke="#edc948" stroke-width="1.5"/>
+<g transform="translate(109.50,323.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#edc948"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">2</text></g>
+<text x="118.00" y="324.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Dornbach – Friedrich-Engels-Platz</text>
+<path d="M104,328.50 h11" stroke="#59a14f" stroke-width="1.5"/>
+<g transform="translate(109.50,328.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#59a14f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">71</text></g>
+<text x="118.00" y="329.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottenring – Kaiserebersdorf, Zinnergasse</text>
+<path d="M104,333.50 h11" stroke="#ff9da7" stroke-width="1.5"/>
+<g transform="translate(109.50,333.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#ff9da7"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">D</text></g>
+<text x="118.00" y="334.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Nußdorf, Beethovengang – Absberggasse</text>
+<text x="192.00" y="312.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Bis zum Ring</text>
+<path d="M192,318.50 h11" stroke="#9c755f" stroke-width="1.5"/>
+<g transform="translate(197.50,318.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">31</text></g>
+<text x="206.00" y="319.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottenring – Stammersdorf</text>
+<path d="M192,323.50 h11" stroke="#e15759" stroke-width="1.5"/>
+<g transform="translate(197.50,323.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">37</text></g>
+<text x="206.00" y="324.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Hohe Warte</text>
+<path d="M192,328.50 h11" stroke="#76b7b2" stroke-width="1.5"/>
+<g transform="translate(197.50,328.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#76b7b2"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">38</text></g>
+<text x="206.00" y="329.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Grinzing</text>
+<path d="M192,333.50 h11" stroke="#b07aa1" stroke-width="1.5"/>
+<g transform="translate(197.50,333.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#b07aa1"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">40</text></g>
+<text x="206.00" y="334.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Gersthof, Herbeckstraße</text>
+<path d="M192,338.50 h11" stroke="#d9a521" stroke-width="1.5"/>
+<g transform="translate(197.50,338.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#d9a521"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">41</text></g>
+<text x="206.00" y="339.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Pötzleinsdorf</text>
+<path d="M192,343.50 h11" stroke="#8d99a6" stroke-width="1.5"/>
+<g transform="translate(197.50,343.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8d99a6"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">42</text></g>
+<text x="206.00" y="344.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Antonigasse</text>
+<path d="M192,348.50 h11" stroke="#f28e2b" stroke-width="1.5"/>
+<g transform="translate(197.50,348.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#f28e2b"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#1d1d1f">43</text></g>
+<text x="206.00" y="349.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Neuwaldegg</text>
+<path d="M192,353.50 h11" stroke="#8c2d5a" stroke-width="1.5"/>
+<g transform="translate(197.50,353.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#8c2d5a"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">44</text></g>
+<text x="206.00" y="354.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Schottentor – Maroltingergasse</text>
+<path d="M192,358.50 h11" stroke="#e15759" stroke-width="1.5"/>
+<g transform="translate(197.50,358.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#e15759"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">46</text></g>
+<text x="206.00" y="359.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Ring/Volkstheater – Joachimsthalerplatz</text>
+<path d="M192,363.50 h11" stroke="#9c755f" stroke-width="1.5"/>
+<g transform="translate(197.50,363.50) rotate(0)"><rect x="-1.25" y="-1.25" width="2.50" height="2.50" rx=".5" fill="#9c755f"/><text y=".68" font-size="1.9" font-weight="700" text-anchor="middle" fill="#ffffff">49</text></g>
+<text x="206.00" y="364.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Ring/Volkstheater – Hütteldorf, Bujattigasse</text>
+<text x="104.00" y="350.00" font-size="4" text-anchor="start" font-weight="700" fill="#1d1d1f">Haltestellen</text>
+<path d="M104,355.20 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M104,357.80 h11" stroke="#ff9da7" stroke-width="1.5"/>
+<path d="M109.50,355.20 L109.501,357.80" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M109.50,355.20 L109.501,357.80" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<text x="118.00" y="357.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Linien halten gemeinsam</text>
+<path d="M104,362.20 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M104,364.80 h11" stroke="#ff9da7" stroke-width="1.5"/>
+<rect x="106.5" y="360.5" width="6" height="6" rx=".9" fill="#fff" fill-opacity=".8" stroke="#1d1d1f" stroke-width=".5"/>
+<text x="118.00" y="364.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Knoten: Linien wechseln darin die Seite</text>
+<path d="M104,370.50 h11" stroke="#4e79a7" stroke-width="1.5"/>
+<path d="M108.00,370.50 L108.001,370.50" stroke="#1d1d1f" stroke-width="2.32" stroke-linecap="round"/><path d="M108.00,370.50 L108.001,370.50" stroke="#fff" stroke-width="1.48" stroke-linecap="round"/>
+<path d="M-.75,-.95 L1,0 L-.75,.95 Z" fill="#1d1d1f" stroke="#fff" stroke-width=".25" transform="translate(110.60,370.50) rotate(0)"/>
+<text x="118.00" y="371.40" font-size="2.6" text-anchor="start" font-weight="400" fill="#1d1d1f">Halt oder Strecke nur in Pfeilrichtung</text>
+<text x="16.00" y="414.00" font-size="2.2" text-anchor="start" font-weight="400" fill="#6b6b70">Datenstand: Fahrplan der Wiener Linien vom 14. 12. 2026 · Karte vom 27. 12. 2026 · Nicht maßstäblich · Datenquelle: Stadt Wien – data.wien.gv.at (CC BY 4.0), bearbeitet</text>
+</svg>

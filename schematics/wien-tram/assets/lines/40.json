@@ -1,0 +1,95 @@
+{
+ "line": "40",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Schottentor"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Währinger Straße-Volksoper"
+    },
+    {
+     "name": "Kutschkergasse"
+    },
+    {
+     "name": "Martinstraße"
+    },
+    {
+     "name": "Aumannplatz"
+    },
+    {
+     "name": "Weinhauser Gasse"
+    },
+    {
+     "name": "Gersthof"
+    },
+    {
+     "name": "Schöffelgasse"
+    },
+    {
+     "name": "Alsegger Straße"
+    },
+    {
+     "name": "Gersthof, Herbeckstraße"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Gersthof, Herbeckstraße"
+    },
+    {
+     "name": "Eckpergasse"
+    },
+    {
+     "name": "Alsegger Straße"
+    },
+    {
+     "name": "Schöffelgasse"
+    },
+    {
+     "name": "Gersthof"
+    },
+    {
+     "name": "Weinhauser Gasse"
+    },
+    {
+     "name": "Aumannplatz"
+    },
+    {
+     "name": "Martinstraße"
+    },
+    {
+     "name": "Kutschkergasse"
+    },
+    {
+     "name": "Währinger Straße-Volksoper"
+    },
+    {
+     "name": "Spitalgasse"
+    },
+    {
+     "name": "Sensengasse"
+    },
+    {
+     "name": "Schwarzspanierstraße"
+    },
+    {
+     "name": "Schottentor"
+    }
+   ]
+  }
+ }
+}

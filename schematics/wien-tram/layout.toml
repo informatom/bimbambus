@@ -1,0 +1,550 @@
+# The layout of the diagram of Vienna's trams on the Ring: where everything goes, in mm on the page (x to
+# the right, y down). Edit it by hand, then run scripts/build.py: it draws the map and lists overlaps,
+# crossings outside hubs and differences from the stops in assets/lines. Nothing here is computed from the
+# city's geography.
+#
+# [[corridors]]  a stretch with the same lines all along.
+#   points   its middle; only 0, 45 or 90 degrees. The corridors' bends come from where they meet.
+#   lanes    the lines from left to right, looking along the points. "" keeps a lane free, so that the
+#            others go on straight where some lines leave.
+#   numbers  where the line numbers stand in the lines.
+#   arrows   where an arrow shows the way of lines that run one way only.
+#   stops    rows of stops, evenly spread from "from" to "to": [name, side of the label].
+#            side: r l a b (right, left, above, below). "only" = lines that stop there, if not all.
+#            "towards" = lines that stop there on the way to that end only.
+# [[hubs]]       boxes in which lines may change lanes and cross.
+#   change   how far right of the hub's middle (or below it) a line changes its lane, in mm (negative: left, above),
+#            if not there; found with scripts/untangle.py.
+#   start    how far after the hub's middle a line that begins there begins ("line corridor"), if not there.
+#   radius   of the innermost line of its bends, if not the style's.
+#   beside   its lines' numbers beside its name, not below.
+#   title    how its name is written, "|" = a new line, if not as in assets/lines.
+# [lines.N]      the corridors a line runs along, "-" = against the points, "@" = a hub; "back" = its way back,
+#                if not the same. "words" = its ends in the legend.
+# [[rivers]]     drawn for orientation.
+# [names]        how a stop's name is written, "|" = a new line, if not as in assets/lines.
+
+[page]
+size = [594, 420]        # A2 landscape
+title = "Wien"
+title_size = 24
+subtitle = "Straßenbahnen am Ring: Linienschema"
+title_at = [16, 32]
+legend_at = [104, 312]
+legend = [["Über den Ring", ["1", "2", "71", "D"]], ["Bis zum Ring", ["31", "37", "38", "40", "41", "42", "43", "44", "46", "49"]]]
+legend_columns = [0, 88]
+stops_at = [104, 350]
+examples = ["1", "D"]
+data = "Fahrplan der Wiener Linien vom 14. 12. 2026"
+credit = "Datenquelle: Stadt Wien – data.wien.gv.at (CC BY 4.0), bearbeitet"
+made = "27. 12. 2026"
+
+[style]                  # mm
+pitch = 2.6              # from line to line
+width = 1.5
+radius = 5               # the innermost line of each bend; the others bend around the same centre
+name = 2.5               # text size (7 pt)
+hub_name = 3.7
+
+[[rivers]]
+name = "Donau"
+width = 6
+points = [[410, -5], [410, 100], [515, 205], [515, 288], [600, 373]]
+label_at = [515, 245]
+label_turn = 90
+
+[[rivers]]               # with the Donauinsel between the two, where Floridsdorfer Brücke stops
+name = "Neue Donau"
+width = 3
+points = [[431, -5], [431, 91.3], [536, 196.3], [536, 279.3], [600, 343.3]]
+label_at = [540.5, 245]
+label_turn = 90
+
+[names]
+"Landesgerichtsstraße" = "Landesgerichts-|straße"
+"Schwarzspanierstraße" = "Schwarzspanier-|straße"
+"Josefstädter Straße" = "Josefstädter|Straße"
+"Lerchenfelder Straße" = "Lerchenfelder|Straße"
+"Schottenfeldgasse" = "Schottenfeld-|gasse"
+"Siebensterngasse" = "Siebenstern-|gasse"
+"Auerspergstraße" = "Auersperg-|straße"
+"Wilhelminenstraße" = "Wilhelminen-|straße"
+"Sandleitengasse" = "Sandleiten-|gasse"
+"Liebknechtgasse" = "Liebknecht-|gasse"
+"Redtenbachergasse" = "Redtenbacher-|gasse"
+"Weinheimergasse" = "Weinheimer-|gasse"
+"Johannes-Krawarik-Gasse" = "Johannes-|Krawarik-|Gasse"
+"Johann-Nepomuk-Vogl-Platz" = "Johann-Nepomuk-|Vogl-Platz"
+"Sommarugagasse" = "Sommaruga-|gasse"
+"Michelbeuern-AKH" = "Michelbeuern-|AKH"
+"Joachimsthalerplatz" = "Joachimsthaler-|platz"
+"Schweglerstraße" = "Schwegler-|straße"
+"Schuhmeierplatz" = "Schuhmeier-|platz"
+"Hütteldorfer Straße" = "Hütteldorfer|Straße"
+"Hintere Zollamtsstraße" = "Hintere|Zollamtsstraße"
+"Wittelsbachstraße" = "Wittelsbach-|straße"
+"Prater, Hauptallee" = "Prater,|Hauptallee"
+"Rosensteingasse" = "Rosenstein-|gasse"
+"Hernals, Wattgasse" = "Hernals,|Wattgasse"
+"Zentralfriedhof 2. Tor" = "Zentralfriedhof|2. Tor"
+"Zentralfriedhof 3. Tor" = "Zentralfriedhof|3. Tor"
+"Zentralfriedhof 4. Tor" = "Zentralfriedhof|4. Tor"
+
+"Gersthof, Herbeckstraße" = "Gersthof,|Herbeckstraße"
+"Kaiserebersdorf, Zinnergasse" = "Kaiserebersdorf,|Zinnergasse"
+"Hütteldorf, Bujattigasse" = "Hütteldorf,|Bujattigasse"
+"Nußdorf, Beethovengang" = "Nußdorf,|Beethovengang"
+"Stefan-Fadinger-Platz" = "Stefan-Fadinger-|Platz"
+"Franz-Josefs-Bahnhof" = "Franz-Josefs-|Bahnhof"
+"Matzleinsdorfer Platz" = "Matzleinsdorfer|Platz"
+"Floridsdorfer Brücke" = "Floridsdorfer|Brücke"
+"Matthäus-Jiszda-Straße" = "Matthäus-|Jiszda-Straße"
+
+[lines]                  # the colours of the A1 colour poster, but for 42, 44 and 46, which would meet their like
+1 = { colour = "#4e79a7", words = "Stefan-Fadinger-Platz – Prater, Hauptallee", route = ["-fadinger", "@Oper/Karlsplatz", "-ring_so", "@Ring/Volkstheater", "-ring_w", "@Schottentor", "-ring_nw", "@Börse", "-ring_n", "@Schottenring", "-kai", "@Schwedenplatz", "-kai_ost", "@Julius-Raab-Platz", "prater"] }
+2 = { colour = "#edc948", words = "Dornbach – Friedrich-Engels-Platz", route = ["@Dornbach", "-dornbach", "@Johann-Nepomuk-Berger-Platz", "-josefstadt", "@Ring/Volkstheater", "ring_so", "@Oper/Karlsplatz", "ring_s", "@Schwarzenbergplatz", "stubenring", "@Julius-Raab-Platz", "kai_ost", "@Schwedenplatz", "tabor", "@Höchstädtplatz", "engels", "@Friedrich-Engels-Platz"] }
+71 = { colour = "#59a14f", words = "Schottenring – Kaiserebersdorf, Zinnergasse", route = ["@Schottenring", "ring_n", "@Börse", "ring_nw", "@Schottentor", "ring_w", "@Ring/Volkstheater", "ring_so", "@Oper/Karlsplatz", "ring_s", "@Schwarzenbergplatz", "simmering"] }
+D = { colour = "#ff9da7", words = "Nußdorf, Beethovengang – Absberggasse", route = ["-nussdorf", "@Börse", "ring_nw", "@Schottentor", "ring_w", "@Ring/Volkstheater", "ring_so", "@Oper/Karlsplatz", "ring_s", "@Schwarzenbergplatz", "absberg"] }
+31 = { colour = "#9c755f", words = "Schottenring – Stammersdorf", route = ["@Schottenring", "augarten", "@Höchstädtplatz", "engels", "@Friedrich-Engels-Platz", "stammersdorf"] }
+37 = { colour = "#e15759", words = "Schottentor – Hohe Warte", route = ["@Schottentor", "waehring", "@Spitalgasse", "nussdorfer", "@Glatzgasse", "hohe_warte"] }
+38 = { colour = "#76b7b2", words = "Schottentor – Grinzing", route = ["@Schottentor", "waehring", "@Spitalgasse", "nussdorfer", "@Glatzgasse", "grinzing"] }
+40 = { colour = "#b07aa1", words = "Schottentor – Gersthof, Herbeckstraße", route = ["@Schottentor", "waehring", "@Spitalgasse", "volksoper", "@Währinger Straße-Volksoper", "gersthof", "@Gersthof", "herbeck"] }
+41 = { colour = "#d9a521", words = "Schottentor – Pötzleinsdorf", route = ["@Schottentor", "waehring", "@Spitalgasse", "volksoper", "@Währinger Straße-Volksoper", "gersthof", "@Gersthof", "poetzleinsdorf"] }
+42 = { colour = "#8d99a6", words = "Schottentor – Antonigasse", route = ["@Schottentor", "waehring", "@Spitalgasse", "volksoper", "@Währinger Straße-Volksoper", "antoni"] }
+43 = { colour = "#f28e2b", words = "Schottentor – Neuwaldegg", route = ["@Schottentor", "alser", "@Brünnlbadgasse", "hernals", "@Dornbach", "neuwaldegg"] }
+44 = { colour = "#8c2d5a", words = "Schottentor – Maroltingergasse", route = ["@Schottentor", "alser", "@Brünnlbadgasse", "yppen", "@Johann-Nepomuk-Berger-Platz", "familien", "krawarik", "@Maroltingergasse"], back = ["@Maroltingergasse", "-thalia_west", "@Ottakring", "-ottakring_nord", "-familien", "@Johann-Nepomuk-Berger-Platz", "-yppen", "@Brünnlbadgasse", "-alser", "@Schottentor"] }
+46 = { colour = "#e15759", words = "Ring/Volkstheater – Joachimsthalerplatz", route = ["@Ring/Volkstheater", "thalia", "@Ottakring", "thalia_west", "@Maroltingergasse", "joachim"] }
+49 = { colour = "#9c755f", words = "Ring/Volkstheater – Hütteldorf, Bujattigasse", route = ["@Ring/Volkstheater", "huetteldorf"] }
+
+# --- Hubs ------------------------------------------------------------------------------------------
+
+[[hubs]]
+name = "Schottenring"
+at = [320, 150]
+size = [12, 12]
+label = [328, 143.5, "start"]
+beside = true
+start = { "31 augarten" = 3.5 }
+
+[[hubs]]
+name = "Börse"
+at = [285, 150]
+size = [14, 14]
+label = [287, 162.5, "start"]
+
+[[hubs]]
+name = "Schottentor"
+at = [244, 183]
+size = [30, 20]
+label = [262, 187, "start"]
+start = { "43 alser" = 10, "44 alser" = 10, "37 waehring" = 2, "38 waehring" = 2, "40 waehring" = 2, "41 waehring" = 2, "42 waehring" = 2 }
+
+[[hubs]]
+name = "Ring/Volkstheater"
+at = [247, 240]
+size = [18, 14]
+label = [259, 236, "start"]
+start = { "46 thalia" = 4, "49 huetteldorf" = 4 }
+
+[[hubs]]
+name = "Oper/Karlsplatz"
+title = "Oper/|Karlsplatz"
+at = [310, 275]
+size = [14, 14]
+label = [310, 260, "middle"]
+
+[[hubs]]
+name = "Schwarzenbergplatz"
+title = "Schwarzenberg-|platz"
+at = [350, 275]
+size = [14, 14]
+label = [345, 260, "middle"]
+
+[[hubs]]
+name = "Julius-Raab-Platz"
+at = [400, 200]
+size = [12, 12]
+label = [408.5, 194, "start"]
+
+[[hubs]]
+name = "Schwedenplatz"
+at = [370, 160]
+size = [12, 12]
+label = [379, 159, "start"]
+
+[[hubs]]
+name = "Höchstädtplatz"
+at = [372, 80]
+size = [12, 12]
+label = [377, 71, "end"]
+
+[[hubs]]
+name = "Friedrich-Engels-Platz"
+title = "Friedrich-Engels-|Platz"
+at = [397, 80]
+size = [12, 12]
+label = [405, 62, "end"]
+
+[[hubs]]
+name = "Spitalgasse"
+at = [204, 145]
+size = [16, 14]
+label = [215, 141, "start"]
+
+[[hubs]]
+name = "Glatzgasse"
+at = [207, 98]
+size = [10, 10]
+label = [199.5, 102, "end"]
+
+[[hubs]]
+name = "Währinger Straße-Volksoper"
+title = "Währinger Straße-|Volksoper"
+at = [172, 145]
+size = [12, 12]
+label = [165, 157, "start"]
+
+[[hubs]]
+name = "Gersthof"
+at = [121.3, 105]
+size = [12, 12]
+label = [114, 114.5, "end"]
+
+[[hubs]]
+name = "Brünnlbadgasse"
+at = [184, 188]
+size = [12, 12]
+label = [184, 178, "middle"]
+
+[[hubs]]
+name = "Johann-Nepomuk-Berger-Platz"
+title = "Johann-Nepomuk-|Berger-Platz"
+at = [138, 222]
+size = [12, 12]
+label = [130, 213.5, "end"]
+
+[[hubs]]
+name = "Dornbach"
+at = [43, 186.7]
+size = [12, 12]
+label = [51, 177.5, "start"]
+
+[[hubs]]
+name = "Ottakring"
+at = [95, 258]
+size = [12, 12]
+label = [102.5, 253, "start"]
+
+[[hubs]]
+name = "Maroltingergasse"
+at = [56, 258]
+size = [12, 12]
+label = [50, 249.5, "end"]
+start = { "44 krawarik" = 1.3 }
+
+# --- The Ring and the Kai --------------------------------------------------------------------------
+
+[[corridors]]
+name = "ring_n"
+points = [[320, 150], [285, 150]]
+lanes = ["71", "1"]
+numbers = [[303, 150]]
+
+[[corridors]]
+name = "ring_nw"
+points = [[285, 150], [250, 185]]
+lanes = ["71", "D", "1"]
+numbers = [[269, 166]]
+
+[[corridors]]
+name = "ring_w"
+points = [[250, 185], [250, 240]]
+lanes = ["71", "D", "1"]
+stops = [{ from = [250, 214], to = [250, 214], names = [["Rathausplatz/Burgtheater", "r"]] }]
+numbers = [[250, 224]]
+
+[[corridors]]
+name = "ring_so"
+points = [[250, 240], [285, 275], [310, 275]]
+lanes = ["2", "71", "D", "1"]
+stops = [{ from = [274, 264], to = [274, 264], names = [["Burgring", "r"]] }]
+numbers = [[293, 275]]
+
+[[corridors]]
+name = "ring_s"
+points = [[310, 275], [350, 275]]
+lanes = ["2", "71", "D", ""]
+numbers = [[330, 275]]
+
+[[corridors]]
+name = "stubenring"
+points = [[350, 271.1], [365, 271.1], [400, 236.1], [400, 200]]
+lanes = ["2"]
+stops = [
+  { from = [383, 253.1], to = [383, 253.1], names = [["Weihburggasse", "l"]] },
+  { from = [400, 225], to = [400, 225], names = [["Stubentor", "l"]] },
+]
+numbers = [[400, 214]]
+
+[[corridors]]
+name = "kai_ost"
+points = [[400, 200], [400, 190], [370, 160]]
+lanes = ["1", "2"]
+numbers = [[386, 176]]
+
+[[corridors]]
+name = "kai"
+points = [[369.0808, 160.9192], [356.8616, 148.7], [320, 148.7]]
+lanes = ["1"]
+stops = [{ from = [344, 148.7], to = [344, 148.7], names = [["Salztorbrücke", "b"]] }]
+numbers = [[333, 148.7]]
+
+# --- North -----------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "augarten"
+points = [[320, 150], [320, 92.7], [334, 78.7], [372, 78.7]]
+lanes = ["31"]
+stops = [
+  { from = [320, 136], to = [320, 96], names = [["Obere Donaustraße", "r"], ["Obere Augartenstraße", "r"], ["Gaußplatz", "r"], ["Klosterneuburger Straße/Wallensteinstraße", "r"], ["Gerhardusgasse", "r"]] },
+  { from = [327, 85.7], to = [327, 85.7], names = [["Wexstraße", "r"]] },
+  { from = [348, 78.7], to = [348, 78.7], names = [["Jägerstraße", "b"]] },
+]
+numbers = [[320, 121], [340, 78.7]]
+
+[[corridors]]
+name = "tabor"
+points = [[372, 160], [372, 80]]
+lanes = ["2"]
+stops = [{ from = [372, 149], to = [372, 91], names = [["Marienbrücke", "r"], ["Gredlerstraße", "r"], ["Karmeliterplatz", "r"], ["Taborstraße", "r"], ["Heinestraße", "r"], ["Am Tabor", "r"], ["Rebhanngasse", "r"], ["Innstraße", "r"], ["Traisengasse", "r"], ["Dresdner Straße", "r"]] }]
+numbers = [[372, 120]]
+
+[[corridors]]
+name = "engels"
+points = [[372, 80], [397, 80]]
+lanes = ["31", "2"]
+numbers = [[384.5, 80]]
+
+[[corridors]]
+name = "stammersdorf"
+points = [[397, 78.7], [456, 78.7], [522, 12.7]]
+lanes = ["31"]
+stops = [
+  { from = [421, 78.7], to = [421, 78.7], names = [["Floridsdorfer Brücke", "b"]] },
+  { from = [442, 78.7], to = [452, 78.7], names = [["Hubertusdamm", "a"], ["Matthäus-Jiszda-Straße", "b"]] },
+  { from = [462, 72.7], to = [520.3, 14.4], names = [["Floridsdorf", "r"], ["Floridsdorfer Markt", "r"], ["Bahnsteggasse", "r"], ["Brünner Straße", "r"], ["Shuttleworthstraße", "r"], ["Großjedlersdorf", "r"], ["Carabelligasse", "r"], ["Hanreitergasse", "r"], ["Empergergasse", "r"], ["Anton-Schall-Gasse", "r"], ["Van-Swieten-Kaserne", "r"], ["Stammersdorf", "r"]] },
+]
+numbers = [[405, 78.7], [491.15, 43.55]]
+
+[[corridors]]
+name = "nussdorf"
+points = [[285, 150], [285, 14]]
+lanes = ["D"]
+stops = [{ from = [285, 136], to = [285, 17], names = [["Schlickgasse", "r"], ["Bauernfeldplatz", "r"], ["Seegasse", "r"], ["Franz-Josefs-Bahnhof", "r"], ["Althanstraße", "r"], ["Augasse", "r"], ["Liechtenwerder Platz", "r"], ["Spittelau", "r"], ["Rampengasse", "r"], ["Gunoldstraße", "r"], ["Heiligenstadt", "r"], ["Halteraugasse", "r"], ["Grinzinger Straße", "r"], ["Sickenberggasse", "r"], ["Nußdorf", "r"], ["Nußdorf, Beethovengang", "r"]] }]
+numbers = [[285, 84.4]]
+
+# --- Northwest: 37, 38, 40, 41, 42 -----------------------------------------------------------------
+
+[[corridors]]
+name = "waehring"
+points = [[242, 183], [204, 145]]
+lanes = ["42", "40", "41", "38", "37"]
+stops = [{ from = [226, 167], to = [217.5, 158.5], names = [["Schwarzspanierstraße", "r"], ["Sensengasse", "r"]] }]
+numbers = [[221.75, 162.75]]
+
+[[corridors]]
+name = "nussdorfer"
+points = [[207, 145], [207, 98]]
+lanes = ["38", "37"]
+stops = [{ from = [207, 131], to = [207, 111], names = [["Alserbachstraße", "r"], ["Canisiusgasse", "r"], ["Nußdorfer Straße", "r"]] }]
+numbers = [[207, 126]]
+
+[[corridors]]
+name = "hohe_warte"
+points = [[208.3, 98], [208.3, 17]]
+lanes = ["37"]
+stops = [
+  { from = [208.3, 86], to = [208.3, 38], names = [["Guneschgasse", "r"], ["Döblinger Hauptstraße/Gatterburggasse", "r"], ["Pokornygasse", "r"], ["Barawitzkagasse", "r"], ["Perntergasse", "r"]] },
+  { from = [208.3, 28], to = [208.3, 28], names = [["Döblinger Bad", "r"]], towards = { 37 = "Schottentor" } },
+  { from = [208.3, 17], to = [208.3, 17], names = [["Hohe Warte", "r"]] },
+]
+numbers = [[208.3, 56]]
+
+[[corridors]]
+name = "grinzing"
+points = [[205.7, 98], [205.7, 92], [184, 70.3], [184, 17]]
+lanes = ["38"]
+stops = [
+  { from = [198.7, 85], to = [189.7, 76], names = [["Hardtgasse", "l"], ["Gatterburggasse", "l"]] },
+  { from = [184, 63], to = [184, 17], names = [["Silbergasse", "l"], ["Oberdöbling", "l"], ["Sieveringer Straße", "l"], ["Paradisgasse", "l"], ["An den langen Lüssen", "l"], ["Grinzing", "l"]] },
+]
+numbers = [[184, 40]]
+
+[[corridors]]
+name = "volksoper"
+points = [[204, 145], [172, 145]]
+lanes = ["42", "40", "41"]
+numbers = [[187, 145]]
+
+[[corridors]]
+name = "gersthof"
+points = [[172, 143.7], [160, 143.7], [121.3, 105]]
+lanes = ["40", "41"]
+stops = [{ from = [152.3, 136], to = [130.3, 114], names = [["Kutschkergasse", "r"], ["Martinstraße", "r"], ["Aumannplatz", "r"], ["Weinhauser Gasse", "r"]] }]
+numbers = [[141.3, 125]]
+
+[[corridors]]
+name = "poetzleinsdorf"
+points = [[121.3, 105], [121.3, 36]]
+lanes = ["41"]
+stops = [{ from = [121.3, 90], to = [121.3, 42], names = [["Türkenschanzplatz", "r"], ["Erndtgasse", "r"], ["Scheibenbergstraße", "r"], ["Pötzleinsdorf", "r"]] }]
+numbers = [[121.3, 66]]
+
+[[corridors]]
+name = "herbeck"
+points = [[121.3, 105], [50, 105]]
+lanes = ["40"]
+stops = [
+  { from = [106, 105], to = [92, 105], names = [["Schöffelgasse", "a"], ["Alsegger Straße", "b"]] },
+  { from = [76, 105], to = [76, 105], names = [["Eckpergasse", "a"]], towards = { 40 = "Schottentor" } },
+  { from = [58, 105], to = [58, 105], names = [["Gersthof, Herbeckstraße", "b"]] },
+]
+numbers = [[84, 105]]
+
+[[corridors]]
+name = "antoni"
+points = [[172, 147.6], [160, 147.6], [146, 161.6], [72, 161.6]]
+lanes = ["42"]
+stops = [
+  { from = [153, 154.6], to = [153, 154.6], names = [["Michelbeuern-AKH", "l"]] },
+  { from = [138, 161.6], to = [78, 161.6], names = [["Eduardgasse", "b"], ["Johann-Nepomuk-Vogl-Platz", "a"], ["Vinzenzgasse", "b"], ["Sommarugagasse", "a"], ["Antonigasse", "b"]] },
+]
+numbers = [[100.5, 161.6]]
+
+# --- West ------------------------------------------------------------------------------------------
+
+[[corridors]]
+name = "alser"
+points = [[244, 188], [184, 188]]
+lanes = ["44", "43"]
+stops = [{ from = [219, 188], to = [197, 188], names = [["Landesgerichtsstraße", "a"], ["Lange Gasse", "b"], ["Skodagasse", "a"]] }]
+numbers = [[213.5, 188]]
+
+[[corridors]]
+name = "hernals"
+points = [[184, 186.7], [43, 186.7]]
+lanes = ["43"]
+stops = [{ from = [166, 186.7], to = [76, 186.7], names = [["Alser Straße", "a"], ["Palffygasse", "b"], ["Elterleinplatz", "a"], ["Rosensteingasse", "b"], ["Hernals, Wattgasse", "a"], ["Hernals", "b"]] }]
+numbers = [[121, 186.7]]
+
+[[corridors]]
+name = "neuwaldegg"
+points = [[43, 186.7], [30, 173.7], [30, 140]]
+lanes = ["43"]
+stops = [{ from = [30, 168], to = [30, 144], names = [["Dornbacher Straße", "r"], ["Himmelmutterweg", "r"], ["Neuwaldegg", "r"]] }]
+numbers = [[30, 162]]
+
+[[corridors]]
+name = "yppen"
+points = [[184, 189.3], [178, 189.3], [145.3, 222], [138, 222]]
+lanes = ["44"]
+stops = [{ from = [171, 196.3], to = [153, 214.3], names = [["Hernalser Gürtel", "r"], ["Yppengasse", "r"], ["Frauengasse", "r"]] }]
+numbers = [[157.5, 209.8]]
+
+[[corridors]]
+name = "familien"
+points = [[138, 222], [95, 222]]
+lanes = ["44"]
+stops = [{ from = [124, 222], to = [106, 222], names = [["Familienplatz", "b"], ["Redtenbachergasse", "b"]] }]
+numbers = [[115, 222]]
+
+[[corridors]]
+name = "krawarik"
+points = [[95, 222], [66, 222], [56, 232], [56, 258]]
+lanes = ["44"]
+stops = [{ from = [86, 222], to = [75.5, 222], names = [["Weinheimergasse", "a"], ["Johannes-Krawarik-Gasse", "b"]] }]
+arrows = [[80.5, 222], [56, 242]]
+
+[[corridors]]
+name = "ottakring_nord"
+points = [[95, 222], [95, 258]]
+lanes = ["44"]
+arrows = [[95, 240]]
+
+[[corridors]]
+name = "dornbach"
+points = [[138, 222], [138, 212], [128, 202], [58.3, 202], [43, 186.7]]
+lanes = ["2"]
+stops = [{ from = [122, 202], to = [66, 202], names = [["Mayssengasse", "a"], ["Wilhelminenstraße", "b"], ["Römergasse", "a"], ["Sandleitengasse", "b"], ["Liebknechtgasse", "a"]] }]
+numbers = [[101, 202]]
+
+[[corridors]]
+name = "josefstadt"
+points = [[250, 240], [156, 240], [138, 222]]
+lanes = ["2"]
+stops = [{ from = [231, 240], to = [165, 240], names = [["Rathaus", "a"], ["Lederergasse", "b"], ["Albertgasse", "a"], ["Blindengasse", "b"], ["Josefstädter Straße", "a"], ["Brunnenmarkt", "b"], ["Haberlgasse", "a"]] }]
+numbers = [[203.5, 240]]
+
+[[corridors]]
+name = "thalia"
+points = [[243, 240], [223.7, 259.3], [95, 259.3]]
+lanes = ["46"]
+stops = [{ from = [217, 259.3], to = [115, 259.3], names = [["Auerspergstraße", "b"], ["Strozzigasse", "a"], ["Schottenfeldgasse", "b"], ["Lerchenfelder Straße", "a"], ["Thaliastraße", "b"], ["Brunnengasse", "a"], ["Thaliastraße/Haberlgasse", "b"], ["Feßtgasse", "a"], ["Schuhmeierplatz", "b"]] }]
+numbers = [[172.375, 259.3]]
+
+[[corridors]]
+name = "thalia_west"
+points = [[95, 258], [56, 258]]
+lanes = ["46", "44"]
+numbers = [[83, 258]]
+arrows = [[69, 258]]
+
+[[corridors]]
+name = "joachim"
+points = [[56, 259.3], [20, 259.3]]
+lanes = ["46"]
+stops = [{ from = [42, 259.3], to = [26, 259.3], names = [["Rankgasse", "a"], ["Joachimsthalerplatz", "b"]] }]
+
+[[corridors]]
+name = "huetteldorf"
+points = [[246, 240], [246, 268], [234, 280], [48, 280], [36, 292], [36, 361]]
+lanes = ["49"]
+stops = [
+  { from = [246, 263], to = [246, 263], names = [["Volkstheater", "l"]] },
+  { from = [226, 280], to = [57, 280], names = [["Stiftgasse", "b"], ["Kirchengasse", "a"], ["Siebensterngasse", "b"], ["Westbahnstraße/Zieglergasse", "a"], ["Kaiserstraße", "b"], ["Urban-Loritz-Platz", "a"], ["Beingasse", "b"], ["Schweglerstraße", "a"], ["Huglgasse", "b"], ["Johnstraße", "a"], ["Hütteldorfer Straße", "b"], ["Breitensee", "a"], ["Leyserstraße", "b"], ["Lützowgasse", "a"]] },
+  { from = [36, 298], to = [36, 361], names = [["Seckendorfstraße", "r"], ["Waidhausenstraße", "r"], ["Hochsatzengasse", "r"], ["Baumgarten", "r"], ["Deutschordenstraße", "r"], ["Rettichgasse", "r"], ["Satzberggasse", "r"], ["Hütteldorf, Bujattigasse", "r"]] },
+]
+numbers = [[141.5, 280], [36, 329.5]]
+
+# --- South and east --------------------------------------------------------------------------------
+
+[[corridors]]
+name = "fadinger"
+points = [[310, 275], [310, 400]]
+lanes = ["1"]
+stops = [{ from = [310, 290], to = [310, 398], names = [["Resselgasse", "l"], ["Paulanergasse", "l"], ["Mayerhofgasse", "l"], ["Johann-Strauß-Gasse", "l"], ["Laurenzgasse", "l"], ["Kliebergasse", "l"], ["Matzleinsdorfer Platz", "l"], ["Knöllgasse", "l"], ["Davidgasse", "l"], ["Knöllgasse/Troststraße", "l"], ["Windtenstraße", "l"], ["Stefan-Fadinger-Platz", "l"]] }]
+numbers = [[310, 344]]
+
+[[corridors]]
+name = "absberg"
+points = [[347, 275], [347, 392]]
+lanes = ["D"]
+stops = [{ from = [347, 292], to = [347, 390], names = [["Gußhausstraße", "l"], ["Plößlgasse", "l"], ["Schloss Belvedere", "l"], ["Quartier Belvedere", "l"], ["Hauptbahnhof Ost", "l"], ["Alfred-Adler-Straße", "l"], ["Hlawkagasse", "l"], ["Absberggasse", "l"]] }]
+numbers = [[347, 341]]
+
+[[corridors]]
+name = "simmering"
+points = [[350, 273.7], [364, 273.7], [474.3, 384], [580, 384]]
+lanes = ["71"]
+stops = [
+  { from = [372, 281.7], to = [467, 376.7], names = [["Am Heumarkt", "r"], ["Unteres Belvedere", "r"], ["Rennweg", "r"], ["Kleistgasse", "r"], ["Oberzellergasse", "r"], ["St. Marx", "r"], ["Litfaßstraße", "r"], ["Molitorgasse", "r"], ["Zippererstraße", "r"], ["Hauffgasse", "r"], ["Enkplatz", "r"], ["Braunhubergasse", "r"], ["Simmering", "r"], ["Fickeysstraße", "r"], ["Weißenböckstraße", "r"], ["Zentralfriedhof 1. Tor", "r"]] },
+  { from = [485, 384], to = [572, 384], names = [["Zentralfriedhof 2. Tor", "b"], ["Zentralfriedhof 3. Tor", "a"], ["Zentralfriedhof 4. Tor", "b"], ["Widholzgasse", "a"], ["Leberberg", "b"], ["Svetelskystraße", "a"], ["Valiergasse", "b"], ["Kaiserebersdorf, Zinnergasse", "a"]] },
+]
+numbers = [[419.5, 329.2], [528.5, 384]]
+
+[[corridors]]
+name = "prater"
+points = [[400, 200], [496, 200]]
+lanes = ["1"]
+stops = [{ from = [418, 200], to = [492, 200], names = [["Hintere Zollamtsstraße", "b"], ["Radetzkyplatz", "a"], ["Hetzgasse", "b"], ["Löwengasse", "a"], ["Wittelsbachstraße", "b"], ["Prater, Hauptallee", "a"]] }]
+numbers = [[425.4, 200]]
