@@ -19,6 +19,11 @@ for t in svg pdf; do inkscape work/u-s-tram-wien-schema-a1.svg --export-type=$t 
 - **Three thicknesses:** U-Bahn 2.3 mm, S-Bahn 1.9, trams and Badner Bahn 1.5. A thinner line may cross over a thicker one outside the hubs, with a white edge. Equally thick ones cross only in hubs, but for S80 over S7 (as in `../wien/`) and the 10 over the 44's loop, in `[[crossings]]`.
 - From `../wien/`: `exit` (where lines leave the city), `second` (a line's part beyond the closed Stammstrecke), `osm_shorter`.
 
+## Finished, and why it's wide (user, 2026-12-27)
+
+- **No buses** ("we won't tackle the busses"). Asked about the 52's tight row and the U1's long stretch, the user said both are easy to read. Change the map only where something bothers a reader.
+- **Horizontal names stretch the map sideways** (user): stops on a vertical line are 4.6 mm apart at the least, on a horizontal one 9 mm, with the names above and below in turn. Vienna itself is 29 by 23 km. So height is cheaper than width here. It's on the site's "Der Endgegner" as "Warum der Plan so breit ist".
+
 ## Names and line ends (user, 2026-12-27)
 
 - **A line ends in its hub before the lines it needn't cross** (user: "All the S-Bahns cross line O without need", at Praterstern). The check reports a line that ends beyond another (`beyond()`); it found the same in 11 more hubs. The place is `start` in the layout; a line may end on the one it meets.
