@@ -56,6 +56,7 @@ The first drafts of both were written in this folder and moved to the sites on 2
 - **The tram diagram of Graz** (2026-12-27, from `schematics/graz/`), on the site's "Wie zeichnet eine KI von Hand?": `graz-schema-gesamt.png` (the whole A3 sheet), `graz-schema-zentrum.png` (Hauptbahnhof to Jakominiplatz), `graz-schema-vorher.png` and `graz-schema-nachher.png` (Jakominiplatz with 16 on top of 4, and beside it).
 - **The tram diagram of Innsbruck** (2026-12-27, from `schematics/innsbruck/`), on the site's Innsbruck page: `innsbruck-schema-gesamt.png` (the whole A3 sheet).
 - **The tram and O-Bus diagram of Linz** (2026-12-27, from `schematics/linz/`), on the site's Linz page: `linz-schema-gesamt.png` (the whole A3 sheet).
+- **The O-Bus diagram of Salzburg** (2026-12-27, from `schematics/salzburg/`), on the site's Salzburg page: `salzburg-schema-gesamt.png` (the whole A2 sheet).
 - **Favicon**: `favicon.ico` (16 to 256 px; the site's tab icon) and `favicon.png` (512 px, the source): Bimbam's face, cut from `mascot2.png`, with rounded corners.
 
 ## `todo/`
