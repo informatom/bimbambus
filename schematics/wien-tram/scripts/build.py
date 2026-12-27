@@ -235,7 +235,7 @@ def draw(layout):
     def stroke(line, colour, wider=0):
         page.add(f'<path d="{" ".join(d_of(p) for p in paths[line])}" stroke="{colour}" stroke-width="{st["width"] + wider}"/>')
 
-    page.add('<g fill="none">')
+    page.add('<g fill="none" stroke-linecap="round">')  # a line that ends in a hub ends in a semicircle
     for line in lines:
         stroke(line, lines[line]["colour"])
     for i, c in enumerate(layout.get("crossings", [])):  # the upper lines once more, with a white edge

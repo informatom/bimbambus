@@ -1,4 +1,5 @@
 """The diagram's geometry on small made-up layouts, and the real layout against OSM's stops."""
+import itertools
 import math
 import sys
 import unittest
@@ -123,6 +124,21 @@ class Ways(unittest.TestCase):
                           "9": ["Gersthof, Wallrißstraße", "Westbahnhof"], "12": ["Hillerstraße", "Josefstädter Straße"],
                           "18": ["Burggasse-Stadthalle", "Stadion"], "52": ["Westbahnhof", "Baumgarten"], "60": ["Westbahnhof", "Rodaun"],
                           "62": ["Quartier Belvedere", "Lainz, Wolkersbergenstraße"], "O": ["Raxstraße", "Bruno-Marek-Allee"]})
+
+    def test_the_lines_in_the_outer_districts_have_the_right_ends(self):
+        self.assertEqual({k: schema.terminals(self.layout, k) for k in ("10", "11", "25", "26", "27", "30")},
+                         {"10": ["Dornbach", "Unter St. Veit, Hummelgasse"], "11": ["Otto-Probst-Platz", "Kaiserebersdorf, Zinnergasse"],
+                          "25": ["Floridsdorf", "Aspern, Oberdorfstraße"], "26": ["Strebersdorf, Meriangasse", "Hausfeldstraße"],
+                          "27": ["Strebersdorf, Meriangasse", "Aspern Nord"], "30": ["Floridsdorf", "Stammersdorf"]})
+
+    def test_all_29_lines_are_there(self):
+        self.assertEqual(len(self.layout["lines"]), 29)
+
+    def test_lines_of_one_colour_never_meet_at_a_stop(self):
+        at = {k: {n for w in range(len(schema.routes(self.layout, k))) for n, _ in schema.sequence(self.layout, k, w)} for k in self.layout["lines"]}
+        for a, b in itertools.combinations(at, 2):
+            if self.layout["lines"][a]["colour"] == self.layout["lines"][b]["colour"]:
+                self.assertEqual(at[a] & at[b], set(), f"{a} and {b}")
 
 
 class Names(unittest.TestCase):

@@ -28,6 +28,11 @@ WALLENSTEIN = ["Wallensteinplatz", "Klosterneuburger Straße/Wallensteinstraße"
                "Spitalgasse", "Lazarettgasse", "Lange Gasse", "Laudongasse", "Florianigasse", "Albertgasse", "Blindengasse"]
 GUERTEL = ["Burggasse-Stadthalle", "Urban-Loritz-Platz", "Westbahnhof", "Mariahilfer Gürtel", "Gumpendorfer Straße", "Margaretengürtel",
            "Arbeitergasse/Gürtel", "Eichenstraße", "Matzleinsdorfer Platz"]
+FAVORITEN = ["Raxstraße", "Troststraße/Neilreichgasse", "Laxenburger Straße/Troststraße", "Arthaberplatz", "Quellenplatz"]
+FLORIDSDORF = ["Floridsdorf", "Hoßplatz", "Fultonstraße", "Carminweg", "Josef-Baumann-Gasse"]
+STREBERSDORF = ["Strebersdorf, Meriangasse", "Rußbergstraße", "Autokaderstraße", "Winkeläckerstraße", "Hopfengasse", "Koloniestraße",
+                "Nordbrücke", "Am Spitz"] + FLORIDSDORF + ["Saikogasse", "Kagraner Platz", "Kraygasse", "Forstnergasse", "Gewerbepark Stadlau",
+                "Oberfeldgasse", "Spargelfeldstraße", "Ziegelhofstraße", "Prinzgasse"]
 PENZING = ["Westbahnhof", "Staglgasse", "Geibelgasse", "Rustengasse", "Rudolfsheim, Anschützgasse", "Winckelmannstraße", "Penzinger Straße"]
 LINES = {
     "1": ["Stefan-Fadinger-Platz", "Windtenstraße", "Knöllgasse/Troststraße", "Davidgasse", "Knöllgasse", "Matzleinsdorfer Platz",
@@ -89,11 +94,24 @@ LINES = {
            "Flurschützstraße", "Aßmayergasse", "Dörfelstraße", "Bahnhof Meidling", "Wienerbergbrücke", "Sonnergasse", "Altmannsdorfer Straße",
            "Hetzendorf", "Schloss Hetzendorf", "Rosenhügelstraße", "Atzgersdorfer Straße", "Wattmanngasse", "Hofwiesengasse",
            "Speising, Hermesstraße", "Klinik Hietzing", "Versorgungsheimplatz", "Lainz, Wolkersbergenstraße"],
-    "O": ["Raxstraße", "Troststraße/Neilreichgasse", "Laxenburger Straße/Troststraße", "Arthaberplatz", "Quellenplatz",
+    "O": FAVORITEN + [
           "Laxenburger Straße/Gudrunstraße", "Columbusplatz", "Hauptbahnhof", "Quartier Belvedere", "Fasangasse", "Kölblgasse", "Rennweg",
           "Ungargasse/Neulinggasse", "Sechskrügelgasse", "Landstraße", "Marxergasse", "Radetzkyplatz", "Franzensbrücke", "Praterstern",
           "Mühlfeldgasse", "Nordbahnstraße", "Krakauer Straße", "Bruno-Marek-Allee"],
+    "10": ["Dornbach", "Liebknechtgasse", "Sandleitengasse", "Maroltingergasse", "Rankgasse", "Joachimsthalerplatz", "Gutraterplatz",
+           "Kendlerstraße", "Laurentiusplatz", "Hütteldorfer Straße", "Reinlgasse/Märzstraße", "Reinlgasse", "Linzer Straße",
+           "Penzinger Straße", "Schloss Schönbrunn", "Hietzing", "Dommayergasse", "Wenzgasse", "Fichtnergasse",
+           "Unter St. Veit, Verbindungsbahn", "Unter St. Veit, Hummelgasse"],
+    "25": FLORIDSDORF + ["Prandaugasse", "Kagran", "Siebeckstraße", "Kagraner Brücke", "Arminenstraße", "Donaustadtstraße", "Polgarstraße",
+                         "Erzherzog-Karl-Straße", "Konstanziagasse", "Langobardenstraße", "Hardeggasse", "Donauspital", "Kapellenweg",
+                         "Trondheimgasse", "Aspern, Oberdorfstraße"],
+    "26": STREBERSDORF + ["Zanggasse", "Am Heidjöchl", "Hausfeldstraße"],
+    "27": STREBERSDORF + ["Berresgasse", "Scheedgasse", "Stemolakgasse", "Schukowitzgasse", "Aspern Nord"],
 }
+LINES["30"] = LINES["31"][LINES["31"].index("Floridsdorf"):]
+LINES["11"] = (["Otto-Probst-Platz", "Tesarekplatz", "Otto-Probst-Straße", "Frödenplatz", "Wienerfeldgasse", "Sahulkastraße"] + FAVORITEN
+               + LINES["6"][LINES["6"].index("Reumannplatz"):] + ["Geiselbergstraße", "Polkorabplatz"]
+               + LINES["71"][LINES["71"].index("Enkplatz"):])
 LINES["37"][-2] = "Perntergasse"
 # The way back where it differs: the terminal loops' stops.
 BACK = {
@@ -103,7 +121,7 @@ BACK = {
     "44": lambda v: ["Maroltingergasse", "Ottakring"] + v[v.index("Redtenbachergasse")::-1],
 }
 # Lines cut in two by tunnels, which are drawn apart and not checked: their long pieces, in order.
-PIECES = {"1": [0, 1], "6": [0, 1], "18": [0, 1]}
+PIECES = {"1": [0, 1], "6": [0, 1], "18": [0, 1], "25": [0, 1]}
 
 
 def short(name):

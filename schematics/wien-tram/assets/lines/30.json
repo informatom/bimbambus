@@ -1,0 +1,86 @@
+{
+ "line": "30",
+ "source": "u-s-tram-wien-a1-farben.svg (GTFS feed of 2026-12-14)",
+ "directions": {
+  "0": {
+   "stops": [
+    {
+     "name": "Floridsdorf"
+    },
+    {
+     "name": "Floridsdorfer Markt"
+    },
+    {
+     "name": "Bahnsteggasse"
+    },
+    {
+     "name": "Brünner Straße"
+    },
+    {
+     "name": "Shuttleworthstraße"
+    },
+    {
+     "name": "Großjedlersdorf"
+    },
+    {
+     "name": "Carabelligasse"
+    },
+    {
+     "name": "Hanreitergasse"
+    },
+    {
+     "name": "Empergergasse"
+    },
+    {
+     "name": "Anton-Schall-Gasse"
+    },
+    {
+     "name": "Van-Swieten-Kaserne"
+    },
+    {
+     "name": "Stammersdorf"
+    }
+   ]
+  },
+  "1": {
+   "stops": [
+    {
+     "name": "Stammersdorf"
+    },
+    {
+     "name": "Van-Swieten-Kaserne"
+    },
+    {
+     "name": "Anton-Schall-Gasse"
+    },
+    {
+     "name": "Empergergasse"
+    },
+    {
+     "name": "Hanreitergasse"
+    },
+    {
+     "name": "Carabelligasse"
+    },
+    {
+     "name": "Großjedlersdorf"
+    },
+    {
+     "name": "Shuttleworthstraße"
+    },
+    {
+     "name": "Brünner Straße"
+    },
+    {
+     "name": "Bahnsteggasse"
+    },
+    {
+     "name": "Floridsdorfer Markt"
+    },
+    {
+     "name": "Floridsdorf"
+    }
+   ]
+  }
+ }
+}
